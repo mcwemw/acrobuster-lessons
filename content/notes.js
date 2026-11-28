@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-11-29",
+    "title": "LLMs-as-Judges — LLM 評審的全景 survey（五視角）",
+    "title_en": "LLMs-as-Judges — A Comprehensive Survey on LLM-based Evaluation Methods",
+    "source": "Li et al. 2024 · arXiv:2412.05579 · arXiv preprint（學術引用可用，非 CC）",
+    "img": "2026-11-29_llm-judges-survey.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-11-28",
     "title": "Faithful in Steps — QDRAG 拆題消 over-citation",
     "title_en": "Faithful in Steps — Improving Generalization and Citation in RAG via Query Decomposition",

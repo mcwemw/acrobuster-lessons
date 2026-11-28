@@ -45,6 +45,52 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="AI 工程" data-search="2026-11-29 llms-as-judges — llm 評審的全景 survey（五視角） llms-as-judges — a comprehensive survey on llm-based evaluation methods li et al. 2024 · arxiv:2412.05579 · arxiv preprint（學術引用可用，非 cc） ai 工程 核心問題 · question llm 當評審可靠嗎？怎麼用、在哪用、怎麼評它自己？ 🔴 背景與痛點 · red li, dong, chen, su, zhou, ai, ye, liu (2024)，arxiv:2412.05579 痛點：人工評估貴且慢；llm-judge 普及但缺乏系統性理解與設計框架 授權：arxiv preprint，學術引用可用（非 cc，勿商業再發布） 🟡 概念 · yellow llm-as-judge：用 llm 以自然語言輸出作評分器 五視角框架：功能(why)、方法(how)、應用(where)、元評估(how to eval judges)、局限性 常見偏差：位置偏差、長度偏好、自我偏好 → 三候選實測：inkling / muse / nemotron（judge pilot phase 1） → judge 閘門設計：源驅動驗證紀律（sdd） → warn/wrong 分類根源：faithfulness 失效研究 🔵 原文依據 · blue (quotes) 「llms-as-judges … excellent effectiveness, ability to generalize across tasks, and interpretability in the form of natural language」「functionality … why use llm judges?」「methodology … how to construct an evaluation system with llms」「meta-evaluation … how to evaluate llm judges?」「detailed analysis of the limitations of llm judges and discuss potential future directions」 🟠 我的想法 · takeaway 想法：我們的 judge pilot 剛做完 phase 1——這篇是整個賽道的理論地圖 → 五視角框架直接對應 pilot 五準則（gold agreement / 穩定性 / 中文 / 成本 / 異常偵測）——框架一致 → 局限性章節（位置偏差、長度偏好）是未來 phase 2 calibration 閘門設計的文獻錨點">
+      <div class="id">2026-11-29</div>
+      <h2 style="margin:4px 0 2px">LLMs-as-Judges — LLM 評審的全景 survey（五視角）<span class="en">LLMs-as-Judges — A Comprehensive Survey on LLM-based Evaluation Methods</span></h2>
+      <div class="src">出處 Source：Li et al. 2024 · arXiv:2412.05579 · arXiv preprint（學術引用可用，非 CC）</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM 當評審可靠嗎？怎麼用、在哪用、怎麼評它自己？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Li, Dong, Chen, Su, Zhou, Ai, Ye, Liu (2024)，arXiv:2412.05579</li>
+        <li>痛點：人工評估貴且慢；LLM-judge 普及但缺乏系統性理解與設計框架</li>
+        <li>授權：arXiv preprint，學術引用可用（非 CC，勿商業再發布）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>LLM-as-judge：用 LLM 以自然語言輸出作評分器</li>
+        <li>五視角框架：功能(Why)、方法(How)、應用(Where)、元評估(How to eval judges)、局限性</li>
+        <li>常見偏差：位置偏差、長度偏好、自我偏好</li>
+        <li>→ 三候選實測：Inkling / Muse / Nemotron（judge pilot Phase 1）</li>
+        <li>→ judge 閘門設計：源驅動驗證紀律（SDD）</li>
+        <li>→ WARN/WRONG 分類根源：faithfulness 失效研究</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「LLMs-as-judges … excellent effectiveness, ability to generalize across tasks, and interpretability in the form of natural language」<br>「Functionality … why use LLM judges?」<br>「Methodology … how to construct an evaluation system with LLMs」<br>「Meta-evaluation … how to evaluate LLM judges?」<br>「detailed analysis of the limitations of LLM judges and discuss potential future directions」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：我們的 judge pilot 剛做完 Phase 1——這篇是整個賽道的理論地圖</li>
+        <li>→ 五視角框架直接對應 pilot 五準則（gold agreement / 穩定性 / 中文 / 成本 / 異常偵測）——框架一致</li>
+        <li>→ 局限性章節（位置偏差、長度偏好）是未來 Phase 2 calibration 閘門設計的文獻錨點</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-29_llm-judges-survey.png" alt="LLMs-as-Judges — LLM 評審的全景 survey（五視角）" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="AI 工程">AI 工程</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-11-28 faithful in steps — qdrag 拆題消 over-citation faithful in steps — improving generalization and citation in rag via query decomposition liu et al. 2026 · arxiv preprint · zotero rag evaluation (a46gmffw) rag 核心問題 · question 引文式 rag 在 multi-hop 問題上過引、泛化差——問題出在哪？怎麼修？ 🔴 背景與痛點 · red liu, ru, di, zhang, zhang, zhou (2026-11-11)，arxiv preprint 痛點：ragq（帶 quote 的 rag）遇 multi-hop / 多模態問題三大失效：over-citation / 隱式實體辨識失敗 / 跨域泛化差 授權：arxiv preprint，metadata 未列 cc 授權，導讀僅引 abstract 字句 🟡 概念 · yellow ragq：生成帶 quotes 的可追溯答案，提升 verifiability qdrag：把問題拆成 atomic subquestions，找出隱式實體 qd-c：context knowledge 驅動的 zero-shot 拆題 qd-r：retrieval reward 驅動的 zero-shot 拆題 reranker 剪掉 context distractors，消除 over-citation 關鍵發現：qd task finetune 泛化 &gt; 直接 ragq task finetune → 引文可追溯是閘門設計的一環（faithfulness-gate-backing） → 拆題粒度影響 judge 判斷準確性（llm-final-judge-candidates） 🔵 原文依據 · blue (quotes) &quot;the quotes indicate which input contexts support the rag to derive the answers, enhancing the answer's verifiability and trustworthiness.&quot; &quot;qdrag breaks down the input question into atomic subquestions to identify the implicit entities.&quot; &quot;the reranker prunes context distractors to eliminate the downstream over-citation&quot; &quot;finetuning on the qd task shows better generalizability compared to directly finetuning on the downstream ragq task&quot; &quot;significantly outperforms all the baselines on both in-domain and out-of-domain tests, even surpassing gemini-pro&quot; 🟠 我的想法 · takeaway 想法：三步驟拆解 over-citation 根因——複合問題 → 原子化 → 隱式實體辨識 → rerank 去雜訊 → judge-pilot：複合評測題也先「原子化拆解再評」→ 減少假陰性 / 假陽性 → emma 的 warn 分類：問題拆細後能更精確診斷「正確事實但脈絡外」這個失效類別">
       <div class="id">2026-11-28</div>
       <h2 style="margin:4px 0 2px">Faithful in Steps — QDRAG 拆題消 over-citation<span class="en">Faithful in Steps — Improving Generalization and Citation in RAG via Query Decomposition</span></h2>
