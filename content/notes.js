@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-11-30",
+    "title": "LLM Agent Evaluation and Benchmarking — 評測框架的系統性整理",
+    "title_en": "Evaluation and Benchmarking of LLM Agents: A Survey",
+    "source": "Mohammadi, Li, Lo, Yip (2025) · arXiv preprint · Research Methodology & Eval collection",
+    "img": "2026-11-30_agent-eval.png",
+    "tag": "代理工程"
+  },
+  {
     "date": "2026-11-29",
     "title": "LLMs-as-Judges — LLM 評審的全景 survey（五視角）",
     "title_en": "LLMs-as-Judges — A Comprehensive Survey on LLM-based Evaluation Methods",

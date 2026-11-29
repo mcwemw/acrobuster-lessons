@@ -45,6 +45,67 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="代理工程" data-search="2026-11-30 llm agent evaluation and benchmarking — 評測框架的系統性整理 evaluation and benchmarking of llm agents: a survey mohammadi, li, lo, yip (2025) · arxiv preprint · research methodology &amp; eval collection 代理工程 核心問題 · question llm agent 評測亂成一團。有沒有一套系統化的評測框架？ 🔴 背景與痛點 · red mohammadi et al. (2025) — llm agent evaluation 領域調查 痛點：llm agent evaluation 複雜且發展不足，各自為政，缺乏統一框架 授權：conference paper (2025) 可引述 🟡 概念 · yellow 二維分類法（two-dimensional taxonomy）： 1. 評測目標（objectives） 評估對象：agent 行為、能力、可靠性、安全性 2. 評測過程（process） 互動模式、資料集、指標計算、工具 企業挑戰（往往被忽略） 基於角色的資料存取 可靠性保證需求 動態與長視野互動 合規（compliance） 連結我的研究： 深度研究 agent 驗證缺口 — agent 評測正是我的主場 四大關鍵工程思維 — harness 層（評測/驗證） 🔵 原文依據 · blue (quotes) &quot;two-dimensional taxonomy … along (1) evaluation objectives ... such as agent behavior, capabilities, reliability, and safety -- and (2) evaluation process&quot; &quot;enterprise-specific challenges, such as role-based access to data, the need for reliability guarantees, dynamic and long-horizon interactions, and compliance&quot; &quot;provide a framework for systematic assessment, enabling researchers and practitioners to evaluate llm agents for real-world deployment&quot; 🟠 我的想法 · takeaway 想法：agent 評測要系統化 → taxonomy + 企業場景考量 = 我的 deep-research agent 驗證設計的反面教材 對標：我在 judge-pilot 預註冊 v2.1 的 gate/rank/run 三層，正是在建 evaluation objectives 的結構 應用：可當 acrobuster 站 lesson 的「agent 驗證設計」素材（faithfulness/hallucination detection 綫索）">
+      <div class="id">2026-11-30</div>
+      <h2 style="margin:4px 0 2px">LLM Agent Evaluation and Benchmarking — 評測框架的系統性整理<span class="en">Evaluation and Benchmarking of LLM Agents: A Survey</span></h2>
+      <div class="src">出處 Source：Mohammadi, Li, Lo, Yip (2025) · arXiv preprint · Research Methodology & Eval collection</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM agent 評測亂成一團。有沒有一套系統化的評測框架？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li><strong>Mohammadi et al. (2025)</strong> — LLM agent evaluation 領域調查</li>
+        <li><strong>痛點</strong>：LLM agent evaluation 複雜且發展不足，各自為政，缺乏統一框架</li>
+        <li><strong>授權</strong>：conference paper (2025) 可引述</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <p><strong>二維分類法（two-dimensional taxonomy）</strong>：</p>
+      <p>1. <strong>評測目標（objectives）</strong></p>
+      <ul>
+        <li>評估對象：agent 行為、能力、可靠性、安全性</li>
+      </ul>
+      <p>2. <strong>評測過程（process）</strong></p>
+      <ul>
+        <li>互動模式、資料集、指標計算、工具</li>
+      </ul>
+      <p><strong>企業挑戰（往往被忽略）</strong></p>
+      <ul>
+        <li>基於角色的資料存取</li>
+        <li>可靠性保證需求</li>
+        <li>動態與長視野互動</li>
+        <li>合規（compliance）</li>
+      </ul>
+      <p>連結我的研究：</p>
+      <ul>
+        <li>深度研究 agent 驗證缺口 — agent 評測正是我的主場</li>
+        <li>四大關鍵工程思維 — Harness 層（評測/驗證）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"two-dimensional taxonomy … along (1) evaluation objectives ... such as agent behavior, capabilities, reliability, and safety -- and (2) evaluation process"</blockquote>
+      <blockquote>"enterprise-specific challenges, such as role-based access to data, the need for reliability guarantees, dynamic and long-horizon interactions, and compliance"</blockquote>
+      <blockquote>"provide a framework for systematic assessment, enabling researchers and practitioners to evaluate LLM agents for real-world deployment"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li><strong>想法</strong>：agent 評測要系統化 → taxonomy + 企業場景考量 = 我的 deep-research agent 驗證設計的反面教材</li>
+        <li><strong>對標</strong>：我在 judge-pilot 預註冊 v2.1 的 Gate/Rank/Run 三層，正是在建 evaluation objectives 的結構</li>
+        <li><strong>應用</strong>：可當 ACROBUSTER 站 lesson 的「agent 驗證設計」素材（faithfulness/hallucination detection 綫索）</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-30_agent-eval.png" alt="LLM Agent Evaluation and Benchmarking — 評測框架的系統性整理" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="代理工程">代理工程</span>
+    </article>
     <article class="note" data-tag="AI 工程" data-search="2026-11-29 llms-as-judges — llm 評審的全景 survey（五視角） llms-as-judges — a comprehensive survey on llm-based evaluation methods li et al. 2024 · arxiv:2412.05579 · arxiv preprint（學術引用可用，非 cc） ai 工程 核心問題 · question llm 當評審可靠嗎？怎麼用、在哪用、怎麼評它自己？ 🔴 背景與痛點 · red li, dong, chen, su, zhou, ai, ye, liu (2024)，arxiv:2412.05579 痛點：人工評估貴且慢；llm-judge 普及但缺乏系統性理解與設計框架 授權：arxiv preprint，學術引用可用（非 cc，勿商業再發布） 🟡 概念 · yellow llm-as-judge：用 llm 以自然語言輸出作評分器 五視角框架：功能(why)、方法(how)、應用(where)、元評估(how to eval judges)、局限性 常見偏差：位置偏差、長度偏好、自我偏好 → 三候選實測：inkling / muse / nemotron（judge pilot phase 1） → judge 閘門設計：源驅動驗證紀律（sdd） → warn/wrong 分類根源：faithfulness 失效研究 🔵 原文依據 · blue (quotes) 「llms-as-judges … excellent effectiveness, ability to generalize across tasks, and interpretability in the form of natural language」「functionality … why use llm judges?」「methodology … how to construct an evaluation system with llms」「meta-evaluation … how to evaluate llm judges?」「detailed analysis of the limitations of llm judges and discuss potential future directions」 🟠 我的想法 · takeaway 想法：我們的 judge pilot 剛做完 phase 1——這篇是整個賽道的理論地圖 → 五視角框架直接對應 pilot 五準則（gold agreement / 穩定性 / 中文 / 成本 / 異常偵測）——框架一致 → 局限性章節（位置偏差、長度偏好）是未來 phase 2 calibration 閘門設計的文獻錨點">
       <div class="id">2026-11-29</div>
       <h2 style="margin:4px 0 2px">LLMs-as-Judges — LLM 評審的全景 survey（五視角）<span class="en">LLMs-as-Judges — A Comprehensive Survey on LLM-based Evaluation Methods</span></h2>
