@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-01",
+    "title": "MCC 優於 F1 — 不平衡資料集的正確評估指標",
+    "title_en": "The advantages of MCC over F1 score and accuracy in binary classification evaluation",
+    "source": "Chicco & Jurman 2020 · BMC Genomics 21:6 · CC-BY-4.0",
+    "img": "2026-12-01_mcc-over-f1.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-11-30",
     "title": "LLM Agent Evaluation and Benchmarking — 評測框架的系統性整理",
     "title_en": "Evaluation and Benchmarking of LLM Agents: A Survey",

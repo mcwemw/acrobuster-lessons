@@ -45,6 +45,52 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="AI 工程" data-search="2026-12-01 mcc 優於 f1 — 不平衡資料集的正確評估指標 the advantages of mcc over f1 score and accuracy in binary classification evaluation chicco &amp; jurman 2020 · bmc genomics 21:6 · cc-by-4.0 ai 工程 核心問題 · question accuracy 和 f1 聽起來好看，不平衡資料集上真的可信嗎？有沒有更公正的指標？ 🔴 背景與痛點 · red chicco &amp; jurman (2020)，bmc genomics 21:6，doi:10.1186/s12864-019-6413-7 痛點：accuracy 和 f1 在不平衡資料集會「虛高」，掩蓋類別差異 授權：cc by 4.0（可商用重製、教材可用） 🟡 概念 · yellow mcc (matthews correlation coefficient)：衡量四格 tp/tn/fp/fn 綜合表現 imbalanced dataset：正負類數量懸殊時 accuracy 失真 confusion matrix：二元分類四格表 overoptimistic inflated results：指標虛高的陷阱 → llm-judge 二元判官選指標（faithfulness eval） → gate 閾值設計參考（e7 checker） 🔵 原文依據 · blue (quotes) 「accuracy and f1 score … can dangerously show overoptimistic inflated results, especially on imbalanced datasets」「mcc … produces a high score only if the prediction obtained good results in all of the four confusion matrix categories (tp, fn, tn, fp), proportionally both to the size of positive elements and the size of negative elements」「mcc produces a more informative and truthful score in evaluating binary classifications than accuracy and f1」「mcc should be preferred to accuracy and f1 score … by all scientific communities」 🟠 我的想法 · takeaway 想法：我的 faithfulness llm-judge 也是二元分類（pass/fail）——評估時要優先報 mcc，不能只看 f1 → e7 閘門設 0.02 是閾值選擇，背後要用 mcc 而非 accuracy 量評估品質 → rag judge/coach 評分研究：不平衡資料＝正常現象（多 pass），報 f1 易誤判，要補 mcc">
+      <div class="id">2026-12-01</div>
+      <h2 style="margin:4px 0 2px">MCC 優於 F1 — 不平衡資料集的正確評估指標<span class="en">The advantages of MCC over F1 score and accuracy in binary classification evaluation</span></h2>
+      <div class="src">出處 Source：Chicco & Jurman 2020 · BMC Genomics 21:6 · CC-BY-4.0</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>Accuracy 和 F1 聽起來好看，不平衡資料集上真的可信嗎？有沒有更公正的指標？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Chicco & Jurman (2020)，BMC Genomics 21:6，doi:10.1186/s12864-019-6413-7</li>
+        <li>痛點：Accuracy 和 F1 在不平衡資料集會「虛高」，掩蓋類別差異</li>
+        <li>授權：CC BY 4.0（可商用重製、教材可用）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>MCC (Matthews Correlation Coefficient)：衡量四格 TP/TN/FP/FN 綜合表現</li>
+        <li>imbalanced dataset：正負類數量懸殊時 Accuracy 失真</li>
+        <li>confusion matrix：二元分類四格表</li>
+        <li>overoptimistic inflated results：指標虛高的陷阱</li>
+        <li>→ LLM-judge 二元判官選指標（faithfulness eval）</li>
+        <li>→ gate 閾值設計參考（E7 checker）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「Accuracy and F1 score … can dangerously show overoptimistic inflated results, especially on imbalanced datasets」<br>「MCC … produces a high score only if the prediction obtained good results in all of the four confusion matrix categories (TP, FN, TN, FP), proportionally both to the size of positive elements and the size of negative elements」<br>「MCC produces a more informative and truthful score in evaluating binary classifications than accuracy and F1」<br>「MCC should be preferred to accuracy and F1 score … by all scientific communities」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：我的 faithfulness LLM-judge 也是二元分類（PASS/FAIL）——評估時要優先報 MCC，不能只看 F1</li>
+        <li>→ E7 閘門設 0.02 是閾值選擇，背後要用 MCC 而非 accuracy 量評估品質</li>
+        <li>→ RAG judge/coach 評分研究：不平衡資料＝正常現象（多 PASS），報 F1 易誤判，要補 MCC</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-01_mcc-over-f1.png" alt="MCC 優於 F1 — 不平衡資料集的正確評估指標" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="AI 工程">AI 工程</span>
+    </article>
     <article class="note" data-tag="代理工程" data-search="2026-11-30 llm agent evaluation and benchmarking — 評測框架的系統性整理 evaluation and benchmarking of llm agents: a survey mohammadi, li, lo, yip (2025) · arxiv preprint · research methodology &amp; eval collection 代理工程 核心問題 · question llm agent 評測亂成一團。有沒有一套系統化的評測框架？ 🔴 背景與痛點 · red mohammadi et al. (2025) — llm agent evaluation 領域調查 痛點：llm agent evaluation 複雜且發展不足，各自為政，缺乏統一框架 授權：conference paper (2025) 可引述 🟡 概念 · yellow 二維分類法（two-dimensional taxonomy）： 1. 評測目標（objectives） 評估對象：agent 行為、能力、可靠性、安全性 2. 評測過程（process） 互動模式、資料集、指標計算、工具 企業挑戰（往往被忽略） 基於角色的資料存取 可靠性保證需求 動態與長視野互動 合規（compliance） 連結我的研究： 深度研究 agent 驗證缺口 — agent 評測正是我的主場 四大關鍵工程思維 — harness 層（評測/驗證） 🔵 原文依據 · blue (quotes) &quot;two-dimensional taxonomy … along (1) evaluation objectives ... such as agent behavior, capabilities, reliability, and safety -- and (2) evaluation process&quot; &quot;enterprise-specific challenges, such as role-based access to data, the need for reliability guarantees, dynamic and long-horizon interactions, and compliance&quot; &quot;provide a framework for systematic assessment, enabling researchers and practitioners to evaluate llm agents for real-world deployment&quot; 🟠 我的想法 · takeaway 想法：agent 評測要系統化 → taxonomy + 企業場景考量 = 我的 deep-research agent 驗證設計的反面教材 對標：我在 judge-pilot 預註冊 v2.1 的 gate/rank/run 三層，正是在建 evaluation objectives 的結構 應用：可當 acrobuster 站 lesson 的「agent 驗證設計」素材（faithfulness/hallucination detection 綫索）">
       <div class="id">2026-11-30</div>
       <h2 style="margin:4px 0 2px">LLM Agent Evaluation and Benchmarking — 評測框架的系統性整理<span class="en">Evaluation and Benchmarking of LLM Agents: A Survey</span></h2>
