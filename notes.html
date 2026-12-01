@@ -45,6 +45,54 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="代理工程" data-search="2026-12-02 why do multi-agent llm systems fail? — mast 失敗分類框架 why do multi-agent llm systems fail? — mast taxonomy for mas failure modes cemri et al. 2025 · arxiv:2503.13657 · arxiv preprint 代理工程 核心問題 · question 多代理 llm 系統（mas）在 benchmark 增益有限，失敗根因是什麼？有無系統性分類框架？ 🔴 背景與痛點 · red cemri, pan, yang et al. (2025)，arxiv:2503.13657 痛點：mas 在熱門 benchmark 上的增益往往有限，但失敗模式不明、缺乏分類語言 授權：arxiv preprint，無 cc 授權，導讀用途可引用 🟡 概念 · yellow mast taxonomy：14 種失敗模式，三大類 ① system design issues（系統設計缺陷） ② inter-agent misalignment（代理間對齊失效） ③ task verification（任務驗證失敗） mast-data：1,600+ 標注軌跡，7 個 mas 框架 inter-annotator kappa = 0.88（高一致性，分類可信） → 外迴圈驗證層（harness loop）對應③任務驗證失敗 → maker/checker 紀律 = 解③的直接工具 🔵 原文依據 · blue (quotes) 「performance gains on popular benchmarks are often minimal」「mast-data … 1600+ annotated traces … 7 popular mas frameworks」「14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, (iii) task verification」「inter-annotator agreement (kappa = 0.88)」「llm-as-a-judge pipeline with high agreement with human annotations」「improvement headrooms from better mas design」 🟠 我的想法 · takeaway 想法：mast 三大類恰好對應 harness 設計的三層——orchestration design（①）/ agent interface contract（②）/ verification gate（③） → mast 14 模式可當 agent harness test-case checklist，task verification 失敗 = gate b 閘門設計不足 → llm-judge 驗 mas trace 是 maker/checker 外迴圈的具體應用場景，直接強化 faithfulness 閘門">
+      <div class="id">2026-12-02</div>
+      <h2 style="margin:4px 0 2px">Why Do Multi-Agent LLM Systems Fail? — MAST 失敗分類框架<span class="en">Why Do Multi-Agent LLM Systems Fail? — MAST taxonomy for MAS failure modes</span></h2>
+      <div class="src">出處 Source：Cemri et al. 2025 · arXiv:2503.13657 · arXiv preprint</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>多代理 LLM 系統（MAS）在 benchmark 增益有限，失敗根因是什麼？有無系統性分類框架？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Cemri, Pan, Yang et al. (2025)，arXiv:2503.13657</li>
+        <li>痛點：MAS 在熱門 benchmark 上的增益往往有限，但失敗模式不明、缺乏分類語言</li>
+        <li>授權：arXiv preprint，無 CC 授權，導讀用途可引用</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>MAST taxonomy：14 種失敗模式，三大類</li>
+        <li>① system design issues（系統設計缺陷）</li>
+        <li>② inter-agent misalignment（代理間對齊失效）</li>
+        <li>③ task verification（任務驗證失敗）</li>
+        <li>MAST-Data：1,600+ 標注軌跡，7 個 MAS 框架</li>
+        <li>inter-annotator kappa = 0.88（高一致性，分類可信）</li>
+        <li>→ 外迴圈驗證層（Harness loop）對應③任務驗證失敗</li>
+        <li>→ Maker/Checker 紀律 = 解③的直接工具</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「performance gains on popular benchmarks are often minimal」<br>「MAST-Data … 1600+ annotated traces … 7 popular MAS frameworks」<br>「14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, (iii) task verification」<br>「inter-annotator agreement (kappa = 0.88)」<br>「LLM-as-a-Judge pipeline with high agreement with human annotations」<br>「improvement headrooms from better MAS design」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：MAST 三大類恰好對應 Harness 設計的三層——orchestration design（①）/ agent interface contract（②）/ verification gate（③）</li>
+        <li>→ MAST 14 模式可當 agent harness test-case checklist，task verification 失敗 = Gate B 閘門設計不足</li>
+        <li>→ LLM-judge 驗 MAS trace 是 Maker/Checker 外迴圈的具體應用場景，直接強化 faithfulness 閘門</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-02_mas-failure-mast.png" alt="Why Do Multi-Agent LLM Systems Fail? — MAST 失敗分類框架" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="代理工程">代理工程</span>
+    </article>
     <article class="note" data-tag="AI 工程" data-search="2026-12-01 mcc 優於 f1 — 不平衡資料集的正確評估指標 the advantages of mcc over f1 score and accuracy in binary classification evaluation chicco &amp; jurman 2020 · bmc genomics 21:6 · cc-by-4.0 ai 工程 核心問題 · question accuracy 和 f1 聽起來好看，不平衡資料集上真的可信嗎？有沒有更公正的指標？ 🔴 背景與痛點 · red chicco &amp; jurman (2020)，bmc genomics 21:6，doi:10.1186/s12864-019-6413-7 痛點：accuracy 和 f1 在不平衡資料集會「虛高」，掩蓋類別差異 授權：cc by 4.0（可商用重製、教材可用） 🟡 概念 · yellow mcc (matthews correlation coefficient)：衡量四格 tp/tn/fp/fn 綜合表現 imbalanced dataset：正負類數量懸殊時 accuracy 失真 confusion matrix：二元分類四格表 overoptimistic inflated results：指標虛高的陷阱 → llm-judge 二元判官選指標（faithfulness eval） → gate 閾值設計參考（e7 checker） 🔵 原文依據 · blue (quotes) 「accuracy and f1 score … can dangerously show overoptimistic inflated results, especially on imbalanced datasets」「mcc … produces a high score only if the prediction obtained good results in all of the four confusion matrix categories (tp, fn, tn, fp), proportionally both to the size of positive elements and the size of negative elements」「mcc produces a more informative and truthful score in evaluating binary classifications than accuracy and f1」「mcc should be preferred to accuracy and f1 score … by all scientific communities」 🟠 我的想法 · takeaway 想法：我的 faithfulness llm-judge 也是二元分類（pass/fail）——評估時要優先報 mcc，不能只看 f1 → e7 閘門設 0.02 是閾值選擇，背後要用 mcc 而非 accuracy 量評估品質 → rag judge/coach 評分研究：不平衡資料＝正常現象（多 pass），報 f1 易誤判，要補 mcc">
       <div class="id">2026-12-01</div>
       <h2 style="margin:4px 0 2px">MCC 優於 F1 — 不平衡資料集的正確評估指標<span class="en">The advantages of MCC over F1 score and accuracy in binary classification evaluation</span></h2>

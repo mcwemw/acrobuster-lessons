@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-02",
+    "title": "Why Do Multi-Agent LLM Systems Fail? — MAST 失敗分類框架",
+    "title_en": "Why Do Multi-Agent LLM Systems Fail? — MAST taxonomy for MAS failure modes",
+    "source": "Cemri et al. 2025 · arXiv:2503.13657 · arXiv preprint",
+    "img": "2026-12-02_mas-failure-mast.png",
+    "tag": "代理工程"
+  },
+  {
     "date": "2026-12-01",
     "title": "MCC 優於 F1 — 不平衡資料集的正確評估指標",
     "title_en": "The advantages of MCC over F1 score and accuracy in binary classification evaluation",
