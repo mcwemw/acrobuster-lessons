@@ -687,10 +687,10 @@ const LESSONS = [
   {
     "id": "77",
     "slug": "ai-is-a-function-with-no-understanding",
-    "title": "把 AI 去神祕化：它只是一個函數 fθ，沒有理解",
-    "title_en": "Demystifying AI — It's Just a Function fθ, With No Understanding",
-    "summary": "我的觀點：讓 AI 不再可怕的第一步，是把它從「會思考的智能」降維成真正的樣子——一個函數 fθ。你餵數字進去、它吐數字出來，中間的 θ 是從資料學來的參數。它不分析、沒意識、不知道自己在做什麼。看懂這點，對 AI 的恐懼就換成三個可操作的工程問題。",
-    "summary_en": "My view: the first step to making AI un-scary is to downscale it from \"thinking intelligence\" to what it really is — a function fθ. You feed numbers in, it spits numbers out, and the θ in between is parameters learned from data. It doesn't analyze, has no awareness, doesn't know what it's doing. See that, and fear of AI turns into three workable engineering questions.",
+    "title": "把 AI 去神祕化：它只是一個函數 fθ——但 fθ 有五層結構",
+    "title_en": "Demystifying AI — It's Just a Function fθ, and That fθ Has Five Layers of Structure",
+    "summary": "我的觀點：把 AI 降維成一個函數 fθ 只是第一刀。真正有用的，是把 fθ 攤開成一張概念圖——從神經元、層與深度、訓練，到通用逼近與「無理解」，五層結構層層相扣。看懂這張圖，你就看懂了為什麼它強、為什麼它會幻覺、為什麼要驗證。",
+    "summary_en": "My view: downscaling AI to a function fθ is only the first cut. What's actually useful is unfolding fθ into a concept graph — from the neuron, through layers and depth and training, to universal approximation and \"no understanding\" — five tiers that interlock. Read the graph and you see why it's powerful, why it hallucinates, and why you must verify.",
     "tag": "模型原理"
   },
   {
