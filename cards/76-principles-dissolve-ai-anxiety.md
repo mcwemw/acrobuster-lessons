@@ -31,6 +31,22 @@ links: []
 **My thesis.** The anxiety of learning AI is mostly not that AI is truly hard, but a misframing — treating "learning AI" as "**catching up with every new tool**." Tools change weekly and models jump versions monthly; learn under a "chase" frame and you are lost by design, forever behind, forever anxious. The cure, I argue, isn't chasing faster but **changing your stance: standing above the tools** and understanding what doesn't change when they do. I found a useful entry point — a good target to work against — in the opening lecture of **Yen-Lung Tsai**'s generative-AI course: he argues "**principles dissolve anxiety**" and splits the fear into three questions — **① will I be replaced, ② it moves too fast, what do I learn, ③ it feels too hard.** The three questions are well aimed, but "understand the principles," left as a slogan, isn't actionable. My reading: **make "principle" concrete as a leverage ladder of engineering mindsets**, and the three questions turn from emotion into a to-do list. Answering them with the site's [[55-four-engineering-mindsets|four engineering mindsets]] (Prompt → Context → Harness → Loop): **to "endless tools"** → tools change, the ladder doesn't; learn to feed the right **context**, give the AI **hands and guardrails** (harness), and use a **loop** to improve it — transferable principles, not today's hot button; grasp this and you see [[05-how-llms-work|an LLM is just a dim-witted robot following rules]]. **To "hard jargon"** → Agent and the various "Engineerings," unfolded, are just layers of **teaching the AI to work your way** — a stack, not scripture. **To "being replaced"** → what replaces you is "a person who can use AI," and "can use" means, concretely, one who **climbs this ladder and keeps verification discipline** ([[01-rag-faithfulness|verify, don't trust]]).
 :::
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-76-interlude.png" alt="三隻 ACROBUSTER 小龍蝦串場對話：滿分蝦焦慮『追不完要被取代了』、恆錨蝦說『別追，站到工具之上』、5A10 示範『爬階梯＋要驗不要信』" />
+<figcaption>串場・三隻蝦聊焦慮：焦慮 → 站穩 → 示範。<span class="en">An ACROBUSTER interlude — the three crayfish on anxiety: panic → steady → demo.</span></figcaption>
+</figure>
+
+讓本站的三隻小龍蝦把這段論點演一次（**串場**）：
+
+> **滿分蝦 MANTEN**：追不完，要被取代了？
+> **恆錨蝦 IKARI**：別追。站到工具之上——工具會改版，地基不會。
+> **5A10 厲害蝦**：把「原理」拆成階梯：餵對脈絡（Context）→ 給手腳護欄（Harness）→ 用迴圈改進（Loop），再加一條「要驗不要信」。
+> **滿分蝦**：喔——原來我學的是爬階梯，不是背按鈕。那就不慌了。
+
+::: en
+**Interlude — the three crayfish play it out.** MANTEN: "Can't keep up — am I getting replaced?" IKARI: "Don't chase. Stand above the tools — they re-version, the foundation doesn't." 5A10: "Unfold 'principle' into a ladder: feed the right context → give hands and guardrails (harness) → improve with a loop — plus one rule, verify don't trust." MANTEN: "Oh — so I'm learning to climb the ladder, not memorize buttons. Then I'm not panicking."
+:::
+
 ## 為什麼重要 · Why it matters
 
 我把這個論點放到兩條文獻之間檢驗，它站得住：
@@ -47,7 +63,7 @@ I tested this thesis against two strands of literature, and it holds. **① The 
 :::
 
 ::: src
-出處 Source：本頁為**作者原創的觀察、論述與解讀**（學 AI 焦慮源於「追工具」的錯置、解方是站到工具之上、以本站 [[55-four-engineering-mindsets|四大工程思維]]／[[05-how-llms-work|LLM 原理]]／[[01-rag-faithfulness|驗證紀律]]把「懂原理」落地，皆為作者觀點），以及這張以 ACROBUSTER 統一風格圖像 Agent 產生的學習圖卡（作者原創）。**引據**：蔡炎龍（政治大學應用數學系副教授；UC Irvine 數學博士）TAICA《生成式 AI：文字與圖像生成的原理與實務》第一講〈01 如何不焦慮地學 AI〉——「原理對抗焦慮」命題與「三大焦慮」之提問框架借自該講，作為本文論述的切入靶（引用以其原始投影片為準）；學術引據 Li &amp; Huang, *Technology in Society* 63 (2020), doi:10.1016/j.techsoc.2020.101410；Long &amp; Magerko, *CHI 2020*, doi:10.1145/3313831.3376727；Ng, Leung, Chu et al., *Computers and Education: AI* 2 (2021), doi:10.1016/j.caeai.2021.100041（DOI 經 OpenAlex 查核）。
+出處 Source：本頁為**作者原創的觀察、論述與解讀**（學 AI 焦慮源於「追工具」的錯置、解方是站到工具之上、以本站 [[55-four-engineering-mindsets|四大工程思維]]／[[05-how-llms-work|LLM 原理]]／[[01-rag-faithfulness|驗證紀律]]把「懂原理」落地，皆為作者觀點），以及兩張以 ACROBUSTER 統一風格圖像 Agent 產生的圖（學習圖卡＋三蝦串場，含家族角色 5A10／MANTEN／IKARI 的角色扮演，皆作者原創）。**引據**：蔡炎龍（政治大學應用數學系副教授；UC Irvine 數學博士）TAICA《生成式 AI：文字與圖像生成的原理與實務》第一講〈01 如何不焦慮地學 AI〉——「原理對抗焦慮」命題與「三大焦慮」之提問框架借自該講，作為本文論述的切入靶（引用以其原始投影片為準）；學術引據 Li &amp; Huang, *Technology in Society* 63 (2020), doi:10.1016/j.techsoc.2020.101410；Long &amp; Magerko, *CHI 2020*, doi:10.1145/3313831.3376727；Ng, Leung, Chu et al., *Computers and Education: AI* 2 (2021), doi:10.1016/j.caeai.2021.100041（DOI 經 OpenAlex 查核）。
 :::
 
 ## 一句話帶走 · Takeaway
