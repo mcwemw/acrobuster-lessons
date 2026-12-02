@@ -60,3 +60,14 @@ pre code{font-family:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Monaco,Consola
   background:none;padding:0;color:inherit;font-size:inherit}
 code{font-family:"SF Mono",ui-monospace,"Cascadia Code",Menlo,Monaco,Consolas,monospace;
   background:#eef0f8;border-radius:4px;padding:1px 5px;font-size:0.88em;color:#2d3561}
+/* 圖片自適：任何卡內圖不得溢出欄寬 */
+article img,section.card img,figure img{max-width:100%;height:auto}
+figure{margin:16px 0}
+figure.lesson-hero{text-align:center}
+figure.lesson-hero img{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;
+  border:1px solid var(--line);border-radius:12px}
+figure.lesson-hero figcaption{font-size:13px;color:#737d9e;margin:8px auto 0;max-width:680px;line-height:1.5}
+figure.lesson-hero figcaption .en{display:block;font-size:12.5px;color:#8a93b2;margin-top:2px}
+/* 串場對白泡 */
+blockquote{margin:12px 0;padding:10px 16px;background:var(--cream);
+  border-left:3px solid var(--navy);border-radius:8px;font-size:15px;color:#3a4566;line-height:1.75}
