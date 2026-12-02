@@ -12,7 +12,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/lesson-76-principles.png" alt="ACROBUSTER 學習圖卡：學 AI 的三大焦慮（會被取代／發展太快／學起來難）與用工程思維站到工具之上的解法" />
+<img src="../assets/lesson-76-principles.png?v=2" alt="ACROBUSTER 學習圖卡：學 AI 的三大焦慮（會被取代／發展太快／學起來難）與用工程思維站到工具之上的解法" />
 <figcaption>把焦慮當成情緒就只能忍；當成一條能爬的階梯，就有下一步。<span class="en">Treat anxiety as emotion and you can only endure it; treat it as a climbable ladder and you have a next step.</span></figcaption>
 </figure>
 
@@ -32,7 +32,7 @@ links: []
 :::
 
 <figure class="lesson-hero">
-<img src="../assets/lesson-76-interlude.png" alt="三隻 ACROBUSTER 小龍蝦串場對話：滿分蝦焦慮『追不完要被取代了』、恆錨蝦說『別追，站到工具之上』、5A10 示範『爬階梯＋要驗不要信』" />
+<img src="../assets/lesson-76-interlude.png?v=2" alt="三隻 ACROBUSTER 小龍蝦串場對話：滿分蝦焦慮『追不完要被取代了』、恆錨蝦說『別追，站到工具之上』、5A10 示範『爬階梯＋要驗不要信』" />
 <figcaption>串場・三隻蝦聊焦慮：焦慮 → 站穩 → 示範。<span class="en">An ACROBUSTER interlude — the three crayfish on anxiety: panic → steady → demo.</span></figcaption>
 </figure>
 

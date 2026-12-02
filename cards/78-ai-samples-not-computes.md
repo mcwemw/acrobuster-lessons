@@ -12,7 +12,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/lesson-78-sampling.png" alt="ACROBUSTER 學習圖卡：同一輸入經 fθ 得到一個機率分布，每次從分布隨機抽樣→輸出都不同；生成不是算答案，是抽樣" />
+<img src="../assets/lesson-78-sampling.png?v=2" alt="ACROBUSTER 學習圖卡：同一輸入經 fθ 得到一個機率分布，每次從分布隨機抽樣→輸出都不同；生成不是算答案，是抽樣" />
 <figcaption>生成式 AI 不是算一個確定答案，是從機率分布裡擲一次骰子。<span class="en">Generative AI doesn't compute one fixed answer — it rolls a die over a probability distribution.</span></figcaption>
 </figure>
 

@@ -12,14 +12,14 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/lesson-77-function-machine.png" alt="ACROBUSTER 學習圖卡：AI 是一個函數 fθ——輸入數字經 fθ 映射到輸出數字，沒有理解" />
+<img src="../assets/lesson-77-function-machine.png?v=2" alt="ACROBUSTER 學習圖卡：AI 是一個函數 fθ——輸入數字經 fθ 映射到輸出數字，沒有理解" />
 <figcaption>第一刀：AI 的真身是一台把數字映成數字的函數機器 fθ，裡面沒有「懂」。<span class="en">First cut: AI's true form is a function machine fθ mapping numbers to numbers — no "understanding" inside.</span></figcaption>
 </figure>
 
 **我的論點**：很多人對 AI 的恐懼，源於把它想成「一個會思考的智能」。第一刀，是把它**降維成一個函數 fθ**：給數字、吐數字，中間的 θ 是從資料學來的參數，它不分析、沒意識。但只講到「參數函數」還太淺——**fθ 不是一團黑盒子，它有清楚的內部結構**。我把神經網路攤成一張**五層概念圖**，一層一層看，AI 就從「玄學」變成「可檢驗的鏈」：
 
 <figure class="lesson-hero">
-<img src="../assets/lesson-77-nn-concept-graph.png" alt="神經網路五層概念圖：①最小單元神經元(加權和+激活函數) ②結構與深度(層、堆疊、softmax、三天王) ③訓練(損失→梯度下降→反向傳播→更新θ) ④性質(通用逼近、無理解、表達力×泛化)" />
+<img src="../assets/lesson-77-nn-concept-graph.png?v=2" alt="神經網路五層概念圖：①最小單元神經元(加權和+激活函數) ②結構與深度(層、堆疊、softmax、三天王) ③訓練(損失→梯度下降→反向傳播→更新θ) ④性質(通用逼近、無理解、表達力×泛化)" />
 <figcaption>神經網路五層概念圖：從一個神經元，到通用逼近與「無理解」。<span class="en">A five-tier concept graph of a neural network — from one neuron to universal approximation and "no understanding."</span></figcaption>
 </figure>
 
