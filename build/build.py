@@ -64,13 +64,18 @@ def parse_frontmatter(text):
 
 
 # ---------- 行內 md → html ----------
-def inline(s):
-    # [[slug|文字]] / [[slug]] → 同目錄相對連結(卡頁之間)
+def wikilink(s):
+    # [[slug|文字]] / [[slug]] → 同目錄相對連結(卡頁之間)。
+    # 抽成獨立函式,讓 raw HTML 穿透區塊(如 <p>…</p>)內的 wikilink 也能轉連結。
     def link(m):
         tgt = m.group(1).strip()
         txt = (m.group(2) or tgt).strip()
         return f'<a href="{tgt}.html">{txt}</a>'
-    s = re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", link, s)
+    return re.sub(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", link, s)
+
+
+def inline(s):
+    s = wikilink(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)   # 先粗體
     s = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", s)  # 再斜體
     return s   # 其餘(<span>/<br>/<code> 等行內 HTML)原樣穿透
@@ -151,15 +156,18 @@ def render_blocks(text):
         # 收到對應收尾標籤為止(允許區塊內空行,如含空行的 <pre> 程式碼)
         if line.lstrip().startswith("<"):
             tagm = re.match(r"\s*<(\w+)", line)
+            tag = tagm.group(1).lower() if tagm else ""
             closer = f"</{tagm.group(1)}>" if tagm else None
+            # 程式碼區塊保留 [[ ]] 原文,其餘 raw HTML 區塊內的 wikilink 轉連結
+            wl = (lambda s: s) if tag in ("pre", "code") else wikilink
             if closer and closer in line:          # 單行自閉
-                out.append(line); i += 1; continue
+                out.append(wl(line)); i += 1; continue
             buf = [line]; i += 1
             while i < len(lines) and (closer is None or closer not in lines[i]):
                 buf.append(lines[i]); i += 1
             if i < len(lines):
                 buf.append(lines[i]); i += 1        # 收尾行
-            out.append("\n".join(buf)); continue
+            out.append(wl("\n".join(buf))); continue
         # markdown 無序清單(連續 - / * 開頭)→ <ul><li>
         if re.match(r"^[-*]\s+", line.strip()):
             items = []
