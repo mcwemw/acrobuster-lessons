@@ -692,5 +692,14 @@ const LESSONS = [
     "summary": "我的觀點：讓 AI 不再可怕的第一步，是把它從「會思考的智能」降維成真正的樣子——一個函數 fθ。你餵數字進去、它吐數字出來，中間的 θ 是從資料學來的參數。它不分析、沒意識、不知道自己在做什麼。看懂這點，對 AI 的恐懼就換成三個可操作的工程問題。",
     "summary_en": "My view: the first step to making AI un-scary is to downscale it from \"thinking intelligence\" to what it really is — a function fθ. You feed numbers in, it spits numbers out, and the θ in between is parameters learned from data. It doesn't analyze, has no awareness, doesn't know what it's doing. See that, and fear of AI turns into three workable engineering questions.",
     "tag": "模型原理"
+  },
+  {
+    "id": "78",
+    "slug": "ai-samples-not-computes",
+    "title": "AI 每次不一樣，不是不穩定——它在抽樣，不是在算答案",
+    "title_en": "AI Differs Every Time Not Because It's Unstable — It Samples, It Doesn't Compute an Answer",
+    "summary": "我的觀點：AI 的「不確定」常被當成 bug，其實是刻意設計。創作要「一對多」，而函數做不到一對多，所以生成式 AI 改成「學一個機率分布、每次從裡面隨機抽一個」。看懂這點，溫度、幻覺、為什麼要驗證，三件事一次通。",
+    "summary_en": "My view: AI's \"nondeterminism\" is often taken for a bug, but it's by design. Creation needs one-to-many, and a function can't do one-to-many, so generative AI instead learns a probability distribution and samples one result from it each time. See that, and temperature, hallucination, and why you must verify all click into place at once.",
+    "tag": "模型原理"
   }
 ];
