@@ -45,6 +45,52 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="AI 工程" data-search="2026-12-03 juree not judges — 輕量 encoder ensemble 取代 llm 判官 juree not judges — encoder ensembles for llm interaction safeguards nasrabadi 2024 · arxiv:2410.08579 · arxiv oa ai 工程 核心問題 · question llm-as-judge 太貴太慢，能用輕量模型保住精度又提速嗎？ 🔴 背景與痛點 · red nasrabadi (2024)，arxiv:2410.08579 痛點：llm judge 只輸出文字、無法跨 risk taxonomy、成本高、速度慢 授權：arxiv preprint — 開放存取，導讀/研究引用可用（注明來源） 🟡 概念 · yellow encoder ensemble（非 llm，速度快） probabilistic risk estimates（輸出機率，非文字） openai moderation + toxicchat benchmark 100% precision / 87.6% recall → 0.934 f1 → llm-judges-survey 的輕量替代方案 → judge-pilot 評測架構的對照基線 🔵 原文依據 · blue (quotes) 「an ensemble of efficient, encoder-only transformer models designed to strengthen safeguards in ai-user interactions」「unlike existing llm-as-judge methods, which often struggle with generalization across risk taxonomies and only provide textual outputs」「juree offers probabilistic risk estimates across a wide range of prevalent risks」「leverages diverse data sources and employs progressive synthetic data generation techniques, including llm-assisted augmentation」「juree significantly outperforms baseline models, demonstrating superior accuracy, speed, and cost-efficiency」「modular design allows users to set tailored risk thresholds, enhancing its versatility across various safety-related applications」 🟠 我的想法 · takeaway 核心洞察：encoder-only ensemble 可在判官任務上媲美 llm judge，但速度/成本遠優 → judge-pilot 可考慮：低風險 tier 用輕量 encoder 判官，高 tier 才升 llm 判官 → faithfulness 判官是否也有類似 precision/recall 權衡？值得對標 juree 設計">
+      <div class="id">2026-12-03</div>
+      <h2 style="margin:4px 0 2px">JurEE not Judges — 輕量 encoder ensemble 取代 LLM 判官<span class="en">JurEE not Judges — encoder ensembles for LLM interaction safeguards</span></h2>
+      <div class="src">出處 Source：Nasrabadi 2024 · arXiv:2410.08579 · arXiv OA</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM-as-Judge 太貴太慢，能用輕量模型保住精度又提速嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Nasrabadi (2024)，arXiv:2410.08579</li>
+        <li>痛點：LLM judge 只輸出文字、無法跨 risk taxonomy、成本高、速度慢</li>
+        <li>授權：arXiv preprint — 開放存取，導讀/研究引用可用（注明來源）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>encoder ensemble（非 LLM，速度快）</li>
+        <li>probabilistic risk estimates（輸出機率，非文字）</li>
+        <li>OpenAI Moderation + ToxicChat benchmark</li>
+        <li>100% precision / 87.6% recall → 0.934 F1</li>
+        <li>→ llm-judges-survey 的輕量替代方案</li>
+        <li>→ judge-pilot 評測架構的對照基線</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「an ensemble of efficient, encoder-only transformer models designed to strengthen safeguards in AI-User interactions」<br>「Unlike existing LLM-as-Judge methods, which often struggle with generalization across risk taxonomies and only provide textual outputs」<br>「JurEE offers probabilistic risk estimates across a wide range of prevalent risks」<br>「leverages diverse data sources and employs progressive synthetic data generation techniques, including LLM-assisted augmentation」<br>「JurEE significantly outperforms baseline models, demonstrating superior accuracy, speed, and cost-efficiency」<br>「modular design allows users to set tailored risk thresholds, enhancing its versatility across various safety-related applications」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞察：encoder-only ensemble 可在判官任務上媲美 LLM judge，但速度/成本遠優</li>
+        <li>→ judge-pilot 可考慮：低風險 tier 用輕量 encoder 判官，高 tier 才升 LLM 判官</li>
+        <li>→ faithfulness 判官是否也有類似 precision/recall 權衡？值得對標 JurEE 設計</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-03_juree-not-judges.png" alt="JurEE not Judges — 輕量 encoder ensemble 取代 LLM 判官" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="AI 工程">AI 工程</span>
+    </article>
     <article class="note" data-tag="代理工程" data-search="2026-12-02 why do multi-agent llm systems fail? — mast 失敗分類框架 why do multi-agent llm systems fail? — mast taxonomy for mas failure modes cemri et al. 2025 · arxiv:2503.13657 · arxiv preprint 代理工程 核心問題 · question 多代理 llm 系統（mas）在 benchmark 增益有限，失敗根因是什麼？有無系統性分類框架？ 🔴 背景與痛點 · red cemri, pan, yang et al. (2025)，arxiv:2503.13657 痛點：mas 在熱門 benchmark 上的增益往往有限，但失敗模式不明、缺乏分類語言 授權：arxiv preprint，無 cc 授權，導讀用途可引用 🟡 概念 · yellow mast taxonomy：14 種失敗模式，三大類 ① system design issues（系統設計缺陷） ② inter-agent misalignment（代理間對齊失效） ③ task verification（任務驗證失敗） mast-data：1,600+ 標注軌跡，7 個 mas 框架 inter-annotator kappa = 0.88（高一致性，分類可信） → 外迴圈驗證層（harness loop）對應③任務驗證失敗 → maker/checker 紀律 = 解③的直接工具 🔵 原文依據 · blue (quotes) 「performance gains on popular benchmarks are often minimal」「mast-data … 1600+ annotated traces … 7 popular mas frameworks」「14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, (iii) task verification」「inter-annotator agreement (kappa = 0.88)」「llm-as-a-judge pipeline with high agreement with human annotations」「improvement headrooms from better mas design」 🟠 我的想法 · takeaway 想法：mast 三大類恰好對應 harness 設計的三層——orchestration design（①）/ agent interface contract（②）/ verification gate（③） → mast 14 模式可當 agent harness test-case checklist，task verification 失敗 = gate b 閘門設計不足 → llm-judge 驗 mas trace 是 maker/checker 外迴圈的具體應用場景，直接強化 faithfulness 閘門">
       <div class="id">2026-12-02</div>
       <h2 style="margin:4px 0 2px">Why Do Multi-Agent LLM Systems Fail? — MAST 失敗分類框架<span class="en">Why Do Multi-Agent LLM Systems Fail? — MAST taxonomy for MAS failure modes</span></h2>

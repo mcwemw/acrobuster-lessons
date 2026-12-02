@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-03",
+    "title": "JurEE not Judges — 輕量 encoder ensemble 取代 LLM 判官",
+    "title_en": "JurEE not Judges — encoder ensembles for LLM interaction safeguards",
+    "source": "Nasrabadi 2024 · arXiv:2410.08579 · arXiv OA",
+    "img": "2026-12-03_juree-not-judges.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-02",
     "title": "Why Do Multi-Agent LLM Systems Fail? — MAST 失敗分類框架",
     "title_en": "Why Do Multi-Agent LLM Systems Fail? — MAST taxonomy for MAS failure modes",
