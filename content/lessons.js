@@ -678,10 +678,10 @@ const LESSONS = [
   {
     "id": "76",
     "slug": "principles-dissolve-ai-anxiety",
-    "title": "原理對抗焦慮：把三大焦慮變成一條能爬的階梯",
-    "title_en": "Principles Dissolve the Anxiety — Turning the Three Fears into a Ladder You Can Climb",
-    "summary": "學 AI 的焦慮不是因為 AI 難，是因為你把它當成看不懂的魔法。以蔡炎龍「原理對抗焦慮」的三大焦慮為引子，用本站四大工程思維把每一個焦慮接成可操作的一步——工具會過時，階梯不會。",
-    "summary_en": "The anxiety of learning AI isn't that AI is hard — it's that you treat it as magic you can't see into. Taking Yen-Lung Tsai's \"principles dissolve anxiety\" and its three fears as a springboard, this lesson answers each fear with the site's four engineering mindsets — tools age out, the ladder does not.",
+    "title": "學 AI 的焦慮，解方不是追上工具，是站到工具之上",
+    "title_en": "The Cure for AI-Learning Anxiety Isn't Catching Up with Tools — It's Standing Above Them",
+    "summary": "我的觀察：學 AI 的焦慮多半來自一個錯置——把「學 AI」當成「追上每一個新工具」。工具每週換，追逐註定永遠落後。解方不是追得更快，是站到工具之上，理解那條不隨工具改版的工程思維階梯。",
+    "summary_en": "My observation: the anxiety of learning AI mostly comes from one misframing — treating \"learning AI\" as \"catching up with every new tool.\" Tools change weekly; the chase is lost by design. The cure isn't chasing faster, it's standing above the tools — understanding the engineering-mindset ladder that doesn't change when the tools do.",
     "tag": "AI 工程"
   }
 ];
