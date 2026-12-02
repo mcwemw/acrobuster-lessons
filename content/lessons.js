@@ -678,10 +678,10 @@ const LESSONS = [
   {
     "id": "76",
     "slug": "principles-dissolve-ai-anxiety",
-    "title": "原理對抗焦慮：把 AI 當魔法才會怕",
-    "title_en": "Principles Dissolve the Anxiety — You Fear AI Only When You Treat It as Magic",
-    "summary": "學 AI 的焦慮不是因為 AI 難，是因為你把它當成看不懂的魔法。蔡炎龍把「學 AI 的焦慮」拆成三個具體問題——會不會被取代、發展太快怎麼學、學起來好難——每一個的解都是同一把鑰匙：懂原理。",
-    "summary_en": "The anxiety of learning AI isn't because AI is hard — it's because you treat it as magic you can't see into. Yen-Lung Tsai breaks \"AI-learning anxiety\" into three concrete fears — being replaced, moving too fast to keep up, and feeling it's too hard — and every one is answered by the same key: understand the principles.",
+    "title": "原理對抗焦慮：把三大焦慮變成一條能爬的階梯",
+    "title_en": "Principles Dissolve the Anxiety — Turning the Three Fears into a Ladder You Can Climb",
+    "summary": "學 AI 的焦慮不是因為 AI 難，是因為你把它當成看不懂的魔法。以蔡炎龍「原理對抗焦慮」的三大焦慮為引子，用本站四大工程思維把每一個焦慮接成可操作的一步——工具會過時，階梯不會。",
+    "summary_en": "The anxiety of learning AI isn't that AI is hard — it's that you treat it as magic you can't see into. Taking Yen-Lung Tsai's \"principles dissolve anxiety\" and its three fears as a springboard, this lesson answers each fear with the site's four engineering mindsets — tools age out, the ladder does not.",
     "tag": "AI 工程"
   }
 ];
