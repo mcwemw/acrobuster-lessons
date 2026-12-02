@@ -674,5 +674,14 @@ const LESSONS = [
     "summary": "Kernel 同步工具依「是否可睡眠」和「讀/寫比例」分工：spinlock 用於中斷情境（不能睡眠），mutex/semaphore 用於行程情境（可睡眠），RCU 專為多讀少寫的資料結構設計。",
     "summary_en": "Kernel synchronization tools specialize by context and access pattern. Spinlock for interrupt context (non-sleeping). Mutex/semaphore for process context (can sleep). RCU (Read-Copy-Update) for read-mostly data structures — readers are lock-free and wait-free.",
     "tag": "Linux"
+  },
+  {
+    "id": "76",
+    "slug": "principles-dissolve-ai-anxiety",
+    "title": "原理對抗焦慮：把 AI 當魔法才會怕",
+    "title_en": "Principles Dissolve the Anxiety — You Fear AI Only When You Treat It as Magic",
+    "summary": "學 AI 的焦慮不是因為 AI 難，是因為你把它當成看不懂的魔法。蔡炎龍把「學 AI 的焦慮」拆成三個具體問題——會不會被取代、發展太快怎麼學、學起來好難——每一個的解都是同一把鑰匙：懂原理。",
+    "summary_en": "The anxiety of learning AI isn't because AI is hard — it's because you treat it as magic you can't see into. Yen-Lung Tsai breaks \"AI-learning anxiety\" into three concrete fears — being replaced, moving too fast to keep up, and feeling it's too hard — and every one is answered by the same key: understand the principles.",
+    "tag": "AI 工程"
   }
 ];
