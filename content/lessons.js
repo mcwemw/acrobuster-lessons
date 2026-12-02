@@ -683,5 +683,14 @@ const LESSONS = [
     "summary": "我的觀察：學 AI 的焦慮多半來自一個錯置——把「學 AI」當成「追上每一個新工具」。工具每週換，追逐註定永遠落後。解方不是追得更快，是站到工具之上，理解那條不隨工具改版的工程思維階梯。",
     "summary_en": "My observation: the anxiety of learning AI mostly comes from one misframing — treating \"learning AI\" as \"catching up with every new tool.\" Tools change weekly; the chase is lost by design. The cure isn't chasing faster, it's standing above the tools — understanding the engineering-mindset ladder that doesn't change when the tools do.",
     "tag": "AI 工程"
+  },
+  {
+    "id": "77",
+    "slug": "ai-is-a-function-with-no-understanding",
+    "title": "把 AI 去神祕化：它只是一個函數 fθ，沒有理解",
+    "title_en": "Demystifying AI — It's Just a Function fθ, With No Understanding",
+    "summary": "我的觀點：讓 AI 不再可怕的第一步，是把它從「會思考的智能」降維成真正的樣子——一個函數 fθ。你餵數字進去、它吐數字出來，中間的 θ 是從資料學來的參數。它不分析、沒意識、不知道自己在做什麼。看懂這點，對 AI 的恐懼就換成三個可操作的工程問題。",
+    "summary_en": "My view: the first step to making AI un-scary is to downscale it from \"thinking intelligence\" to what it really is — a function fθ. You feed numbers in, it spits numbers out, and the θ in between is parameters learned from data. It doesn't analyze, has no awareness, doesn't know what it's doing. See that, and fear of AI turns into three workable engineering questions.",
+    "tag": "模型原理"
   }
 ];
