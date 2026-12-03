@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-04",
+    "title": "Agent 評估全景 — 首篇 LLM-based Agent 評估全面綜述",
+    "title_en": "Survey on Evaluation of LLM-based Agents",
+    "source": "Yehudai et al. 2025 · arXiv:2503.16416 · Research Methodology",
+    "img": "2026-12-04_agent-eval-survey.png",
+    "tag": "代理工程"
+  },
+  {
     "date": "2026-12-03",
     "title": "JurEE not Judges — 輕量 encoder ensemble 取代 LLM 判官",
     "title_en": "JurEE not Judges — encoder ensembles for LLM interaction safeguards",

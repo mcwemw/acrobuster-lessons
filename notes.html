@@ -45,6 +45,55 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="代理工程" data-search="2026-12-04 agent 評估全景 — 首篇 llm-based agent 評估全面綜述 survey on evaluation of llm-based agents yehudai et al. 2025 · arxiv:2503.16416 · research methodology 代理工程 核心問題 · question 怎麼系統地評估 llm-based agents？有哪些面向、基準與框架？ 🔴 背景與痛點 · red yehudai, eden, li, uziel, zhao, bar-haim, cohan, shmueli-scheuer (2025)，arxiv:2503.16416 痛點：agent eval 仍不成熟，缺乏多面向統一評測框架；現有評測零散、不可比 授權：arxiv preprint，開放存取（確認 cc 授權前勿商用） 🟡 概念 · yellow 五大評測視角：能力 / 應用基準 / 通用 agent / 基準維度 / 框架工具 core llm capabilities：planning（規劃）、tool use（工具使用） application benchmarks：web agents、swe agents generalist agent evaluation（通用 agent 評測） evaluation frameworks &amp; tools for agent developers 趨勢：更真實、更難、持續更新的基準 → 成本效率、安全、robustness 三大缺口待補 → 忠實度評測可類比能力維度設計（faithfulness-eval 連結） 🔵 原文依據 · blue (quotes) 「llm-based agents represent a paradigm shift in ai, enabling autonomous systems to plan, reason, and use tools while interacting with dynamic environments」「the first comprehensive survey of evaluation methods for these increasingly capable agents」「a shift toward more realistic, challenging evaluations with continuously updated benchmarks」「critical gaps … in assessing cost-efficiency, safety, and robustness」「developing fine-grained, scalable evaluation methods」 🟠 我的想法 · takeaway 想法：五面向評測框架 = 設計 rag judge / algocoach 評分的系統性對標工具 → planning/tool-use 評測面向可移植到 algocoach 解題代理的評估設計 → 成本效率缺口呼應 faithfulness pilot 擴 n=30 的核心理由：要可規模化 → safety/robustness 缺口＝我研究「warn 失效類別」的制度背景">
+      <div class="id">2026-12-04</div>
+      <h2 style="margin:4px 0 2px">Agent 評估全景 — 首篇 LLM-based Agent 評估全面綜述<span class="en">Survey on Evaluation of LLM-based Agents</span></h2>
+      <div class="src">出處 Source：Yehudai et al. 2025 · arXiv:2503.16416 · Research Methodology</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>怎麼系統地評估 LLM-based agents？有哪些面向、基準與框架？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Yehudai, Eden, Li, Uziel, Zhao, Bar-Haim, Cohan, Shmueli-Scheuer (2025)，arXiv:2503.16416</li>
+        <li>痛點：agent eval 仍不成熟，缺乏多面向統一評測框架；現有評測零散、不可比</li>
+        <li>授權：arXiv preprint，開放存取（確認 CC 授權前勿商用）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>五大評測視角：能力 / 應用基準 / 通用 agent / 基準維度 / 框架工具</li>
+        <li>core LLM capabilities：planning（規劃）、tool use（工具使用）</li>
+        <li>application benchmarks：web agents、SWE agents</li>
+        <li>generalist agent evaluation（通用 agent 評測）</li>
+        <li>evaluation frameworks & tools for agent developers</li>
+        <li>趨勢：更真實、更難、持續更新的基準</li>
+        <li>→ 成本效率、安全、robustness 三大缺口待補</li>
+        <li>→ 忠實度評測可類比能力維度設計（faithfulness-eval 連結）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「LLM-based agents represent a paradigm shift in AI, enabling autonomous systems to plan, reason, and use tools while interacting with dynamic environments」<br>「the first comprehensive survey of evaluation methods for these increasingly capable agents」<br>「a shift toward more realistic, challenging evaluations with continuously updated benchmarks」<br>「critical gaps … in assessing cost-efficiency, safety, and robustness」<br>「developing fine-grained, scalable evaluation methods」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：五面向評測框架 = 設計 RAG judge / AlgoCoach 評分的系統性對標工具</li>
+        <li>→ planning/tool-use 評測面向可移植到 AlgoCoach 解題代理的評估設計</li>
+        <li>→ 成本效率缺口呼應 faithfulness pilot 擴 n=30 的核心理由：要可規模化</li>
+        <li>→ safety/robustness 缺口＝我研究「WARN 失效類別」的制度背景</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-04_agent-eval-survey.png" alt="Agent 評估全景 — 首篇 LLM-based Agent 評估全面綜述" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="代理工程">代理工程</span>
+    </article>
     <article class="note" data-tag="AI 工程" data-search="2026-12-03 juree not judges — 輕量 encoder ensemble 取代 llm 判官 juree not judges — encoder ensembles for llm interaction safeguards nasrabadi 2024 · arxiv:2410.08579 · arxiv oa ai 工程 核心問題 · question llm-as-judge 太貴太慢，能用輕量模型保住精度又提速嗎？ 🔴 背景與痛點 · red nasrabadi (2024)，arxiv:2410.08579 痛點：llm judge 只輸出文字、無法跨 risk taxonomy、成本高、速度慢 授權：arxiv preprint — 開放存取，導讀/研究引用可用（注明來源） 🟡 概念 · yellow encoder ensemble（非 llm，速度快） probabilistic risk estimates（輸出機率，非文字） openai moderation + toxicchat benchmark 100% precision / 87.6% recall → 0.934 f1 → llm-judges-survey 的輕量替代方案 → judge-pilot 評測架構的對照基線 🔵 原文依據 · blue (quotes) 「an ensemble of efficient, encoder-only transformer models designed to strengthen safeguards in ai-user interactions」「unlike existing llm-as-judge methods, which often struggle with generalization across risk taxonomies and only provide textual outputs」「juree offers probabilistic risk estimates across a wide range of prevalent risks」「leverages diverse data sources and employs progressive synthetic data generation techniques, including llm-assisted augmentation」「juree significantly outperforms baseline models, demonstrating superior accuracy, speed, and cost-efficiency」「modular design allows users to set tailored risk thresholds, enhancing its versatility across various safety-related applications」 🟠 我的想法 · takeaway 核心洞察：encoder-only ensemble 可在判官任務上媲美 llm judge，但速度/成本遠優 → judge-pilot 可考慮：低風險 tier 用輕量 encoder 判官，高 tier 才升 llm 判官 → faithfulness 判官是否也有類似 precision/recall 權衡？值得對標 juree 設計">
       <div class="id">2026-12-03</div>
       <h2 style="margin:4px 0 2px">JurEE not Judges — 輕量 encoder ensemble 取代 LLM 判官<span class="en">JurEE not Judges — encoder ensembles for LLM interaction safeguards</span></h2>
