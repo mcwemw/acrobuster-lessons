@@ -45,6 +45,54 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="AI 工程" data-search="2026-12-05 vibe coding 的沉默失效 — 能跑≠正確 is vibe coding the future? silent failure rate in llm-generated code uddin 2026 · arxiv:2504.10460 · arxiv non-cc ai 工程 核心問題 · question llm 生成的程式碼能跑 ≠ 正確？「跑過」與「答對」之間有多大的沉默失效缺口？ 🔴 背景與痛點 · red uddin, s m jamil (2026)，arxiv:2504.10460 痛點：程式碼 ~85% 可執行，但 ~45% 有 silent failure（邏輯錯卻不報錯） 研究方法：persona-driven prompt dataset (n=150)，三個模型（claude 3.5 haiku / gpt-4o-mini / gemini 2.5 flash），450 個 vibe-coded python scripts 授權：arxiv non-cc（導讀/教育用途可引述，不可商用重製） 🟡 概念 · yellow vibe coding：自然語言→程式，不看語法只看能跑 silent failure rate：語法正確但數學邏輯錯的比例 llm-as-a-judge 評估管線（bifurcated：dynamic sandboxing + llm-judge） persona-driven prompt：不同正式程度的使用者提示 → 忠實度 warn 類比（faithfulness-warn） → judge 可靠度風險（llm-judge-calibration） 🔵 原文依據 · blue (quotes) 「~85% execution viability … this syntactic reliability actively masked logic deficits」「~45% overall silent failure rate」「gpt-4o-mini generating mathematically inaccurate outputs in ~56% of its functional code」「less formal prompts drastically increase the ai's propensity to invent missing safety variables」「deterministic ai wrappers and strict governance for cyber-physical deployments」 🟠 我的想法 · takeaway 核心洞見：「跑過」≠「答對」—— 能執行的程式碼裡有近半是 silent failure，debug 能力非民主化 與 faithfulness warn 類比：生成物表面合格但內容偏離依據，是系統性盲點而非偶發錯誤 → llm-as-judge 管線設計必須涵蓋邏輯正確性，不能只測能否執行；與我的 judge calibration 研究直接呼應 → 教育場景（algocoach / openmaic）：學生 vibe coding 的 silent failure 是評量設計的死角">
+      <div class="id">2026-12-05</div>
+      <h2 style="margin:4px 0 2px">Vibe Coding 的沉默失效 — 能跑≠正確<span class="en">Is Vibe Coding the Future? Silent Failure Rate in LLM-Generated Code</span></h2>
+      <div class="src">出處 Source：Uddin 2026 · arXiv:2504.10460 · arXiv non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM 生成的程式碼能跑 ≠ 正確？「跑過」與「答對」之間有多大的沉默失效缺口？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Uddin, S M Jamil (2026)，arXiv:2504.10460</li>
+        <li>痛點：程式碼 ~85% 可執行，但 ~45% 有 Silent Failure（邏輯錯卻不報錯）</li>
+        <li>研究方法：persona-driven prompt dataset (n=150)，三個模型（Claude 3.5 Haiku / GPT-4o-Mini / Gemini 2.5 Flash），450 個 vibe-coded Python scripts</li>
+        <li>授權：arXiv non-CC（導讀/教育用途可引述，不可商用重製）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>vibe coding：自然語言→程式，不看語法只看能跑</li>
+        <li>Silent Failure Rate：語法正確但數學邏輯錯的比例</li>
+        <li>LLM-as-a-Judge 評估管線（bifurcated：dynamic sandboxing + LLM-judge）</li>
+        <li>persona-driven prompt：不同正式程度的使用者提示</li>
+        <li>→ 忠實度 WARN 類比（faithfulness-warn）</li>
+        <li>→ judge 可靠度風險（llm-judge-calibration）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「~85% execution viability … this syntactic reliability actively masked logic deficits」<br>「~45% overall Silent Failure Rate」<br>「GPT-4o-Mini generating mathematically inaccurate outputs in ~56% of its functional code」<br>「less formal prompts drastically increase the AI's propensity to invent missing safety variables」<br>「deterministic AI wrappers and strict governance for cyber-physical deployments」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞見：「跑過」≠「答對」—— 能執行的程式碼裡有近半是 silent failure，debug 能力非民主化</li>
+        <li>與 faithfulness WARN 類比：生成物表面合格但內容偏離依據，是系統性盲點而非偶發錯誤</li>
+        <li>→ LLM-as-Judge 管線設計必須涵蓋邏輯正確性，不能只測能否執行；與我的 judge calibration 研究直接呼應</li>
+        <li>→ 教育場景（AlgoCoach / OpenMAIC）：學生 vibe coding 的 silent failure 是評量設計的死角</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-05_vibe-coding-silent-failure.png" alt="Vibe Coding 的沉默失效 — 能跑≠正確" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="AI 工程">AI 工程</span>
+    </article>
     <article class="note" data-tag="代理工程" data-search="2026-12-04 agent 評估全景 — 首篇 llm-based agent 評估全面綜述 survey on evaluation of llm-based agents yehudai et al. 2025 · arxiv:2503.16416 · research methodology 代理工程 核心問題 · question 怎麼系統地評估 llm-based agents？有哪些面向、基準與框架？ 🔴 背景與痛點 · red yehudai, eden, li, uziel, zhao, bar-haim, cohan, shmueli-scheuer (2025)，arxiv:2503.16416 痛點：agent eval 仍不成熟，缺乏多面向統一評測框架；現有評測零散、不可比 授權：arxiv preprint，開放存取（確認 cc 授權前勿商用） 🟡 概念 · yellow 五大評測視角：能力 / 應用基準 / 通用 agent / 基準維度 / 框架工具 core llm capabilities：planning（規劃）、tool use（工具使用） application benchmarks：web agents、swe agents generalist agent evaluation（通用 agent 評測） evaluation frameworks &amp; tools for agent developers 趨勢：更真實、更難、持續更新的基準 → 成本效率、安全、robustness 三大缺口待補 → 忠實度評測可類比能力維度設計（faithfulness-eval 連結） 🔵 原文依據 · blue (quotes) 「llm-based agents represent a paradigm shift in ai, enabling autonomous systems to plan, reason, and use tools while interacting with dynamic environments」「the first comprehensive survey of evaluation methods for these increasingly capable agents」「a shift toward more realistic, challenging evaluations with continuously updated benchmarks」「critical gaps … in assessing cost-efficiency, safety, and robustness」「developing fine-grained, scalable evaluation methods」 🟠 我的想法 · takeaway 想法：五面向評測框架 = 設計 rag judge / algocoach 評分的系統性對標工具 → planning/tool-use 評測面向可移植到 algocoach 解題代理的評估設計 → 成本效率缺口呼應 faithfulness pilot 擴 n=30 的核心理由：要可規模化 → safety/robustness 缺口＝我研究「warn 失效類別」的制度背景">
       <div class="id">2026-12-04</div>
       <h2 style="margin:4px 0 2px">Agent 評估全景 — 首篇 LLM-based Agent 評估全面綜述<span class="en">Survey on Evaluation of LLM-based Agents</span></h2>

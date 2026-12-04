@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-05",
+    "title": "Vibe Coding 的沉默失效 — 能跑≠正確",
+    "title_en": "Is Vibe Coding the Future? Silent Failure Rate in LLM-Generated Code",
+    "source": "Uddin 2026 · arXiv:2504.10460 · arXiv non-CC",
+    "img": "2026-12-05_vibe-coding-silent-failure.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-04",
     "title": "Agent 評估全景 — 首篇 LLM-based Agent 評估全面綜述",
     "title_en": "Survey on Evaluation of LLM-based Agents",
