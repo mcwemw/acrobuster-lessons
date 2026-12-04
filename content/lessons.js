@@ -701,5 +701,23 @@ const LESSONS = [
     "summary": "我的觀點：AI 的「不確定」常被當成 bug，其實是刻意設計。創作要「一對多」，而函數做不到一對多，所以生成式 AI 改成「學一個機率分布、每次從裡面隨機抽一個」。看懂這點，溫度、幻覺、為什麼要驗證，三件事一次通。",
     "summary_en": "My view: AI's \"nondeterminism\" is often taken for a bug, but it's by design. Creation needs one-to-many, and a function can't do one-to-many, so generative AI instead learns a probability distribution and samples one result from it each time. See that, and temperature, hallucination, and why you must verify all click into place at once.",
     "tag": "模型原理"
+  },
+  {
+    "id": "79",
+    "slug": "debug-democratized-not-verification",
+    "title": "Debug 能力民主化：下放了勇氣，沒下放判斷",
+    "title_en": "Democratized Debugging: It Hands Out Courage, Not Judgment",
+    "summary": "我的觀點：AI 讓人人都叫得出「一個修法」，卻沒讓人人都會「判斷修對了沒」。所以它民主化的是改動的勇氣，不是 debug 的能力——門檻只是從「會不會修」挪到「會不會發現自己沒修好」，而後者更隱形。",
+    "summary_en": "My view: AI lets anyone summon a fix, but not judge whether it's correct. So what it democratizes is the courage to change code, not the ability to debug — the barrier just moves from 'can you fix it' to 'can you tell you haven't,' and the latter is far more invisible.",
+    "tag": "研究觀點"
+  },
+  {
+    "id": "80",
+    "slug": "agent-produces-courses-capability-and-discipline",
+    "title": "Agent 會產課了——問題不在「能不能」，在「可不可信」",
+    "title_en": "Agents Can Produce Courseware Now — the Question Isn't 'Can They' but 'Can You Trust It'",
+    "summary": "我的觀點：一個 agent 已能從一句概念一條龍產出可發佈的課（查證→原創論述→風格圖卡→建站）。但「能產課」不等於「能可信地產課」。能被商品化的是「產」，護城河是把課和教育 slop 分開的三道紀律：作者原創、獨立驗證、可追溯。自動化該自動化 Maker，人守觀點與授權。",
+    "summary_en": "My view: an agent can already take a one-line concept end-to-end to a publishable lesson (research → original argument → styled figure → built site). But 'can produce courseware' is not 'can produce trustworthy courseware.' What's commoditized is the producing; the moat is the three disciplines that separate a lesson from educational slop: author-original stance, independent verification, traceable provenance. Automate the Maker; humans hold stance and authorization.",
+    "tag": "研究觀點"
   }
 ];
