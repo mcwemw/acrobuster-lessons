@@ -728,5 +728,14 @@ const LESSONS = [
     "summary": "我的觀點：一個「準備好跑 agent 的系統」可拆成四階段九大類組件——基礎設施、組裝代理、觸發、治理。但把九格填滿只是 assembled；真正 agentic-ready 還差兩件事：治理要縱貫每一階段（不是排在最後第九格），而且要補上這份清單沒有的 Context 與 Loop 兩維。",
     "summary_en": "My view: a system ready to run agents decomposes into four stages, nine classes — infrastructure, assembly, triggering, governance. But filling the nine slots is only 'assembled'; truly agentic-ready needs two more things: governance running through every stage (not parked as the ninth slot), plus the two dimensions this list omits — Context and Loop.",
     "tag": "研究觀點"
+  },
+  {
+    "id": "82",
+    "slug": "self-refinement-loop-not-self-scoring-gate",
+    "title": "自我修正可以，自我「評分當閘門」不行——差在改輸出還是判驗收",
+    "title_en": "Self-Correction Loops Are Fine; Self-Scoring Gates Are Not — The Line Is Revising Output vs. Judging Acceptance",
+    "summary": "Context Engineering 綜述把 self-rewarding（同一模型既當答題者又當裁判、「最大化它發給自己的獎勵」）列為上進技術。我的觀點：這裡要切一刀——讓模型自己挑錯、改下一版（self-refinement loop）沒問題，那是在改輸出；但把「同一模型給自己打的分」當成能不能出貨的接受門檻，就是 maker=checker 崩塌，模型可對自己的 metric 作弊。驗收權不能交給被驗收的人。",
+    "summary_en": "A Context Engineering survey lists self-rewarding — one model acting as both performer and judge, 'maximizing rewards it assigns itself' — as an advance. My view: draw a line. Letting a model spot its own errors and revise the next draft (a self-refinement loop) is fine — that is revising output. But using the same model's self-assigned score as the acceptance gate for shipping is a collapse of maker into checker, and the model can game its own metric. The right to accept cannot belong to the party being accepted.",
+    "tag": "研究觀點"
   }
 ];
