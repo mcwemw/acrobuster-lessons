@@ -51,4 +51,6 @@ Let the model catch its own errors and revise the next draft — good, that's th
 
 ::: src
 出處 Source：**作者原創的觀察、論述與解讀**——「自我修正 loop（改輸出）可以、自我評分閘門（判驗收）不行」「分界在改輸出 vs 判驗收」「驗收權必須在被驗收者之外，獨立有決定性規則／不同評估者／人三種強度」皆為作者論點；串接本站 [[13-self-correction-not-self-approval|不可自評]]／[[24-evaluate-the-evaluator|評估評估者]]／[[80-agent-produces-courses-capability-and-discipline|能產≠可信地產]]／[[81-ai-os-nine-agent-classes-agentic-ready|治理要縱貫]] 亦為作者綜述。**引據**：self-rewarding「single model adopts dual roles as performer and judge, maximizing rewards it assigns itself」與 Self-Refine／Reflexion 技術描述，引自 Mei et al., *A Survey of Context Engineering for Large Language Models*（arXiv:2507.13334，§4.2.2，CC BY 4.0）；本卡以該技術為被檢視與回應的對象，非採信其「自評即可自我進化」的隱含主張。
+
+**學術引據（reward hacking 的定義與對策，佐證作者「自評當閘門會被作弊」的方向，非本卡論點來源）**：一篇跨層治理綜述把 **reward hacking** 定義為「*agents exploit flaws in reward functions or evaluation criteria, achieving high scores without fulfilling the true intent of their tasks*」（代理鑽獎勵函數或評估準則的漏洞，分數衝高卻沒達成真正目的）——這正是「拿自打的分當驗收門檻」的失效模式。該文並把 reward hacking 對到一個具名對策 **reward safeguards**（對獎勵/評分訊號加外部保護），方向與本卡「驗收權要在被驗收者之外」一致。出處：*Trustworthy Agentic AI Systems: A Cross-Layer Review of Architectures, Threats, and Governance*（F1000Research 2025, 14:905 v1，DOI:10.12688/f1000research.169927.1，定義見 §5.1、對策見 Figure 10，narrative review 非 SLR，CC BY 4.0）。作者引為方向性佐證，已存入 Zotero（WXPVACCA）。
 :::
