@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-06",
+    "title": "確定性 AST — LLM 程式碼幻覺的靜態偵測與自動修正",
+    "title_en": "Detecting and Correcting Hallucinations in LLM-Generated Code via Deterministic AST Analysis",
+    "source": "Khati et al. 2026 · arXiv preprint · arXiv non-CC",
+    "img": "2026-12-06_ast-kch-hallucination.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-05",
     "title": "Vibe Coding 的沉默失效 — 能跑≠正確",
     "title_en": "Is Vibe Coding the Future? Silent Failure Rate in LLM-Generated Code",

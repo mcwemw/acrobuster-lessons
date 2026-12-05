@@ -45,6 +45,56 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="AI 工程" data-search="2026-12-06 確定性 ast — llm 程式碼幻覺的靜態偵測與自動修正 detecting and correcting hallucinations in llm-generated code via deterministic ast analysis khati et al. 2026 · arxiv preprint · arxiv non-cc ai 工程 核心問題 · question llm 生成的程式碼幻覺（kch）能用確定性 ast 靜態分析可靠偵測＋自動修正嗎？ 🔴 背景與痛點 · red khati, rodriguez-cardenas, pantzer, poshyvanyk (2026)，arxiv preprint 痛點：kch（非存在 api 參數等語意錯誤）逃過 linter 造成 runtime 失敗；現有 llm-in-the-loop 修法不穩定 研究設計：200 python snippets 人工標注資料集，post-processing framework（非執行路徑） 授權：arxiv non-cc（導讀/教育用途可引述，不可商用重製） 🟡 概念 · yellow kch：knowledge conflicting hallucination（知識衝突幻覺）——非存在 api 參數等語意錯誤 ast：abstract syntax tree，靜態剖析生成程式碼 kb：knowledge base（library introspection 動態建構） deterministic rules：確定性規則修正（vs 機率型 llm-in-the-loop 修法） 100% precision / 87.6% recall / 0.934 f1 77.0% 幻覺自動修正成功率 → 確定性閘門原則（deterministic-gate） → kch = 語意層 warn 失效類比（faithfulness-warn） 🔵 原文依據 · blue (quotes) 「kchs, subtle, semantic errors, such as non-existent api parameters, that evade linters and cause runtime failures」「a post-processing framework that parses generated code into an abstract syntax tree (ast)」「validates it against a dynamically-generated knowledge base (kb) built via library introspection」「detected kchs with 100% precision and 87.6% recall (0.934 f1-score)」「successfully auto-corrected 77.0% of all identified hallucinations」「deterministic post-processing … viable and reliable alternative to probabilistic repair, offering a clear path toward trustworthy code generation」 🟠 我的想法 · takeaway 核心洞見：「確定性 &gt; 機率型修法」——程式碼幻覺靠 ast 靜態規則修，不靠 llm 修 llm 呼應 maker/checker 紀律：checker 必須是獨立非機率的驗證路徑，不能自評 → rag 忠實度延伸：kch = api 語意層的 warn；值得問 rag 是否有同構的「事實衝突幻覺」 → algocoach / openmaic：ast 前驗偵測學生程式碼 kch，可降低 llm-judge 負擔，提升評測可信度">
+      <div class="id">2026-12-06</div>
+      <h2 style="margin:4px 0 2px">確定性 AST — LLM 程式碼幻覺的靜態偵測與自動修正<span class="en">Detecting and Correcting Hallucinations in LLM-Generated Code via Deterministic AST Analysis</span></h2>
+      <div class="src">出處 Source：Khati et al. 2026 · arXiv preprint · arXiv non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM 生成的程式碼幻覺（KCH）能用確定性 AST 靜態分析可靠偵測＋自動修正嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Khati, Rodriguez-Cardenas, Pantzer, Poshyvanyk (2026)，arXiv preprint</li>
+        <li>痛點：KCH（非存在 API 參數等語意錯誤）逃過 linter 造成 runtime 失敗；現有 LLM-in-the-loop 修法不穩定</li>
+        <li>研究設計：200 Python snippets 人工標注資料集，post-processing framework（非執行路徑）</li>
+        <li>授權：arXiv non-CC（導讀/教育用途可引述，不可商用重製）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>KCH：Knowledge Conflicting Hallucination（知識衝突幻覺）——非存在 API 參數等語意錯誤</li>
+        <li>AST：Abstract Syntax Tree，靜態剖析生成程式碼</li>
+        <li>KB：Knowledge Base（library introspection 動態建構）</li>
+        <li>deterministic rules：確定性規則修正（vs 機率型 LLM-in-the-loop 修法）</li>
+        <li>100% precision / 87.6% recall / 0.934 F1</li>
+        <li>77.0% 幻覺自動修正成功率</li>
+        <li>→ 確定性閘門原則（deterministic-gate）</li>
+        <li>→ KCH = 語意層 WARN 失效類比（faithfulness-warn）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「KCHs, subtle, semantic errors, such as non-existent API parameters, that evade linters and cause runtime failures」<br>「a post-processing framework that parses generated code into an Abstract Syntax Tree (AST)」<br>「validates it against a dynamically-generated Knowledge Base (KB) built via library introspection」<br>「detected KCHs with 100% precision and 87.6% recall (0.934 F1-score)」<br>「successfully auto-corrected 77.0% of all identified hallucinations」<br>「deterministic post-processing … viable and reliable alternative to probabilistic repair, offering a clear path toward trustworthy code generation」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞見：「確定性 > 機率型修法」——程式碼幻覺靠 AST 靜態規則修，不靠 LLM 修 LLM</li>
+        <li>呼應 Maker/Checker 紀律：checker 必須是獨立非機率的驗證路徑，不能自評</li>
+        <li>→ RAG 忠實度延伸：KCH = API 語意層的 WARN；值得問 RAG 是否有同構的「事實衝突幻覺」</li>
+        <li>→ AlgoCoach / OpenMAIC：AST 前驗偵測學生程式碼 KCH，可降低 LLM-judge 負擔，提升評測可信度</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-06_ast-kch-hallucination.png" alt="確定性 AST — LLM 程式碼幻覺的靜態偵測與自動修正" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="AI 工程">AI 工程</span>
+    </article>
     <article class="note" data-tag="AI 工程" data-search="2026-12-05 vibe coding 的沉默失效 — 能跑≠正確 is vibe coding the future? silent failure rate in llm-generated code uddin 2026 · arxiv:2504.10460 · arxiv non-cc ai 工程 核心問題 · question llm 生成的程式碼能跑 ≠ 正確？「跑過」與「答對」之間有多大的沉默失效缺口？ 🔴 背景與痛點 · red uddin, s m jamil (2026)，arxiv:2504.10460 痛點：程式碼 ~85% 可執行，但 ~45% 有 silent failure（邏輯錯卻不報錯） 研究方法：persona-driven prompt dataset (n=150)，三個模型（claude 3.5 haiku / gpt-4o-mini / gemini 2.5 flash），450 個 vibe-coded python scripts 授權：arxiv non-cc（導讀/教育用途可引述，不可商用重製） 🟡 概念 · yellow vibe coding：自然語言→程式，不看語法只看能跑 silent failure rate：語法正確但數學邏輯錯的比例 llm-as-a-judge 評估管線（bifurcated：dynamic sandboxing + llm-judge） persona-driven prompt：不同正式程度的使用者提示 → 忠實度 warn 類比（faithfulness-warn） → judge 可靠度風險（llm-judge-calibration） 🔵 原文依據 · blue (quotes) 「~85% execution viability … this syntactic reliability actively masked logic deficits」「~45% overall silent failure rate」「gpt-4o-mini generating mathematically inaccurate outputs in ~56% of its functional code」「less formal prompts drastically increase the ai's propensity to invent missing safety variables」「deterministic ai wrappers and strict governance for cyber-physical deployments」 🟠 我的想法 · takeaway 核心洞見：「跑過」≠「答對」—— 能執行的程式碼裡有近半是 silent failure，debug 能力非民主化 與 faithfulness warn 類比：生成物表面合格但內容偏離依據，是系統性盲點而非偶發錯誤 → llm-as-judge 管線設計必須涵蓋邏輯正確性，不能只測能否執行；與我的 judge calibration 研究直接呼應 → 教育場景（algocoach / openmaic）：學生 vibe coding 的 silent failure 是評量設計的死角">
       <div class="id">2026-12-05</div>
       <h2 style="margin:4px 0 2px">Vibe Coding 的沉默失效 — 能跑≠正確<span class="en">Is Vibe Coding the Future? Silent Failure Rate in LLM-Generated Code</span></h2>
