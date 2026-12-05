@@ -719,5 +719,14 @@ const LESSONS = [
     "summary": "我的觀點：一個 agent 已能從一句概念一條龍產出可發佈的課（查證→原創論述→風格圖卡→建站）。但「能產課」不等於「能可信地產課」。能被商品化的是「產」，護城河是把課和教育 slop 分開的三道紀律：作者原創、獨立驗證、可追溯。自動化該自動化 Maker，人守觀點與授權。",
     "summary_en": "My view: an agent can already take a one-line concept end-to-end to a publishable lesson (research → original argument → styled figure → built site). But 'can produce courseware' is not 'can produce trustworthy courseware.' What's commoditized is the producing; the moat is the three disciplines that separate a lesson from educational slop: author-original stance, independent verification, traceable provenance. Automate the Maker; humans hold stance and authorization.",
     "tag": "研究觀點"
+  },
+  {
+    "id": "81",
+    "slug": "ai-os-nine-agent-classes-agentic-ready",
+    "title": "AI OS 的九大類 Agent：填滿九格只是「組裝好」，不是「跑得起來」",
+    "title_en": "The Nine Agent Classes of an AI OS: Filling the Nine Slots Is 'Assembled,' Not 'Agentic-Ready'",
+    "summary": "我的觀點：一個「準備好跑 agent 的系統」可拆成四階段九大類組件——基礎設施、組裝代理、觸發、治理。但把九格填滿只是 assembled；真正 agentic-ready 還差兩件事：治理要縱貫每一階段（不是排在最後第九格），而且要補上這份清單沒有的 Context 與 Loop 兩維。",
+    "summary_en": "My view: a system ready to run agents decomposes into four stages, nine classes — infrastructure, assembly, triggering, governance. But filling the nine slots is only 'assembled'; truly agentic-ready needs two more things: governance running through every stage (not parked as the ninth slot), plus the two dimensions this list omits — Context and Loop.",
+    "tag": "研究觀點"
   }
 ];
