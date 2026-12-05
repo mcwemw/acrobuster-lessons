@@ -48,6 +48,11 @@ The one line to take away: **filling the nine slots is only "assembled," not "ag
 
 ::: src
 出處 Source：**作者原創的觀察、論述與解讀**——「填滿九格只是 assembled 非 agentic-ready」「治理應縱貫一到四階段非第九格」「此清單缺 Context 與 Loop 兩維」為作者論點，以及九大類對照作者自身 OpenClaw 系統的實例盤點，皆為作者原創；串接本站 [[13-self-correction-not-self-approval|不可自評]]／[[24-evaluate-the-evaluator|評估評估者]]／[[55-four-engineering-mindsets|四大工程思維]]／[[80-agent-produces-courses-capability-and-discipline|能產≠可信地產]] 亦為作者綜述。**框架性質**：「AI OS 四階段九大類 Agent（Agentic Ready System）」分類表，是作者在查閱論文與技術文件時自行整理、用來盤點系統組件的**工作框架**，非引自特定具名 talk／課程、亦非單一第三方 publication；作者不主張它是首創的學術名詞，本卡僅以它為被作者檢視與回應的對象。
+
+**學術引據（佐證作者兩點批判的方向，非本卡論點的來源）**：作者的批判與 2025–26 年 agent 架構文獻一致——
+① 治理應縱貫、非事後把關：Alenezi, *From Prompt-Response to Goal-Directed Systems: The Evolution of Agentic AI Software Architecture*（arXiv:2602.10479，治理設為 embedded 分層）；*A Capability Framework for Evaluating Agentic AI Platforms in Regulated Enterprises*（arXiv:2611.24039，control plane 包覆每一組件）；*Agentic Architecture of Information Systems — The AAM/5C Model*（arXiv:2610.30221，治理 built-in）。
+② 缺 Context／Loop 兩維：*A Survey of Context Engineering for Large Language Models*（arXiv:2507.13334，CC BY 4.0）對應 Context；*Memory for Autonomous LLM Agents: Mechanisms, Evaluation, and Emerging Frontiers*（arXiv:2603.07670，write–manage–read loop + reflective self-improvement）對應 Loop。
+「AI OS」此一框架於學術亦有對應：Mei et al., *AIOS: LLM Agent Operating System*（arXiv:2403.16971，kernel 內建 context manager 與 memory manager——正呼應「Context 不應被盤點漏掉」）。作者尚未逐篇精讀全文，此處引為方向性佐證，全部已存入作者 Zotero 待核。
 :::
 
 ## 一句話帶走 · Takeaway
