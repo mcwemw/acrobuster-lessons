@@ -755,5 +755,14 @@ const LESSONS = [
     "summary": "我的觀點：問「哪個模型最強」是問錯了。排行榜是座標、不是答案——它給你候選集與座標軸，不替你決策。真正的選型是在你的任務與約束（成本、延遲、資料邊界、可複現）下挑「夠用的最低檔」，而且排行榜本身是一個要被懷疑的 evaluator：平均分藏住你任務上的表現，群眾票測的是「討喜」不是「正確」。",
     "summary_en": "My view：asking \"which model is strongest\" is the wrong question. A leaderboard is a coordinate system, not an answer — it gives you a shortlist and axes, it doesn't decide for you. Real model choice is picking the lowest tier that's good enough under your task and constraints (cost, latency, data boundary, reproducibility), and the leaderboard is itself an evaluator you must distrust: averaged scores hide your-task performance, and crowd votes measure \"likeability,\" not \"correctness.\"",
     "tag": "AI 工程"
+  },
+  {
+    "id": "85",
+    "slug": "research-tools",
+    "title": "怎麼挑研究工具？照研究階段選，別只盯影響指數——一張 Clarivate 工具地圖",
+    "title_en": "How to Pick Research Tools? Choose by Research Stage, Don't Just Chase the Impact Factor — a Clarivate Tool Map",
+    "summary": "我的觀點：挑研究工具常見的毛病，是把「影響指數（JIF）」當成萬用權威——選刊看它、評人看它、挑文看它。其實 JIF 只是「選期刊」那一階的一個期刊層級代理。正確做法是照研究階段對應工具（找文獻/選刊/驗索引/計量/書目），而且投稿前該先做的是「驗索引」防掠奪期刊，不是追高 JIF。",
+    "summary_en": "My view：the common mistake in picking research tools is treating the Journal Impact Factor (JIF) as a universal authority — using it to choose venues, judge people, select papers. JIF is really just a journal-level proxy for the \"choose a venue\" stage. The right move is to map tools to research stages (search / venue / indexing check / metrics / references), and the thing to do before submitting is to verify indexing against predatory journals, not to chase a higher JIF.",
+    "tag": "研究方法"
   }
 ];
