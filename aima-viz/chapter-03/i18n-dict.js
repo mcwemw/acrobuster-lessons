@@ -1,5 +1,15 @@
 /* 中文翻譯字典 — AIMA Ch03 Solving Problems by Searching (jsurrea viz). */
 window.AIMA_I18N = {
+  // 章首外殼
+  "Solving Problems by Searching": "問題求解式搜尋",
+  "Comprehensive interactive suite covering all 6 sections of Chapter 3: problem formulation, example problems (8-puzzle), search tree mechanics, uninformed search (BFS/DFS/UCS/IDDFS), informed heuristic search (Greedy/A*), and heuristic function analysis.":
+    "涵蓋第 3 章全部 6 節的完整互動套件:問題形式化、範例問題(8-數字推盤)、搜尋樹機制、無資訊搜尋(BFS/DFS/UCS/IDDFS)、有資訊啟發式搜尋(Greedy/A*),以及啟發式函數分析。",
+  "§3.1 Problem-Solving Agents": "§3.1 問題求解式代理人",
+  "§3.2 Example Problems": "§3.2 範例問題",
+  "§3.3 Search Algorithms (tree, node, frontier)": "§3.3 搜尋演算法(樹、節點、frontier)",
+  "§3.4 Uninformed Search Strategies": "§3.4 無資訊搜尋策略",
+  "§3.5 Informed (Heuristic) Search": "§3.5 有資訊(啟發式)搜尋",
+  "§3.6 Heuristic Functions": "§3.6 啟發式函數",
   // 區塊 / 模組標題
   "Problem Formulation Builder": "問題形式化建構器",
   "Problem-Solving Agents": "問題求解式代理人",

@@ -1,5 +1,10 @@
 /* 中文翻譯字典 — AIMA Ch02 Intelligent Agents (jsurrea viz). */
 window.AIMA_I18N = {
+  // 章首外殼
+  "Intelligent Agents": "智慧代理人",
+  "PEAS framework, environment properties, five agent architectures, rationality, and interactive simulations of simple-reflex and model-based vacuum agents.":
+    "PEAS 框架、環境性質、五種代理人架構、理性,以及簡單反射與模型式吸塵器代理人的互動模擬。",
+  "Vacuum Cleaner World — Simple Reflex": "吸塵器世界——簡單反射",
   // 區塊 / 模組標題
   "Rationality & Performance Measures": "理性與績效測量",
   "PEAS Framework Builder": "PEAS 框架建構器",

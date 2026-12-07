@@ -1,5 +1,28 @@
 /* 中文翻譯字典 — AIMA Ch04 Search in Complex Environments (jsurrea viz). */
 window.AIMA_I18N = {
+  // 章首外殼
+  "Search in Complex Environments": "複雜環境中的搜尋",
+  "Hill climbing, simulated annealing, genetic algorithms, beam search, gradient descent, AND-OR search, belief states, and online search.":
+    "爬山法、模擬退火、基因演算法、束搜尋、梯度下降、AND-OR 搜尋、信念狀態,以及線上搜尋。",
+  "§4.1 Local Search": "§4.1 局部搜尋",
+  "§4.1 Beam": "§4.1 束搜尋",
+  "§4.2 Continuous": "§4.2 連續空間",
+  "§4.3 AND-OR": "§4.3 AND-OR",
+  "§4.4 Belief States": "§4.4 信念狀態",
+  "§4.5 Online": "§4.5 線上搜尋",
+  "§4.1–4.1.4 — Local Search & Optimization": "§4.1–4.1.4 — 局部搜尋與最佳化",
+  "§4.1.3 — Local Beam Search": "§4.1.3 — 局部束搜尋",
+  "§4.2 — Local Search in Continuous Spaces": "§4.2 — 連續空間中的局部搜尋",
+  "§4.3 — Search with Nondeterministic Actions": "§4.3 — 不確定動作的搜尋",
+  "§4.4 — Partially Observable Environments": "§4.4 — 部分可觀察環境",
+  "§4.5 — Online Search & Unknown Environments": "§4.5 — 線上搜尋與未知環境",
+  "Local Search & Optimization": "局部搜尋與最佳化",
+  "Local Search in Continuous Spaces": "連續空間中的局部搜尋",
+  "Search with Nondeterministic Actions": "不確定動作的搜尋",
+  "Partially Observable Environments": "部分可觀察環境",
+  "Online Search & Unknown Environments": "線上搜尋與未知環境",
+  "Local search algorithms operate on a single current state and move to neighboring states. Unlike systematic search, they use little memory and can find good solutions in large or infinite state spaces where systematic search is infeasible.":
+    "局部搜尋演算法只在單一的當前狀態上運作,並移動到相鄰狀態。不同於系統性搜尋,它們用很少的記憶體,且能在系統性搜尋不可行的大型或無限狀態空間中找到不錯的解。",
   // 區塊 / 模組標題
   "Local Search Visualizer": "局部搜尋視覺化",
   "Hill Climbing": "爬山法",
