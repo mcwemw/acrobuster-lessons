@@ -144,8 +144,8 @@ The jsurrea AIMA Visualizations site (chapter-03, MIT) covers §3.1–3.6 with s
 **動畫互動 · Live Interactive**——下面直接嵌入 jsurrea 的 Ch03 互動頁，可當場操作（§3.1–3.6）：
 
 <figure class="lesson-hero" style="margin-top:14px">
-<iframe src="https://jsurrea.github.io/aima-visualizations/chapter-03/" title="AIMA Ch03 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:760px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
-<figcaption>↑ 現場操作：滑 8-puzzle、看搜尋樹動態長出、比較 Greedy vs A*、在 Heuristic Lab 調啟發式看可採納性。載不出就<a href="https://jsurrea.github.io/aima-visualizations/chapter-03/" target="_blank" rel="noopener">另開新視窗</a>。嵌入內容為 jsurrea 開源站（MIT），非本站作者原創。<span class="en">Interact live: slide the 8-puzzle, watch the search tree grow, compare Greedy vs A*, tune heuristics in the Heuristic Lab. If it does not load, <a href="https://jsurrea.github.io/aima-visualizations/chapter-03/" target="_blank" rel="noopener">open in a new tab</a>. Embedded content is jsurrea's open-source (MIT) site, not this author's original work.</span></figcaption>
+<iframe src="/acrobuster-lessons/aima-viz/chapter-03/" title="AIMA Ch03 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:760px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：滑 8-puzzle、看搜尋樹動態長出、比較 Greedy vs A*、在 Heuristic Lab 調啟發式看可採納性。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-03/" target="_blank" rel="noopener">另開新視窗</a>。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，非本站作者原創。<span class="en">Interact live: slide the 8-puzzle, watch the search tree grow, compare Greedy vs A*, tune heuristics in the Heuristic Lab. If it does not load, <a href="/acrobuster-lessons/aima-viz/chapter-03/" target="_blank" rel="noopener">open in a new tab</a>. Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT) and self-hosted here; not this author's original work.</span></figcaption>
 </figure>
 
 ## 練習題與解答 · Exercises & Answers
