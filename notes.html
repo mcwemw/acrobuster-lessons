@@ -45,6 +45,56 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="RAG" data-search="2026-12-08 post-rationalization in rag citations — 答對了，但引文是後掛的 attributable post-rationalization in rag citations — rlvr does not fix citation faithfulness khan &amp; bhuyan 2026 · arxiv preprint · arxiv (導讀/學術引用可用) rag 核心問題 · question 當 rag 系統給出「正確答案 + 引文」，那個引文真的是推論依據嗎？ 🔴 背景與痛點 · red khan &amp; bhuyan (2026)，arxiv preprint — rlvr × rag citation faithfulness 痛點：post-rationalization — 模型先寫答案，再回頭選「看起來近」的段落掛引文 實測：wikipedia 題目約七分之一引文不忠實；rlvr 訓練無法修復此問題 授權：arxiv preprint（未標 cc；導讀/學術引用可用） 🟡 概念 · yellow post-rationalization 後驗引用 rlvr（reinforcement learning from verifiable rewards） citation faithfulness 引文忠實度 faithfulness ≠ accuracy（兩個獨立訊號） → judge-pilot 閘門設計（v2.1 預註冊） → 跨語言壓縮 faithfulness 失效同病根因 🔵 原文依據 · blue (quotes) 「a rag system can hand you the right answer and cite a source it did not actually use.」 「post-rationalization is everywhere: on wikipedia-based questions roughly one citation in seven is unfaithful.」 「rlvr does not fix it. the agents post-rationalize at their base model's rate, and one lands slightly worse.」 「rewarding correct answers buys nothing in citation faithfulness, so faithfulness has to be trained and measured on its own terms.」 🟠 我的想法 · takeaway 想法：「正確」與「忠實」是兩個獨立訊號——用 em/f1 訓練 rlvr 只買到準確率，換不來引文忠實度 → judge-pilot 設計教訓：評分機制必須同時含獨立 faithfulness 閘門，不能用 correctness 代理 → warn 類別機制解釋：模型「知道答案但不回源」= post-rationalization 的直接體現，支持 warn 為獨立失效類別的論點">
+      <div class="id">2026-12-08</div>
+      <h2 style="margin:4px 0 2px">Post-Rationalization in RAG Citations — 答對了，但引文是後掛的<span class="en">Attributable Post-Rationalization in RAG Citations — RLVR does not fix citation faithfulness</span></h2>
+      <div class="src">出處 Source：Khan & Bhuyan 2026 · arXiv preprint · arXiv (導讀/學術引用可用)</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>當 RAG 系統給出「正確答案 + 引文」，那個引文真的是推論依據嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Khan & Bhuyan (2026)，arXiv preprint — RLVR × RAG citation faithfulness</li>
+        <li>痛點：post-rationalization — 模型先寫答案，再回頭選「看起來近」的段落掛引文</li>
+        <li>實測：Wikipedia 題目約七分之一引文不忠實；RLVR 訓練無法修復此問題</li>
+        <li>授權：arXiv preprint（未標 CC；導讀/學術引用可用）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>post-rationalization 後驗引用</li>
+        <li>RLVR（Reinforcement Learning from Verifiable Rewards）</li>
+        <li>citation faithfulness 引文忠實度</li>
+        <li>faithfulness ≠ accuracy（兩個獨立訊號）</li>
+        <li>→ judge-pilot 閘門設計（v2.1 預註冊）</li>
+        <li>→ 跨語言壓縮 faithfulness 失效同病根因</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「A RAG system can hand you the right answer and cite a source it did not actually use.」</blockquote>
+      <blockquote>「Post-rationalization is everywhere: on Wikipedia-based questions roughly one citation in seven is unfaithful.」</blockquote>
+      <blockquote>「RLVR does not fix it. The agents post-rationalize at their base model's rate, and one lands slightly worse.」</blockquote>
+      <blockquote>「Rewarding correct answers buys nothing in citation faithfulness, so faithfulness has to be trained and measured on its own terms.」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：「正確」與「忠實」是兩個獨立訊號——用 EM/F1 訓練 RLVR 只買到準確率，換不來引文忠實度</li>
+        <li>→ judge-pilot 設計教訓：評分機制必須同時含獨立 faithfulness 閘門，不能用 correctness 代理</li>
+        <li>→ WARN 類別機制解釋：模型「知道答案但不回源」= post-rationalization 的直接體現，支持 WARN 為獨立失效類別的論點</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-08_rag-citation-post-rationalization.png" alt="Post-Rationalization in RAG Citations — 答對了，但引文是後掛的" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-12-07 幻覺感知多代理 rag — 注意力頭信號 × ppo 忠實度訓練 hallucination-aware multi-agent rag via internal attention rewards jia et al. 2026 · arxiv preprint · arxiv non-cc rag 核心問題 · question 多代理 rag 只靠 em/f1 任務獎勵——能同時兼顧忠實度嗎？注意力頭信號可當幻覺偵測器嗎？ 🔴 背景與痛點 · red jia, chang, wu, giurcăneanu, lu, zhang (2026)，arxiv preprint (oct 2026) 痛點：多代理 rag 系統共用 em/f1 任務獎勵，量的是「答案重疊」而非「有無依據」 授權：arxiv non-cc（導讀/教育用途可引述，不可商用重製） 🟡 概念 · yellow multi-agent rag：三角色 lora (query planner / evidence selector / answer generator) internal hallucination-risk signal：生成器注意力頭範數計算的內部信號 cooperative ppo：共享凍結主幹，加入忠實度風險的協同強化學習 truthfulqa-calibrated critic：訓練一次即凍結的輕量評判器 評測資料集：ragtruth · hotpotqa · 2wikimultihopqa → faithfulness-warn：忠實度偏離 = 答對但無依據 → ragtruth = judge-pilot 核心資料集（與本文評測直接重疊） 🔵 原文依據 · blue (quotes) 「rag grounds language models in retrieved evidence, but its outputs often contain claims unsupported by that evidence」「optimize all agents under a shared task reward such as em or f1, which measures answer overlap rather than faithfulness to evidence」「combines the task reward with an internal hallucination-risk signal computed from the generator's attention-head norms」「a lightweight critic is trained once on truthfulqa truthful/false pairs and then kept frozen」「truthfulqa-calibrated signal provides useful reward shaping that transfers across rag tasks」 🟠 我的想法 · takeaway 核心洞見：任務獎勵（答對/錯）≠ 忠實度獎勵（有無依據）——兩者訓練信號必須分開 → judge-pilot 呼應：warn（事實真但不在脈絡）= 「答對但不忠實」的具體案例，本文的框架正是試圖訓練模型避免這類偏差 → ragtruth 是本文三個評測集之一，與我的 judge-pilot 研究直接重疊——方法論可互引 → 注意力頭的內部幻覺信號 vs 外部 llm-judge：兩者互補性值得在後續研究中探索">
       <div class="id">2026-12-07</div>
       <h2 style="margin:4px 0 2px">幻覺感知多代理 RAG — 注意力頭信號 × PPO 忠實度訓練<span class="en">Hallucination-Aware Multi-Agent RAG via Internal Attention Rewards</span></h2>

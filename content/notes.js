@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-08",
+    "title": "Post-Rationalization in RAG Citations — 答對了，但引文是後掛的",
+    "title_en": "Attributable Post-Rationalization in RAG Citations — RLVR does not fix citation faithfulness",
+    "source": "Khan & Bhuyan 2026 · arXiv preprint · arXiv (導讀/學術引用可用)",
+    "img": "2026-12-08_rag-citation-post-rationalization.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-07",
     "title": "幻覺感知多代理 RAG — 注意力頭信號 × PPO 忠實度訓練",
     "title_en": "Hallucination-Aware Multi-Agent RAG via Internal Attention Rewards",
