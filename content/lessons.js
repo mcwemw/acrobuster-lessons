@@ -737,5 +737,23 @@ const LESSONS = [
     "summary": "Context Engineering 綜述把 self-rewarding（同一模型既當答題者又當裁判、「最大化它發給自己的獎勵」）列為上進技術。我的觀點：這裡要切一刀——讓模型自己挑錯、改下一版（self-refinement loop）沒問題，那是在改輸出；但把「同一模型給自己打的分」當成能不能出貨的接受門檻，就是 maker=checker 崩塌，模型可對自己的 metric 作弊。驗收權不能交給被驗收的人。",
     "summary_en": "A Context Engineering survey lists self-rewarding — one model acting as both performer and judge, 'maximizing rewards it assigns itself' — as an advance. My view: draw a line. Letting a model spot its own errors and revise the next draft (a self-refinement loop) is fine — that is revising output. But using the same model's self-assigned score as the acceptance gate for shipping is a collapse of maker into checker, and the model can game its own metric. The right to accept cannot belong to the party being accepted.",
     "tag": "研究觀點"
+  },
+  {
+    "id": "83",
+    "slug": "next-token-context",
+    "title": "「LLM 只是在猜下一個字」不是拆台，是座標——輸出＝P(下一字∣脈絡)，所以脈絡是你唯一的把手",
+    "title_en": "\"An LLM Just Predicts the Next Word\" Isn't a Put-Down, It's a Coordinate System — Output = P(next∣context), So Context Is Your Only Lever",
+    "summary": "我的觀點：「LLM 只是在猜下一個字」常被當成貶低，其實是座標。既然每個字都是從 P(下一字∣脈絡) 抽出來的，而模型是固定的、又讀不到你腦中的意圖——那你唯一能動的把手就是脈絡。所以 prompt／context 工程不是技巧集，是這條原理的直接推論。",
+    "summary_en": "My view：\"an LLM just predicts the next word\" is taken as a put-down, but it's a coordinate system. Since every token is sampled from P(next∣context), and the model is fixed and can't read the intent in your head, the only lever you can move is the context. So prompt/context engineering isn't a bag of tricks — it's a direct corollary of the mechanism.",
+    "tag": "模型原理"
+  },
+  {
+    "id": "84",
+    "slug": "choose-model",
+    "title": "怎麼找適當的模型？——排行榜給你候選集，不給你答案；選型是「約束滿足」，不是挑第一名",
+    "title_en": "How Do You Find the Right Model? — A Leaderboard Hands You a Shortlist, Not an Answer; Model Choice Is Constraint Satisfaction, Not Picking #1",
+    "summary": "我的觀點：問「哪個模型最強」是問錯了。排行榜是座標、不是答案——它給你候選集與座標軸，不替你決策。真正的選型是在你的任務與約束（成本、延遲、資料邊界、可複現）下挑「夠用的最低檔」，而且排行榜本身是一個要被懷疑的 evaluator：平均分藏住你任務上的表現，群眾票測的是「討喜」不是「正確」。",
+    "summary_en": "My view：asking \"which model is strongest\" is the wrong question. A leaderboard is a coordinate system, not an answer — it gives you a shortlist and axes, it doesn't decide for you. Real model choice is picking the lowest tier that's good enough under your task and constraints (cost, latency, data boundary, reproducibility), and the leaderboard is itself an evaluator you must distrust: averaged scores hide your-task performance, and crowd votes measure \"likeability,\" not \"correctness.\"",
+    "tag": "AI 工程"
   }
 ];
