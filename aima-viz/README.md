@@ -12,6 +12,7 @@ lesson embeds stay permanent and don't depend on an external host.
   ```
   Embedded by `cards/56-aima-ch01-rational-agent.md`.
 - **chapter-02/** — "Intelligent Agents" (§2.2–2.4: rationality & performance measures, PEAS builder, environment properties, agent-type explorer, simple-reflex vs model-based vacuum world). Built from `chapter-02-agents/` with `npx vite build --base=/acrobuster-lessons/aima-viz/chapter-02/`. Embedded by `cards/57-aima-ch02-intelligent-agents.md`.
+- **chapter-04/** — "Search in Complex Environments" (§4.1–4.5: hill climbing, simulated annealing, genetic algorithm, local beam, gradient descent, AND-OR search, sensorless belief states, online DFS, LRTA*). Built from `chapter-04-search-complex/` with `npx vite build --base=/acrobuster-lessons/aima-viz/chapter-04/`. Embedded by `cards/95-aima-ch04-complex-search.md`.
 - **chapter-03/** — "Solving Problems by Searching" (§3.1–3.6). Built from `chapter-03-search/` with:
   ```
   npm install

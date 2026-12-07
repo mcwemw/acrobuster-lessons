@@ -845,5 +845,14 @@ const LESSONS = [
     "summary": "把問題形式化成五元件後，求解就是在搜尋樹上擴展 frontier。我的統整觀點：BFS、DFS、UCS、Greedy、A* 不是五個演算法，是同一套 GENERAL-SEARCH 換了 frontier 的排序鍵——FIFO / LIFO / g / h / g+h。A* 用 f=g+h、搭 admissible 啟發式，就同時拿到「衝向目標」與「成本最優」。",
     "summary_en": "Once a problem is formulated as five components, solving it is expanding a frontier over the search tree. My unifying view: BFS, DFS, UCS, Greedy, A* aren't five algorithms — they're one GENERAL-SEARCH with different frontier ordering keys (FIFO / LIFO / g / h / g+h). A* uses f=g+h with an admissible heuristic to get both goal-pull and cost-optimality.",
     "tag": "AI/AIMA"
+  },
+  {
+    "id": "95",
+    "slug": "aima-ch04-complex-search",
+    "title": "AIMA Ch04：複雜環境中的搜尋——放掉 Ch3 的兩個假設",
+    "title_en": "AIMA Ch04: Search in Complex Environments — Dropping Chapter 3's Two Assumptions",
+    "summary": "我的統整觀點：整個 Ch4 就是把 Ch3 的兩個隱含假設各拿掉一個。放掉「記住整條路徑」→ 局部搜尋（只留當前點爬山；Hill/SA/Beam/GA 是同一套「評估鄰居→移動→控制隨機性」範本，差別只在隨機量與平行數這兩個旋鈕）。放掉「世界可觀察且確定、所以解＝固定動作序列」→ 狀態升級成 belief state、解升級成條件計畫（AND-OR 搜尋、sensorless、online）。",
+    "summary_en": "My unifying view: all of Ch4 is Chapter 3 minus one of two hidden assumptions each. Drop 'remember the whole path' → local search (keep only the current state and climb; Hill/SA/Beam/GA are one template — evaluate neighbours, move, control randomness — differing only in two knobs: amount of randomness and number of parallel states). Drop 'the world is observable and deterministic, so a solution is a fixed action sequence' → states become belief states and solutions become contingency plans (AND-OR search, sensorless, online).",
+    "tag": "AI/AIMA"
   }
 ];
