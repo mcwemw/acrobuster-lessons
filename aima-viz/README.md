@@ -5,13 +5,19 @@ lesson embeds stay permanent and don't depend on an external host.
 
 - **Source:** [jsurrea/aima-visualizations](https://github.com/jsurrea/aima-visualizations) — MIT License (© 2026 Sebastian Urrea). Full license: `LICENSE-jsurrea`.
 - **Vendored from commit:** `0613b30` (2026-12-07).
+- **chapter-01/** — "Introduction" (§1.1–1.5: four approaches, foundations, AI timeline, agent loop, state of the art, risks & value alignment). Built from `chapter-01-introduction/` with:
+  ```
+  npm install
+  npx vite build --base=/acrobuster-lessons/aima-viz/chapter-01/
+  ```
+  Embedded by `cards/56-aima-ch01-rational-agent.md`.
 - **chapter-03/** — "Solving Problems by Searching" (§3.1–3.6). Built from `chapter-03-search/` with:
   ```
   npm install
   npx vite build --base=/acrobuster-lessons/aima-viz/chapter-03/
   ```
   The `--base` must match the GitHub Pages path so the absolute asset URLs resolve.
-- Embedded by `cards/94-aima-ch03-search.md` via an `<iframe>` pointing at `/acrobuster-lessons/aima-viz/chapter-03/`.
+  Embedded by `cards/94-aima-ch03-search.md`.
 
 This is third-party open-source content, **not** this site author's original work; it is
 included under the MIT license with attribution retained.
