@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教 AI 做事 = 拆解＋工具＋可驗證交辦 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>教 AI 做事的方法——不是等模型變聰明，是把事拆對：拆解 ＋ 工具 ＋ 可驗證交辦<span class="en">How to Teach AI to Do Things — Not Waiting for a Smarter Model, but Decomposing Right: Breakdown + Tools + Verifiable Handoff</span></h1>
+    <p class="summary">我的觀點：讓 AI 真的「做事」（而不只是聊天），關鍵不是等模型變聰明，是把任務拆對。AI Agent 的四個設計模式——拆解、用工具、反思／重規劃、可驗證交辦——說穿了都在做同一件事：結構化模型的不可靠。聰明的是流程設計，不只是模型。</p>
+    <p class="summary en">My view：getting AI to actually do things (not just chat) hinges not on waiting for a smarter model, but on decomposing the task right. The agent design patterns — breakdown, tool use, reflection/replanning, verifiable handoff — all do one thing: structure the model's unreliability. The smart part is the process design, not just the model.</p>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+<figure class="lesson-hero">
+<img src="../assets/lesson-89-teach-ai-decompose-tools-verify.png?v=1" alt="ACROBUSTER 學習圖卡：把事拆對。教 AI 做事的四件事——拆解（任務拆成可靠的小步，一次做一件事）、工具（給它 MCP 工具，算術查資料呼叫 API 交給工具）、反思（反思／重規劃，先想一想、出錯能自己修）、驗收（可驗證的交辦，交件要能被檢查，不是「它說做好了」）。設計模式都在結構化不可靠" />
+<figcaption>AI Agent 的設計模式都在做同一件事：結構化模型的不可靠。聰明的是流程設計，不只是模型。<span class="en">Agent design patterns all do one thing — structure the model's unreliability. The smart part is the process, not just the model.</span></figcaption>
+</figure>
+      <p><strong>我的論點</strong>：「教 AI 做事」和「跟 AI 聊天」是兩回事。聊天只要它回得流暢；做事要它可靠地改檔、查資料、呼叫工具、交出能用的結果。很多人以為這要等「更聰明的模型」，我認為方向錯了：<strong>關鍵是把任務拆對。</strong> AI Agent 的四個設計模式，表面上各有名字，骨子裡都在做同一件事——</p>
+      <p>
+        <strong>拆解（planning）。</strong>把大任務拆成一次只做一件的可靠小步。步驟越小、越明確，模型越不容易崩。<br>
+        <strong>用工具（tool use / MCP）。</strong>算術、查資料、呼叫 API 這些模型不擅長或會編的事，交給外部工具做，模型只負責決定「叫哪個、傳什麼」。<br>
+        <strong>反思／重規劃（reflection）。</strong>讓它先「想一想」、產出後自我檢查、出錯能重試——把一次猜對改成多步收斂。<br>
+        <strong>可驗證的交辦。</strong>交件要能被檢查，不是「它說做好了」就算數。
+      </p>
+      <p>我的解讀：把這四個擺在一起，共同點就浮出來了——<strong>它們都是在「結構化模型的不可靠」</strong>。模型本質上是個會唬爛、會忘、不穩定的零件；agent 設計不是讓零件變完美，是用流程把不可靠框起來。這跟本站 <a href="79-debug-democratized-not-verification.html">除錯被民主化、但驗證沒有</a>、以及 <a href="55-four-engineering-mindsets.html">四大工程思維</a>同一條線：聰明的是你怎麼安排流程，不只是模型本身多強。</p>
+      <p class="en"><strong>My thesis.</strong> "Teaching AI to do things" and "chatting with AI" are different. Chat just needs fluent replies; doing things needs it to reliably edit files, look things up, call tools, and hand back a usable result. Many assume this waits for "a smarter model" — I think that's the wrong direction: <strong>the key is decomposing the task right.</strong> The four agent design patterns have different names but do one thing underneath. <strong>Breakdown (planning):</strong> split a big task into reliable small steps that do one thing at a time; smaller and more explicit, the less the model breaks. <strong>Tool use (MCP):</strong> arithmetic, lookups, API calls — things the model is bad at or fabricates — go to external tools; the model only decides "which to call, what to pass." <strong>Reflection/replanning:</strong> let it "think first," self-check its output, retry on error — turning one lucky guess into multi-step convergence. <strong>Verifiable handoff:</strong> deliverables must be checkable, not "it said it's done." My reading: put the four together and the common thread surfaces — <strong>they all structure the model's unreliability.</strong> The model is fundamentally a part that fabricates, forgets, and wobbles; agent design doesn't make the part perfect, it frames the unreliability with process. Same line as this site's <a href="79-debug-democratized-not-verification.html">debugging got democratized, verification didn't</a> and the <a href="55-four-engineering-mindsets.html">four engineering mindsets</a>: the smart part is how you arrange the process, not just how strong the model is.</p>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p>把「教 AI 做事」理解成「拆對 ＋ 框住不可靠」，而不是「等更聰明」，是有方法學支撐的：</p>
+      <p>
+        <strong>① 讓它「先想一想」真的有效。</strong>Chain-of-Thought（Wei 等 2022）顯示，引導模型逐步推理，在需要多步的任務上大幅提升表現——不是模型變強，是把一步猜改成多步想。<br>
+        <strong>② 推理 ＋ 行動要交織。</strong>ReAct（Yao 等 2023）讓模型交替「推理」與「用工具行動」，用外部結果校正下一步——這正是「拆解＋工具」的學術原型。<br>
+        <strong>③ 反思要能收斂。</strong>Reflexion（Shinn 等 2023）讓 agent 用語言化的自我回饋反覆改進。但要注意：反思要搭配<strong>外部訊號</strong>才可靠，純自評容易卡在自己的盲點（見本站 <a href="82-self-refinement-loop-not-self-scoring-gate.html">自我精煉是迴圈不是自評閘門</a>）。
+      </p>
+      <p>一旦把重心放在流程設計，你就不會卡在「等 GPT-下一版」，而會去拆任務、配工具、設檢查點。<strong>教 AI 做事，拆對比模型聰不聰明更關鍵。</strong></p>
+      <p class="en">Reading "teach AI to do things" as "decompose right + frame the unreliability" rather than "wait for smarter" has methodological backing. <strong>① "Think first" actually works.</strong> Chain-of-Thought (Wei et al. 2022) shows that guiding step-by-step reasoning sharply improves multi-step tasks — not a stronger model, but turning one guess into several thoughts. <strong>② Reasoning and acting should interleave.</strong> ReAct (Yao et al. 2023) alternates "reason" and "act with a tool," using external results to correct the next step — the academic prototype of "breakdown + tools." <strong>③ Reflection must converge.</strong> Reflexion (Shinn et al. 2023) has an agent improve via verbalized self-feedback. But note: reflection is reliable only paired with an <strong>external signal</strong>; pure self-evaluation gets stuck in its own blind spots (see this site's <a href="82-self-refinement-loop-not-self-scoring-gate.html">self-refine is a loop, not a self-scoring gate</a>). Once you put the weight on process design, you stop waiting for "GPT next version" and start decomposing tasks, wiring tools, setting checkpoints. <strong>Teaching AI to do things: decomposing right matters more than how smart the model is.</strong></p>
+      <div class="src">出處 Source：本頁為<strong>作者原創的觀察、論述與解讀</strong>（「教 AI 做事 ≠ 等模型變聰明」、關鍵是把任務拆對、四個設計模式（拆解／工具／反思／可驗證交辦）共同點＝結構化模型的不可靠、聰明在流程設計、反思要搭外部訊號，以及串接本站 <a href="79-debug-democratized-not-verification.html">除錯 vs 驗證</a>／<a href="55-four-engineering-mindsets.html">四大工程思維</a>／<a href="82-self-refinement-loop-not-self-scoring-gate.html">自我精煉非自評閘門</a>，皆為作者觀點），以及這張以 ACROBUSTER 統一風格圖像 Agent 產生的學習圖卡（作者原創）。<strong>引據（課程）</strong>：蔡炎龍「生成式 AI」課 第 08 章〈教 AI 做事的方法〉（Vibe Coding ≠ AI 輔助寫程式、LLM 訓練三階段、CoT、AI Agents 四個設計模式、MCP 與 A2A、RAG 也是一種 agent），作為被解讀的材料。<strong>學術引據</strong>：Wei et al., "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models," <em>NeurIPS 2022</em>, arXiv:2201.11903, doi:10.48550/arXiv.2201.11903；Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models," <em>ICLR 2023</em>, arXiv:2210.03629, doi:10.48550/arXiv.2210.03629；Shinn et al., "Reflexion: Language Agents with Verbal Reinforcement Learning," <em>NeurIPS 2023</em>, arXiv:2303.11366, doi:10.48550/arXiv.2303.11366（DOI 經 OpenAlex 查核）。</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p>教 AI 做事（不只是聊天），關鍵不是等模型變聰明，是把任務拆對。拆解、用工具、反思、可驗證交辦——四個設計模式說穿了都在結構化模型的不可靠。模型是會唬爛會忘的零件，agent 不是讓零件完美，是用流程框住它。聰明的是流程設計，不只是模型。</p>
+      <p class="en">Teaching AI to do things (not just chat) hinges not on waiting for a smarter model, but on decomposing the task right. Breakdown, tool use, reflection, verifiable handoff — the four design patterns all structure the model's unreliability. The model is a part that fabricates and forgets; an agent doesn't perfect the part, it frames it with process. The smart part is the process design, not just the model.</p>
+    </section>
+  </article>
+</main>
+<footer class="site">ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded</footer>
+</body>
+</html>

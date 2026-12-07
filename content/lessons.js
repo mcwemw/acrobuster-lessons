@@ -764,5 +764,77 @@ const LESSONS = [
     "summary": "我的觀點：挑研究工具常見的毛病，是把「影響指數（JIF）」當成萬用權威——選刊看它、評人看它、挑文看它。其實 JIF 只是「選期刊」那一階的一個期刊層級代理。正確做法是照研究階段對應工具（找文獻/選刊/驗索引/計量/書目），而且投稿前該先做的是「驗索引」防掠奪期刊，不是追高 JIF。",
     "summary_en": "My view：the common mistake in picking research tools is treating the Journal Impact Factor (JIF) as a universal authority — using it to choose venues, judge people, select papers. JIF is really just a journal-level proxy for the \"choose a venue\" stage. The right move is to map tools to research stages (search / venue / indexing check / metrics / references), and the thing to do before submitting is to verify indexing against predatory journals, not to chase a higher JIF.",
     "tag": "研究方法"
+  },
+  {
+    "id": "86",
+    "slug": "memory-is-rereading",
+    "title": "AI 怎麼記得前面說過什麼？——「記得」是錯覺，注意力每一步把整個視窗重讀一遍",
+    "title_en": "How Does AI Remember What Was Said? — \"Remembering\" Is an Illusion; Attention Re-reads the Whole Window Every Step",
+    "summary": "我的觀點：問「AI 怎麼記得前面」其實問錯了方向。它沒有在「記得」——注意力機制讓模型每生成一個字，就把整個脈絡視窗重新讀一遍。沒有隱藏狀態、沒有長期記憶，視窗滿了舊的就被擠掉。所以「讓 AI 記得」不是模型能力問題，是 context 工程問題：要它記得什麼，就把什麼放進脈絡。",
+    "summary_en": "My view：asking \"how does AI remember earlier text\" points the wrong way. It isn't remembering — attention re-reads the entire context window every time it generates a token. No hidden state, no long-term memory; when the window fills, the old gets pushed out. So \"making AI remember\" isn't a model-capability problem, it's a context-engineering one: whatever you want it to remember, put it in the context.",
+    "tag": "模型原理"
+  },
+  {
+    "id": "87",
+    "slug": "chatbot-persona-not-guardrail",
+    "title": "打造自己的對話機器人——做一個容易，負責任地做很難；persona 不是護欄",
+    "title_en": "Building Your Own Chatbot — Easy to Make, Hard to Make Responsibly; a Persona Is Not a Guardrail",
+    "summary": "我的觀點：做一個對話機器人就是一支 API ＋一段系統提示，很容易。難的是負責任地做。迎合、幻覺、資料邊界、模型主權與審查——這四個不是會自己好的 bug，是你一開始就要設計的約束。而系統提示給的是 persona（語氣、人設），不是護欄；它能換口氣，換不掉風險。",
+    "summary_en": "My view：a chatbot is just an API plus a system prompt — easy. The hard part is doing it responsibly. Sycophancy, hallucination, data boundaries, model sovereignty and censorship — these four aren't bugs that fix themselves; they're constraints you design for from the start. And a system prompt gives a persona (tone, character), not a guardrail; it changes the voice, not the risk.",
+    "tag": "AI 工程"
+  },
+  {
+    "id": "88",
+    "slug": "rag-faithfulness-not-stuffing",
+    "title": "讓 AI 看懂你的世界 ≠ 把資料塞進去——RAG 的難點不是找到，是忠實",
+    "title_en": "Letting AI See Your World ≠ Stuffing In Data — RAG's Hard Part Isn't Retrieval, It's Faithfulness",
+    "summary": "我的觀點：「讓 AI 看懂你的世界」常被理解成「把資料切塊、建向量庫、檢索塞回去」。那只是第一步。真正的難點在：檢索到，不等於用對。模型拿了你的脈絡，仍可能講脈絡外的話。所以 RAG 的門檻不是找得到，是忠實——每一句話都能追回它所依據的來源。",
+    "summary_en": "My view：\"letting AI see your world\" is often read as \"chunk the data, build a vector store, retrieve and stuff it back.\" That's only step one. The real difficulty: retrieved ≠ used correctly. Even with your context in hand, the model can still say things outside it. So RAG's threshold isn't finding, it's faithfulness — every sentence traceable to the source it rests on.",
+    "tag": "RAG"
+  },
+  {
+    "id": "89",
+    "slug": "teach-ai-decompose-tools-verify",
+    "title": "教 AI 做事的方法——不是等模型變聰明，是把事拆對：拆解 ＋ 工具 ＋ 可驗證交辦",
+    "title_en": "How to Teach AI to Do Things — Not Waiting for a Smarter Model, but Decomposing Right: Breakdown + Tools + Verifiable Handoff",
+    "summary": "我的觀點：讓 AI 真的「做事」（而不只是聊天），關鍵不是等模型變聰明，是把任務拆對。AI Agent 的四個設計模式——拆解、用工具、反思／重規劃、可驗證交辦——說穿了都在做同一件事：結構化模型的不可靠。聰明的是流程設計，不只是模型。",
+    "summary_en": "My view：getting AI to actually do things (not just chat) hinges not on waiting for a smarter model, but on decomposing the task right. The agent design patterns — breakdown, tool use, reflection/replanning, verifiable handoff — all do one thing: structure the model's unreliability. The smart part is the process design, not just the model.",
+    "tag": "代理工程"
+  },
+  {
+    "id": "90",
+    "slug": "be-the-boss-design-the-harness",
+    "title": "換你當老闆——當老闆不是下更好的指令，是設計 AI 的工作環境（harness）",
+    "title_en": "Now You're the Boss — Being the Boss Isn't Giving Better Orders, It's Designing the AI's Work Environment (the Harness)",
+    "summary": "我的觀點：「換你當老闆」最大的誤解，是以為當老闆＝學會下更好的指令。真正的槓桿已經從「怎麼問」（prompt）移到「給它什麼工作環境」（harness）——AGENTS.md、SKILL.md、可用的工具、標準作業流程。決定好不好用的不是你多會問，是你怎麼設計它的環境。越下層，槓桿越大。",
+    "summary_en": "My view：the big misread of \"now you're the boss\" is thinking being the boss means learning to give better orders. The real leverage has already moved from \"how you ask\" (the prompt) to \"what work environment you give it\" (the harness) — AGENTS.md, SKILL.md, available tools, standard procedures. What decides usefulness isn't how well you ask, it's how you design its environment. The lower the layer, the bigger the lever.",
+    "tag": "代理工程"
+  },
+  {
+    "id": "91",
+    "slug": "decompose-into-verification-gates",
+    "title": "把工作拆成 AI 能做的流程——拆流程的核心是驗證閘門，「做完了」不是 AI 說了算",
+    "title_en": "Decomposing Work into AI-Doable Flows — The Core of Decomposition Is the Verification Gate; \"It's Done\" Isn't the AI's Call",
+    "summary": "我的觀點：把工作拆成 AI 能做的流程，重點不是把步驟切小，是在流程裡拆出「驗證點」。「做完了」不是 AI 自己說了算——審查要獨立（開新對話、只給成品和來源），每個主張要能追回出處，過不了閘門就退回對應那一關。自己改自己，不能當閘門。",
+    "summary_en": "My view：decomposing work into AI-doable flows isn't about cutting steps smaller — it's about carving out \"verification points\" in the flow. \"It's done\" isn't the AI's own call — review must be independent (a fresh conversation, given only the deliverable and sources), every claim traceable to a source, and failing a gate sends you back to the matching step. Self-editing-self can't be the gate.",
+    "tag": "代理工程"
+  },
+  {
+    "id": "92",
+    "slug": "generation-is-sampling-a-latent",
+    "title": "從 VAE 開始的冒險旅程——VAE、GAN、Diffusion 是同一招：學一個壓縮 latent，再抽樣",
+    "title_en": "The Adventure Starting from VAE — VAE, GAN, Diffusion Are One Move: Learn a Compressed Latent, Then Sample",
+    "summary": "我的觀點：VAE、GAN、Diffusion 看起來是三種不同的生成模型，骨子裡是同一招——學一個把資料壓縮成低維分布的 latent，再從分布抽樣、還原。這也揭穿「生成」的本質：它是有結構的抽樣，不是檢索真相。所以圖像生成和 LLM 一樣會「唬爛」——因為它們都在抽樣，不在查證。",
+    "summary_en": "My view：VAE, GAN, and Diffusion look like three different generative models but are one move underneath — learn a latent that compresses data into a low-dimensional distribution, then sample from it and reconstruct. This also exposes what \"generation\" is: structured sampling, not retrieving truth. So image generation, like an LLM, \"fabricates\" — because both sample, neither verifies.",
+    "tag": "模型原理"
+  },
+  {
+    "id": "93",
+    "slug": "chatbot-draws-image-tokens",
+    "title": "為什麼聊天機器人也會畫圖——因為「圖」被切成 token，像字一樣預測",
+    "title_en": "Why a Chatbot Can Also Draw — Because an Image Gets Cut into Tokens and Predicted Like Words",
+    "summary": "我的觀點：聊天機器人會畫圖，常被當成「加了一個繪圖功能」。其實不是。圖像被 tokenizer（VQ-VAE）切成一塊塊離散 token，當成「一種語言」併進來（Early Fusion），模型就像接下一個字一樣預測下一個圖像 token，再還原成圖。多模態不是多了個外掛，是把圖壓成 token、塞進同一台「接龍機」。",
+    "summary_en": "My view：a chatbot drawing is often taken as \"a drawing feature was bolted on.\" It isn't. An image is cut by a tokenizer (VQ-VAE) into discrete tokens, folded in as \"a kind of language\" (Early Fusion), and the model predicts the next image token just like the next word, then reconstructs the image. Multimodality isn't a plugin — it's compressing images into tokens and feeding them to the same \"next-token machine.\"",
+    "tag": "模型原理"
   }
 ];
