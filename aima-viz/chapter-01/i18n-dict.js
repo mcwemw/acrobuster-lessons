@@ -96,10 +96,14 @@ window.AIMA_I18N = {
   "Safety-Critical Failures": "安全關鍵失效",
   "Impact on Employment": "對就業的衝擊",
   "AI-Powered Cybersecurity Threats": "AI 驅動的資安威脅",
-  "King Midas problem": "邁達斯王問題",
-  "gorilla problem": "大猩猩問題",
-  "value alignment problem": "價值對齊問題",
+  "👑 King Midas Problem": "👑 邁達斯王問題",
+  "🦍 Gorilla Problem": "🦍 大猩猩問題",
+  "Gorilla Problem": "大猩猩問題",
+  "The Standard Model's Flaw": "標準模型的缺陷",
   "No additional risks visible at this capability level.": "此能力等級下沒有額外可見的風險。",
+  // NOTE: 不收 "King Midas problem"/"gorilla problem"/"value alignment problem" 這類
+  // 小寫短語——它們只出現在夾 <strong> 的組合句中,逐節點翻會造成半中半英,
+  // 寧可整句留英文(乾淨)。整句要中文需走 source rebuild。
   "Adjust to see which risks become relevant as AI systems become more capable.":
     "調整滑桿,看看當 AI 系統能力越強時,哪些風險會變得相關。",
 
@@ -130,6 +134,8 @@ window.AIMA_I18N = {
   "Computer Engineering": "計算機工程",
   "Control Theory": "控制理論",
   "Select a discipline to explore its impact on AI": "選一個學科,探索它對 AI 的影響",
+  "💡 What if this discipline hadn't contributed to AI?": "💡 如果這門學科沒有對 AI 做出貢獻會怎樣?",
+  "What if this discipline hadn't contributed to AI?": "如果這門學科沒有對 AI 做出貢獻會怎樣?",
 
   // ── 長段描述(發展現況/風險/效益) ────────────────
   "AI systems deployed in high-stakes domains (self-driving cars, medical diagnosis, aircraft) can fail catastrophically. The 2018 Uber and 2018 Tesla fatal accidents highlighted challenges in edge-case handling.":
