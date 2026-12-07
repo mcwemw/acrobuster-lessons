@@ -137,7 +137,14 @@ Exam strategy for "describe the agent design of a system" — use the **P-R-E-P*
 
 ## 互動視覺化導覽 · Interactive Visualisation Guide
 
-**jsurrea AIMA Visualizations — Chapter 02**（`jsurrea.github.io/aima-visualizations/chapter-02/`）提供 6 個互動模組，把本章核心概念帶進可操作的動態環境：
+**jsurrea AIMA Visualizations — Chapter 02** 提供 6 個互動模組，把本章核心概念帶進可操作的動態環境。下方為內嵌於本站的即時版本，可直接操作：
+
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-02/" title="AIMA Ch02 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:760px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：切換三種評分規則看理性如何被績效定義扭曲、用 PEAS Builder 填五種代理、拖七維度難度條看架構推薦、逐級看五種代理架構、並排比較簡單反射 vs 模型式吸塵代理。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-02/" target="_blank" rel="noopener">另開新視窗</a>。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，非本站作者原創。<span class="en">Interact live: toggle three performance measures to see how the definition drives behaviour, fill PEAS for five agents, slide the seven-dimension difficulty bars for an architecture recommendation, browse the five agent-architecture tiers, and compare simple-reflex vs model-based vacuum agents side by side. If it does not load, <a href="/acrobuster-lessons/aima-viz/chapter-02/" target="_blank" rel="noopener">open in a new tab</a>. Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT) and self-hosted here; not this author's original work.</span></figcaption>
+</figure>
+
+下表為各模組導覽：
 
 | # | 模組 | 核心互動 | 關鍵學習點 |
 |---|---|---|---|
