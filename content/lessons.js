@@ -91,87 +91,6 @@ const LESSONS = [
     "tag": "軟體工程"
   },
   {
-    "id": "100",
-    "slug": "define-the-attacker-first",
-    "title": "先定義攻擊者，再決定防護：Attack Potential 與從需求倒推",
-    "title_en": "Define the Attacker First, Then Decide Defense: Attack Potential and Reasoning Backward from Needs",
-    "summary": "安全不是「越多越好」，而是先畫出威脅模型與攻擊成本，讓攻擊成本大於資產價值就夠；別先選了一個方案再去找它能解什麼需求。",
-    "summary_en": "Security isn't \"more is better\"; first draw the threat model and attack cost, aiming only to make attack cost exceed asset value—don't pick a solution first and then hunt for a need it fits.",
-    "tag": "硬體安全"
-  },
-  {
-    "id": "101",
-    "slug": "no-single-best-architecture",
-    "title": "架構沒有最佳解：S1–S4 的取捨，與認證作為共同語言",
-    "title_en": "No Single Best Architecture: The S1–S4 Trade-off, and Certification as a Shared Language",
-    "summary": "HRoT 架構 S1–S4 在彈性、隔離強度與複雜度之間取捨，沒有通用最佳解；而認證不是終點，是讓客戶相信你設計的共同語言。",
-    "summary_en": "HRoT architectures S1–S4 trade flexibility, isolation strength, and complexity—no universal best; and certification isn't the finish line but a shared language for others to trust your design.",
-    "tag": "硬體安全"
-  },
-  {
-    "id": "102",
-    "slug": "agentic-ai-security-new-trust-boundary",
-    "title": "當 AI 會行動：Agentic AI 的新信任邊界",
-    "title_en": "When AI Acts: The New Trust Boundary of Agentic AI",
-    "summary": "AI 從「回答」變成「行動」（用工具、記憶、自主決策），信任邊界就從輸出移到行為——而這個新邊界，還沒有硬體信任根那種偽造不了的硬錨。",
-    "summary_en": "When AI shifts from answering to acting (tools, memory, autonomy), the trust boundary moves from output to behavior—and this new boundary still lacks the unforgeable hard anchor that a hardware root of trust provides.",
-    "tag": "代理工程"
-  },
-  {
-    "id": "103",
-    "slug": "aima-ch05-adversarial-search",
-    "title": "AIMA Ch05：對抗搜尋（賽局）——一個遞迴，加一個會跟你作對的對手",
-    "title_en": "AIMA Ch05: Adversarial Search (Games) — One Recursion, Plus an Opponent Who Fights Back",
-    "summary": "我的統整觀點：整個 Ch5 的骨幹只有一個遞迴——minimax（MAX 取大、MIN 取小、交替到底）。其餘每一節都是在鬆綁 minimax 的一個理想假設：樹太大算不完→截斷＋評估函數（改了答案，付出 horizon effect 代價）；α-β 剪枝則是唯一「不改答案、只省算」的優化；動作不確定→插入 CHANCE 節點取期望值（expectiminimax）；看不清對手→在 belief state 上對期望報酬決策。先認得那個遞迴，後面五節就串成「放寬哪個假設」的一條線。",
-    "summary_en": "My unifying view: the whole of Ch5 rests on one recursion — minimax (MAX maximises, MIN minimises, alternating to the leaves). Every later section relaxes one of minimax's ideal assumptions: the tree is too big to reach terminals → cutoff + evaluation function (which *changes* the answer and pays for it with the horizon effect); alpha-beta is the only optimisation that *keeps* the answer and merely saves work; actions are nondeterministic → insert CHANCE nodes taking expectations (expectiminimax); you can't see the opponent → decide over expected payoff on a belief state. Recognise the recursion first and the five sections become one line: which assumption did we drop?",
-    "tag": "AI/AIMA"
-  },
-  {
-    "id": "104",
-    "slug": "aima-ch06-csp",
-    "title": "AIMA Ch06：約束滿足（CSP）——打開狀態黑箱，讓推論與搜尋交織",
-    "title_en": "AIMA Ch06: Constraint Satisfaction (CSP) — Open the State Black Box; Interleave Inference with Search",
-    "summary": "我的統整觀點：Ch3–5 把「狀態」當黑箱、只排 frontier；CSP 把狀態拆成〈變數＋值域＋約束〉的 factored representation，於是搜尋能看進狀態內部，拿到三件 Ch3 沒有的武器——①約束傳播（AC-3 弧相容）在搜尋前/中就刪掉不可能的值；②聰明排序（MRV 選最受限變數＝fail-first、LCV 選最不設限的值）＋前向檢查；③利用結構（樹狀 CSP 可 O(n·d²)、一般圖靠 cutset 條件化砍成樹）。一句話：把狀態打開，inference 與 search 就能交織。",
-    "summary_en": "My unifying view: Ch3–5 treat a state as a black box and only order the frontier; a CSP factors the state into ⟨variables, domains, constraints⟩, so search can look *inside* a state and gains three weapons Ch3 lacks: (1) constraint propagation (AC-3 arc consistency) deletes impossible values before/during search; (2) smart ordering (MRV = most-constrained variable = fail-first; LCV = least-constraining value) plus forward checking; (3) exploiting structure (tree-CSPs solve in O(n·d²); general graphs cut to a tree via cutset conditioning). In one line: open the state and inference interleaves with search.",
-    "tag": "AI/AIMA"
-  },
-  {
-    "id": "105",
-    "slug": "three-evidence-and-verifiable-targets",
-    "title": "用 AI 的兩個動作：每次留三件證據，把模糊需求翻成可驗證目標",
-    "title_en": "Two Moves for Using AI: Leave Three Pieces of Evidence Each Time, and Turn Vague Wants into Verifiable Targets",
-    "summary": "我的主張：生成變廉價之後，使用 AI 的價值不在「拿到答案」，而在「累積可被別人驗證的判斷」。把它壓成兩個可操作動作——①每次用 AI 就地留三件證據（採用理由／驗證方式／仍不知道的事），把「我做得出來」換成「我能說明並驗證它」；②開工前把模糊需求（「想做一個 AI」）翻成可驗證目標（量什麼、相對誰、基準值多少）。前者治「能力錯覺」，後者治「漂亮介面＝可信」的錯覺。兩者都是我一貫的 X-driven 驗證紀律落到日常的最小單位。",
-    "summary_en": "My claim: once generation is cheap, the value of using AI isn't 'getting an answer' but 'accumulating judgment others can verify.' Compress that into two operable moves: (1) each time you use AI, leave three pieces of evidence on the spot — reason for adoption, how you verified, what you still don't know — replacing 'I can make it' with 'I can explain and verify it'; (2) before starting, turn a vague want ('I want an AI') into a verifiable target (measure what, relative to whom, from what baseline). The first cures the competence illusion; the second cures the 'pretty interface = trustworthy' illusion. Both are my standing X-driven verification discipline reduced to its smallest daily unit.",
-    "tag": "AI"
-  },
-  {
-    "id": "106",
-    "slug": "accepted-is-not-robust",
-    "title": "「送出去了」不等於「存好了」：AC 綠燈過不代表 ROBUST 紅關過",
-    "title_en": "\"Submitted\" Is Not \"Archived\": Passing the AC Gate Is Not Passing the ROBUST Gate",
-    "summary": "我的主張:系統最常見的假完成,是把「流程中某個中間狀態回報成功」當成「結果可信」。這就是我把品牌拆成兩道獨立閘門的原因——AC(綠:送出/判題 Accepted/跑得出來)是一回事,ROBUST(紅:可信/可追溯/可重現)是另一回事,兩者要分開驗、順序不能併。兩個看似無關的例子是同一個錯覺的兩面:封存網頁時 CSV 顯示 submitted 不代表真的存檔成功(送 5 成 3);把 multi-agent 科研的專門檢索換成更強的通用模型,跑得出實驗方案卻有 44.5% 引用是虛構的。工具樂觀回報的「成功」是 AC,獨立證據確認的「可信」才是 ROBUST。",
-    "summary_en": "My claim: the most common fake-done in systems is mistaking 'some intermediate step reported success' for 'the result is trustworthy.' That is exactly why I split the brand into two independent gates — AC (green: submitted / judged Accepted / it runs) is one thing; ROBUST (red: trustworthy / traceable / reproducible) is another; verify them separately, never collapse the order. Two unrelated-looking examples are two faces of one illusion: archiving a web page shows 'submitted' in the CSV yet does not mean it was actually saved (5 sent, 3 succeeded); swap a multi-agent researcher's specialist retriever for a stronger general model and it still produces assay proposals — with 44.5% of citations fabricated. The 'success' a tool optimistically reports is AC; the 'trust' independent evidence confirms is ROBUST.",
-    "tag": "AI 工程"
-  },
-  {
-    "id": "107",
-    "slug": "frame-the-question-yourself",
-    "title": "別叫 AI 幫你想題目：可外包的是檢索，不可外包的是你要問什麼",
-    "title_en": "Don't Ask AI to Pick Your Topic: Retrieval Is Outsourceable, Deciding What to Ask Is Not",
-    "summary": "我的主張:生成廉價化讓人很想把「研究要做什麼」也丟給 AI,但這一步恰恰是不能外包的。可以外包的是把一個模糊興趣「拆解成可檢索的構面、產出檢索式、掃出研究分布」——這是機械勞動;不能外包的是「這個問題值不值得問、跟我的目標對不對得上」——這是判斷。PCC(Population/Concept/Context)這類框架是很好的拆解器,但它只界定範圍,不告訴你哪個題目有創新性。把是非題(「X 能不能取代 Y?」)翻成探索問題(「近五年 X 的研究集中在哪、缺口在哪?」),AI 幫你翻、你決定翻成什麼——界定問題永遠是你保留的那一步。",
-    "summary_en": "My claim: cheap generation tempts people to outsource even 'what should my research be' to AI — but that is precisely the step you cannot outsource. What you can outsource is turning a vague interest into searchable facets, producing the search string, and scanning the research landscape — mechanical labor. What you cannot is judging whether the question is worth asking and whether it matches your goal — judgment. Frameworks like PCC (Population/Concept/Context) are excellent decomposers, but they only bound the scope; they don't tell you which topic is novel. Turn a yes/no question ('can X replace Y?') into an exploratory one ('where has X research clustered in five years, where are the gaps?') — AI does the turning, you decide what to turn it into. Framing the question stays yours.",
-    "tag": "AI 工程"
-  },
-  {
-    "id": "108",
-    "slug": "semi-is-where-the-human-lives",
-    "title": "semi- 這個前綴藏了什麼：被自動化的是產出，不是判斷",
-    "title_en": "What the 'semi-' Prefix Hides: What Got Automated Is Production, Not Judgment",
-    "summary": "我的主張:當一套多代理系統被稱為「半自主(semi-autonomous)科學發現」,真正值得讀的不是「它能自己做研究了」,而是那個 semi 前綴圈住的、仍然屬於人的部分。拆開來看,讓這種系統能用的從來不是「買了更強更貴的模型」,而是一整套工程:分工(不同角色各司其職)、提示即任務規格(由領域專家寫)、用重複取樣對沖隨機性(同資料跑多條獨立路徑取共識)、用容器固定環境保證可重現、最後由人驗證結果是否可信。這恰好是我一貫講的四個工程思維——Prompt／Context／Harness／Loop——在真實科研裡的對照。把專門元件換成更強的通用模型,產出照樣跑得出來,但引用虛構率飆到四成多:能力提升了,可靠流程沒有。",
-    "summary_en": "My claim: when a multi-agent system is called 'semi-autonomous scientific discovery,' what's worth reading isn't 'it can do research by itself' but the part the 'semi-' prefix fences off as still human. Unpack it: what makes such a system usable was never 'bought a stronger, pricier model' but an entire engineering scaffold — division of labor (roles each doing their job), prompt-as-task-spec (written by domain experts), hedging randomness by repeated sampling (run many independent paths on the same data and take the consensus), fixing the environment with containers for reproducibility, and finally a human verifying whether the result is trustworthy. This maps exactly onto the four engineering mindsets I keep teaching — Prompt／Context／Harness／Loop — in real research. Swap the specialist component for a stronger general model and the output still runs, but the fabricated-citation rate jumps past forty percent: capability went up, a reliable process did not.",
-    "tag": "代理工程"
-  },
-  {
     "id": "11",
     "slug": "ai-is-an-amplifier",
     "title": "AI 是放大器，不是均值回歸",
@@ -971,5 +890,86 @@ const LESSONS = [
     "summary": "信任不是從外部 Flash 開始，而是從不可變 ROM 逐級往上驗——每一級驗過下一級才交出執行權；但 ROM 的錯誤無法修補，驗證流程本身也可能被干擾。",
     "summary_en": "Trust starts not from external flash but from immutable ROM, verifying upward level by level—each stage hands off only after verifying the next. Yet a ROM bug can't be patched, and the verification itself can be glitched.",
     "tag": "硬體安全"
+  },
+  {
+    "id": "100",
+    "slug": "define-the-attacker-first",
+    "title": "先定義攻擊者，再決定防護：Attack Potential 與從需求倒推",
+    "title_en": "Define the Attacker First, Then Decide Defense: Attack Potential and Reasoning Backward from Needs",
+    "summary": "安全不是「越多越好」，而是先畫出威脅模型與攻擊成本，讓攻擊成本大於資產價值就夠；別先選了一個方案再去找它能解什麼需求。",
+    "summary_en": "Security isn't \"more is better\"; first draw the threat model and attack cost, aiming only to make attack cost exceed asset value—don't pick a solution first and then hunt for a need it fits.",
+    "tag": "硬體安全"
+  },
+  {
+    "id": "101",
+    "slug": "no-single-best-architecture",
+    "title": "架構沒有最佳解：S1–S4 的取捨，與認證作為共同語言",
+    "title_en": "No Single Best Architecture: The S1–S4 Trade-off, and Certification as a Shared Language",
+    "summary": "HRoT 架構 S1–S4 在彈性、隔離強度與複雜度之間取捨，沒有通用最佳解；而認證不是終點，是讓客戶相信你設計的共同語言。",
+    "summary_en": "HRoT architectures S1–S4 trade flexibility, isolation strength, and complexity—no universal best; and certification isn't the finish line but a shared language for others to trust your design.",
+    "tag": "硬體安全"
+  },
+  {
+    "id": "102",
+    "slug": "agentic-ai-security-new-trust-boundary",
+    "title": "當 AI 會行動：Agentic AI 的新信任邊界",
+    "title_en": "When AI Acts: The New Trust Boundary of Agentic AI",
+    "summary": "AI 從「回答」變成「行動」（用工具、記憶、自主決策），信任邊界就從輸出移到行為——而這個新邊界，還沒有硬體信任根那種偽造不了的硬錨。",
+    "summary_en": "When AI shifts from answering to acting (tools, memory, autonomy), the trust boundary moves from output to behavior—and this new boundary still lacks the unforgeable hard anchor that a hardware root of trust provides.",
+    "tag": "代理工程"
+  },
+  {
+    "id": "103",
+    "slug": "aima-ch05-adversarial-search",
+    "title": "AIMA Ch05：對抗搜尋（賽局）——一個遞迴，加一個會跟你作對的對手",
+    "title_en": "AIMA Ch05: Adversarial Search (Games) — One Recursion, Plus an Opponent Who Fights Back",
+    "summary": "我的統整觀點：整個 Ch5 的骨幹只有一個遞迴——minimax（MAX 取大、MIN 取小、交替到底）。其餘每一節都是在鬆綁 minimax 的一個理想假設：樹太大算不完→截斷＋評估函數（改了答案，付出 horizon effect 代價）；α-β 剪枝則是唯一「不改答案、只省算」的優化；動作不確定→插入 CHANCE 節點取期望值（expectiminimax）；看不清對手→在 belief state 上對期望報酬決策。先認得那個遞迴，後面五節就串成「放寬哪個假設」的一條線。",
+    "summary_en": "My unifying view: the whole of Ch5 rests on one recursion — minimax (MAX maximises, MIN minimises, alternating to the leaves). Every later section relaxes one of minimax's ideal assumptions: the tree is too big to reach terminals → cutoff + evaluation function (which *changes* the answer and pays for it with the horizon effect); alpha-beta is the only optimisation that *keeps* the answer and merely saves work; actions are nondeterministic → insert CHANCE nodes taking expectations (expectiminimax); you can't see the opponent → decide over expected payoff on a belief state. Recognise the recursion first and the five sections become one line: which assumption did we drop?",
+    "tag": "AI/AIMA"
+  },
+  {
+    "id": "104",
+    "slug": "aima-ch06-csp",
+    "title": "AIMA Ch06：約束滿足（CSP）——打開狀態黑箱，讓推論與搜尋交織",
+    "title_en": "AIMA Ch06: Constraint Satisfaction (CSP) — Open the State Black Box; Interleave Inference with Search",
+    "summary": "我的統整觀點：Ch3–5 把「狀態」當黑箱、只排 frontier；CSP 把狀態拆成〈變數＋值域＋約束〉的 factored representation，於是搜尋能看進狀態內部，拿到三件 Ch3 沒有的武器——①約束傳播（AC-3 弧相容）在搜尋前/中就刪掉不可能的值；②聰明排序（MRV 選最受限變數＝fail-first、LCV 選最不設限的值）＋前向檢查；③利用結構（樹狀 CSP 可 O(n·d²)、一般圖靠 cutset 條件化砍成樹）。一句話：把狀態打開，inference 與 search 就能交織。",
+    "summary_en": "My unifying view: Ch3–5 treat a state as a black box and only order the frontier; a CSP factors the state into ⟨variables, domains, constraints⟩, so search can look *inside* a state and gains three weapons Ch3 lacks: (1) constraint propagation (AC-3 arc consistency) deletes impossible values before/during search; (2) smart ordering (MRV = most-constrained variable = fail-first; LCV = least-constraining value) plus forward checking; (3) exploiting structure (tree-CSPs solve in O(n·d²); general graphs cut to a tree via cutset conditioning). In one line: open the state and inference interleaves with search.",
+    "tag": "AI/AIMA"
+  },
+  {
+    "id": "105",
+    "slug": "three-evidence-and-verifiable-targets",
+    "title": "用 AI 的兩個動作：每次留三件證據，把模糊需求翻成可驗證目標",
+    "title_en": "Two Moves for Using AI: Leave Three Pieces of Evidence Each Time, and Turn Vague Wants into Verifiable Targets",
+    "summary": "我的主張：生成變廉價之後，使用 AI 的價值不在「拿到答案」，而在「累積可被別人驗證的判斷」。把它壓成兩個可操作動作——①每次用 AI 就地留三件證據（採用理由／驗證方式／仍不知道的事），把「我做得出來」換成「我能說明並驗證它」；②開工前把模糊需求（「想做一個 AI」）翻成可驗證目標（量什麼、相對誰、基準值多少）。前者治「能力錯覺」，後者治「漂亮介面＝可信」的錯覺。兩者都是我一貫的 X-driven 驗證紀律落到日常的最小單位。",
+    "summary_en": "My claim: once generation is cheap, the value of using AI isn't 'getting an answer' but 'accumulating judgment others can verify.' Compress that into two operable moves: (1) each time you use AI, leave three pieces of evidence on the spot — reason for adoption, how you verified, what you still don't know — replacing 'I can make it' with 'I can explain and verify it'; (2) before starting, turn a vague want ('I want an AI') into a verifiable target (measure what, relative to whom, from what baseline). The first cures the competence illusion; the second cures the 'pretty interface = trustworthy' illusion. Both are my standing X-driven verification discipline reduced to its smallest daily unit.",
+    "tag": "AI"
+  },
+  {
+    "id": "106",
+    "slug": "accepted-is-not-robust",
+    "title": "「送出去了」不等於「存好了」：AC 綠燈過不代表 ROBUST 紅關過",
+    "title_en": "\"Submitted\" Is Not \"Archived\": Passing the AC Gate Is Not Passing the ROBUST Gate",
+    "summary": "我的主張:系統最常見的假完成,是把「流程中某個中間狀態回報成功」當成「結果可信」。這就是我把品牌拆成兩道獨立閘門的原因——AC(綠:送出/判題 Accepted/跑得出來)是一回事,ROBUST(紅:可信/可追溯/可重現)是另一回事,兩者要分開驗、順序不能併。兩個看似無關的例子是同一個錯覺的兩面:封存網頁時 CSV 顯示 submitted 不代表真的存檔成功(送 5 成 3);把 multi-agent 科研的專門檢索換成更強的通用模型,跑得出實驗方案卻有 44.5% 引用是虛構的。工具樂觀回報的「成功」是 AC,獨立證據確認的「可信」才是 ROBUST。",
+    "summary_en": "My claim: the most common fake-done in systems is mistaking 'some intermediate step reported success' for 'the result is trustworthy.' That is exactly why I split the brand into two independent gates — AC (green: submitted / judged Accepted / it runs) is one thing; ROBUST (red: trustworthy / traceable / reproducible) is another; verify them separately, never collapse the order. Two unrelated-looking examples are two faces of one illusion: archiving a web page shows 'submitted' in the CSV yet does not mean it was actually saved (5 sent, 3 succeeded); swap a multi-agent researcher's specialist retriever for a stronger general model and it still produces assay proposals — with 44.5% of citations fabricated. The 'success' a tool optimistically reports is AC; the 'trust' independent evidence confirms is ROBUST.",
+    "tag": "AI 工程"
+  },
+  {
+    "id": "107",
+    "slug": "frame-the-question-yourself",
+    "title": "別叫 AI 幫你想題目：可外包的是檢索，不可外包的是你要問什麼",
+    "title_en": "Don't Ask AI to Pick Your Topic: Retrieval Is Outsourceable, Deciding What to Ask Is Not",
+    "summary": "我的主張:生成廉價化讓人很想把「研究要做什麼」也丟給 AI,但這一步恰恰是不能外包的。可以外包的是把一個模糊興趣「拆解成可檢索的構面、產出檢索式、掃出研究分布」——這是機械勞動;不能外包的是「這個問題值不值得問、跟我的目標對不對得上」——這是判斷。PCC(Population/Concept/Context)這類框架是很好的拆解器,但它只界定範圍,不告訴你哪個題目有創新性。把是非題(「X 能不能取代 Y?」)翻成探索問題(「近五年 X 的研究集中在哪、缺口在哪?」),AI 幫你翻、你決定翻成什麼——界定問題永遠是你保留的那一步。",
+    "summary_en": "My claim: cheap generation tempts people to outsource even 'what should my research be' to AI — but that is precisely the step you cannot outsource. What you can outsource is turning a vague interest into searchable facets, producing the search string, and scanning the research landscape — mechanical labor. What you cannot is judging whether the question is worth asking and whether it matches your goal — judgment. Frameworks like PCC (Population/Concept/Context) are excellent decomposers, but they only bound the scope; they don't tell you which topic is novel. Turn a yes/no question ('can X replace Y?') into an exploratory one ('where has X research clustered in five years, where are the gaps?') — AI does the turning, you decide what to turn it into. Framing the question stays yours.",
+    "tag": "AI 工程"
+  },
+  {
+    "id": "108",
+    "slug": "semi-is-where-the-human-lives",
+    "title": "semi- 這個前綴藏了什麼：被自動化的是產出，不是判斷",
+    "title_en": "What the 'semi-' Prefix Hides: What Got Automated Is Production, Not Judgment",
+    "summary": "我的主張:當一套多代理系統被稱為「半自主(semi-autonomous)科學發現」,真正值得讀的不是「它能自己做研究了」,而是那個 semi 前綴圈住的、仍然屬於人的部分。拆開來看,讓這種系統能用的從來不是「買了更強更貴的模型」,而是一整套工程:分工(不同角色各司其職)、提示即任務規格(由領域專家寫)、用重複取樣對沖隨機性(同資料跑多條獨立路徑取共識)、用容器固定環境保證可重現、最後由人驗證結果是否可信。這恰好是我一貫講的四個工程思維——Prompt／Context／Harness／Loop——在真實科研裡的對照。把專門元件換成更強的通用模型,產出照樣跑得出來,但引用虛構率飆到四成多:能力提升了,可靠流程沒有。",
+    "summary_en": "My claim: when a multi-agent system is called 'semi-autonomous scientific discovery,' what's worth reading isn't 'it can do research by itself' but the part the 'semi-' prefix fences off as still human. Unpack it: what makes such a system usable was never 'bought a stronger, pricier model' but an entire engineering scaffold — division of labor (roles each doing their job), prompt-as-task-spec (written by domain experts), hedging randomness by repeated sampling (run many independent paths on the same data and take the consensus), fixing the environment with containers for reproducibility, and finally a human verifying whether the result is trustworthy. This maps exactly onto the four engineering mindsets I keep teaching — Prompt／Context／Harness／Loop — in real research. Swap the specialist component for a stronger general model and the output still runs, but the fabricated-citation rate jumps past forty percent: capability went up, a reliable process did not.",
+    "tag": "代理工程"
   }
 ];

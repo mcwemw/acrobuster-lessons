@@ -224,7 +224,11 @@ def main(argv):
     les_dir = os.path.join(out_dir, "lessons")
     os.makedirs(les_dir, exist_ok=True)
     index = []
-    for fn in sorted(os.listdir(cards_dir)):
+    def _idkey(fn):
+        # 依卡片開頭的數字 id 排序(數字序,非字典序)→ 100+ 的卡才會排在 10 之後、接在末尾
+        head = fn.split("-", 1)[0]
+        return (int(head) if head.isdigit() else 10**9, fn)
+    for fn in sorted(os.listdir(cards_dir), key=_idkey):
         if not fn.endswith(".md"):
             continue
         meta, page = build_card(os.path.join(cards_dir, fn))
