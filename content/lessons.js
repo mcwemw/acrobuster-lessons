@@ -145,6 +145,33 @@ const LESSONS = [
     "tag": "AI"
   },
   {
+    "id": "106",
+    "slug": "accepted-is-not-robust",
+    "title": "「送出去了」不等於「存好了」：AC 綠燈過不代表 ROBUST 紅關過",
+    "title_en": "\"Submitted\" Is Not \"Archived\": Passing the AC Gate Is Not Passing the ROBUST Gate",
+    "summary": "我的主張:系統最常見的假完成,是把「流程中某個中間狀態回報成功」當成「結果可信」。這就是我把品牌拆成兩道獨立閘門的原因——AC(綠:送出/判題 Accepted/跑得出來)是一回事,ROBUST(紅:可信/可追溯/可重現)是另一回事,兩者要分開驗、順序不能併。兩個看似無關的例子是同一個錯覺的兩面:封存網頁時 CSV 顯示 submitted 不代表真的存檔成功(送 5 成 3);把 multi-agent 科研的專門檢索換成更強的通用模型,跑得出實驗方案卻有 44.5% 引用是虛構的。工具樂觀回報的「成功」是 AC,獨立證據確認的「可信」才是 ROBUST。",
+    "summary_en": "My claim: the most common fake-done in systems is mistaking 'some intermediate step reported success' for 'the result is trustworthy.' That is exactly why I split the brand into two independent gates — AC (green: submitted / judged Accepted / it runs) is one thing; ROBUST (red: trustworthy / traceable / reproducible) is another; verify them separately, never collapse the order. Two unrelated-looking examples are two faces of one illusion: archiving a web page shows 'submitted' in the CSV yet does not mean it was actually saved (5 sent, 3 succeeded); swap a multi-agent researcher's specialist retriever for a stronger general model and it still produces assay proposals — with 44.5% of citations fabricated. The 'success' a tool optimistically reports is AC; the 'trust' independent evidence confirms is ROBUST.",
+    "tag": "AI 工程"
+  },
+  {
+    "id": "107",
+    "slug": "frame-the-question-yourself",
+    "title": "別叫 AI 幫你想題目：可外包的是檢索，不可外包的是你要問什麼",
+    "title_en": "Don't Ask AI to Pick Your Topic: Retrieval Is Outsourceable, Deciding What to Ask Is Not",
+    "summary": "我的主張:生成廉價化讓人很想把「研究要做什麼」也丟給 AI,但這一步恰恰是不能外包的。可以外包的是把一個模糊興趣「拆解成可檢索的構面、產出檢索式、掃出研究分布」——這是機械勞動;不能外包的是「這個問題值不值得問、跟我的目標對不對得上」——這是判斷。PCC(Population/Concept/Context)這類框架是很好的拆解器,但它只界定範圍,不告訴你哪個題目有創新性。把是非題(「X 能不能取代 Y?」)翻成探索問題(「近五年 X 的研究集中在哪、缺口在哪?」),AI 幫你翻、你決定翻成什麼——界定問題永遠是你保留的那一步。",
+    "summary_en": "My claim: cheap generation tempts people to outsource even 'what should my research be' to AI — but that is precisely the step you cannot outsource. What you can outsource is turning a vague interest into searchable facets, producing the search string, and scanning the research landscape — mechanical labor. What you cannot is judging whether the question is worth asking and whether it matches your goal — judgment. Frameworks like PCC (Population/Concept/Context) are excellent decomposers, but they only bound the scope; they don't tell you which topic is novel. Turn a yes/no question ('can X replace Y?') into an exploratory one ('where has X research clustered in five years, where are the gaps?') — AI does the turning, you decide what to turn it into. Framing the question stays yours.",
+    "tag": "AI 工程"
+  },
+  {
+    "id": "108",
+    "slug": "semi-is-where-the-human-lives",
+    "title": "semi- 這個前綴藏了什麼：被自動化的是產出，不是判斷",
+    "title_en": "What the 'semi-' Prefix Hides: What Got Automated Is Production, Not Judgment",
+    "summary": "我的主張:當一套多代理系統被稱為「半自主(semi-autonomous)科學發現」,真正值得讀的不是「它能自己做研究了」,而是那個 semi 前綴圈住的、仍然屬於人的部分。拆開來看,讓這種系統能用的從來不是「買了更強更貴的模型」,而是一整套工程:分工(不同角色各司其職)、提示即任務規格(由領域專家寫)、用重複取樣對沖隨機性(同資料跑多條獨立路徑取共識)、用容器固定環境保證可重現、最後由人驗證結果是否可信。這恰好是我一貫講的四個工程思維——Prompt／Context／Harness／Loop——在真實科研裡的對照。把專門元件換成更強的通用模型,產出照樣跑得出來,但引用虛構率飆到四成多:能力提升了,可靠流程沒有。",
+    "summary_en": "My claim: when a multi-agent system is called 'semi-autonomous scientific discovery,' what's worth reading isn't 'it can do research by itself' but the part the 'semi-' prefix fences off as still human. Unpack it: what makes such a system usable was never 'bought a stronger, pricier model' but an entire engineering scaffold — division of labor (roles each doing their job), prompt-as-task-spec (written by domain experts), hedging randomness by repeated sampling (run many independent paths on the same data and take the consensus), fixing the environment with containers for reproducibility, and finally a human verifying whether the result is trustworthy. This maps exactly onto the four engineering mindsets I keep teaching — Prompt／Context／Harness／Loop — in real research. Swap the specialist component for a stronger general model and the output still runs, but the fabricated-citation rate jumps past forty percent: capability went up, a reliable process did not.",
+    "tag": "代理工程"
+  },
+  {
     "id": "11",
     "slug": "ai-is-an-amplifier",
     "title": "AI 是放大器，不是均值回歸",

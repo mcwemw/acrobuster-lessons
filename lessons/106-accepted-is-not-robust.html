@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC≠ROBUST — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>「送出去了」不等於「存好了」：AC 綠燈過不代表 ROBUST 紅關過<span class="en">"Submitted" Is Not "Archived": Passing the AC Gate Is Not Passing the ROBUST Gate</span></h1>
+    <p class="summary">我的主張:系統最常見的假完成,是把「流程中某個中間狀態回報成功」當成「結果可信」。這就是我把品牌拆成兩道獨立閘門的原因——AC(綠:送出/判題 Accepted/跑得出來)是一回事,ROBUST(紅:可信/可追溯/可重現)是另一回事,兩者要分開驗、順序不能併。兩個看似無關的例子是同一個錯覺的兩面:封存網頁時 CSV 顯示 submitted 不代表真的存檔成功(送 5 成 3);把 multi-agent 科研的專門檢索換成更強的通用模型,跑得出實驗方案卻有 44.5% 引用是虛構的。工具樂觀回報的「成功」是 AC,獨立證據確認的「可信」才是 ROBUST。</p>
+    <p class="summary en">My claim: the most common fake-done in systems is mistaking 'some intermediate step reported success' for 'the result is trustworthy.' That is exactly why I split the brand into two independent gates — AC (green: submitted / judged Accepted / it runs) is one thing; ROBUST (red: trustworthy / traceable / reproducible) is another; verify them separately, never collapse the order. Two unrelated-looking examples are two faces of one illusion: archiving a web page shows 'submitted' in the CSV yet does not mean it was actually saved (5 sent, 3 succeeded); swap a multi-agent researcher's specialist retriever for a stronger general model and it still produces assay proposals — with 44.5% of citations fabricated. The 'success' a tool optimistically reports is AC; the 'trust' independent evidence confirms is ROBUST.</p>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+<figure class="lesson-hero">
+<img src="../assets/106-accepted-is-not-robust.png?v=1" alt="圖卡：AC≠ROBUST 兩道獨立閘門。AC 綠閘門問『送出了嗎/判題過嗎/跑得出來嗎』,有一堆便宜成功訊號可借(API 回 200、CSV 顯示 submitted、有輸出格式完整);ROBUST 紅閘門問『可信/可追溯/可重現嗎』,沒有便宜訊號,只能靠獨立證據(重開封存網址、逐筆核對引用、換機重跑)。同一錯覺兩面:封存 CSV 全寫 submitted 實際送 5 只成 3;換強模型跑得出方案卻 44.5% 引用虛構。綠燈最會騙你的時候正是它剛亮起來那刻" />
+<figcaption>AC（送出／判題過／跑得出來）有一堆便宜成功訊號可借；ROBUST（可信／可追溯／可重現）一個都沒有，只能靠獨立證據去換。<span class="en">AC (submitted / judged Accepted / it runs) has plenty of cheap success-signals to borrow; ROBUST (trustworthy / traceable / reproducible) has none — only independent evidence earns it.</span></figcaption>
+</figure>
+      <p><strong>我的主張</strong>:系統裡最常見、也最貴的一種假完成,不是「做錯」,而是<strong>把流程中某個中間狀態的「成功回報」當成「結果可信」</strong>。送出請求成功 ≠ 事情辦成;跑得出一份輸出 ≠ 那份輸出可信。我把這件事直接寫進品牌的名字——拆成<strong>兩道獨立閘門</strong>:</p>
+          <table>
+          <thead>
+          <tr><th>閘門</th><th>顏色</th><th>問的問題</th><th>容易被誤當成通過的訊號</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><strong>AC</strong>（Accepted）</td><td><span class="tag-pass">綠</span></td><td>送出了嗎?判題過了嗎?跑得出來嗎?</td><td>「API 回 200」「CSV 顯示 submitted」「有輸出、格式完整」</td></tr>
+          <tr><td><strong>ROBUST</strong></td><td><span class="tag-fail">紅</span></td><td>可信嗎?可追溯嗎?別人重跑拿得到同結果嗎?</td><td>—（這關<strong>沒有</strong>便宜訊號,只能靠獨立證據）</td></tr>
+          </tbody>
+          </table>
+      <p>AC 綠是判題慣例裡「Accepted」的那個綠;但判題過只代表<strong>這一筆通過了你設的檢查</strong>,不代表結果在你沒檢查的地方站得住。ROBUST 是紅色那一關,它<strong>沒有</strong>對應的「成功回報」可以借——你必須自己拿獨立證據去確認。把綠燈當成整件事通過,就是把 AC 誤讀成 ROBUST。</p>
+      <p><strong>兩個看似無關的例子,其實是同一個錯覺的兩面:</strong></p>
+      <ul>
+        <li><strong>封存網頁</strong>:一鍵把引用的網頁送去多個封存平台,匯出的 CSV 每一列都寫 `submitted`——但 `submitted` 只代表<strong>請求送出了</strong>,不代表封存成功。實測一次送五個平台,真正存下來的只有三個。</li>
+        <li><strong>Multi-agent 科研</strong>:把一套分工良好的研究系統裡「專門做文獻檢索」的元件,換成一個更強的通用模型,它照樣<strong>跑得出</strong>完整的實驗方案;但人工逐筆核對發現,其中 <strong>44.5%</strong> 的引用文獻是<strong>虛構的</strong>。</li>
+      </ul>
+      <p>兩者的共同結構:<strong>產出/送出這個動作成功了(AC 綠),於是看起來好了;但結果在「可追溯、可信」這一關(ROBUST 紅)根本沒驗過。</strong></p>
+      <p class="en"><strong>My claim.</strong> The most common and most expensive fake-done in systems isn't "getting it wrong" — it's <strong>mistaking the success-report of some intermediate step for a trustworthy result</strong>. A request succeeding ≠ the thing is done; producing an output ≠ that output is trustworthy. I wrote this straight into the brand name, splitting it into <strong>two independent gates</strong>. <strong>AC (Accepted, green)</strong> asks: was it submitted? did it pass the judge? does it run? Its cheap false-positives: "the API returned 200," "the CSV says submitted," "there's an output and the format is complete." <strong>ROBUST (red)</strong> asks: is it trustworthy? traceable? will someone re-running it get the same result? Crucially ROBUST has <strong>no</strong> cheap success-signal to borrow — you must bring independent evidence yourself. Two unrelated-looking cases are one illusion: <strong>archiving</strong> — one click sends a cited page to several archives and every CSV row says `submitted`, but `submitted` only means the request went out; in a real test of five platforms only three actually saved. <strong>Multi-agent research</strong> — replace the specialist retriever in a well-divided system with a stronger general model and it still <em>produces</em> full assay proposals, yet manual checking found <strong>44.5%</strong> of the cited references were fabricated. Same structure: the produce/submit action succeeded (AC green), so it looks done — but the result was never checked at the traceable-and-trustworthy gate (ROBUST red).</p>
+      <div class="src">出處 Source：AC/ROBUST 兩道閘門的拆分、對照表與「同一錯覺兩面」的論述為作者原創,承接作者 ACROBUSTER 命名(AC 綠=判題 Accepted／ROBUST 紅=可信)與一貫的 fail-loud／maker-checker 紀律。觸發引據兩則，皆為事實佐證非骨架：封存「submitted≠archived」來自 NYCU 圖書館〈網頁消失了，引用的證據怎麼辦？從《Bluebook》談網頁封存〉(2026-12-08 閱覽，© NYCU 圖書館)；「44.5% 虛構引用」來自同館〈AI 都能自己做研究了，為什麼我的論文還是得自己做〉轉述 Ghareeb et al. (2025) Robin, arXiv:2505.13400（2026 刊 Nature）。</div>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p>因為<strong>AC 便宜、ROBUST 貴</strong>,而人會本能地用便宜訊號代替貴訊號。流程裡每一個「成功回報」都是 AC 級的——它幾乎免費、即時、而且長得很像「好了」。ROBUST 級的確認要花力氣(重開封存網址看內容、逐筆核對引用是否存在、換台機器重跑),所以最容易被省掉。省掉的後果不是立刻報錯,而是<strong>三個月後、投稿前、demo 當下才爆</strong>。</p>
+      <p><strong>我自己就反覆踩到同一個結構</strong>(作者脈絡,非引自觸發來源):</p>
+      <blockquote>| 我以為的 AC 綠 | 真正的 ROBUST 紅 | 差在哪 |<br>|---|---|---|<br>| Zotero 匯入回報「PDF attached」 | `get_item_children` 查:5 筆 <strong>0</strong> 附件 | 工具樂觀回報,配額其實擋掉了上傳 |<br>| 評測腳本「在跑」、有輸出 | summary 的 `error` 欄一整排、覆蓋率卡在半途 | 「有在動」不等於「有效樣本」 |<br>| 影片/講義「產出了」 | 底部小字一行豆腐、署名是編的 | 產出完成 ≠ 內容可信 |</blockquote>
+      <p>每一條左欄都回報了成功(AC),每一條右欄都要我拿<strong>獨立證據</strong>才看得見真相(ROBUST)。這就是為什麼我把驗證做成<strong>決定性閘門</strong>而不是「自己看一眼覺得 OK」——<a href="self-correction-not-self-approval.html">自我修正不是自我核准</a>、<a href="evaluate-the-evaluator.html">要驗證那個評審</a>。</p>
+      <p><strong>一個可操作的規則</strong>:看到任何「成功」字樣,先問它是 <strong>AC 還是 ROBUST</strong>。是 AC,就去補一個<strong>它借不到的獨立證據</strong>當 ROBUST 閘門——重開那個網址、核那筆引用、重跑那次實驗。順序不能顛倒:AC 沒過當然不用談 ROBUST,但 <strong>AC 過了更不能跳過 ROBUST</strong>,因為那正是綠燈最會騙你的時候。</p>
+      <p class="en">Because <strong>AC is cheap and ROBUST is expensive</strong>, and people instinctively substitute the cheap signal for the expensive one. Every "success report" in a pipeline is AC-grade — nearly free, instant, and it <em>looks</em> like "done." ROBUST-grade confirmation costs effort (reopen the archived URL and read it, check each citation for existence, re-run on another machine), so it's the first thing dropped. The cost of dropping it doesn't surface as an immediate error — it surfaces three months later, right before submission, or live during the demo. I keep hitting the same structure myself (author's context, not from the trigger source): Zotero reported "PDF attached" while `get_item_children` showed <strong>0</strong> attachments on 5 items (optimistic tool report; the quota had actually blocked the upload); an eval script was "running" with output while the `error` column was a solid wall and coverage stalled halfway ("moving" ≠ "valid samples"); a video/lesson was "produced" while one line of bottom text was tofu glyphs and the credit was fabricated (produced ≠ trustworthy). Every left item reported success (AC); every right item needed <strong>independent evidence</strong> to reveal the truth (ROBUST). That's why I build verification as a <strong>deterministic gate</strong> rather than "glance and feel OK" — see <a href="self-correction-not-self-approval.html">self-correction, not self-approval</a> and <a href="evaluate-the-evaluator.html">evaluate the evaluator</a>. An operable rule: whenever you see the word "success," ask whether it's <strong>AC or ROBUST</strong>. If AC, add the one <strong>independent signal it cannot borrow</strong> as a ROBUST gate — reopen the URL, verify the citation, re-run the experiment. Order is fixed: if AC fails you needn't discuss ROBUST, but if <strong>AC passes you must not skip ROBUST</strong> — that is precisely when the green light lies most.</p>
+      <div class="src">出處 Source：「AC 便宜／ROBUST 貴」「看到成功先問是哪一道閘門」的規則與三列對照表為作者原創;表內例證(Zotero 附件驗證、RAGAS error 欄、交付豆腐/署名)皆作者自身專案脈絡。承接既有卡 <a href="self-correction-not-self-approval.html">self-correction-not-self-approval</a>、<a href="evaluate-the-evaluator.html">evaluate-the-evaluator</a>、<a href="define-success-before-you-build.html">define-success-before-you-build</a>、<a href="three-evidence-and-verifiable-targets.html">three-evidence-and-verifiable-targets</a>。</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p><strong>「送出去了」不等於「存好了」;「跑得出來」不等於「可信」。</strong> AC 綠(送出／判題過／有輸出)有一堆便宜的成功回報可借,ROBUST 紅(可信／可追溯／可重現)一個都沒有——它只能靠你自己拿獨立證據去換。所以看到任何「成功」,先問它是哪一道閘門;是 AC,就去補那個它借不到的證據。綠燈最會騙你的時候,正是它剛亮起來的那一刻。</p>
+      <p class="en"><strong>"Submitted" is not "archived"; "it runs" is not "it's trustworthy."</strong> AC-green (submitted / judged Accepted / has output) has plenty of cheap success-reports to borrow; ROBUST-red (trustworthy / traceable / reproducible) has none — you can only earn it with independent evidence. So whenever you see "success," first ask which gate it is; if it's AC, go add the evidence it cannot borrow. The green light lies most at the very moment it first turns on.</p>
+    </section>
+  </article>
+</main>
+<footer class="site">ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded</footer>
+</body>
+</html>
