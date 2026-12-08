@@ -165,6 +165,46 @@ The jsurrea AIMA Visualizations site (chapter-02) has six interactive modules: (
 出處 Source：jsurrea, *AIMA Visualizations*, Chapter 02 — Intelligent Agents，開源 MIT，`github.com/jsurrea/aima-visualizations`（2026-11-22 閱覽），作者觀點重述。Open-source MIT project; author's paraphrase of visualisation content.
 :::
 
+## 練習題與解答 · Exercises & Answers
+
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch2；解答為作者依 AIMA §2.2–2.4 概念推導的原創版本。這四題正好覆蓋本章四個最常考的觀念點：理性的時間相依性、理性≠全知/全勝、agent function vs. program、以及架構分類。
+
+**練習 2.1 — 若績效量度只看前 T 步，證明理性代理的行動可能不只取決於環境狀態,還取決於「現在是第幾步」。**
+
+> **論證**：有限且在縮短的視界(horizon)讓最佳行動在**同一個環境狀態**下隨剩餘步數而變。<br>
+> **例子**：某狀態下代理可選 (A)「立刻拿小獎勵 +1」或 (B)「做一個 5 步後才兌現 +10 的佈局」。若 t 離 T 還遠(剩 >5 步)→ 理性選 B；若 t 已逼近 T(剩 <5 步)→ 大獎勵落在 T 之後不被計分 → 理性翻轉成選 A。**同狀態、不同時步 → 不同最佳行動。**<br>
+> **結論**:所以理性 agent function 的輸入必須含「時步(或剩餘步數)」,不能只看當前感知。形式上:agent function 是從感知**序列**映到行動,時步隱含在序列長度裡;有限視界下最佳策略是**非穩態(non-stationary)**的。
+
+**練習 2.4 — 判斷真偽(節錄四小題)。**
+
+> **(1)「只能感知部分狀態的代理不可能是完美理性的。」→ 假。** 理性是相對於「給定感知下可達成的期望最佳」。部分可觀察會**壓低可達成的績效上限**,但代理仍能相對那個上限完美理性。反例:看不到另一格的吸塵代理,對自己的感知仍可做期望最佳動作。**完美理性 ≠ 全知。**<br>
+> **(2)「存在沒有任何純反射代理能理性行動的任務環境。」→ 真。** 任何需要記憶/狀態的環境即是。例:移動要扣分的吸塵世界(ex 2.13)——純反射代理(當前感知→動作、無狀態)無從得知另一格是否已清,只能繼續移動(白扣分)或冒險留髒;沒有無狀態映射是理性的。<br>
+> **(8)「在不可觀察的環境裡,每個代理都是理性的。」→ 假。** 不可觀察不等於「怎麼做都行」。即使零感知,一條固定動作序列仍有好壞之分;理性代理挑期望績效最高的序列(無感測吸塵:[Suck, Right, Suck] 保證兩格都清;什麼都不做就不理性)。<br>
+> **(9)「完美理性的撲克代理永不輸。」→ 假。** 理性是最大化**期望**結果;撲克有隨機(發牌)與隱藏資訊,即使最佳策略也會因變異數輸掉個別牌局。**理性 ≠ 保證獲勝**(呼應本卡「理性≠全知」與 ex 5.7 的「保證 vs 剝削」)。
+
+**練習 2.8 — agent function 與 agent program 的差別(五小題)。**
+
+> **(1) 同一個 agent function 能否有多個 program 實作?能。** function 是「外部輸入→輸出」的映射;多種 program 可算出同一映射。例:簡單反射吸塵代理寫成**查表**,或寫成**兩條 if 規則**——外部行為(function)完全相同。<br>
+> **(2) 有沒有任何 program 都無法實作的 agent function?有。** agent function 是從感知序列(可數無限的定義域)到行動的映射,這種函數有**不可數**多個,而 program 只有**可數**多個 → 絕大多數 function 不可計算。具體如「當且僅當某任意程式停機時才做 X」(訴諸停機問題)就無法實作。<br>
+> **(3) 固定機器架構下,每個 program 是否恰好實作一個 agent function?是。** 確定性 program 在固定架構上,對每段輸入歷史都有明確輸出 → 恰一個 function。(前提:若用到隨機或讀時鐘,得把它們算進「架構」;架構一固定,function 就固定。)<br>
+> **(4) 架構有 n 位元儲存,有多少種 program?** 設有 P 種感知、A 種動作。program ＝ 從「(2ⁿ 個記憶狀態 × P 種感知)」映到「(2ⁿ 個新狀態 × A 種動作)」的函數,數目 ＝ **(A·2ⁿ)^(P·2ⁿ)**。關鍵教學點:這對 n 是**雙重指數**——少少幾個位元就撐出天文數字般多的 program。<br>
+> **(5) program 不變、機器加速兩倍,agent function 會變嗎?** 在**靜態**環境不變(同輸入→同輸出)。但在**動態/即時**環境**會變**——agent function 是在真實時間上對感知序列定義的;跑快兩倍 → 在不同的真實時刻感知與行動,外部實現的行為因而不同。這正是「動態環境裡時間也是感知的一部分」。
+
+**練習 2.10 — 溫控器(±3°C 死區)是簡單反射、基於模型反射、還是基於目標代理?**
+
+> **核心是簡單反射**:動作只靠當前感知(溫度相對設定值)的 condition-action 規則——「溫度 ≤ 設定−3 → 開爐;溫度 ≥ 設定+3 → 關爐」。<br>
+> **但死區(hysteresis)使它多帶「一個位元」的狀態**:在 [設定−3, 設定+3] 區間內,它維持**先前的開/關動作**,這個「目前爐子開著還是關著」就是內部狀態 → 嚴格說是**最小的基於模型反射代理**(1 bit 狀態)。<br>
+> **絕不是基於目標**:設定值是**寫死在反射規則裡**,沒有被表徵成「目標」去搜尋/規劃達成。<br>
+> 教學點:這題把架構階梯的頭兩級(簡單反射↔基於模型)擺在一個日常裝置上——「要不要記住一點點過去」正是兩級的分界線,呼應本卡「部分可觀察→需內部狀態」。
+
+::: en
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch2; answers are the author's own derivations from AIMA §2.2–2.4, covering the four most-examined ideas: time-dependence of rationality, rationality ≠ omniscience/winning, agent function vs. program, and architecture classification. **2.1 — Finite horizon T:** a finite, shrinking horizon makes the optimal action at the *same* environment state depend on steps remaining. E.g. "take +1 now" vs "set up a +10 that pays in 5 steps": far from T → set up; within 5 of T → the big payoff falls outside the measured window, so grab +1. Same state, different time step → different optimal action; hence the agent function needs the time step (the optimal policy is *non-stationary*). **2.4 — True/False (selected):** (1) "A partially-sensing agent cannot be perfectly rational." **False** — rationality is relative to the achievable expected best given percepts; partial observability lowers the ceiling but the agent can still be perfectly rational relative to it (perfect rationality ≠ omniscience). (2) "Some environments admit no rational pure-reflex agent." **True** — any environment needing memory, e.g. the movement-penalty vacuum: a stateless percept→action map can't know whether the other square is already clean. (8) "Every agent is rational in an unobservable environment." **False** — even with no percepts a fixed action sequence has quality; the rational agent picks the best (sensorless vacuum: [Suck, Right, Suck] guarantees both clean). (9) "A perfectly rational poker agent never loses." **False** — rationality maximises *expected* outcome; stochastic deals + hidden info mean even optimal play loses hands to variance. **2.8 — function vs program:** (1) Multiple programs for one function? **Yes** (lookup table vs two if-rules realise the same reflex map). (2) Functions no program can implement? **Yes** — uncountably many functions from percept sequences, only countably many programs; most are uncomputable (e.g. one encoding the halting problem). (3) On a fixed architecture, one program → exactly one function? **Yes** (a deterministic program gives a well-defined output per input history). (4) With n storage bits, P percepts, A actions: a program maps (2ⁿ states × P percepts) → (2ⁿ states × A actions), so there are **(A·2ⁿ)^(P·2ⁿ)** programs — *doubly exponential* in n. (5) Double the speed, same program — does the function change? **No in a static environment; yes in a dynamic/real-time one**, since the function is defined over real-time percept sequences. **2.10 — Thermostat (±3° deadband):** essentially a **simple reflex agent** (condition-action rules on current temperature), but the hysteresis keeps **one bit of state** (current furnace on/off) between −3 and +3, making it a *minimal* model-based reflex agent; it is **not** goal-based (the setpoint is wired into reflex rules, not represented as a goal to plan toward). It sits exactly on the simple-reflex ↔ model-based boundary: "must it remember a little of the past?"
+:::
+
+::: src
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch2 ex_1 / ex_4 / ex_8 / ex_10（2026-12-08 閱覽）；解答為作者原創，依 AIMA §2.2–2.4 概念推導。Questions © aima-exercises (MIT); answers authored here.
+:::
+
 ---
 
 ## 一句話帶走 · Takeaway
