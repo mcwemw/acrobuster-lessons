@@ -109,6 +109,15 @@ const LESSONS = [
     "tag": "硬體安全"
   },
   {
+    "id": "102",
+    "slug": "agentic-ai-security-new-trust-boundary",
+    "title": "當 AI 會行動：Agentic AI 的新信任邊界",
+    "title_en": "When AI Acts: The New Trust Boundary of Agentic AI",
+    "summary": "AI 從「回答」變成「行動」（用工具、記憶、自主決策），信任邊界就從輸出移到行為——而這個新邊界，還沒有硬體信任根那種偽造不了的硬錨。",
+    "summary_en": "When AI shifts from answering to acting (tools, memory, autonomy), the trust boundary moves from output to behavior—and this new boundary still lacks the unforgeable hard anchor that a hardware root of trust provides.",
+    "tag": "代理工程"
+  },
+  {
     "id": "11",
     "slug": "ai-is-an-amplifier",
     "title": "AI 是放大器，不是均值回歸",
