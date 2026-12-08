@@ -138,6 +138,41 @@ Choosing "acting rationally" as the definition of AI sets the agenda for the ent
 出處 Source：AIMA 4th Ed. §1.1–1.2 及作者整合重述。Author's synthesis based on R&N §1.1–1.2.
 :::
 
+## 練習題與解答 · Exercises & Answers
+
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch1；解答為作者依 AIMA §1.1–1.3 概念推導的原創版本。（**ex 1.1「用自己的話定義 intelligence／AI／agent／rationality／logical reasoning」已在上方〈知識回答練習〉完整作答**，此處補四題最能扣住本卡「理性≠像人、≠全知」主軸的觀念題。）
+
+**練習 1.4 — 反射動作（如碰到熱爐縮手）是理性的嗎？是智慧的嗎？**
+
+> **理性?可以是。** 理性看的是「行動是否最大化績效期望」,不問用什麼機制產生。縮手避免燙傷,正是對「保護身體」這個績效的期望最佳反應 → **行為上理性**。但它不是**深思熟慮的**理性:沒有對感知序列的推理與選擇,而是寫死的刺激—反應弧。用本卡語言:它像**簡單反射代理**的 condition-action 規則——結果理性、過程無推理。<br>
+> **智慧?一般不算。** 智慧通常要求能**在新情境中調整**;純反射是固定反應,不學習、不因脈絡改變(抱著嬰兒時,有智慧的人會抑制縮手,純反射不會)。所以反射可以「理性」卻不「智慧」——這正說明 AIMA 為何以**理性行動**而非「智慧」當定義錨:理性可被客觀量度、不預設機制。
+
+**練習 1.5 — 既然有「可證不可判定」與「難解(intractable)」的問題,是否代表 AI 不可能?**
+
+> **否。** 兩點:<br>
+> ① 這些是**最壞情況**結果。不可判定(如停機問題)/NP-hard 說的是「不存在對**所有**實例都正確或快速的通用演算法」;但 AI 面對的是**特定分佈的實際實例**,用啟發式、近似、機率方法在實務上夠好即可,不需對所有輸入最優。<br>
+> ② **人腦同樣受這些限制**卻展現智慧,可見「通用最優」從來不是智慧的必要條件。理性在 AIMA 本就定義為**有限理性(bounded rationality)**:在現有計算資源下做期望最好,而非無限計算下的絕對最優。<br>
+> 結論:不可解性限制的是「**完美理性**」,不是「AI」本身(呼應本卡「理性≠全知」)。
+
+**練習 1.14 — AI 是科學、是工程、還是兩者皆是？**
+
+> **兩者都是。** 作為**科學**:它提出可檢驗假說(「智慧行為可由計算過程產生」)、建模型、設實驗、以資料驗證,與認知/神經科學對話,追求「理解智慧是什麼」。作為**工程**:它建造能實際達成任務的系統(搜尋器、規劃器、自駕車),講效能、可擴展、可靠度,追求「造出有用的智慧系統」。<br>
+> AIMA 選「理性代理人」框架正好同時服務兩端:它既是**可量度的科學定義**,又是**可落地的工程規格**(PEAS→七維→架構)。二分法是假的——AI 的進展往往是科學洞見與工程實作互相推動。
+
+**練習 1.15 —「電腦不可能有智慧——它們只會做程式員叫它做的事。」後半句(事實)成立嗎?能推出前半句(結論)嗎?**
+
+> **後半句誤導、前半句推不出來。**<br>
+> **「只做被告知的事」真嗎?** 字面上程式確實只執行被寫下的指令——但這嚴重低估指令能蘊含什麼。程式員寫的是**學習與搜尋的規則**,而非每個具體輸出:西洋棋程式會走出程式員從未想過、甚至下不贏的棋;ML 系統從資料導出未被明確寫入的規律。「被告知的」是**過程**,不是**結果**——如同父母「教」孩子怎麼學,不等於決定了孩子會想出什麼。<br>
+> **能推出「不智慧」嗎?不能。** 人的神經元也「只是遵守物理化學定律」(見 ex 1.17);若「遵循底層規則」就排除智慧,人也不智慧了——歸謬。智慧看的是**系統層次的行為**(能否理性達成目標、適應新情境),不是「底層由固定規則驅動」這個所有物理系統共通的事實。
+
+::: en
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch1; answers are the author's own derivations from AIMA §1.1–1.3. (**Ex 1.1 — "define intelligence/AI/agent/rationality/logical reasoning in your own words" — is answered in full in the Knowledge Practice section above**; here are four conceptual items that sharpen this card's axis "rational ≠ human-like, ≠ omniscient.") **1.4 — Are reflex actions (flinching from a hot stove) rational? intelligent?** *Rational:* can be — rationality is about whether an action maximises expected performance, regardless of mechanism; flinching is the expected-best response for "protect the body," so it is behaviourally rational, but not *deliberative* rationality (a hard-wired stimulus-response arc, like a simple-reflex agent's condition-action rule — rational outcome, no reasoning). *Intelligent:* generally no — intelligence requires adapting in novel situations; a pure reflex is fixed and context-blind (holding a baby, an intelligent person suppresses the flinch; a reflex won't). Reflexes can be "rational" yet not "intelligent" — exactly why AIMA anchors on *acting rationally* (objectively measurable, mechanism-agnostic) rather than "intelligence." **1.5 — Do intractable/undecidable problems make AI impossible?** No: (1) these are worst-case results about a *universal* algorithm for *all* instances, while AI tackles specific real-world instance distributions with heuristics/approximation/probability — "good enough," not optimal-on-everything; (2) human brains face the same limits yet are intelligent, so universal optimality was never necessary. AIMA's rationality is *bounded rationality* (expected-best given resources); undecidability limits *perfect* rationality, not AI. **1.14 — Science or engineering?** Both — as science it forms testable hypotheses, builds models, and validates on data (understanding what intelligence is); as engineering it builds systems that accomplish tasks with performance/scalability/reliability (building useful intelligent systems). The rational-agent frame serves both: a measurable scientific definition *and* a buildable engineering spec (PEAS→dimensions→architecture). **1.15 — "Computers can only do what programmers tell them."** Misleading and non-implying: the literal claim undersells what instructions entail — programmers write the *rules of learning and search*, not each output (a chess program makes moves its author never foresaw; an ML system derives regularities never explicitly coded) — "told" refers to the *process*, not the *result*. And it doesn't imply unintelligence: neurons "merely obey physics/chemistry" too (cf. ex 1.17); if "following low-level rules" excluded intelligence, humans wouldn't be intelligent either — a reductio. Intelligence is a *system-level* property (achieving goals rationally, adapting), not a denial of the lawful substrate every physical system shares.
+:::
+
+::: src
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch1 ex_4 / ex_5 / ex_14 / ex_15（2026-12-08 閱覽）；解答為作者原創，依 AIMA §1.1–1.3 概念推導。Questions © aima-exercises (MIT); answers authored here.
+:::
+
 ---
 
 ## 一句話帶走 · Takeaway
