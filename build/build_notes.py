@@ -35,6 +35,16 @@ PAGE_HEAD = """<!DOCTYPE html>
     border:0;background:none;cursor:pointer;font-size:1.1em;color:#8a90a0;display:none}
   .searchbar .clear.show{display:block}
   .noresult{opacity:.6;margin:18px 2px;display:none}
+  .jumpbar{margin:0 0 18px;display:flex;flex-wrap:wrap;gap:8px}
+  .jumpbar button{font:inherit;cursor:pointer;border:1px solid #34C759;background:#fff;
+    color:#182046;border-radius:999px;padding:6px 15px;line-height:1.3;transition:.15s}
+  .jumpbar button:hover{background:#34C759;color:#fff}
+  .jumpbar button .en{opacity:.6;font-size:.82em;margin-left:4px}
+  #totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;
+    width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+    background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
+  #totop:hover{background:#34C759}
+  #totop.show{display:block}
   .note{margin-bottom:34px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .note .note-tag{display:inline-block;margin-top:8px;font-size:.82em;cursor:pointer;
     border:1px solid #c8cedd;border-radius:999px;padding:2px 10px;color:#182046}
@@ -58,12 +68,14 @@ PAGE_HEAD = """<!DOCTYPE html>
     <button class="clear" id="searchclear" type="button" aria-label="清除 Clear">×</button>
   </div>
   <div class="filterbar" id="filterbar"></div>
+  <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
 """
 
 PAGE_TAIL = """  </div>
   <p class="noresult" id="noresult">沒有符合的筆記 No matching notes — 換個關鍵字或按「全部」。</p>
 </main>
+<button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
 <footer class="site">
   ACROBUSTER · 内容為作者原創導讀 Original digests · 言而有據 Grounded
   <div class="counter" style="margin-top:8px;font-size:.82em;opacity:.7">
@@ -105,6 +117,16 @@ PAGE_TAIL = """  </div>
     document.getElementById("searchclear").addEventListener("click",function(){box.value="";query="";applyFilters();box.focus();});
     applyFilters();
   })();
+  // 跳到最下面:捲到整頁底
+  document.getElementById("jumpbottom").addEventListener("click",function(){
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  });
+  // 回到頂端:捲動超過一屏才顯示
+  var totop=document.getElementById("totop");
+  window.addEventListener("scroll",function(){
+    totop.classList.toggle("show",window.scrollY>window.innerHeight);
+  });
+  totop.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
 </script>
 </body>
 </html>
