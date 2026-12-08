@@ -91,6 +91,24 @@ const LESSONS = [
     "tag": "軟體工程"
   },
   {
+    "id": "100",
+    "slug": "define-the-attacker-first",
+    "title": "先定義攻擊者，再決定防護：Attack Potential 與從需求倒推",
+    "title_en": "Define the Attacker First, Then Decide Defense: Attack Potential and Reasoning Backward from Needs",
+    "summary": "安全不是「越多越好」，而是先畫出威脅模型與攻擊成本，讓攻擊成本大於資產價值就夠；別先選了一個方案再去找它能解什麼需求。",
+    "summary_en": "Security isn't \"more is better\"; first draw the threat model and attack cost, aiming only to make attack cost exceed asset value—don't pick a solution first and then hunt for a need it fits.",
+    "tag": "硬體安全"
+  },
+  {
+    "id": "101",
+    "slug": "no-single-best-architecture",
+    "title": "架構沒有最佳解：S1–S4 的取捨，與認證作為共同語言",
+    "title_en": "No Single Best Architecture: The S1–S4 Trade-off, and Certification as a Shared Language",
+    "summary": "HRoT 架構 S1–S4 在彈性、隔離強度與複雜度之間取捨，沒有通用最佳解；而認證不是終點，是讓客戶相信你設計的共同語言。",
+    "summary_en": "HRoT architectures S1–S4 trade flexibility, isolation strength, and complexity—no universal best; and certification isn't the finish line but a shared language for others to trust your design.",
+    "tag": "硬體安全"
+  },
+  {
     "id": "11",
     "slug": "ai-is-an-amplifier",
     "title": "AI 是放大器，不是均值回歸",
@@ -854,5 +872,41 @@ const LESSONS = [
     "summary": "我的統整觀點：整個 Ch4 就是把 Ch3 的兩個隱含假設各拿掉一個。放掉「記住整條路徑」→ 局部搜尋（只留當前點爬山；Hill/SA/Beam/GA 是同一套「評估鄰居→移動→控制隨機性」範本，差別只在隨機量與平行數這兩個旋鈕）。放掉「世界可觀察且確定、所以解＝固定動作序列」→ 狀態升級成 belief state、解升級成條件計畫（AND-OR 搜尋、sensorless、online）。",
     "summary_en": "My unifying view: all of Ch4 is Chapter 3 minus one of two hidden assumptions each. Drop 'remember the whole path' → local search (keep only the current state and climb; Hill/SA/Beam/GA are one template — evaluate neighbours, move, control randomness — differing only in two knobs: amount of randomness and number of parallel states). Drop 'the world is observable and deterministic, so a solution is a fixed action sequence' → states become belief states and solutions become contingency plans (AND-OR search, sensorless, online).",
     "tag": "AI/AIMA"
+  },
+  {
+    "id": "96",
+    "slug": "root-of-trust-needs-a-root",
+    "title": "信任要有一個軟體偽造不了的起點",
+    "title_en": "Trust Needs a Root Software Can't Forge",
+    "summary": "純軟體防護有天花板——補一層，攻擊者就往下一層走；信任鏈最終得錨在一個不可被軟體自行偽造的硬體起點。",
+    "summary_en": "Software-only defense has a ceiling—patch one layer and the attacker drops to the next; the chain of trust must anchor in a hardware root that software cannot forge by itself.",
+    "tag": "硬體安全"
+  },
+  {
+    "id": "97",
+    "slug": "weakest-link-decides-the-ceiling",
+    "title": "最弱環節決定上限：保護 Key，也要保護 Key 的運算",
+    "title_en": "The Weakest Link Sets the Ceiling: Protect the Key, and the Key's Computation",
+    "summary": "Kerckhoffs 原則——演算法可以公開，守住的是金鑰與它的執行環境；而金鑰有軟體、側通道、實體三條洩漏路，補一條沒補另一條，安全上限仍由最弱那條決定。",
+    "summary_en": "Kerckhoffs's principle—algorithms may be public; what you guard is the key and its runtime. A key leaks via software, side-channel, or physical paths, and the ceiling stays fixed at whichever path is weakest.",
+    "tag": "硬體安全"
+  },
+  {
+    "id": "98",
+    "slug": "unknown-secret-protects-known-secret",
+    "title": "用「未知的祕密」保護「已知的祕密」：PUF 與矽指紋",
+    "title_en": "Use an Unknown Secret to Protect a Known Secret: PUF and the Silicon Fingerprint",
+    "summary": "金鑰要存起來就有被讀走的風險；PUF 不儲存 root secret，而是用每顆晶片製程微差形成、可重建的「矽指紋」，需要時再生出來。",
+    "summary_en": "A stored key risks being read out; a PUF stores no root secret, instead reconstructing a \"silicon fingerprint\"—formed by each chip's manufacturing variation—on demand.",
+    "tag": "硬體安全"
+  },
+  {
+    "id": "99",
+    "slug": "trust-must-extend-level-by-level",
+    "title": "信任要逐級延伸：Secure Boot 與驗證流程本身的脆弱",
+    "title_en": "Trust Must Extend Level by Level: Secure Boot and the Fragility of Verification Itself",
+    "summary": "信任不是從外部 Flash 開始，而是從不可變 ROM 逐級往上驗——每一級驗過下一級才交出執行權；但 ROM 的錯誤無法修補，驗證流程本身也可能被干擾。",
+    "summary_en": "Trust starts not from external flash but from immutable ROM, verifying upward level by level—each stage hands off only after verifying the next. Yet a ROM bug can't be patched, and the verification itself can be glitched.",
+    "tag": "硬體安全"
   }
 ];

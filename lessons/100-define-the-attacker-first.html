@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先定義攻擊者 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>先定義攻擊者，再決定防護：Attack Potential 與從需求倒推<span class="en">Define the Attacker First, Then Decide Defense: Attack Potential and Reasoning Backward from Needs</span></h1>
+    <p class="summary">安全不是「越多越好」，而是先畫出威脅模型與攻擊成本，讓攻擊成本大於資產價值就夠；別先選了一個方案再去找它能解什麼需求。</p>
+    <p class="summary en">Security isn't "more is better"; first draw the threat model and attack cost, aiming only to make attack cost exceed asset value—don't pick a solution first and then hunt for a need it fits.</p>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+      <p>防護不能憑感覺堆。第一步是<strong>定義攻擊者</strong>，按能力分級，每一級配對應的防護：</p>
+          <table>
+          <thead>
+          <tr><th>攻擊者</th><th>能力</th><th>典型手法</th><th>對應防護</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>Remote SW</td><td>只能透過網路/軟體接觸</td><td>Exploit、Malware、Rollback</td><td>Isolation、Secure Boot、Anti-Rollback</td></tr>
+          <tr><td>Local / Board</td><td>拿得到板子、碰得到接腳</td><td>JTAG/UART、Bus sniffing、Glitch</td><td>Debug Lock、Bus 加密、Anti-FI</td></tr>
+          <tr><td>Lab / Invasive</td><td>有設備、時間與多顆樣品</td><td>De-cap、FIB、Probing、DPA</td><td>Shielding、Masking、Invisible OTP</td></tr>
+          </tbody>
+          </table>
+      <p>防到哪一級，靠 <strong>Attack Potential</strong> 量化：ISO/IEC 18045 用五個因素估一次攻擊的難度——Elapsed Time、Expertise、Knowledge of TOE、Window of Opportunity、Equipment（Common Criteria 的 AVA_VAN 據此評等）。設計目標只有一句：<strong>讓攻擊成本 > 資產價值。</strong> 不是做到無法攻破（不存在），而是讓攻破不划算。</p>
+      <p class="en">Defense can't be piled on by feel. Step one is <strong>defining the attacker</strong>, graded by capability, each tier paired with its defense: <em>Remote SW</em> (network/software only; exploit, malware, rollback → isolation, secure boot, anti-rollback), <em>Local/Board</em> (has the board, touches the pins; JTAG/UART, bus sniffing, glitch → debug lock, bus encryption, anti-FI), <em>Lab/Invasive</em> (equipment, time, many samples; de-cap, FIB, probing, DPA → shielding, masking, invisible OTP).
+
+How far you defend is quantified by <strong>Attack Potential</strong>: ISO/IEC 18045 estimates one attack's difficulty from five factors—Elapsed Time, Expertise, Knowledge of the TOE, Window of Opportunity, Equipment (Common Criteria's AVA_VAN rates on this). The design goal is one line: <strong>make attack cost exceed asset value.</strong> Not unbreakable (no such thing)—just not worth breaking.</p>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p>這堂課最反直覺、也最可遷移的一句：<strong>先列出資產與認證目標，再選架構；不要先選 IP 再找需求。</strong> 從應用倒推——IoT 要低成本低功耗、Payment 要高等級認證——需求決定你該防到哪一級，而不是先愛上一個方案。</p>
+      <p>這正是我做系統設計的紀律（作者觀點）：先定義「要防什麼失效 / 要滿足什麼目標」，再選工具。把 security 換成任何工程決策都成立——先選了技術（某個 RAG 框架、某個 agent pipeline）再去找它能解的問題，就會過度設計一堆沒人需要的防護，同時漏掉真正的威脅。<strong>先問威脅模型，不要先問型錄。</strong></p>
+      <p class="en">The course's most counter-intuitive, most portable line: <strong>list assets and certification targets first, then choose architecture; don't pick the IP first and hunt for a need.</strong> Reason backward from the application—IoT wants low cost/power, Payment wants high-assurance certification—the need decides how far you defend, not your attachment to a solution.
+
+This is exactly my system-design discipline (Author's view): define "what failure to prevent / what goal to meet" first, then choose tools. Swap security for any engineering decision and it holds—pick the tech first (some RAG framework, some agent pipeline) and then look for a problem it solves, and you over-engineer defenses no one needs while missing the real threat. <strong>Ask the threat model first, not the catalog.</strong></p>
+      <div class="src">出處 Source：威脅模型分級、Attack Potential（ISO/IEC 18045 五因素、CC AVA_VAN）、「從需求倒推架構」整理自吳孟益（熵碼科技 PUFsecurity）PUFacademy 課程 Part 01、03（陽明交大，2026/11/27）。工程決策類比為作者觀點（Author's view）。</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p>先定義攻擊者與資產，讓攻擊成本大於資產價值就夠；別先選方案再找需求——先問威脅模型，不要先問型錄。</p>
+      <p class="en">Define attacker and assets first; making attack cost exceed asset value is enough. Don't pick a solution then find a need—ask the threat model, not the catalog.</p>
+    </section>
+  </article>
+</main>
+<footer class="site">ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded</footer>
+</body>
+</html>
