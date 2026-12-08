@@ -118,6 +118,15 @@ const LESSONS = [
     "tag": "代理工程"
   },
   {
+    "id": "103",
+    "slug": "aima-ch05-adversarial-search",
+    "title": "AIMA Ch05：對抗搜尋（賽局）——一個遞迴，加一個會跟你作對的對手",
+    "title_en": "AIMA Ch05: Adversarial Search (Games) — One Recursion, Plus an Opponent Who Fights Back",
+    "summary": "我的統整觀點：整個 Ch5 的骨幹只有一個遞迴——minimax（MAX 取大、MIN 取小、交替到底）。其餘每一節都是在鬆綁 minimax 的一個理想假設：樹太大算不完→截斷＋評估函數（改了答案，付出 horizon effect 代價）；α-β 剪枝則是唯一「不改答案、只省算」的優化；動作不確定→插入 CHANCE 節點取期望值（expectiminimax）；看不清對手→在 belief state 上對期望報酬決策。先認得那個遞迴，後面五節就串成「放寬哪個假設」的一條線。",
+    "summary_en": "My unifying view: the whole of Ch5 rests on one recursion — minimax (MAX maximises, MIN minimises, alternating to the leaves). Every later section relaxes one of minimax's ideal assumptions: the tree is too big to reach terminals → cutoff + evaluation function (which *changes* the answer and pays for it with the horizon effect); alpha-beta is the only optimisation that *keeps* the answer and merely saves work; actions are nondeterministic → insert CHANCE nodes taking expectations (expectiminimax); you can't see the opponent → decide over expected payoff on a belief state. Recognise the recursion first and the five sections become one line: which assumption did we drop?",
+    "tag": "AI/AIMA"
+  },
+  {
     "id": "11",
     "slug": "ai-is-an-amplifier",
     "title": "AI 是放大器，不是均值回歸",
