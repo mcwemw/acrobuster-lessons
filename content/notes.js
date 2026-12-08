@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-09",
+    "title": "Faithfulness Is Not Free — KV-cache 量化，答對了不等於 RAG 值得信任",
+    "title_en": "Faithfulness Is Not Free — Auditing KV-Cache Quantization in RAG",
+    "source": "Asad et al. 2026 · preprint · Zotero KCGC66RA",
+    "img": "2026-12-09_faithfulness-not-free-kv-cache.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-08",
     "title": "Post-Rationalization in RAG Citations — 答對了，但引文是後掛的",
     "title_en": "Attributable Post-Rationalization in RAG Citations — RLVR does not fix citation faithfulness",

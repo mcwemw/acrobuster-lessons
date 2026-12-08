@@ -45,6 +45,55 @@
   </div>
   <div class="filterbar" id="filterbar"></div>
   <div id="notes">
+    <article class="note" data-tag="RAG" data-search="2026-12-09 faithfulness is not free — kv-cache 量化，答對了不等於 rag 值得信任 faithfulness is not free — auditing kv-cache quantization in rag asad et al. 2026 · preprint · zotero kcgc66ra rag 核心問題 · question 壓縮 kv cache 能省推論成本，但答案「對了」等於 rag 值得信任嗎？ 🔴 背景與痛點 · red asad, bilal, ali, haseeb, hougen (2026)，preprint zotero rag evaluation · key kcgc66ra 痛點：kv-cache 量化省儲存成本，但沒人問過「壓縮後 rag 還忠實嗎？」 授權：arxiv preprint（教育導讀引用需標明來源） 🟡 概念 · yellow kv-cache 離線預計算（offline pre-encode） int8 量化 ≈ 無損（near-lossless） int4 量化 → 正確率↓ + 忠實度大退化 faithfulness ≠ accuracy（忠實度 ≠ 正確率） faithfulness = 答案本於 retrieved evidence → ac≠robust 的技術具象化 → 獨立 faithfulness gate 的必要性 🔵 原文依據 · blue (quotes) 「no prior work asks whether compression damages faithfulness」「faithfulness and accuracy are not equivalent: a model can produce a correct answer that is no longer supported by the context it was given」「int4 reduces accuracy and, more critically, even among answers that remain factually correct, over 90% of faithfulness changes are negative」「accuracy metrics are blind to this regression」「faithfulness must be audited before compressed caches are deployed」 🟠 我的想法 · takeaway 想法：這是 ac≠robust 的技術具象化——答對了（ac）≠ 本於檢索證據（robust） → int4 量化是「靜默失效」路徑之一：metrics 綠燈，faithfulness 在暗中退化 → 對 judge-pilot：評分不能只看 em/f1，要有獨立 faithfulness gate → 噪聲檢索＋多 chunk 讓退化更嚴重——評測環境越貼近 real-world 越難隱藏">
+      <div class="id">2026-12-09</div>
+      <h2 style="margin:4px 0 2px">Faithfulness Is Not Free — KV-cache 量化，答對了不等於 RAG 值得信任<span class="en">Faithfulness Is Not Free — Auditing KV-Cache Quantization in RAG</span></h2>
+      <div class="src">出處 Source：Asad et al. 2026 · preprint · Zotero KCGC66RA</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>壓縮 KV cache 能省推論成本，但答案「對了」等於 RAG 值得信任嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Asad, Bilal, Ali, Haseeb, Hougen (2026)，preprint</li>
+        <li>Zotero RAG Evaluation · key KCGC66RA</li>
+        <li>痛點：KV-cache 量化省儲存成本，但沒人問過「壓縮後 RAG 還忠實嗎？」</li>
+        <li>授權：arXiv preprint（教育導讀引用需標明來源）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>KV-cache 離線預計算（offline pre-encode）</li>
+        <li>INT8 量化 ≈ 無損（near-lossless）</li>
+        <li>INT4 量化 → 正確率↓ + 忠實度大退化</li>
+        <li>faithfulness ≠ accuracy（忠實度 ≠ 正確率）</li>
+        <li>faithfulness = 答案本於 retrieved evidence</li>
+        <li>→ AC≠ROBUST 的技術具象化</li>
+        <li>→ 獨立 faithfulness gate 的必要性</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「no prior work asks whether compression damages faithfulness」<br>「Faithfulness and accuracy are not equivalent: a model can produce a correct answer that is no longer supported by the context it was given」<br>「INT4 reduces accuracy and, more critically, even among answers that remain factually correct, over 90% of faithfulness changes are negative」<br>「accuracy metrics are blind to this regression」<br>「Faithfulness must be audited before compressed caches are deployed」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：這是 AC≠ROBUST 的技術具象化——答對了（AC）≠ 本於檢索證據（ROBUST）</li>
+        <li>→ INT4 量化是「靜默失效」路徑之一：metrics 綠燈，faithfulness 在暗中退化</li>
+        <li>→ 對 judge-pilot：評分不能只看 EM/F1，要有獨立 faithfulness gate</li>
+        <li>→ 噪聲檢索＋多 chunk 讓退化更嚴重——評測環境越貼近 real-world 越難隱藏</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-09_faithfulness-not-free-kv-cache.png" alt="Faithfulness Is Not Free — KV-cache 量化，答對了不等於 RAG 值得信任" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-12-08 post-rationalization in rag citations — 答對了，但引文是後掛的 attributable post-rationalization in rag citations — rlvr does not fix citation faithfulness khan &amp; bhuyan 2026 · arxiv preprint · arxiv (導讀/學術引用可用) rag 核心問題 · question 當 rag 系統給出「正確答案 + 引文」，那個引文真的是推論依據嗎？ 🔴 背景與痛點 · red khan &amp; bhuyan (2026)，arxiv preprint — rlvr × rag citation faithfulness 痛點：post-rationalization — 模型先寫答案，再回頭選「看起來近」的段落掛引文 實測：wikipedia 題目約七分之一引文不忠實；rlvr 訓練無法修復此問題 授權：arxiv preprint（未標 cc；導讀/學術引用可用） 🟡 概念 · yellow post-rationalization 後驗引用 rlvr（reinforcement learning from verifiable rewards） citation faithfulness 引文忠實度 faithfulness ≠ accuracy（兩個獨立訊號） → judge-pilot 閘門設計（v2.1 預註冊） → 跨語言壓縮 faithfulness 失效同病根因 🔵 原文依據 · blue (quotes) 「a rag system can hand you the right answer and cite a source it did not actually use.」 「post-rationalization is everywhere: on wikipedia-based questions roughly one citation in seven is unfaithful.」 「rlvr does not fix it. the agents post-rationalize at their base model's rate, and one lands slightly worse.」 「rewarding correct answers buys nothing in citation faithfulness, so faithfulness has to be trained and measured on its own terms.」 🟠 我的想法 · takeaway 想法：「正確」與「忠實」是兩個獨立訊號——用 em/f1 訓練 rlvr 只買到準確率，換不來引文忠實度 → judge-pilot 設計教訓：評分機制必須同時含獨立 faithfulness 閘門，不能用 correctness 代理 → warn 類別機制解釋：模型「知道答案但不回源」= post-rationalization 的直接體現，支持 warn 為獨立失效類別的論點">
       <div class="id">2026-12-08</div>
       <h2 style="margin:4px 0 2px">Post-Rationalization in RAG Citations — 答對了，但引文是後掛的<span class="en">Attributable Post-Rationalization in RAG Citations — RLVR does not fix citation faithfulness</span></h2>
