@@ -136,6 +136,15 @@ const LESSONS = [
     "tag": "AI/AIMA"
   },
   {
+    "id": "105",
+    "slug": "three-evidence-and-verifiable-targets",
+    "title": "用 AI 的兩個動作：每次留三件證據，把模糊需求翻成可驗證目標",
+    "title_en": "Two Moves for Using AI: Leave Three Pieces of Evidence Each Time, and Turn Vague Wants into Verifiable Targets",
+    "summary": "我的主張：生成變廉價之後，使用 AI 的價值不在「拿到答案」，而在「累積可被別人驗證的判斷」。把它壓成兩個可操作動作——①每次用 AI 就地留三件證據（採用理由／驗證方式／仍不知道的事），把「我做得出來」換成「我能說明並驗證它」；②開工前把模糊需求（「想做一個 AI」）翻成可驗證目標（量什麼、相對誰、基準值多少）。前者治「能力錯覺」，後者治「漂亮介面＝可信」的錯覺。兩者都是我一貫的 X-driven 驗證紀律落到日常的最小單位。",
+    "summary_en": "My claim: once generation is cheap, the value of using AI isn't 'getting an answer' but 'accumulating judgment others can verify.' Compress that into two operable moves: (1) each time you use AI, leave three pieces of evidence on the spot — reason for adoption, how you verified, what you still don't know — replacing 'I can make it' with 'I can explain and verify it'; (2) before starting, turn a vague want ('I want an AI') into a verifiable target (measure what, relative to whom, from what baseline). The first cures the competence illusion; the second cures the 'pretty interface = trustworthy' illusion. Both are my standing X-driven verification discipline reduced to its smallest daily unit.",
+    "tag": "AI"
+  },
+  {
     "id": "11",
     "slug": "ai-is-an-amplifier",
     "title": "AI 是放大器，不是均值回歸",
