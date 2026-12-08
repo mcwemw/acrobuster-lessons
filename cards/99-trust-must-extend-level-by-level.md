@@ -11,6 +11,11 @@ links: [root-of-trust-needs-a-root, weakest-link-decides-the-ceiling, define-the
 ---
 ## 是什麼 · What it is
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-99-trust-must-extend-level-by-level.png?v=1" alt="ACROBUSTER 學習圖卡：信任逐級延伸。從不可變 ROM（含 Root Key digest）驗 Bootloader、Bootloader 驗 Firmware，逐級交棒；風險＝ROM 錯不可修補、驗證流程本身也被攻擊。" />
+<figcaption>信任從不可變起點逐級往上驗；別只信結果——驗證那一刻本身也會被攻擊。<span class="en">Trust verifies upward from an immutable root; don't just trust the result—the moment of verification is attackable too.</span></figcaption>
+</figure>
+
 **Chain of Trust**：開機時信任要逐級延伸。不可變 **ROM**（內含 Root Public Key digest）驗 **Bootloader** 的簽章，Bootloader 驗 **Firmware**，每一級**只在驗證下一級成功後**才移交執行權。信任不是從可被替換的 external flash 開始，而是從改不了的 Immutable ROM / HRoT 開始。
 
 但這條鏈有兩個致命角落：

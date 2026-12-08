@@ -11,6 +11,11 @@ links: [weakest-link-decides-the-ceiling, trust-must-extend-level-by-level, no-s
 ---
 ## 是什麼 · What it is
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-100-define-the-attacker-first.png?v=1" alt="ACROBUSTER 學習圖卡：先定義攻擊者。三級攻擊者（Remote 只能網路/軟體、Local 拿得到板子、Lab 有設備與樣品）各配對應防護；設計目標＝讓攻擊成本大於資產價值。" />
+<figcaption>先定義攻擊者與資產再決定防護；讓攻擊成本大於資產價值就夠。<span class="en">Define attacker and assets first; making attack cost exceed asset value is enough.</span></figcaption>
+</figure>
+
 防護不能憑感覺堆。第一步是**定義攻擊者**，按能力分級，每一級配對應的防護：
 
 | 攻擊者 | 能力 | 典型手法 | 對應防護 |

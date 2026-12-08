@@ -11,6 +11,11 @@ links: [root-of-trust-needs-a-root, weakest-link-decides-the-ceiling, no-single-
 ---
 ## 是什麼 · What it is
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-98-unknown-secret-protects-known-secret.png?v=1" alt="ACROBUSTER 學習圖卡：用未知祕密保護已知。PUF 矽指紋（每顆晶片獨有、可重建）；SRAM-PUF 需 Fuzzy Extractor（ECC＋Helper Data），NeoPUF 讀出即穩、免 Helper Data（廠商主張）。" />
+<figcaption>最安全的祕密是沒被存下來的祕密；PUF 需要時才由矽指紋重生。<span class="en">The safest secret is one never stored; a PUF regenerates it from the silicon fingerprint only when needed.</span></figcaption>
+</figure>
+
 誰來保護 Key？如果 root key 直接存在晶片裡（known secret），它就是一個可以被找到、讀取、複製的目標——像把鑰匙藏在門墊下，位置不同不代表祕密受保護。
 
 **PUF（Physical Unclonable Function）** 換個思路：用一個**未知的祕密**去保護已知的祕密。它利用每顆晶片製程上無法複製的微小差異，形成一條**靜態熵（static entropy）**——一組每顆晶片獨有、可重建的「矽指紋」。重點是它**不被儲存**，需要金鑰時由同一顆晶片當場重新產生；晶片以外沒有一份可以被偷的拷貝。兩種常見實作：

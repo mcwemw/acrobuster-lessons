@@ -11,6 +11,11 @@ links: [weakest-link-decides-the-ceiling, unknown-secret-protects-known-secret, 
 ---
 ## 是什麼 · What it is
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-96-root-of-trust-needs-a-root.png?v=1" alt="ACROBUSTER 學習圖卡：信任要有根。SW（App/OS/Cloud，你補強的這層）、FW（韌體/Boot，攻擊者往下走）、HW（SoC/信任根，最後落到晶片）、錨（軟體偽造不了的起點，信任鏈的底）。" />
+<figcaption>補一層，攻擊者就往下一層走；信任鏈的底要是軟體改不了的硬體根。<span class="en">Patch one layer and the attacker drops to the next; the bottom of the trust chain must be a hardware root software can't alter.</span></figcaption>
+</figure>
+
 一個系統分成三層：**SW**（App / OS / Cloud）、**FW**（韌體 / Boot）、**HW**（SoC / 類比 / 數位）。直覺會以為把上層補好就安全了，但攻擊者不遵守你的分層——你把 SW 補強，他就打 FW；你鎖住 FW，他就上實體攻擊打 HW。防護越強，攻擊者越往底層走。
 
 **硬體信任根（Hardware Root of Trust, HRoT）**就是那個最底層的錨點：一個軟體無法自行偽造、也無法事後竄改的信任起點。身分、金鑰、安全啟動，最後都要落到這個硬體起點上，因為上層的任何「我是可信的」宣稱，都需要一個它自己偽造不了的東西來背書。

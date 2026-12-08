@@ -11,6 +11,11 @@ links: [define-the-attacker-first, unknown-secret-protects-known-secret, root-of
 ---
 ## 是什麼 · What it is
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-101-no-single-best-architecture.png?v=1" alt="ACROBUSTER 學習圖卡：架構沒有最佳解。HRoT 架構 S1（discrete cryptos，彈性高要另建）、S2（Secure CPU＋Mailbox，主動 HRoT）、S3（FSM，攻擊面最小彈性受限）、S4（Secure CPU+，最完整最複雜）依需求取捨；認證＝共同的信任語言。" />
+<figcaption>架構沒有萬用最佳，只有對需求最對的取捨；認證讓別人能獨立相信你的設計。<span class="en">No universal best architecture, only the trade-off right for your needs; certification lets others independently trust your design.</span></figcaption>
+</figure>
+
 同一個 HRoT 目標，有四種架構，沿「彈性 ↔ 隔離強度 ↔ 複雜度」這條軸攤開：
 
 | | 做法 | 好 | 代價 |

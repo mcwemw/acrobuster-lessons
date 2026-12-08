@@ -11,6 +11,11 @@ links: [root-of-trust-needs-a-root, unknown-secret-protects-known-secret, define
 ---
 ## 是什麼 · What it is
 
+<figure class="lesson-hero">
+<img src="../assets/lesson-97-weakest-link-decides-the-ceiling.png?v=1" alt="ACROBUSTER 學習圖卡：最弱環節決定上限。金鑰三條洩漏路——軟體（malware 取得 key access）、側通道（power/EM 推出金鑰）、實體（probe 直接接近 bus）；要守住的是保護 Key 的運算，不只 Key 本身。" />
+<figcaption>三條洩漏路有一條沒防就守不住；安全上限由最弱環節決定。<span class="en">Leave one of the three leak paths open and the key is lost; the ceiling is set by the weakest link.</span></figcaption>
+</figure>
+
 **Kerckhoffs 原則**：一套密碼系統的安全性，不該建立在「演算法保密」上——演算法可以公開，真正要守住的是**金鑰**與**金鑰被使用的執行環境**。
 
 但金鑰不是只有一條洩漏路。它至少有三條：
