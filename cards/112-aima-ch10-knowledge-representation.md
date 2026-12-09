@@ -1,0 +1,184 @@
+---
+id: "112"
+slug: aima-ch10-knowledge-representation
+tag: AI/AIMA
+title: "AIMA Ch10：知識表示——真實知識是「有結構且可廢止的」；工程化詞彙（本體論）、推理知識本身（模態）、信多數但遇證據就收回（預設／TMS）"
+title_en: "AIMA Ch10: Knowledge Representation — Real Knowledge Is Structured and Defeasible; Engineer the Vocabulary (Ontology), Reason About Knowledge Itself (Modal), Believe the Typical but Retract on Evidence (Defaults/TMS)"
+title_short: AIMA Ch10 知識表示
+summary: 我的統整觀點：Ch8 買到量化、Ch9 買到推論，但兩者都假設知識是「單調的」——加公理只會讓結論變多、不會推翻舊的。Ch10 直面真實世界知識的兩個硬事實：①它有結構（世界由範疇組成，該用階層重用），②它可廢止（defeasible：鳥會飛，但企鵝不會——多數「知識」是預設、可被新證據推翻）。全章四條線：①本體論工程（§10.1–10.2，上層本體論＋範疇的成員/子集/互斥/劃分——這是 schema 與型別階層的祖先）；②事件與時間（§10.3，Allen 13 種區間關係＋事件演算，描述流變量隨事件起訖）；③心智物件與模態邏輯（§10.4，可能世界語義、K 運算子、指稱不透明——「知道 Superman 會飛」不等於「知道 Clark 會飛」）；④範疇推理系統＋預設推理（§10.5–10.6，語意網路的繼承與例外覆寫、描述邏輯 DL 刻意限縮 FOL 換回可判定、Reiter 預設邏輯／Nixon 菱形多重延伸／JTMS 真值維護）。一句話：真實知識有結構又可廢止，所以你需要階層來重用、模態來談「誰知道什麼」、預設＋理由追溯來「信多數但能乾淨地收回」。
+summary_en: "My unifying view: Ch8 bought quantification and Ch9 bought inference, but both assume knowledge is monotonic — adding axioms only adds conclusions, never overturns old ones. Ch10 confronts two hard facts about real-world knowledge: (1) it is structured (the world is made of categories; use hierarchy to reuse), and (2) it is defeasible (birds fly, but penguins don't — most 'knowledge' is default, revisable by new evidence). Four threads: (1) ontological engineering (§10.1–10.2: an upper ontology plus category membership/subset/disjoint/partition — the ancestor of schemas and type hierarchies); (2) events and time (§10.3: Allen's 13 interval relations plus event calculus describing fluents starting/ending with events); (3) mental objects and modal logic (§10.4: possible-worlds semantics, the K operator, referential opacity — knowing Superman flies ≠ knowing Clark flies); (4) reasoning systems for categories plus default reasoning (§10.5–10.6: semantic-network inheritance with exception override, Description Logic that deliberately restricts FOL to regain decidability, Reiter default logic / the Nixon diamond's multiple extensions / JTMS truth maintenance). In one line: real knowledge is both structured and defeasible, so you need hierarchy to reuse, modality to talk about who knows what, and defaults + justification tracking to believe the typical case yet retract it cleanly."
+links: []
+---
+## 是什麼 · What it is
+
+<figure class="lesson-hero">
+<img src="../assets/112-aima-ch10-knowledge-representation.png?v=1" alt="ACROBUSTER AIMA Ch10 圖卡：知識表示。Ch8/9 給你 FOL+推論但假設知識單調；真實知識有結構又可廢止(defeasible)。四條線：①本體論工程 上層本體論+範疇成員/子集/互斥/劃分(=schema/型別階層祖先)；②事件與時間 Allen 13 區間關係+事件演算；③模態邏輯 可能世界+K 運算子+指稱不透明(知道 Superman 飛≠知道 Clark 飛)；④範疇推理+預設 語意網路繼承與例外覆寫、DL 限縮 FOL 換回可判定、Reiter 預設/Nixon 菱形/JTMS。信多數但遇證據就收回。" />
+<figcaption>Ch8/9 假設知識單調；Ch10 面對真實知識「有結構又可廢止」：用階層重用、用模態談誰知道什麼、用預設＋理由追溯信多數但能乾淨收回。<span class="en">Ch8/9 assume monotonic knowledge; Ch10 faces that real knowledge is structured and defeasible: use hierarchy to reuse, modality to talk about who knows what, defaults + justification tracking to believe the typical yet retract cleanly.</span></figcaption>
+</figure>
+
+**本體論工程與範疇（§10.1–10.2）**——真實知識的第一個事實：世界由**範疇**組成，該用**階層**重用。上層本體論把「萬物」切成 AbstractObjects／GeneralizedEvents／…，再往下細分。範疇之間用四種關係扣起來：
+
+| 關係 | 意思 | 形式 |
+|---|---|---|
+| **成員 Member** | 個體屬於某範疇 | x ∈ C |
+| **子集 Subset** | C₁ 的所有成員都在 C₂ | C₁ ⊂ C₂ |
+| **互斥 Disjoint** | 無共同成員 | C₁ ∩ C₂ = ∅ |
+| **劃分 Partition** | 互斥 + 窮盡覆蓋父範疇 | Disjoint + ExhaustiveDecomposition |
+
+> 我的統整：**本體論工程就是 schema 設計與型別階層的祖先。** 上層本體論做的事，和今天設計資料庫 schema、型別系統、或 RAG 知識圖譜的 node/edge 分類是同一件——**先決定世界由哪些範疇組成，才能談論與重用**（延續 Ch8 §8.4「決定詞彙」那條線）。而**繼承**（子範疇自動拿到父範疇的屬性）正是物件導向**類別繼承**的祖先：定義一次 `Animal.isAlive`，所有子類免費拿到。這是 KR 給軟體工程的禮物，只是後來大家忘了它生在這。
+
+::: en
+**Ontological engineering and categories (§10.1–10.2).** The first fact about real knowledge: the world is made of *categories*, so use *hierarchy* to reuse. An upper ontology carves "everything" into AbstractObjects / GeneralizedEvents / … and refines downward. Categories link via four relations: *Member* (x ∈ C), *Subset* (C₁ ⊂ C₂), *Disjoint* (C₁ ∩ C₂ = ∅), *Partition* (Disjoint + exhaustive cover of the parent). My point: **ontological engineering is the ancestor of schema design and type hierarchies.** What an upper ontology does is the same act as designing a database schema, a type system, or the node/edge taxonomy of a RAG knowledge graph — *decide what categories the world is made of before you can talk about or reuse anything* (continuing Ch8 §8.4's "decide the vocabulary"). And *inheritance* (a subcategory automatically gets its parent's properties) is the ancestor of object-oriented *class inheritance*: define `Animal.isAlive` once, every subclass gets it free. KR's gift to software engineering — people just forgot where it was born.
+:::
+
+::: src
+出處 Source：Russell & Norvig, *AIMA* 3rd ed., §10.1–10.2（ontological engineering；categories, membership, subset, disjoint, exhaustive decomposition, partition），作者改寫重述與統整。「本體論工程＝schema/型別階層祖先」「繼承＝OOP 類別繼承祖先」為作者論述。Paraphrased from R&N §10.1–10.2; the two "ancestor" bridges are the author's framing.
+:::
+
+---
+
+**事件、時間、模態（§10.3–10.4）**——真實知識要談**何時**（時間）與**誰知道**（心智）。
+
+- **Allen 13 種區間關係（§10.3）**：任兩個時間區間之間，恰好成立 13 種關係之一（precedes/meets/overlaps/starts/during/finishes/equals 及其逆向）。**事件演算**用「流變量（fluent）」描述會隨時間變真假的性質：事件 **initiates/terminates** 流變量（如 `Fly(Shankar,SF,DC)` 啟動 `At(Shankar,DC)`）。
+- **模態邏輯與指稱不透明（§10.4）**：要談「主體知道什麼」，用**可能世界語義**——主體 a **知道** P（記 `K_a P`）當且僅當 P 在 a 所有**可及世界**中都成立。關鍵現象是**指稱不透明（referential opacity）**：即使現實世界 `Superman = ClarkKent`，`K(Lois, CanFly(Superman))` **推不出** `K(Lois, CanFly(Clark))`——因為在 Lois 可及的某個世界裡兩者不是同一人。**在模態 K 運算子內，等量代換會失效。**
+
+> 我的統整：**指稱不透明是今天 agent 推理「別人知道什麼」時最容易踩的坑的祖先。** 一個 agent 知道某事實「以某個名字」，不代表它知道「同一事實的別名／等價形式」——這正是工具呼叫快取用表面字串當 key、或 RAG 以某實體名檢索卻漏掉其別名時，會漏掉本該命中的知識的根源。經典 KR 用「可能世界」把這件事**形式化、可檢查**；今天我們多半只能靠 entity linking／alias 正規化去近似。而 Allen 的 13 關係則是任何「時間軸推理」（排程、時序事件關聯、log 因果）繞不開的完備分類。
+
+::: en
+**Events, time, modality (§10.3–10.4).** Real knowledge must say *when* (time) and *who knows* (mind). *Allen's 13 interval relations (§10.3):* between any two intervals exactly one of 13 relations holds (precedes/meets/overlaps/starts/during/finishes/equals and their inverses). *Event calculus* uses *fluents* — properties whose truth changes over time — which events *initiate/terminate* (e.g. `Fly(Shankar,SF,DC)` initiates `At(Shankar,DC)`). *Modal logic and referential opacity (§10.4):* to talk about what an agent knows, use *possible-worlds semantics* — agent a *knows* P (written `K_a P`) iff P holds in all of a's *accessible worlds*. The key phenomenon is *referential opacity*: even if in the real world `Superman = ClarkKent`, `K(Lois, CanFly(Superman))` does *not* entail `K(Lois, CanFly(Clark))`, because in some world accessible to Lois they are not the same person. *Inside the modal K operator, substitution of equals fails.* My point: **referential opacity is the ancestor of the classic trap in agents reasoning about what others know.** An agent knowing a fact *under one name* doesn't mean it knows *the same fact under an alias/equivalent form* — exactly why a tool-call cache keyed on surface strings, or a RAG retrieval that fetches by one entity name but misses its alias, drops knowledge it should have hit. Classical KR *formalizes and checks* this with possible worlds; today we mostly approximate it with entity linking / alias normalization. And Allen's 13 relations are the complete classification any timeline reasoning (scheduling, temporal event correlation, log causality) can't avoid.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §10.3（Allen's interval algebra；event calculus, fluents, initiates/terminates）、§10.4（mental objects；modal logic；possible worlds；K operator；referential opacity；logical omniscience），作者改寫重述。「指稱不透明＝agent 別名知識漏失祖先」為作者原創論述。Paraphrased from R&N §10.3–10.4; the "referential opacity ≈ agent alias-knowledge trap" bridge is the author's.
+:::
+
+---
+
+**範疇推理系統與預設推理（§10.5–10.6）**——真實知識的第二個事實：它**可廢止（defeasible）**。
+
+- **語意網路＋描述邏輯（§10.5）**：語意網路用圖做**繼承**（屬性沿 ⊂／∈ 邊往上查），並允許**例外覆寫**（John 預設 2 條腿，但可覆寫成 4 條）。**描述邏輯（DL，如 CLASSIC）**把範疇寫成可組合的概念定義（`Bachelor ≡ Unmarried ⊓ Adult ⊓ Male`），核心運算是**分類（classification）/ 包攝（subsumption）**。
+- **預設推理（§10.6）**：真實規則多半是「典型情況成立」。**限制推論（circumscription）**：假設「除非必要，述詞盡量為假」。**Reiter 預設邏輯**：規則 `前提 : 理由 / 結論`（鳥通常會飛）。**Nixon 菱形**：Nixon 同時是 Quaker（預設和平）與 Republican（預設不和平）→ **兩個互不相容的延伸**（非單調邏輯的招牌難題），要靠**優先序**才能選一。**JTMS（真值維護）**：每個信念記住它的**理由（justification）**；抽掉前提就**沿理由鏈傳播收回**。
+
+> 我的統整：這一段藏著全章接回我研究的三條最重要的橋。**① DL 刻意限縮 FOL 換回可判定——這是對 Ch9「一階蘊涵只半可判定」的工程答案。** 當你願意放棄部分表達力（只准 ⊓、∀role、數量限制等受控建構子），subsumption 就變回**可判定**；這就是 OWL／知識圖譜／語意搜尋能實際跑的原因，也是「限縮語言換回可終止」這條設計紀律的範本。**② 非單調性就是 agent／RAG 的日常：** 新檢索到的證據**應該推翻**先前的暫定結論（企鵝證據一來，`Flies(Tweety)` 就得收回）——這正是 belief revision，而純單調的 FOL 做不到。**③ JTMS 的「每個信念都記住理由、前提一撤就乾淨地收回」就是 provenance／faithfulness 的祖先。** 我做可信 RAG 時那條「每條主張都要能追回來源、來源變了結論要可修正」的紀律，邏輯上就是 justification-based truth maintenance。經典 KR 把「可修正 + 可追溯」做成機制；生成式時代我們用 grounding 與引用去近似同一件事。
+
+::: en
+**Reasoning systems for categories and default reasoning (§10.5–10.6).** The second fact about real knowledge: it is *defeasible*. *Semantic networks + Description Logic (§10.5):* semantic networks do *inheritance* over a graph (look properties up along ⊂/∈ edges) and allow *exception override* (John defaults to 2 legs but can be overridden to 4). *Description Logic (DL, e.g. CLASSIC)* writes categories as composable concept definitions (`Bachelor ≡ Unmarried ⊓ Adult ⊓ Male`); its core operation is *classification / subsumption*. *Default reasoning (§10.6):* real rules usually hold "in the typical case." *Circumscription*: assume predicates are false unless forced otherwise. *Reiter default logic*: rules `prerequisite : justification / conclusion` (birds normally fly). The *Nixon diamond*: Nixon is both a Quaker (default pacifist) and a Republican (default non-pacifist) → *two incompatible extensions* (non-monotonic logic's signature puzzle), resolved only by *priority*. *JTMS (truth maintenance)*: each belief remembers its *justification*; withdraw a premise and the retraction *propagates along the justification chain*. My point: this section hides the chapter's three most important bridges back to my work. **(1) DL deliberately restricts FOL to regain decidability — the engineering answer to Ch9's "first-order entailment is only semi-decidable."** Give up some expressiveness (only ⊓, ∀role, number restrictions, etc.) and subsumption becomes *decidable* again; that's why OWL / knowledge graphs / semantic search actually run, and the template for the "restrict the language to regain termination" discipline. **(2) Non-monotonicity is the daily life of agents/RAG:** newly retrieved evidence *should overturn* prior tentative conclusions (once the penguin evidence arrives, retract `Flies(Tweety)`) — that's belief revision, which pure monotonic FOL can't do. **(3) JTMS's "every belief remembers its justification, retract cleanly when a premise is withdrawn" is the ancestor of provenance / faithfulness.** The discipline in my trustworthy-RAG work — every claim must trace to a source, and conclusions must be revisable when the source changes — is logically justification-based truth maintenance. Classical KR made "revisable + traceable" a mechanism; the generative era approximates the same with grounding and citation.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §10.5（semantic networks, inheritance, defaults/override；description logic, subsumption/classification, CLASSIC）、§10.6（circumscription；Reiter default logic；Nixon diamond / multiple extensions；truth maintenance systems, JTMS），作者改寫重述。「DL 限縮換可判定＝Ch9 半可判定的工程答案」「非單調＝agent belief revision」「JTMS＝provenance/faithfulness 祖先」為作者原創論述。Paraphrased from R&N §10.5–10.6; the three bridges are the author's original framing.
+:::
+
+## 為什麼重要 · Why it matters
+
+Ch10 是全書從「邏輯機制」轉向「**真實世界知識怎麼工程化**」的轉折章，也是語意網（Semantic Web）／OWL／知識圖譜／本體論驅動系統的直接源頭。它補上 Ch8–9 的兩個隱藏假設：知識**不是**扁平的（要階層與結構），也**不是**單調的（要預設與修正）。
+
+**選表示工具（PREP 論述結構）**
+
+> **Point（論點）**：拿到一塊要表示的知識，先問三件事：「它**單調還是可廢止**？**扁平還是階層**？要不要**推理誰知道什麼**？」——答案直接選出工具。
+>
+> **Reason（理由）**：因為各工具買到的東西不同、代價也不同。**階層（本體論／語意網）** 用繼承換重用，但得處理**例外覆寫**；**描述邏輯** 放棄部分 FOL 表達力，換回 subsumption **可判定**（呼應 Ch9：全 FOL 只半可判定）；**模態邏輯** 能談知識但引入**指稱不透明**（不能在信念內代換）；**預設邏輯／circumscription** 能信「典型情況」，代價是**非單調**（可能多重延伸、需優先序）；**TMS** 讓信念可乾淨收回，代價是要**記錄每條理由**。
+>
+> **Example（例證）**：產品分類、知識圖譜、型別系統 → **本體論＋DL**（要可判定的分類）；排程、時序事件、log 因果 → **Allen 區間代數＋事件演算**；多代理、賽局、談「對手知道什麼」→ **模態邏輯**；常識推理（鳥會飛、除非企鵝）、或檢索證據會推翻舊結論的 agent → **預設邏輯＋JTMS**。
+>
+> **Point（結論）**：把「用哪種 KR」換成「**單調/可廢止、扁平/階層、是否談知識**」三問，工具自己浮出來。
+
+> **一個我想接起來的橋：Ch10 的三樣東西——DL 的「限縮換可判定」、預設邏輯的「非單調」、JTMS 的「理由追溯」——合起來就是我做可信 RAG／agent 的理論骨架。** 真實 agent 面對的知識永遠是**可廢止的**（新證據推翻舊結論）、**需要可判定地推理**（否則不停機）、且**每條結論都該可追溯**（否則無法稽核）。經典 KR 在 1980 年代就把這三件事做成**機制**（circumscription／DL／TMS）；生成式時代我們用 grounding、受控檢索、引用去**近似**同一組保證。這條「結構＋可廢止＋可追溯」的線，是我把 Ch10 接回 trustworthy AI 研究的主軸——也解釋了為什麼「faithfulness／provenance」不是新發明，而是 JTMS 的現代轉世。
+
+::: en
+Ch10 is the book's pivot from "logical machinery" to "how to *engineer* real-world knowledge," and the direct source of the Semantic Web / OWL / knowledge graphs / ontology-driven systems. It supplies Ch8–9's two hidden assumptions: knowledge is *not* flat (needs hierarchy and structure) and *not* monotonic (needs defaults and revision). **P-R-E-P:** **Point** — given knowledge to represent, ask: "is it *monotonic or defeasible*? *flat or hierarchical*? do I need to *reason about who knows what*?" — the answers pick the tool. **Reason** — each tool buys something at a cost: *hierarchy (ontology/semantic nets)* trades inheritance for reuse but must handle *exception override*; *Description Logic* gives up some FOL expressiveness to make subsumption *decidable* (echoing Ch9: full FOL is only semi-decidable); *modal logic* talks about knowledge but introduces *referential opacity* (no substitution inside beliefs); *default logic/circumscription* lets you believe the "typical case" at the price of *non-monotonicity* (possible multiple extensions, needing priority); *TMS* makes beliefs cleanly retractable at the price of *recording every justification*. **Example** — product taxonomies, knowledge graphs, type systems → ontology + DL (decidable classification); scheduling, temporal events, log causality → Allen's interval algebra + event calculus; multi-agent, games, "what the opponent knows" → modal logic; commonsense (birds fly, unless penguin), or an agent whose retrieved evidence overturns prior conclusions → default logic + JTMS. **Point** — replace "which KR?" with the three questions (monotonic/defeasible, flat/hierarchical, reasoning about knowledge) and the tool surfaces. **A bridge I want to draw: Ch10's three things — DL's "restrict to regain decidability," default logic's "non-monotonicity," and JTMS's "justification tracking" — together form the theoretical backbone of my trustworthy-RAG/agent work.** Real agents always face knowledge that is *defeasible* (new evidence overturns old conclusions), must *reason decidably* (else non-termination), and should keep *every conclusion traceable* (else no audit). Classical KR made all three *mechanisms* back in the 1980s (circumscription / DL / TMS); the generative era *approximates* the same guarantees with grounding, controlled retrieval, and citation. This "structured + defeasible + traceable" line is my axis for wiring Ch10 back into trustworthy AI — and explains why faithfulness/provenance isn't a new invention but the modern reincarnation of JTMS.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §10.1–10.6 及作者觀點整合（三問選型軸、「DL 限縮換可判定呼應 Ch9」「非單調＝belief revision」「JTMS＝faithfulness/provenance 祖先」為作者原創論述，非 R&N 原文）。Author's synthesis based on R&N §10.1–10.6; the selection axis and the three bridges are the author's original framing.
+:::
+
+## 互動視覺化導覽 · Interactive Visualisation Guide
+
+**jsurrea AIMA Visualizations — Knowledge Representation**（MIT）用五個互動模組覆蓋 §10.1–10.6，正好把上面「本體論 → 時間/模態 → 範疇系統/預設」的論述走一遍：
+
+| § | 模組 | 核心互動 | 學習點 |
+|---|---|---|---|
+| 10.1–2 | **本體論工程** | 點上層本體論的節點，看祖先鏈與繼承來的屬性；可加自訂範疇 | 階層＋成員/子集/互斥/劃分 |
+| 10.3 | **事件與時間** | 拖兩個區間端點即時判定 13 種 Allen 關係之一；或走事件演算時間軸看流變量起訖 | 區間代數＋fluent |
+| 10.4 | **模態邏輯** | 切主體、調可及世界，看它「知道」哪些事實；加事實觀察指稱不透明 | 可能世界＋K 運算子 |
+| 10.5 | **語意網路／描述邏輯** | 跑繼承查詢（含 John 的例外覆寫）；用 DL 把個體對概念定義分類 | 繼承/例外＋subsumption |
+| 10.6 | **預設推理** | 看 Nixon 菱形的兩個延伸、Reiter 預設邏輯的 Tweety、JTMS 收回信念的傳播 | 非單調＋理由維護 |
+
+::: en
+The jsurrea Knowledge Representation module (MIT) covers §10.1–10.6 with five panels that walk the arc above (ontology → time/modality → category systems/defaults): **Ontological Engineering** (click upper-ontology nodes to see ancestor chains and inherited properties; add custom categories — hierarchy + member/subset/disjoint/partition), **Events & Time** (drag two interval endpoints to classify one of the 13 Allen relations live, or step the event-calculus timeline watching fluents start/end — interval algebra + fluents), **Modal Logic** (switch agents, toggle accessible worlds to see what each "knows"; add a fact to observe referential opacity — possible worlds + K operator), **Semantic Networks / Description Logic** (run inheritance queries including John's exception override; classify individuals against DL concept definitions — inheritance/exception + subsumption), and **Default Reasoning** (see the Nixon diamond's two extensions, Reiter default logic on Tweety, and JTMS retraction propagation — non-monotonic + truth maintenance).
+:::
+
+::: src
+出處 Source：jsurrea, *AIMA Visualizations*, Knowledge Representation，開源 MIT，`github.com/jsurrea/aima-visualizations`（2026-12-09 閱覽），作者觀點重述。章內容對應 AIMA 3rd ed. 第 10（12）章。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch10 (Ch12 in 4th-ed numbering).
+:::
+
+**動畫互動 · Live Interactive**——下面直接嵌入 Ch10 互動頁，可當場操作（§10.1–10.6）；右上角「中」鈕可切換中英：
+
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-10/" title="AIMA Ch10 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：點本體論節點看繼承、拖區間端點判 Allen 關係、切主體看模態知識與指稱不透明、跑語意網繼承（含例外覆寫）與 DL 分類、看 Nixon 菱形雙延伸與 JTMS 收回傳播。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-10/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-10-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，中文介面為本站依原始碼重建、非 overlay，非本站作者原創演算法。<span class="en">Interact live: click ontology nodes for inheritance, drag interval endpoints to classify Allen relations, switch agents to see modal knowledge and referential opacity, run semantic-net inheritance (with exception override) and DL classification, and watch the Nixon diamond's two extensions and JTMS retraction propagation. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-10/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-10-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a source-level rebuild (not an overlay). Not this author's original algorithm work.</span></figcaption>
+</figure>
+
+## 練習題與解答 · Exercises & Answers
+
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch12（＝3rd-ed Ch10）；解答為作者依 AIMA §10.1–10.6 概念推導的原創版本。（註：該題庫在 §10.6 預設推理僅留「待補」註記、無正式題，故此處不杜撰 Nixon／TMS 題。）
+
+**練習 12.4（part-decomposition）— 仿照 ExhaustiveDecomposition／Partition／Disjoint，定義 ExhaustivePartDecomposition／PartPartition／PartwiseDisjoint。並問：是否 PartPartition(s, BunchOf(s))？**
+
+> 把「成員（Member／∈）」換成「部分（PartOf）」即得組合版定義：<br>
+> • **PartwiseDisjoint(s)**：s 的元素兩兩不共享任何部分：<br>
+> &nbsp;&nbsp;`∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))`。<br>
+> • **ExhaustivePartDecomposition(s, o)**：o 的部分恰好是 s 中各元素的部分之聯集：<br>
+> &nbsp;&nbsp;`∀p (PartOf(p,o) ⇔ ∃o₂ (o₂∈s ∧ PartOf(p,o₂)))`。<br>
+> • **PartPartition(s, o)**：＝ ExhaustivePartDecomposition(s,o) ∧ PartwiseDisjoint(s)。<br>
+> **是否 PartPartition(s, BunchOf(s))？** BunchOf(s) 的定義就是「以 s 中元素的所有部分為部分」的物件，故 ExhaustivePartDecomposition(s, BunchOf(s)) **恆成立**。但 PartwiseDisjoint(s) **不一定**成立——s 的兩個元素可能**共享部分**（重疊）。<br>
+> 結論：**PartPartition(s, BunchOf(s)) 當且僅當 PartwiseDisjoint(s)。** 反例：s = { 一塊蛋糕的左 2/3、右 2/3 }，中間 1/3 被兩者共享 → BunchOf 仍是整塊蛋糕，但不是劃分。<br>
+> 教學點：Member 版（範疇）與 PartOf 版（組合）結構**同構**，差別只在「屬於」換成「是部分」；而「窮盡覆蓋」容易成立、「互斥」才是真正的約束——這和範疇 Partition 一模一樣。
+
+**練習 12.8 — 說出下列每對真實事件之間成立的區間代數關係：LK（甘迺迪的一生）、IK（甘迺迪的嬰兒期）、PK（甘迺迪的總統任期）、LJ（詹森的一生）、PJ（詹森的總統任期）、LO（歐巴馬的一生）。**
+
+> 取史實區間：LK 1917–1963、IK 1917–1919（出生即起）、PK 1961–1963（遇刺＝生命終點）、LJ 1908–1973、PJ 1963–1969、LO 1961–（迄今）。擇其最具教學性的幾對：<br>
+> • **IK Starts LK**：嬰兒期與生命**同時開始**（出生），但先結束 → `starts`。<br>
+> • **PK Finishes LK**：總統任期在生命**同一刻結束**（遇刺），但晚於生命起點開始 → `finishes`。（兩者同終於 1963-11-22，漂亮）<br>
+> • **IK Precedes PK**：嬰兒期整段在總統任期前結束 → `precedes`。<br>
+> • **LK During LJ**：甘迺迪一生（1917–1963）完全落在詹森一生（1908–1973）之內 → `during`。<br>
+> • **PK Meets PJ**：甘迺迪任期在 1963-11-22 結束的**同一刻**，詹森任期開始 → `meets`（經典無縫接替）。<br>
+> • **PK Overlaps LO**：甘迺迪任期 1961-01 起、1963-11 止；歐巴馬生於 1961-08 → PK 先開始、PK 結束時 LO 仍進行、且 PK 結束晚於 LO 起點 → `overlaps`。（歐巴馬**出生於甘迺迪總統任內**——最反直覺的一對）<br>
+> 教學點：13 種關係**完備且互斥**（任兩區間恰落一種），所以「時間推理」可化約成在這張關係表上做約束傳播——這正是排程與時序事件關聯的底層。注意 `meets`（接觸但不重疊）與 `overlaps`（真的重疊）之差，常識上最容易混。
+
+**練習 12.16 — 把下列描述邏輯運算式翻成一階邏輯並評論：** `And(Man, AtLeast(3,Son), AtMost(2,Daughter), All(Son, And(Unemployed, Married, All(Spouse, Doctor))), All(Daughter, And(Professor, Fills(Department, Physics, Math))))`。
+
+> 這個 DL 概念描述「所有滿足下列條件的 x」，翻成 FOL（以 x 為自由變數的開放式）：<br>
+> &nbsp;&nbsp;`Man(x)`<br>
+> &nbsp;&nbsp;`∧ ∃s₁,s₂,s₃ (Son(x,s₁)∧Son(x,s₂)∧Son(x,s₃) ∧ s₁≠s₂ ∧ s₁≠s₃ ∧ s₂≠s₃)`　（至少 3 個兒子）<br>
+> &nbsp;&nbsp;`∧ ∀d₁,d₂,d₃ (Daughter(x,d₁)∧Daughter(x,d₂)∧Daughter(x,d₃) ⇒ d₁=d₂ ∨ d₁=d₃ ∨ d₂=d₃)`　（至多 2 個女兒）<br>
+> &nbsp;&nbsp;`∧ ∀s (Son(x,s) ⇒ (Unemployed(s) ∧ Married(s) ∧ ∀p (Spouse(s,p) ⇒ Doctor(p))))`<br>
+> &nbsp;&nbsp;`∧ ∀d (Daughter(x,d) ⇒ (Professor(d) ∧ ∀z (Department(d,z) ⇒ z=Physics ∨ z=Math) ∧ Department(d,Physics) ∧ Department(d,Math)))`<br>
+> （`Fills(Department, Physics, Math)` 解讀為「Department 這個角色恰由 Physics 與 Math 充填」＝既含兩者、又僅限兩者。）<br>
+> **評論**：FOL 版**冗長得多**——DL 一行的 `AtLeast(3,Son)` 到 FOL 要用「3 個相異存在量詞」、`AtMost(2,…)` 要用「任 3 個必有兩個相等」。更關鍵：DL **刻意只准這些受控建構子（⊓、All-role、數量限制、Fills）**，換來的是 **subsumption 可判定**；一旦攤回完整 FOL，就掉回 Ch9 的**只半可判定**。這就是為什麼知識圖譜用 DL／OWL 而非裸 FOL——**可讀性與可判定性，正是限縮語言買到的。**
+
+**練習 12.27（natural-stupidity）— 有人主張：語意網中「未框連結 vs 單框連結」的語法區分多此一舉，因為單框連結總是接在範疇上，繼承演算法大可假設「接在範疇上的未框連結＝適用於該範疇所有成員」。證明此論點謬誤，舉出會產生的錯誤。**
+
+> 此論點把**三種語意不同**的連結混為一談，一律當「對所有成員為真」會出錯：<br>
+> 1. **關於成員的預設**（未框，確實對成員）：`Dog → Legs:4`（典型狗 4 條腿）。這類可廢止，且本就有**例外**（三條腿的狗）——直接當「所有成員」就錯殺例外。<br>
+> 2. **關於範疇本身的性質**（看似接在範疇、但不是對成員）：`Dog → Population: 4 億`、`Dog → FirstDomesticated: ~15000年前`。若套到每個個體 → 推出「每隻狗的族群數是 4 億」「每隻狗在一萬五千年前被馴化」——**荒謬**。<br>
+> 3. **範疇間的關係**（子集／分類）：`Dog ⊂ Mammal`。若當成「每個成員的性質」→ 推出「每隻狗⊂Mammal（一隻狗是一個集合的子集）」——**型別錯誤**。<br>
+> 結論：語法上**必須**區分「斷言這個成員性質」（未框）與「斷言這個範疇性質／關係」（單框），否則繼承會把**範疇層**的事實錯誤下放到**個體層**。<br>
+> 教學點：這題正是**例外覆寫**（§10.5）與**預設推理**（§10.6）存在的理由——繼承不是無條件的向下複製；「鳥會飛」是對成員的**可廢止**預設（企鵝例外），「鳥有 10000 種」是對**範疇**的性質（不可下放給單一隻鳥）。混淆兩者，就是 Tweety 問題的根。
+
+::: en
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch12 (= 3rd-ed Ch10); answers are the author's own derivations from AIMA §10.1–10.6. (Note: that bank leaves §10.6 default reasoning as a "to-be-added" placeholder with no formal exercise, so no Nixon/TMS question is fabricated here.) **12.4 (part decomposition):** replace Member/∈ with PartOf. *PartwiseDisjoint(s)* = `∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))`; *ExhaustivePartDecomposition(s,o)* = `∀p (PartOf(p,o) ⇔ ∃o₂ (o₂∈s ∧ PartOf(p,o₂)))`; *PartPartition(s,o)* = both. Is PartPartition(s, BunchOf(s))? BunchOf(s) is by definition the object whose parts are exactly the parts of s's elements, so ExhaustivePartDecomposition always holds — but PartwiseDisjoint need not (two elements may *share* parts). Hence **PartPartition(s, BunchOf(s)) iff PartwiseDisjoint(s)**; counterexample: s = {left-2/3, right-2/3 of a cake}, sharing the middle third. Lesson: the Member and PartOf versions are *isomorphic*; "exhaustive cover" comes free, "disjoint" is the real constraint — identical to category Partition. **12.8 (interval algebra):** with LK 1917–1963, IK 1917–1919, PK 1961–1963 (ended by assassination = end of life), LJ 1908–1973, PJ 1963–1969, LO 1961–present: **IK starts LK** (same birth start, ends earlier); **PK finishes LK** (both end at the same instant, 1963 assassination; PK starts later); **IK precedes PK**; **LK during LJ** (Kennedy's life entirely within Johnson's); **PK meets PJ** (Johnson's presidency begins the instant Kennedy's ends — seamless succession); **PK overlaps LO** (Obama born Aug 1961, *during* Kennedy's presidency — the most counterintuitive pair). Lesson: the 13 relations are *complete and mutually exclusive*, so temporal reasoning reduces to constraint propagation over this table; note meets (touching, no overlap) vs overlaps (真 overlap). **12.16 (DL → FOL):** the concept describes x with Man(x) ∧ (≥3 distinct sons) ∧ (≤2 daughters: any 3 have two equal) ∧ ∀s(Son(x,s) ⇒ Unemployed(s)∧Married(s)∧∀p(Spouse(s,p)⇒Doctor(p))) ∧ ∀d(Daughter(x,d) ⇒ Professor(d) ∧ ∀z(Department(d,z)⇒z=Physics∨z=Math) ∧ Department(d,Physics) ∧ Department(d,Math)). Comment: the FOL is *far more verbose* — AtLeast(3)/AtMost(2) blow up into distinctness quantifiers — and, crucially, DL *deliberately* allows only controlled constructors (⊓, All-role, number restrictions, Fills) to keep *subsumption decidable*; unfold to full FOL and you fall back to Ch9's *semi-decidability*. That's why knowledge graphs use DL/OWL, not raw FOL — readability and decidability are what restricting the language buys. **12.27 (natural stupidity):** the argument conflates three semantically different links. (1) *Defaults about members* (unboxed): `Dog → Legs:4` — defeasible, with exceptions (3-legged dogs). (2) *Properties of the category itself*: `Dog → Population:400M`, `FirstDomesticated:~15000ya` — applying these to each individual yields "every dog's population is 400M" — absurd. (3) *Relations between categories*: `Dog ⊂ Mammal` — treated per-member gives "each dog is a subset of Mammal" — a type error. So the syntactic distinction is *necessary*; otherwise inheritance wrongly pushes *category-level* facts down to the *individual level*. Lesson: this is exactly why exception override (§10.5) and default reasoning (§10.6) exist — "birds fly" is a defeasible default about *members* (penguins excepted), "birds number ~10000 species" is a property of the *category* (not pushed to any one bird); conflating them is the root of the Tweety problem.
+:::
+
+::: src
+出處 Source：題目 aimacode/aima-exercises（MIT）kr-exercises.tex id=12.4 / 12.8 / 12.16 / 12.27（2026-12-09 由 raw.githubusercontent.com 取得）；解答為作者原創，依 AIMA §10.1–10.6 概念推導。史實日期為公開常識。Questions © aima-exercises (MIT); answers authored here. Historical dates are public common knowledge.
+:::
+
+## 一句話帶走 · Takeaway
+
+知識表示不是「又一種邏輯」，而是面對真實知識的兩個硬事實：它**有結構**（世界由範疇組成 → 用階層與繼承重用）、它**可廢止**（多數知識是預設，新證據會推翻舊結論 → 要非單調推理）。四條線：**本體論工程**（schema／型別階層的祖先）、**Allen 13 區間關係＋事件演算**（時間推理的完備底）、**模態邏輯**（談誰知道什麼；當心**指稱不透明**——信念內不能代換等量）、**範疇系統＋預設**（DL 限縮 FOL 換回**可判定**＝對 Ch9 半可判定的工程答案；Reiter／Nixon 菱形／JTMS 處理可廢止與收回）。最該帶走的三條橋：**DL＝「限縮語言換可終止」的範本、非單調＝agent／RAG 的 belief revision、JTMS 的理由追溯＝faithfulness／provenance 的祖先。** 拿到知識先問三句：**單調還是可廢止、扁平還是階層、要不要談知識**，工具自己浮出來。
+
+::: en
+Knowledge representation isn't "another logic" — it faces two hard facts about real knowledge: it is *structured* (the world is made of categories → use hierarchy and inheritance to reuse) and *defeasible* (most knowledge is default; new evidence overturns old conclusions → needs non-monotonic reasoning). Four threads: *ontological engineering* (the ancestor of schemas/type hierarchies), *Allen's 13 interval relations + event calculus* (the complete substrate of temporal reasoning), *modal logic* (reason about who knows what; beware *referential opacity* — no substituting equals inside beliefs), and *category systems + defaults* (DL restricts FOL to regain *decidability* = the engineering answer to Ch9's semi-decidability; Reiter / the Nixon diamond / JTMS handle defeasibility and retraction). Three bridges to keep: *DL = the template for "restrict the language to regain termination," non-monotonicity = agents'/RAG's belief revision, and JTMS's justification tracking = the ancestor of faithfulness/provenance.* Given knowledge, ask three questions — *monotonic or defeasible, flat or hierarchical, reasoning about knowledge?* — and the tool surfaces.
+:::
