@@ -188,12 +188,12 @@
     document.getElementById("gcd-b").oninput=fullReset;
     document.getElementById("gcd-step").onclick=function(){
       if(w===h){msg.textContent="✓ 兩邊相等 → gcd = "+w;msg.style.color="#34C759";return;}
-      var s=Math.min(w,h);
-      if(w>h){ allCuts.push({x:cutsOffX,y:cutsOffY,s:s}); cutsOffX+=s; w-=s; }
-      else   { allCuts.push({x:cutsOffX,y:cutsOffY,s:s}); cutsOffY+=s; h-=s; }
+      var s=Math.min(w,h), bw=w, bh=h, eq;
+      if(w>h){ allCuts.push({x:cutsOffX,y:cutsOffY,s:s}); cutsOffX+=s; w-=s; eq=bw+"−"+bh+"="+w; }
+      else   { allCuts.push({x:cutsOffX,y:cutsOffY,s:s}); cutsOffY+=s; h-=s; eq=bh+"−"+bw+"="+h; }
       steps++;draw(allCuts);
-      if(w===h){ allCuts.push({x:cutsOffX,y:cutsOffY,s:w}); draw(allCuts); msg.textContent="✓ 切 "+(steps)+" 刀後兩邊皆 "+w+" → gcd = "+w;msg.style.color="#34C759"; }
-      else { msg.textContent="切掉一個 "+s+"×"+s+" 正方形 → 剩 "+w+"×"+h;msg.style.color="";}
+      if(w===h){ allCuts.push({x:cutsOffX,y:cutsOffY,s:w}); draw(allCuts); msg.textContent="切掉 "+s+"×"+s+"(減法 "+eq+") → 兩邊皆 "+w+" ✓ gcd = "+w;msg.style.color="#34C759"; }
+      else { msg.textContent="切掉一個 "+s+"×"+s+" 正方形 ｜ 減法性質 gcd(a,b)=gcd(a−b,b):"+eq+" → 剩 "+w+"×"+h;msg.style.color="";}
     };
     fullReset();
   })();
