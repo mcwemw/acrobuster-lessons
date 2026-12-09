@@ -1,0 +1,169 @@
+---
+id: "111"
+slug: aima-ch09-inference-fol
+tag: AI/AIMA
+title: "AIMA Ch09：一階邏輯推論——Ch8 買到量化，Ch9 付帳；用「提升（lifting）」保留變數、合一即時綁定，別把 ∀ 攤成無窮多命題"
+title_en: "AIMA Ch09: Inference in First-Order Logic — Ch8 Bought Quantification, Ch9 Pays the Bill; Lifting Keeps Variables and Binds On Demand Instead of Expanding ∀ into Infinitely Many Propositions"
+title_short: AIMA Ch09 一階推論
+summary: 我的統整觀點：Ch8 用「換本體論承諾」買到量化（∀／∃），但帳單在 Ch9 來——怎麼在不被無窮多 ground 實例淹死的情況下真的推論出東西。最笨的辦法是命題化（propositionalization）：把每條 ∀ 用全稱實例化攤成所有 ground 句子，再丟給命題求解器；可是只要有函數符號，Herbrand 宇宙就無窮大，攤不完。全章的主角是提升（lifting）：保留變數，用合一（unification）在推論時「即時綁定」只綁證明需要的那一步——廣義 Modus Ponens（GMP）就是提升版的推論規則。由此長出三台引擎：①前向鏈結（資料驅動，從事實往前推到不動點，Datalog）；②後向鏈結（目標驅動，從查詢往回長證明樹，Prolog）；③解消反駁（把 KB∪¬目標 化成 CNF、用單一解消規則推出空子句 ⊥；需要 Skolem 化去掉 ∃）。代價仍在：一階蘊涵只半可判定。一句話：lifting 就是「別把整個 KB ground 出來，只綁你需要的」——這正是 lazy/on-demand binding（RAG retrieve-top-k）與「反證找 ⊥」驗證思路的祖先。
+summary_en: "My unifying view: Ch8 bought quantification (∀/∃) by changing the ontological commitment, but the bill arrives in Ch9 — how to actually infer without drowning in infinitely many ground instances. The naive way is propositionalization: use Universal Instantiation to expand every ∀ into all ground sentences and hand them to a propositional solver; but the moment function symbols appear, the Herbrand universe is infinite and you can never finish expanding. The hero of the chapter is lifting: keep variables and use unification to bind on demand — only the step the proof needs — with Generalized Modus Ponens (GMP) as the lifted inference rule. From it grow three engines: (1) forward chaining (data-driven, propagate facts to a fixed point, Datalog); (2) backward chaining (goal-driven, grow a proof tree back from the query, Prolog); (3) resolution refutation (convert KB∪¬goal to CNF and derive the empty clause ⊥ with a single rule; needs Skolemization to remove ∃). The price persists: first-order entailment is only semi-decidable. In one line: lifting means 'don't ground the whole KB — bind only what you need,' the ancestor of lazy/on-demand binding (RAG retrieve-top-k) and of the 'assume the opposite, derive ⊥' style of verification."
+links: []
+---
+## 是什麼 · What it is
+
+<figure class="lesson-hero">
+<img src="../assets/111-aima-ch09-inference-fol.png?v=1" alt="ACROBUSTER AIMA Ch09 圖卡：一階邏輯推論。Ch8 買到量化、Ch9 付帳——怎麼不被無窮 ground 實例淹死。核心＝lifting(提升)：保留變數、用合一即時綁定，別把 ∀ 攤成無窮多 ground 命題。三台引擎：①前向鏈結(資料驅動 Datalog)②後向鏈結(目標驅動 Prolog)③解消反駁(否定目標→化 CNF→單一規則推出空子句 ⊥；Skolem 去 ∃)。代價：蘊涵只半可判定(能證終證出；不成立者可能不停機)。lifting＝lazy/on-demand binding；解消反駁＝反證找 ⊥。" />
+<figcaption>一階推論的主角是「提升（lifting）」：保留變數、用合一即時綁定，別把 ∀ 攤成無窮多 ground 命題。三台引擎：前向鏈結、後向鏈結、解消反駁。<span class="en">The hero of first-order inference is lifting: keep variables and bind on demand with unification, instead of expanding ∀ into infinitely many ground propositions. Three engines: forward chaining, backward chaining, resolution refutation.</span></figcaption>
+</figure>
+
+**命題化 vs 提升（§9.1）**——有了 ∀／∃（Ch8），第一個問題是「怎麼拿它們做推論」。兩條路：
+
+| 路線 | 做法 | 問題 |
+|---|---|---|
+| **命題化 Propositionalization** | 用**全稱實例化（UI）**把 `∀x P(x)` 攤成每個 ground 項的 `P(a)、P(b)…`；用**存在實例化（EI）**把 `∃x P(x)` 換成**一個新 Skolem 常數** `P(k)`，再丟給命題求解器 | 有函數符號時 **Herbrand 宇宙無窮大**（`Father(Father(John))…`），攤不完 |
+| **提升 Lifting** | **保留變數**，用**合一**在推論時只綁「證明需要的那一步」；**廣義 Modus Ponens（GMP）** 就是提升版規則 | 需要正確的合一與 occurs-check，但**不展開無窮集合** |
+
+> 我的統整：Ch8 用「換本體論承諾」買到量化——但**帳單在 Ch9 來**。量化很強，可是一旦要**真的推論**，你得面對「`∀x` 其實代表無窮多個實例」這件事。命題化是最直覺的笨辦法：把 ∀ 全攤開變回命題邏輯（Ch7 已會解）。問題是 **Herbrand 定理只保證「若蘊涵則有限步可證」，不保證你攤到第幾步會停**——有函數符號時實例集合無窮。**提升（lifting）** 是全章的鑰匙：**別把整個 KB ground 出來，用合一只綁你需要的那一步。** UI／EI 是「展開」，合一是「即時綁定」；前者爆炸，後者精省。這條「展開 vs 綁定」的分野，之後會一路貫穿前向、後向、解消三台引擎。
+
+::: en
+**Propositionalization vs lifting (§9.1).** With ∀/∃ in hand (Ch8), the first question is how to infer with them. Two routes: *propositionalization* uses Universal Instantiation (UI) to expand `∀x P(x)` into `P(a), P(b), …` for every ground term and Existential Instantiation (EI) to replace `∃x P(x)` with *one new Skolem constant* `P(k)`, then calls a propositional solver — but with function symbols the *Herbrand universe is infinite* (`Father(Father(John))…`), so expansion never finishes. *Lifting* instead *keeps variables* and uses unification to bind only the step the proof needs; Generalized Modus Ponens (GMP) is the lifted rule. My point: Ch8 bought quantification by changing the ontological commitment — but *the bill arrives in Ch9*. The naive way is to expand ∀ back into propositional logic (which Ch7 can already solve), but Herbrand's theorem only guarantees *if entailed, provable in finitely many steps* — not that you know when to stop, and with functions the instance set is infinite. **Lifting is the chapter's key: don't ground the whole KB — bind only what you need, with unification.** UI/EI "expand"; unification "binds on demand"; the former explodes, the latter is frugal. This "expand vs bind" split runs through all three engines below.
+:::
+
+::: src
+出處 Source：Russell & Norvig, *AIMA* 3rd ed., §9.1（propositional vs first-order inference；UI/EI；Herbrand & propositionalization），作者改寫重述與統整。「命題化＝展開爆炸 vs lifting＝即時綁定」為作者論述軸。Paraphrased/synthesised from R&N §9.1; the "expand-and-explode vs bind-on-demand" axis is the author's framing.
+:::
+
+---
+
+**合一與廣義 Modus Ponens（§9.2）**——提升要能運作，靠兩件事：合一把模板對齊、GMP 一次套用一條規則。
+
+- **合一 UNIFY(p, q)=θ**：找**最一般合一子（MGU）**，使 `pθ = qθ`。`Knows(John, x)` 與 `Knows(y, Mother(y))` 合一得 `θ={y/John, x/Mother(John)}`。**occurs-check**：`x` 不能綁到含 `x` 的項（如 `Knows(x,x)` 對 `Knows(y, Father(y))` 失敗，否則 `x=Father(x)` 無窮）。
+- **廣義 Modus Ponens（GMP）**：對規則 `p₁∧…∧pₙ ⇒ q` 與已知 `p₁'…pₙ'`，若存在 θ 使每個 `pᵢθ = pᵢ'θ`，則推出 `qθ`。這就是把命題 Modus Ponens **提升**成「帶變數、用合一對齊前提」的版本。
+- 要高效：需要**標準化分離（standardizing apart，把不同句子的變數改名避免撞名）** 與（可選的）**索引**（把可能合一的子句找出來，別線性掃全 KB）。
+
+> 我的統整：**合一就是 lifting 的引擎，GMP 是它的一次心跳。** 命題 Modus Ponens 要「字面完全相同」才能接；GMP 放寬成「**能合一就能接**」，於是一條帶變數的規則可以**一次**服務無窮多實例——這正是 Ch8「一條量化公理替代指數多命題」在**推論層**的兌現。我想接的橋：GMP 的「前提用合一對齊、再綁定輸出」就是今天**工具呼叫**裡「把函式簽章的參數綁到檢索到的值、再執行」的同構動作；標準化分離則對應**變數作用域隔離**（別讓兩次呼叫的 `x` 互相污染）。經典 AI 把這套做成**可證明正確**；生成式時代我們用 schema 驗證去近似同一件事。
+
+::: en
+**Unification and Generalized Modus Ponens (§9.2).** Lifting runs on two things: unification aligns templates, GMP applies one rule at a time. *UNIFY(p,q)=θ* finds the most general unifier so `pθ=qθ`: `Knows(John,x)` and `Knows(y,Mother(y))` give `θ={y/John, x/Mother(John)}`; the *occurs-check* forbids binding `x` to a term containing `x` (`Knows(x,x)` vs `Knows(y,Father(y))` fails, else `x=Father(x)` loops). *GMP*: for a rule `p₁∧…∧pₙ⇒q` and known `p₁'…pₙ'`, if some θ makes every `pᵢθ=pᵢ'θ`, infer `qθ` — propositional Modus Ponens *lifted* to "variables, premises aligned by unification." Efficiency needs *standardizing apart* (rename variables across sentences to avoid clashes) and optional *indexing* (fetch only clauses that might unify, not a linear scan). My point: **unification is lifting's engine and GMP its single heartbeat.** Propositional MP needs literal identity; GMP relaxes it to "if they unify, they connect," so one variable-carrying rule serves infinitely many instances *at once* — Ch8's "one axiom replaces exponentially many propositions," cashed out at the *inference* layer. A bridge I want to draw: GMP's "align premises by unification, then bind the output" is isomorphic to tool-calling today (bind a function signature's parameters to retrieved values, then execute); standardizing apart corresponds to *variable-scope isolation* (don't let two calls' `x` pollute each other). Classical AI made this *provably correct*; the generative era approximates the same with schema validation.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §9.2（unification & MGU；occurs-check；Generalized Modus Ponens；standardizing apart；indexing），作者改寫重述。「GMP＝工具呼叫參數綁定的同構」為作者原創論述。Paraphrased from R&N §9.2; the "GMP ≅ tool-call argument binding" bridge is the author's.
+:::
+
+---
+
+**三台推論引擎（§9.3–9.5）**——提升之後，怎麼組織搜尋？三種互補策略：
+
+- **前向鏈結（§9.3，資料驅動）**：從已知事實出發，反覆用 GMP 觸發規則、加入新事實，直到查詢被證明或到**不動點**（推不出新事實）。Datalog（無函數符號）保證**有限、多項式時間**終止。適合「事實一直進來、要推出所有後果」的場景。
+- **後向鏈結（§9.4，目標驅動）**：從查詢出發，找**結論能和目標合一**的規則，遞迴去證每個前提，長出一棵**證明樹**（深度優先）。這就是 **Prolog／邏輯程式**的執行模型。適合「只想回答這一個查詢、別算無關的東西」。
+- **解消反駁（§9.5，一條規則全包）**：把 KB 與**否定後的目標**全化成 **CNF 子句**（過程含 **Skolem 化**去掉 ∃、把蘊涵拆成析取），然後**只用一條解消規則**反覆消解互補字面，目標是推出**空子句 ⊥（矛盾）**。推出 ⊥ ⟺ 原目標被蘊涵。解消對一階邏輯是**反駁完備（refutation-complete）** 的。
+
+> 我的統整：三台引擎其實是同一條搜尋，差在**從哪頭推、怎麼組織**。前向＝**eager／push**（先把能推的都推出來，像物化視圖）；後向＝**lazy／pull**（要什麼才算，像查詢時計算）——這組對立和系統設計裡 eager vs lazy、proactive vs reactive agent 是同一個。解消則把「證明」化約成**一條規則＋一個目標：找出 ⊥**。而解消的招式——**「假設結論不成立，推出矛盾」**——就是**反證法的機械化**。我想接的橋：這正是我做 trustworthy／驗證時那條 **X-driven 紀律**的祖先——**別只想著「確認它對」，要主動「找反例、推出矛盾」**；一個測試證不出 bug 不等於沒 bug，就像解消推不出 ⊥ 不等於目標不被蘊涵（可能只是還沒停機）。
+
+::: en
+**Three inference engines (§9.3–9.5).** After lifting, how do you organize the search? Three complementary strategies. *Forward chaining (§9.3, data-driven):* start from known facts, repeatedly fire rules via GMP adding new facts until the query is proved or you hit a *fixed point*; Datalog (no function symbols) guarantees *finite, polynomial-time* termination — good when facts stream in and you want all consequences. *Backward chaining (§9.4, goal-driven):* start from the query, pick rules whose *conclusion unifies with the goal*, recursively prove each premise, growing a *proof tree* depth-first — the execution model of *Prolog / logic programming* — good when you want just this one answer and nothing irrelevant. *Resolution refutation (§9.5, one rule for everything):* convert the KB and the *negated goal* to *CNF clauses* (including *Skolemization* to remove ∃ and turning implications into disjunctions), then use the *single resolution rule* to cancel complementary literals, aiming to derive the *empty clause ⊥ (contradiction)*; deriving ⊥ ⟺ the goal is entailed. Resolution is *refutation-complete* for FOL. My point: the three engines are one search differing in *which end you push from*. Forward = *eager/push* (derive everything derivable, like a materialized view); backward = *lazy/pull* (compute only on demand, like query-time evaluation) — the same opposition as eager vs lazy, proactive vs reactive agents. Resolution reduces "proof" to *one rule and one goal: find ⊥*. And resolution's move — *assume the conclusion fails, derive a contradiction* — is *proof by contradiction, mechanized*. A bridge I want to draw: this is the ancestor of my *X-driven verification* discipline — don't just try to *confirm* a claim, actively *hunt counterexamples and derive contradictions*; a test failing to find a bug ≠ no bug, just as resolution not yet deriving ⊥ ≠ goal not entailed (it may simply not have halted).
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §9.3（forward chaining, Datalog）、§9.4（backward chaining, logic programming）、§9.5（resolution, CNF, Skolemization, refutation completeness），作者改寫重述。「前向/後向＝eager/lazy」「解消＝反證機械化＝X-driven 驗證祖先」為作者原創論述。Paraphrased from R&N §9.3–9.5; the "forward/backward = eager/lazy" and "resolution = mechanized refutation ≈ ancestor of X-driven verification" bridges are the author's.
+:::
+
+## 為什麼重要 · Why it matters
+
+Ch9 是把 Ch8 的「能寫出量化知識」變成「能真的從中推論」的那一步，也是 Prolog／Datalog／現代規則引擎與**邏輯式知識庫問答**的直接源頭。它延續全書的**表示法階梯**，但重點從「怎麼表示」轉到「**怎麼在不可窮舉的空間裡有效搜尋證明**」。
+
+**選推論引擎（PREP 論述結構）**
+
+> **Point（論點）**：拿到一個一階推論任務，先問「我是**資料驅動還是目標驅動**？要**所有後果**還是**單一答案**？要**保證終止**還是**要完備**？」——答案直接選出前向／後向／解消。
+>
+> **Reason（理由）**：因為三者的**終止性與適用面**不同。前向鏈結在 **Datalog（無函數）** 下保證多項式終止，但會算出一堆你沒問的事實；後向鏈結只算與查詢相關的，但**可能無窮遞迴**（左遞迴規則）；解消**反駁完備**（只要蘊涵就終會推出 ⊥），但**不成立時可能不停機**——這就是一階蘊涵**只半可判定**的臉。表達力、完備性、可終止性三者**不可兼得**。
+>
+> **Example（例證）**：事實不斷進來、要維護所有衍生結論（如即時合規檢查、物化視圖）→ **前向鏈結／Datalog**；只想回答一條查詢、KB 大而查詢窄（如 Prolog 問「Criminal(West)?」）→ **後向鏈結**；要一個**通用、完備**的證明程序、或要證「不存在」這種需要反駁的命題（如 Curiosity 是否殺了貓）→ **解消反駁**。
+>
+> **Point（結論）**：把「用哪台引擎」換成「**資料 vs 目標、全部 vs 單一、終止 vs 完備**」三問，引擎自己浮出來。而**三者底層都是提升＋合一**——差別只在搜尋的方向與組織。
+
+> **一個我想接起來的橋：lifting 就是 lazy／on-demand binding 的祖先，解消反駁就是「反證找 ⊥」驗證紀律的祖先。** 命題化（把整個 KB ground 出來）在生成式時代的對應，是「把整個知識庫塞進 prompt」——必然爆 context；lifting（只綁證明需要的那一步）則對應 **RAG 的 retrieve-top-k-and-bind**：別物化全部，只取回並綁定相關的。而解消「假設反面、推出矛盾」是**反證法機械化**，正是我做驗證時「**別急著確認它對，去找能打死它的反例**」那條 X-driven 紀律的邏輯祖先。最後那個**半可判定**的誠實限制也要帶走：一個推論迴圈在**不可答**的查詢上可能永不停機——所以 agent 要配**資源上限**，把「還沒答出來」和「答案是否」**分開**，不要把不停機誤讀成否定。
+>
+> 這條「命題化→lifting→合一綁定」與「解消→反證→X-driven 驗證」的線，是我把 Ch9 接回自己 **檢索（RAG）× 可信推論** 研究的主軸。
+
+::: en
+Ch9 turns Ch8's "you can write quantified knowledge" into "you can actually infer from it," and is the direct source of Prolog / Datalog / modern rule engines and logic-based KB question answering. It continues the representation ladder but shifts focus from *how to represent* to *how to search for proofs efficiently in a space you can't enumerate*. **P-R-E-P:** **Point** — ask "am I *data-driven or goal-driven*? do I want *all consequences or a single answer*? do I need *guaranteed termination or completeness*?" — the answers pick forward / backward / resolution. **Reason** — they differ in *termination and scope*: forward chaining in *Datalog (no functions)* guarantees polynomial termination but computes many facts you never asked for; backward chaining computes only query-relevant work but *may recurse forever* (left-recursive rules); resolution is *refutation-complete* (if entailed, it will derive ⊥) but *may not halt when the goal is false* — the face of FOL entailment being only *semi-decidable*. Expressiveness, completeness, and termination can't all be had at once. **Example** — streaming facts needing all derived consequences maintained (live compliance checks, materialized views) → forward / Datalog; one query against a big KB (Prolog asking `Criminal(West)?`) → backward; a general, complete prover, or proving something that needs refutation like "did Curiosity kill the cat?" → resolution. **Point** — replace "which engine?" with the three questions (data vs goal, all vs one, terminate vs complete) and the engine surfaces — while *all three rest on lifting + unification*, differing only in search direction and organization. **A bridge I want to draw: lifting is the ancestor of lazy/on-demand binding, and resolution refutation the ancestor of "assume the opposite, derive ⊥" verification.** Propositionalization (grounding the whole KB) corresponds in the generative era to "stuff the entire knowledge base into the prompt" — guaranteed to blow the context window; lifting (bind only the step the proof needs) corresponds to *RAG's retrieve-top-k-and-bind*: don't materialize everything, fetch and bind only what's relevant. And resolution's "assume the negation, derive a contradiction" is proof-by-contradiction mechanized — the logical ancestor of my X-driven discipline: *don't rush to confirm; hunt the counterexample that would kill it.* Finally, keep the honest *semi-decidability* limit: an inference loop may never halt on an *unanswerable* query — so agents need *resource bounds* and must separate "not yet answered" from "answer is no," never misreading non-termination as a negation. This "propositionalize → lift → unify-bind" line, together with "resolution → refutation → X-driven verification," is my axis for wiring Ch9 back into my own retrieval (RAG) × trustworthy-inference work.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §9.3–9.5 及作者觀點整合（三問選型軸、「lifting＝lazy/on-demand binding（RAG retrieve-top-k）祖先」「解消反駁＝X-driven 驗證祖先」「半可判定→agent 需資源上限」為作者原創論述，非 R&N 原文）。Author's synthesis based on R&N §9.3–9.5; the three-question selection axis and the two "ancestor" bridges are the author's original framing.
+:::
+
+## 互動視覺化導覽 · Interactive Visualisation Guide
+
+**jsurrea AIMA Visualizations — Inference in First-Order Logic**（MIT）用五個互動模組覆蓋 §9.1–9.5，正好把上面「命題化 vs 提升 → 合一 → 前向／後向／解消」的論述走一遍：
+
+| § | 模組 | 核心互動 | 學習點 |
+|---|---|---|---|
+| 9.1 | **命題 vs 一階（Prop. vs FOL）** | 點一個替換，看 `∀x` 經全稱實例化變成命題句子；示範有函數符號時實例集合無窮 | 命題化為何在有函數時攤不完 |
+| 9.2 | **合一（Unification）** | 逐步播放 Robinson 演算法，看 θ 綁定累積、剩餘配對變化；切成功例與失敗例 | MGU＝提升的引擎；occurs-check |
+| 9.3 | **前向鏈結（Forward Chaining）** | 看已知事實沿 Horn 子句往前傳播、規則被觸發、新事實加入，直到不動點 | 資料驅動；推到不再有新事實 |
+| 9.4 | **後向鏈結（Backward Chaining）** | 從查詢（如 `Criminal(West)`）往回長證明樹，看作用中綁定與每步經由哪條規則 | 目標驅動；Prolog 的執行模型 |
+| 9.5 | **解消反駁（Resolution Refutation）** | 看 KB∪¬目標 化成子句、逐步解消互補字面、新子句加入，直到推出空子句 ⊥ | 否定目標 → 找 ⊥；反駁完備 |
+
+::: en
+The jsurrea Inference-in-FOL module (MIT) covers §9.1–9.5 with five panels that walk the arc above (propositionalize vs lift → unify → forward/backward/resolution): **Prop. vs FOL** (click a substitution to watch `∀x` become a propositional sentence via Universal Instantiation; see the instance set go infinite with function symbols — why propositionalization can't finish), **Unification** (step Robinson's algorithm watching θ bindings accumulate and remaining pairs shrink; toggle a success vs a failure case — MGU = lifting's engine, occurs-check), **Forward Chaining** (watch known facts propagate through Horn clauses, rules fire, new facts added, up to the fixed point — data-driven), **Backward Chaining** (grow a proof tree back from a query like `Criminal(West)`, seeing active bindings and which rule each step came via — goal-driven, the Prolog model), and **Resolution Refutation** (watch KB∪¬goal turn into clauses, complementary literals resolve step by step, new clauses added until the empty clause ⊥ appears — negate the goal, find ⊥, refutation-complete).
+:::
+
+::: src
+出處 Source：jsurrea, *AIMA Visualizations*, Inference in First-Order Logic，開源 MIT，`github.com/jsurrea/aima-visualizations`（2026-12-09 閱覽），作者觀點重述。章內容對應 AIMA 3rd ed. 第 9 章。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch9.
+:::
+
+**動畫互動 · Live Interactive**——下面直接嵌入 Ch09 互動頁，可當場操作（§9.1–9.5）；右上角「中」鈕可切換中英：
+
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-09/" title="AIMA Ch09 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：點替換看全稱實例化把 ∀ 變成命題句、逐步跑合一（看 θ 綁定與失敗）、看前向鏈結推到不動點、從查詢往回長後向證明樹、逐步解消推出空子句 ⊥。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-09/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-09-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，中文介面為本站依原始碼重建、非 overlay，非本站作者原創演算法。<span class="en">Interact live: click a substitution to see Universal Instantiation turn ∀ into a propositional sentence, step unification (watch θ bindings and a failure), watch forward chaining reach a fixed point, grow a backward proof tree from a query, and resolve clauses step by step to the empty clause ⊥. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-09/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-09-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a source-level rebuild (not an overlay). Not this author's original algorithm work.</span></figcaption>
+</figure>
+
+## 練習題與解答 · Exercises & Answers
+
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch9；解答為作者依 AIMA §9.1–9.5 概念推導的原創版本。
+
+**練習 9.3 — KB 只含一句 `∃x AsHighAs(x, Everest)`。下列哪些是合法的存在實例化（EI）結果？** (a) `AsHighAs(Everest, Everest)`；(b) `AsHighAs(Kilimanjaro, Everest)`；(c) `AsHighAs(Kilimanjaro, Everest) ∧ AsHighAs(BenNevis, Everest)`。
+
+> EI 的規則：把 `∃x` 換成**一個全新、KB 中未出現過的 Skolem 常數**，且**只換一次**。<br>
+> • (a) **不合法**——`Everest` 已經出現在 KB 裡，不是新常數（會錯誤斷言「Everest 和自己一樣高且就是那個見證者」）。<br>
+> • (b) **合法**——**前提是** `Kilimanjaro` 是一個全新、先前未用過的常數（當成 Skolem 常數）。<br>
+> • (c) **不合法**——一個 `∃` 只能實例化出**一個**見證者；這裡用兩個常數做了兩次斷言，超出 `∃x` 所保證的。<br>
+> 教學點：EI 和 UI 的**非對稱**——UI 可對 `∀` 實例化出**任意多**個 ground 項（都為真）；EI 只能換**一個新常數**（因為「存在一個」不告訴你是誰，只能給它取個沒用過的名字）。這個「新常數」正是 §9.5 **Skolem 化**的種子。
+
+**練習 9.4 — 對下列每對原子句，給出最一般合一子（MGU），若不存在則說明。** (a) `P(A,B,B)` 與 `P(x,y,z)`；(b) `Q(y, G(A,B))` 與 `Q(G(x,x), y)`；(c) `Older(Father(y), y)` 與 `Older(Father(x), John)`；(d) `Knows(Father(y), y)` 與 `Knows(x, x)`。
+
+> (a) `θ = {x/A, y/B, z/B}`。逐位合一：x/A、y/B、z 要同時等 B → z/B。成功。<br>
+> (b) **失敗**。首位 `y = G(x,x)`；次位 `G(A,B) = y = G(x,x)` → 要 `x/A` 又要 `x/B`，衝突。無合一子。<br>
+> (c) `θ = {y/John, x/John}`。次位 `y = John`；首位 `Father(y) = Father(x)` → `x = y = John`。成功。<br>
+> (d) **失敗（occurs-check）**。`x = Father(y)` 且 `x = y` → `y = Father(y)`，y 出現在要綁給它的項裡 → 無窮項，occurs-check 擋下。<br>
+> 教學點：(b) 是**一致性衝突**（同一變數被迫綁兩個不同項），(d) 是**occurs-check 失敗**（變數綁到含自己的項）——兩種失敗來源不同。少了 occurs-check 的實作（如標準 Prolog 為了速度預設關掉它）會在 (d) 這種情形**悄悄產生無窮結構或錯誤證明**；這是「效率 vs 正確性」的經典取捨。
+
+**練習 9.6（風味版）— 用後向鏈結證「Criminal(West)」（Colonel West 範例）走一遍，說明證明樹怎麼長。** KB：`American(x)∧Weapon(y)∧Sells(x,y,z)∧Hostile(z) ⇒ Criminal(x)`；`Owns(Nono,M₁)`、`Missile(M₁)`；`Missile(x)∧Owns(Nono,x) ⇒ Sells(West,x,Nono)`；`Missile(x) ⇒ Weapon(x)`；`Enemy(x,America) ⇒ Hostile(x)`；`American(West)`、`Enemy(Nono,America)`。
+
+> 從目標 `Criminal(West)` 往回：與結論合一的規則是那條大蘊涵，`θ={x/West}`，於是要證四個前提：<br>
+> &nbsp;&nbsp;1. `American(West)` — **事實**，立刻成立。<br>
+> &nbsp;&nbsp;2. `Weapon(y)` — 用 `Missile(x)⇒Weapon(x)`，轉成證 `Missile(y)`；`Missile(M₁)` 是事實 → `y/M₁`。<br>
+> &nbsp;&nbsp;3. `Sells(West, M₁, z)` — 用 `Missile(x)∧Owns(Nono,x)⇒Sells(West,x,Nono)`；`Missile(M₁)`、`Owns(Nono,M₁)` 皆事實 → `z/Nono`。<br>
+> &nbsp;&nbsp;4. `Hostile(Nono)` — 用 `Enemy(x,America)⇒Hostile(x)`，轉成證 `Enemy(Nono,America)`；是事實 → 成立。<br>
+> 四前提全綠，`Criminal(West)` 得證。證明樹是**深度優先**長出來的：每個目標換成子目標，綁定（`y/M₁`、`z/Nono`）**沿樹向上傳**。<br>
+> 教學點：後向鏈結只碰**與查詢相關**的子句——它**從不**去證 `Criminal(Nono)` 或其他無關事實。這就是「目標驅動＝lazy／pull」的精神，對比前向鏈結會把所有可推的事實（含你沒問的）都推出來。Prolog 就是這套，差別是它用**深度優先＋回溯**且預設**不做 occurs-check**。
+
+::: en
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch9; answers are the author's own derivations from AIMA §9.1–9.5. **9.3 — legitimate Existential Instantiation** of `∃x AsHighAs(x,Everest)`: EI replaces `∃x` with *one brand-new constant not already in the KB*, exactly once. (a) *illegitimate* — `Everest` already occurs, not new. (b) *legitimate* — provided `Kilimanjaro` is a fresh, previously unused constant (a Skolem constant). (c) *illegitimate* — one `∃` yields *one* witness; two constants over-assert. Lesson: UI/EI are asymmetric — UI can instantiate `∀` with *arbitrarily many* ground terms (all true), EI only *one new constant* ("there exists" doesn't say who, so you coin an unused name); that new constant is the seed of §9.5 Skolemization. **9.4 — MGUs:** (a) `{x/A, y/B, z/B}` (success); (b) *fail* — `y=G(x,x)` then `G(A,B)=G(x,x)` forces `x/A` and `x/B`, a clash; (c) `{y/John, x/John}` (success); (d) *fail (occurs-check)* — `x=Father(y)` and `x=y` give `y=Father(y)`, y inside the term bound to it → infinite term. Lesson: (b) is a *consistency clash*, (d) an *occurs-check failure* — different failure sources; dropping occurs-check (as standard Prolog does for speed) silently builds infinite structures or wrong proofs in cases like (d) — the classic efficiency-vs-correctness trade-off. **9.6 (flavored) — backward-chain `Criminal(West)`** (Colonel West): from the goal, unify with the big implication (`θ={x/West}`) and prove four premises — `American(West)` (fact); `Weapon(y)` via `Missile(x)⇒Weapon(x)` reducing to `Missile(y)`, fact `Missile(M₁)` → `y/M₁`; `Sells(West,M₁,z)` via `Missile(x)∧Owns(Nono,x)⇒Sells(West,x,Nono)`, facts give `z/Nono`; `Hostile(Nono)` via `Enemy(x,America)⇒Hostile(x)` reducing to fact `Enemy(Nono,America)`. All four hold → `Criminal(West)` proved; the proof tree grows depth-first, bindings (`y/M₁`, `z/Nono`) propagating up. Lesson: backward chaining touches only *query-relevant* clauses — it never proves `Criminal(Nono)` or unrelated facts; that's goal-driven = lazy/pull, versus forward chaining deriving everything (including what you never asked). Prolog is this, with depth-first + backtracking and occurs-check off by default.
+:::
+
+::: src
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch9 ex_3 / ex_4 / ex_6（Colonel West，2026-12-09 閱覽）；解答為作者原創，依 AIMA §9.1–9.5 概念推導。Colonel West KB 為 AIMA §9.3 標準範例。Questions © aima-exercises (MIT); answers authored here. The Colonel West KB is R&N's standard §9.3 example.
+:::
+
+## 一句話帶走 · Takeaway
+
+一階推論不是「又學一套規則」，而是解一個**代價**：Ch8 讓你寫出量化知識（`∀`／`∃`），Ch9 面對「`∀x` 其實是無窮多實例」。笨辦法是**命題化**（全攤成命題），但有函數符號就攤不完；全章的鑰匙是**提升（lifting）**——**保留變數、用合一只綁證明需要的那一步**，廣義 Modus Ponens 就是它的一次心跳。由此長出**前向（資料驅動／Datalog）、後向（目標驅動／Prolog）、解消反駁（否定目標→化 CNF→推出空子句 ⊥）** 三台引擎；代價始終在：蘊涵**只半可判定**。最該帶走的兩條橋：**lifting＝lazy／on-demand binding**（別把整個 KB ground 出來，只綁需要的——RAG retrieve-top-k 的祖先），**解消反駁＝「反證找 ⊥」**（別急著確認它對，去找能打死它的矛盾——X-driven 驗證的祖先）。拿到推論任務先問三句：**資料 vs 目標、全部 vs 單一、終止 vs 完備**，引擎自己浮出來。
+
+::: en
+First-order inference isn't "another rule set" — it's paying a *price*: Ch8 let you write quantified knowledge (`∀`/`∃`), Ch9 faces that "`∀x` is really infinitely many instances." The naive way is *propositionalization* (expand to propositions), but function symbols make it never finish; the chapter's key is *lifting* — *keep variables and use unification to bind only the step the proof needs*, with Generalized Modus Ponens as its single heartbeat. From it grow three engines — *forward (data-driven/Datalog), backward (goal-driven/Prolog), resolution refutation (negate the goal → CNF → derive the empty clause ⊥)* — and the price persists: entailment is only *semi-decidable*. Two bridges to keep: *lifting = lazy/on-demand binding* (don't ground the whole KB, bind only what you need — the ancestor of RAG's retrieve-top-k) and *resolution refutation = "assume the opposite, derive ⊥"* (don't rush to confirm; hunt the contradiction that kills it — the ancestor of X-driven verification). Given an inference task, ask three questions — *data vs goal, all vs one, terminate vs complete* — and the engine surfaces.
+:::
