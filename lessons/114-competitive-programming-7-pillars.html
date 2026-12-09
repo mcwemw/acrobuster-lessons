@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>競賽解題 7 支柱 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>競賽解題 7 支柱：從 7 道題升級到 7 類演算法——整數幾何 · 數論 · 字串 · 堆疊 · 網格 bitmask · 大數 · 記憶化 DP(每柱附經典範例走查)<span class="en">7 Pillars of Competitive Problem-Solving: From 7 Problems to 7 Algorithm Families — Integer Geometry, Number Theory, Strings, Stacks, Grid Bitmask, Big Integers, Memoized DP (with worked classic examples)</span></h1>
+    <p class="summary">以一組入門競賽 7 題為引,把每題背後的「一類演算法」講到懂。七支柱:①整數幾何(點在圓內→比平方不比根號,經典=最近點對);②數論(gcd/歐幾里得→切最大正方形,經典=鋪磚·擴展歐幾里得);③字串(逐行反轉→兩層解析·反兩次復位,經典=Reverse Words);④堆疊(後序求值,經典=Shunting-yard 中序轉後序全管線);⑤網格 bitmask(數獨合法性→集合壓成整數,經典=N 皇后);⑥大數(進位轉換→數字陣列+逐位進位,經典=大數乘法);⑦記憶化 DP(雙參數遞迴→重疊子問題,經典=費氏數列·編輯距離,附 Ackermann 差異澄清)。每柱都用具體數字走一遍經典範例,並收束成 8 條可遷移的策略思考技巧。目標:從「會這題」升級到「會這一類」。</p>
+    <p class="summary en">Using an entry-level contest set of 7 problems as the hook, this card explains the <em>family</em> of algorithms behind each problem until it clicks. Seven pillars: (1) integer geometry (point-in-circle → compare squared distance, never sqrt; classic = closest pair); (2) number theory (gcd/Euclid → cut the largest square; classic = tiling, extended Euclid); (3) strings (per-line reversal → two-level parsing, reverse-twice-to-restore; classic = Reverse Words); (4) stacks (postfix evaluation; classic = the Shunting-yard infix→postfix pipeline); (5) grid bitmask (Sudoku validity → a set packed into an int; classic = N-Queens); (6) big integers (base conversion → digit array + carry; classic = multiply strings); (7) memoized DP (two-parameter recursion → overlapping subproblems; classic = Fibonacci / edit distance, with an Ackermann caveat). Each pillar walks a concrete classic example, closing with 8 transferable strategy techniques. Goal: upgrade from solving <em>this</em> problem to mastering <em>this class</em>.</p>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+<figure class="lesson-hero">
+<img src="../assets/114-competitive-programming-7-pillars.png?v=1" alt="ACROBUSTER 競賽解題 7 支柱圖卡:①幾何 P1 點在圓內比平方不比根號(經典最近點對)②數論 P2 gcd 歐幾里得切最大正方形(鋪磚)③字串 P3 兩層解析反兩次復位(Reverse Words)④堆疊 P4 後序求值 Shunting-yard⑤網格 P5 bitmask 當集合(數獨·N 皇后)⑥大數 P6 數字陣列加進位(大數乘法)⑦DP P7 重疊子問題記憶化(費氏·編輯距離)。" />
+<figcaption>一組入門競賽 7 題,剛好掃過競賽基本功的 7 根支柱;每柱配一個招牌經典範例走一遍,從「會這題」升級到「會這一類」。<span class="en">An entry-level 7-problem set sweeps the 7 pillars of competitive basics; each pillar walks one canonical classic example, upgrading you from "solved this one" to "mastered this class."</span></figcaption>
+</figure>
+      <p><strong>核心論點</strong>:競賽題幾乎都是「經典演算法 + 一層情境包裝」。把包裝剝掉、認出底層那一類,再接到它的<strong>正典題</strong>(LeetCode / CLRS),就能一題變一類。下面七柱,每柱 = 一道入門題型 → 它的核心紀律 → 常見陷阱 → 複雜度 → <strong>一個經典範例用具體數字走一遍</strong>。</p>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱一 <span class="en">· 整數幾何:比平方,不比根號</span></h2>
+      <p><strong>題型</strong>:給座標,判斷點是否落在以原點為心、半徑 r 的圓內(含圓周)。</p>
+      <p><strong>核心紀律</strong>:比較距離時用 `x²+y² ≤ r²`,<strong>絕不開根號</strong>。開根號會引入浮點誤差、又更慢;整數座標下平方比較是精確且快的。</p>
+      <p><strong>AC 解</strong>:</p>
+      <pre><code class="language-cpp">#include &lt;cstdio&gt;
+int main(){ long long x,y;
+    while(scanf(&quot;%lld %lld&quot;,&amp;x,&amp;y)==2)
+        puts(x*x+y*y&lt;=10000LL ? &quot;inside&quot;:&quot;outside&quot;);   // r=100 → r²=10000
+}</code></pre>
+      <p><strong>陷阱</strong>:① `x≤1e9 → x²≤1e18`、和 `≤2e18`,爆 `int`(2.1e9),但在 `long long`(9.2e18)內 → <strong>必用 64-bit</strong>。② 直徑 200 → 半徑 100 → `r²=10000`(別把直徑當半徑)。③「圓周上算」用 `≤`。</p>
+      <p><strong>複雜度</strong>:每點 O(1)。</p>
+      <p>### 經典範例走查:最近點對(Closest Pair,CLRS §33.4)</p>
+      <p><strong>題</strong>:平面 n 點,找最近的一對。<strong>它與本柱共用同一紀律:全程比 `d²=dx²+dy²`,不開根。</strong></p>
+      <ul>
+        <li><strong>暴力 O(n²)</strong>:兩兩比 `d²` 取最小。</li>
+        <li><strong>分治 O(n log n)</strong>:按 x 排序→中線切兩半→遞迴求各半最近距 `d`→只檢查中線 ±d 窄帶內的點,且窄帶內<strong>每點只需比後面 7 個</strong>(幾何可證 d×2d 區域塞不下 >8 點)。</li>
+        <li><strong>走一遍</strong>:點 `(0,0),(3,4),(1,1)` → `d²`:(0,0)-(1,1)=<strong>2</strong>、(0,0)-(3,4)=25、(1,1)-(3,4)=13 → 最近 `(0,0)-(1,1)`,<strong>從頭到尾沒碰 sqrt</strong>。</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:整數幾何一律「比平方 / 用叉積」避免浮點——從點在圓內,一路通到最近點對、凸包、碰撞偵測。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱二 <span class="en">· 數論:gcd 就是「反覆切掉最大正方形」</span></h2>
+      <p><strong>題型</strong>:用邊長為正整數的正方形磚,不裁切、不重疊、不留縫鋪滿 a×b 的地,求最大磚邊長。</p>
+      <p><strong>核心構想</strong>:<strong>問題化約</strong>。能同時整除 a 與 b 的最大正整數 = `gcd(a,b)`。</p>
+      <p><strong>AC 解</strong>:</p>
+      <pre><code class="language-cpp">#include &lt;cstdio&gt;
+long long gcd(long long a,long long b){ while(b){ long long t=a%b; a=b; b=t; } return a; }
+int main(){ long long a,b; scanf(&quot;%lld %lld&quot;,&amp;a,&amp;b); printf(&quot;%lld\n&quot;,gcd(a,b)); }</code></pre>
+      <p><strong>複雜度</strong>:歐幾里得 `O(log min(a,b))`。</p>
+      <p>### 經典範例走查:歐幾里得的「切正方形」幾何意義</p>
+      <p>`gcd(48,18)` 兩種看法並列——<strong>它們是同一件事</strong>:</p>
+      <ul>
+        <li><strong>輾轉相除</strong>:48 = 2×<strong>18</strong> + 12 → 18 = 1×<strong>12</strong> + 6 → 12 = 2×<strong>6</strong> + 0 → gcd = <strong>6</strong>。</li>
+        <li><strong>幾何(鋪磚本尊)</strong>:48×18 的地,不斷切掉最大正方形:切 2 個 18×18 → 剩 12×18;切 1 個 12×12 → 剩 12×6;切 2 個 6×6 → 剩 0。能整齊鋪滿全塊的最大正方形邊長 = <strong>6</strong>。</li>
+      </ul>
+      <p><strong>延伸經典——擴展歐幾里得</strong>:不只求 gcd,還求 `48x+18y=6` 的整數解 → 回代得 `x=-1, y=3`(48×(-1)+18×3 = 6)。這是<strong>模逆元、解線性同餘</strong>的基礎。</p>
+      <blockquote><strong>帶走</strong>:gcd 不是公式背誦,是「反覆用小量去量大量」;鋪磚、化簡分數、模逆元全同源。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱三 <span class="en">· 字串:兩層解析 + 反兩次復位</span></h2>
+      <p><strong>題型</strong>:每行是一串整數,把每行的數字順序反轉後各自輸出(不同行不可合併;可能有多重空白、行首尾空白)。</p>
+      <p><strong>核心構想</strong>:<strong>兩層解析</strong>——行是語意邊界(`getline` 讀行),行內用 `stringstream >>` 切 token(自動吃多重空白、忽略行首尾)。<strong>數字保持字串、不轉 int</strong>,純反序,避開大數與格式。</p>
+      <p><strong>AC 解</strong>:</p>
+      <pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+using namespace std;
+int main(){ string line;
+    while(getline(cin,line)){
+        vector&lt;string&gt; t; stringstream ss(line); string w;
+        while(ss&gt;&gt;w) t.push_back(w);
+        if(t.empty()) continue;
+        for(int i=(int)t.size()-1;i&gt;=0;i--){ if(i&lt;(int)t.size()-1) cout&lt;&lt;&#x27; &#x27;; cout&lt;&lt;t[i]; }
+        cout&lt;&lt;&#x27;\n&#x27;;
+    }
+}</code></pre>
+      <p><strong>複雜度</strong>:O(總字元數)。</p>
+      <p>### 經典範例走查:Reverse Words in a String(LeetCode 151)</p>
+      <p><strong>題</strong>:`"  the sky  is blue  "` → `"blue is sky the"`(反轉單字序、去多餘空白)。</p>
+      <ul>
+        <li><strong>tokenize 法</strong>(同本柱):切出 `[the, sky, is, blue]` → 反序輸出。</li>
+        <li><strong>原地 O(1) 空間經典技巧</strong>:① 先反轉<strong>整個字串</strong>;② 再把<strong>每個單字各自反轉</strong>回來。兩次反轉復位,不用額外陣列。</li>
+        <li><strong>走一遍(技巧2)</strong>:`"ab cd"` → 整串反轉 `"dc ba"` → 各單字反轉 → `"cd ab"`。✓</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:反轉三兄弟——整串反轉、單字序反轉、鏈結反轉;「反兩次復位」也是陣列旋轉 `rotate` 的省空間招。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱四 <span class="en">· 堆疊:後序求值</span></h2>
+      <p><strong>題型</strong>:求一個後序運算式(postfix,運算子寫在兩運算元之後)的值,運算子含 `+ - * / %`。</p>
+      <p><strong>核心構想</strong>:後序的美——<strong>不需括號、不需優先序</strong>,一次線性掃描。運算元 push;運算子 pop 兩個 → 算 → push。</p>
+      <p><strong>AC 解</strong>:</p>
+      <pre><code class="language-cpp">#include &lt;cstdio&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+int main(){ string t; vector&lt;long long&gt; st;
+    while(cin&gt;&gt;t){
+        if(t.size()==1 &amp;&amp; string(&quot;+-*/%&quot;).find(t[0])!=string::npos){
+            long long b=st.back(); st.pop_back();      // b 是右運算元(先彈)
+            long long a=st.back(); st.pop_back();      // a 是左運算元(後彈)
+            long long r=0;
+            switch(t[0]){ case &#x27;+&#x27;:r=a+b;break; case &#x27;-&#x27;:r=a-b;break; case &#x27;*&#x27;:r=a*b;break;
+                          case &#x27;/&#x27;:r=a/b;break; case &#x27;%&#x27;:r=a%b;break; }
+            st.push_back(r);
+        } else st.push_back(stoll(t));
+    }
+    printf(&quot;%lld\n&quot;, st.back());
+}</code></pre>
+      <p><strong>陷阱</strong>:① <strong>運算元順序</strong>:`a op b`,b 先彈——`-`/`/`/`%` 順序錯就 WA。② C++ 的 `/ %` 本就「向 0 取整、`a%b=a-(a/b)*b`」,符合多數題目要求。③ 中間值大 → `long long`。</p>
+      <p><strong>複雜度</strong>:O(token 數)。</p>
+      <p>### 經典範例走查:Shunting-yard(中序→後序)+ 求值全管線</p>
+      <p><strong>題</strong>:把人類寫的 `3 + 5 * 2 - 8 / 4` 算出來。</p>
+      <ul>
+        <li><strong>步驟1 Shunting-yard(Dijkstra)</strong>:用運算子堆疊依優先序(`<em> /` > `+ -`)把中序轉後序:`3 + 5 </em> 2 - 8 / 4` → `3 5 2 * + 8 4 / -`。</li>
+        <li><strong>步驟2 後序求值(本柱那段)</strong>:遇 `*`:5×2=10 → `[3,10]`;遇 `+`:3+10=13;遇 `/`:8÷4=2;遇 `-`:13−2=<strong>11</strong>。</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:後序好算,是因為 Shunting-yard 已把<strong>優先序與括號</strong>消化掉;stack 撐起「括號匹配 → 運算式求值 → 單調堆疊」整條脈絡(LeetCode 20 → 150 → 84)。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱五 <span class="en">· 網格 bitmask:把集合壓成一個整數</span></h2>
+      <p><strong>題型</strong>:9×9 數字看板(0=空),依數獨規則檢查每列/行/宮是否有重複填入的數字。</p>
+      <p><strong>核心構想</strong>:用一個 `int` 的 9 個 bit 當「已見數字集合」:`seen & (1<<v)` 查存在、`seen |= 1<<v` 加入,O(1)。宮索引 `(r/3)*3+(c/3)` 把 3×3 區塊壓成 0–8。</p>
+      <p><strong>AC 解(節錄,列/行/宮各掃一次,找最早重複)</strong>:</p>
+      <pre><code class="language-cpp">for(int r=0;r&lt;9;r++){ int s=0;
+    for(int c=0;c&lt;9;c++){ int v=g[r][c];
+        if(v){ if(s&amp;(1&lt;&lt;v)){ out.push_back(&quot;row&quot;+to_string(r+1)+&quot; #&quot;+to_string(v)); break; } s|=1&lt;&lt;v; } } }
+// column、block 同法;block 的 (br,bc)=((bk/3)*3,(bk%3)*3)</code></pre>
+      <p><strong>陷阱(此題難在輸出規格,不在演算法)</strong>:① 輸出序 row→column→block,各 1–9。② 每單位只輸出<strong>掃描時最早第二次出現</strong>的數(非最小值)。③ 格式精確:`row1 #1`(名+號無空白、號與 `#` 間一空白)。④ 0 跳過、不求解。</p>
+      <p><strong>複雜度</strong>:O(81) 常數。</p>
+      <p>### 經典範例走查:N 皇后的 bitmask 解法</p>
+      <p><strong>題</strong>:n×n 棋盤放 n 個皇后互不攻擊。</p>
+      <ul>
+        <li><strong>核心</strong>:逐列放,用<strong>三個遮罩</strong>記被攻擊的行:`col`(同行)、`diag`(↘)、`anti`(↙)。某列可放位置 = `~(col|diag|anti)`;往下一列時 `diag<<1`、`anti>>1`(對角線平移一格)。</li>
+        <li><strong>走一遍(4 皇后)</strong>:第0列放第1格 → 下移:col 記第1行、diag/anti 各平移 → 第1列只剩第3格可放 → …回溯試出 2 組解。<strong>用位元運算 O(1) 查「這格能不能放」</strong>,比開陣列快數倍。</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:`bitmask` = 把一個集合塞進一個整數;`&` 查、`|` 加、`<<`/`>>` 平移。從數獨驗證,到 N 皇后,到<strong>狀態壓縮 DP / TSP</strong>(bitmask 記「走過哪些城市」)全靠它。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱六 <span class="en">· 大數:數字陣列 + 逐位進位</span></h2>
+      <p><strong>題型</strong>:把 B1 進位的字串 X 轉成 B2 進位;<strong>X 的值可能超過 64-bit</strong>,且須驗證進位制範圍與字元合法性。</p>
+      <p><strong>核心構想</strong>:結果存成「B2 進位的 little-endian 數字向量」,逐位做 `num = num×B1 + digit`。<strong>不經過任何原生整數型別</strong>——大數本質就是「一串某基底的數字 + 進位」。</p>
+      <p><strong>AC 解(核心轉換,驗證略)</strong>:</p>
+      <pre><code class="language-cpp">vector&lt;int&gt; n(1,0);
+for(char c:X){ long long cy=dv(c);                       // dv: &#x27;0&#x27;-&#x27;9&#x27;/&#x27;A&#x27;-&#x27;F&#x27; → 0..15
+    for(size_t i=0;i&lt;n.size();i++){ long long t=(long long)n[i]*B1+cy; n[i]=t%B2; cy=t/B2; }
+    while(cy){ n.push_back(cy%B2); cy/=B2; } }
+while(n.size()&gt;1&amp;&amp;n.back()==0) n.pop_back();              // 去前導零
+// 反序輸出,10..15 印 A..F;全零印 &quot;0&quot;</code></pre>
+      <p><strong>陷阱</strong>:① <strong>大數</strong>:不能 `stoll` 存(溢位)。② <strong>三關驗證</strong>:base∈[2,16]、字元是 `0-9/A-F` 大寫、字元值 `<B1`;小寫/負號/小數點/值≥base 全 → `Input Error`。③ 前導零輸入可帶、輸出要去;<strong>值為 0 輸出單一 `0`</strong>。</p>
+      <p><strong>複雜度</strong>:≈O(L²),L≤256。</p>
+      <p>### 經典範例走查:大數乘法(Multiply Strings,LeetCode 43)</p>
+      <p><strong>題</strong>:`"123" × "456"`,長到任何原生整數都裝不下。</p>
+      <ul>
+        <li><strong>小學直式法</strong>:`num[i+j]` 累加 `a[i]×b[j]`,最後統一處理進位。</li>
+        <li><strong>走一遍</strong>:123×6=738、123×50=6150、123×400=49200 → 相加 = <strong>56088</strong>。程式裡 = 一個長度 `len(a)+len(b)` 的陣列逐位乘加,再掃一遍把 ≥base 的往上進位。</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:原生型別裝不下時,就<strong>自己當一串數字來算</strong>;大數加法(LC415)、大數冪、進位轉換,全是「數字陣列 + carry」這個框架的變奏。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>柱七 <span class="en">· 記憶化 DP:重疊子問題就建表</span></h2>
+      <p><strong>題型</strong>:給一個雙參數遞迴 `A(m,n)`(直接展開會重複計算大量相同子問題而逾時),在時限內求值。</p>
+      <p><strong>核心構想</strong>:參數空間有界(本題 `(m,n)∈[0,249]²` = 62500 個狀態),每個狀態<strong>只算一次、存表、再要就讀</strong> → 從指數爆炸降到 O(狀態數)。</p>
+      <p><strong>AC 解(骨架)</strong>:</p>
+      <pre><code class="language-cpp">long long memo[250][250]; bool have[250][250];
+long long A(int m,int n){
+    if(m==0||n==0) return (long long)m+n;
+    if(have[m][n]) return memo[m][n];                    // 讀表
+    long long p=A(m/2,n/2), q=A(m/4,n/2);
+    int a1=min&lt;long long&gt;(p,n-1), a2=min&lt;long long&gt;(m-1,q);
+    have[m][n]=true; return memo[m][n]=A(m-1,a1)+A(a2,n/2);   // 存表
+}</code></pre>
+      <p><strong>陷阱</strong>:① 不 memo → 每呼叫展成多個子呼叫,指數爆炸 TLE。② <strong>值不會爆</strong>:實測此題最大 `A(249,249)=470138061 < 5e8`(`min()` 一直把參數壓小),`long long` 綽綽。③ `min()` 保證索引落在 [0,249]。</p>
+      <p><strong>複雜度</strong>:O(狀態數 × O(1)) = O(m·n)。</p>
+      <p>### 經典範例走查:費氏數列的記憶化(＋ Ackermann 差異澄清)</p>
+      <p><strong>題</strong>:`fib(n)=fib(n-1)+fib(n-2)`——「重疊子問題 → 記憶化」最乾淨的原型。</p>
+      <ul>
+        <li><strong>為什麼要 memo</strong>:純遞迴算 `fib(5)` 會重複算 `fib(3)` 兩次、`fib(2)` 三次… 呼叫數 ≈ <strong>O(φⁿ) 指數爆炸</strong>;加表「算過就存」→ 每個 `fib(k)` 只算一次 → <strong>O(n)</strong>。這跟本柱「62500 狀態各算一次」同理。</li>
+        <li><strong>⚠️ 澄清</strong>:本柱的 `A(m,n)` 外型像 <strong>Ackermann 函數</strong>(雙參數遞迴),但 Ackermann 的經典教訓是「深到爆炸、<strong>沒有</strong>重疊子問題,memo 幫不上」;真正該類比的是<strong>費氏 / 編輯距離這類「有重疊子問題」的</strong>——因為 `A(m/2,n/2)`、`A(m/4,n/2)` 會大量重複、狀態又有界,memo 才有效。別被外型騙去類比 Ackermann。</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:見「重疊子問題 + 會 TLE」→ 開記憶表;先數<strong>狀態數</strong>確認可行(有界才 memo 得動)。延伸:編輯距離(LC72)、硬幣找零(322)、LCS——都是「填一張表、每格算一次」的 DP 正典(CLRS Ch15)。</blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· 策略思考技巧(8 條)</span></h2>
+      <p>把七柱收束成可遷移的方法論:</p>
+      <p>1. <strong>先估量級、再定型別</strong>(柱一/四/七)——動手前心算 max 值,選 `int / long long / 大數`。<strong>省掉最多 WA 的一步</strong>。
+2. <strong>問題化約</strong>(柱二 gcd、柱四 postfix)——看穿情境、認出經典結構,是競賽的真本事。
+3. <strong>整數問題不碰浮點</strong>(柱一)——用平方比較 / 叉積,永不引入 `sqrt / double` 誤差。
+4. <strong>狀態數有界 → 記憶化</strong>(柱七)——見「重複子問題 / 會 TLE」就想 DP,先數狀態空間確認可行。
+5. <strong>I/O 規格 = 隱藏難度</strong>(柱三/五/六)——演算法常只有 10 行,但 token 邊界、輸出格式、驗證規則才是失分點;讀題把「輸出說明」當演算法的一部分。
+6. <strong>防禦性輸入</strong>(柱六)——不信任輸入,先驗合法性再計算。
+7. <strong>用對資料結構換 O(1)</strong>(柱五 bitmask、柱四 stack)——集合→bitmask、LIFO→stack。
+8. <strong>能不轉型就不轉</strong>(柱三保持字串)——縮小出錯面。</p>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p>競賽題 = 經典演算法 + 一層情境包裝。七柱——<strong>整數幾何(比平方)、數論(歐幾里得)、字串(兩層解析)、堆疊(後序/單調)、網格 bitmask(集合壓整數)、大數(數字陣列+進位)、記憶化 DP(重疊子問題)</strong>——每柱都有它的正典題(最近點對 / 擴展歐幾里得 / Reverse Words / Shunting-yard / N 皇后 / 大數乘法 / 費氏·編輯距離)。把每道題當入口、往上接 LeetCode/CLRS 經典,就從「會這題」升級到「會這一類」。而貫穿全部的元紀律只有一句:<strong>先估量級定型別、認出底層那一類、用對資料結構、把 I/O 規格當演算法的一部分。</strong></p>
+      <p class="en">Competitive problems are classic algorithms wrapped in a scenario. Seven pillars — integer geometry (compare squares), number theory (Euclid), strings (two-level parsing), stacks (postfix/monotonic), grid bitmask (a set packed into an int), big integers (digit array + carry), memoized DP (overlapping subproblems) — each has its canonical problem (closest pair / extended Euclid / reverse words / shunting-yard / N-Queens / multiply strings / Fibonacci & edit distance). Treat each contest problem as an entry point and wire it up to the LeetCode/CLRS canon, and you upgrade from "solved this one" to "mastered this class." The meta-discipline running through all of it: size the magnitude to pick the type, recognize the underlying family, use the right data structure, and treat the I/O spec as part of the algorithm.</p>
+    </section>
+  </article>
+</main>
+<footer class="site">ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded</footer>
+</body>
+</html>
