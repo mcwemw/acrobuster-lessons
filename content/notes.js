@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-10",
+    "title": "OA-RAG — 用 ontology 正式推理強化 RAG 忠實度",
+    "title_en": "OA-RAG — Ontology-based Agentic RAG for Faithful LLM Reasoning",
+    "source": "Yang, Chen, Gao 2026 · arXiv preprint (2026-10-26)",
+    "img": "2026-12-10_oa-rag-ontology-faithful.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-09",
     "title": "Faithfulness Is Not Free — KV-cache 量化，答對了不等於 RAG 值得信任",
     "title_en": "Faithfulness Is Not Free — Auditing KV-Cache Quantization in RAG",

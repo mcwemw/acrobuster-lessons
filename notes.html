@@ -56,6 +56,56 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article class="note" data-tag="RAG" data-search="2026-12-10 oa-rag — 用 ontology 正式推理強化 rag 忠實度 oa-rag — ontology-based agentic rag for faithful llm reasoning yang, chen, gao 2026 · arxiv preprint (2026-10-26) rag 核心問題 · question rag 只管「有無檢索到文本」，卻忽略知識間的邏輯關係——加入 ontology 正式推理結構，能提升答案的 faithfulness 嗎？ 🔴 背景與痛點 · red yang, hui; chen, jiaoyan; gao, yongsheng (2026)，arxiv preprint (2026-10-26) 痛點：傳統 rag 忽略知識間邏輯關係，仍靠 llm 自行推理 → 答案 faithfulness 有系統性風險 高風險領域（生醫/醫療）尤其需要有明確來源支撐的 grounded 答案 授權：arxiv preprint，非 cc（本導讀為教育閱讀用途） 🟡 概念 · yellow oa-rag：ontology 正式推理 + llm 推理 並行整合的 agentic 框架 ontology：邏輯結構（entailment 蘊含關係）+ 非正式標注（領域術語） grounding level 四級：entailed（蘊含）/ supported（支持）/ related（相關）/ unrelated（無關） 每筆答案附「用了哪條 ontology 觀察」作為可追溯的透明證據 → warn 類別 = grounding level 'related'（有事實但脈絡外，未被蘊含） → 四級與我的 pass/warn/fail 閘門有強烈結構呼應 🔵 原文依據 · blue (quotes) 「overlooks logical relationships and relies heavily on the llm's own reasoning, which can compromise answer faithfulness」 「a model-assessed grounding level (entailed, supported, related, or unrelated) that characterises the strength of that evidence」 「stronger grounding generally associated with higher accuracy」 「oa-rag achieves the best overall performance among the evaluated ontology-fine-tuned and popular rag methods, with particularly strong results on reasoning-intensive tasks」 🟠 我的想法 · takeaway 想法：oa-rag 的 grounding level 四級正是我 warn 類別的結構鏡像——'related' = 有真實事實但脈絡不支持，恰好對應我研究中 warn 的操作定義 → ontology 作知識骨架：補純向量 rag 看不到邏輯關係的盲點，讓 faithfulness 失效有系統化分類 → 可引 oa-rag 作為「warn 是獨立失效類別，非 pass/fail 的中間灰色地帶」這個主張的理論佐證">
+      <div class="id">2026-12-10</div>
+      <h2 style="margin:4px 0 2px">OA-RAG — 用 ontology 正式推理強化 RAG 忠實度<span class="en">OA-RAG — Ontology-based Agentic RAG for Faithful LLM Reasoning</span></h2>
+      <div class="src">出處 Source：Yang, Chen, Gao 2026 · arXiv preprint (2026-10-26)</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 只管「有無檢索到文本」，卻忽略知識間的邏輯關係——加入 ontology 正式推理結構，能提升答案的 faithfulness 嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Yang, Hui; Chen, Jiaoyan; Gao, Yongsheng (2026)，arXiv preprint (2026-10-26)</li>
+        <li>痛點：傳統 RAG 忽略知識間邏輯關係，仍靠 LLM 自行推理 → 答案 faithfulness 有系統性風險</li>
+        <li>高風險領域（生醫/醫療）尤其需要有明確來源支撐的 grounded 答案</li>
+        <li>授權：arXiv preprint，非 CC（本導讀為教育閱讀用途）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>OA-RAG：ontology 正式推理 + LLM 推理 並行整合的 agentic 框架</li>
+        <li>ontology：邏輯結構（entailment 蘊含關係）+ 非正式標注（領域術語）</li>
+        <li>grounding level 四級：entailed（蘊含）/ supported（支持）/ related（相關）/ unrelated（無關）</li>
+        <li>每筆答案附「用了哪條 ontology 觀察」作為可追溯的透明證據</li>
+        <li>→ WARN 類別 = grounding level 'related'（有事實但脈絡外，未被蘊含）</li>
+        <li>→ 四級與我的 PASS/WARN/FAIL 閘門有強烈結構呼應</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「overlooks logical relationships and relies heavily on the LLM's own reasoning, which can compromise answer faithfulness」</blockquote>
+      <blockquote>「a model-assessed grounding level (entailed, supported, related, or unrelated) that characterises the strength of that evidence」</blockquote>
+      <blockquote>「stronger grounding generally associated with higher accuracy」</blockquote>
+      <blockquote>「OA-RAG achieves the best overall performance among the evaluated ontology-fine-tuned and popular RAG methods, with particularly strong results on reasoning-intensive tasks」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：OA-RAG 的 grounding level 四級正是我 WARN 類別的結構鏡像——'related' = 有真實事實但脈絡不支持，恰好對應我研究中 WARN 的操作定義</li>
+        <li>→ ontology 作知識骨架：補純向量 RAG 看不到邏輯關係的盲點，讓 faithfulness 失效有系統化分類</li>
+        <li>→ 可引 OA-RAG 作為「WARN 是獨立失效類別，非 PASS/FAIL 的中間灰色地帶」這個主張的理論佐證</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-10_oa-rag-ontology-faithful.png" alt="OA-RAG — 用 ontology 正式推理強化 RAG 忠實度" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-12-09 faithfulness is not free — kv-cache 量化，答對了不等於 rag 值得信任 faithfulness is not free — auditing kv-cache quantization in rag asad et al. 2026 · preprint · zotero kcgc66ra rag 核心問題 · question 壓縮 kv cache 能省推論成本，但答案「對了」等於 rag 值得信任嗎？ 🔴 背景與痛點 · red asad, bilal, ali, haseeb, hougen (2026)，preprint zotero rag evaluation · key kcgc66ra 痛點：kv-cache 量化省儲存成本，但沒人問過「壓縮後 rag 還忠實嗎？」 授權：arxiv preprint（教育導讀引用需標明來源） 🟡 概念 · yellow kv-cache 離線預計算（offline pre-encode） int8 量化 ≈ 無損（near-lossless） int4 量化 → 正確率↓ + 忠實度大退化 faithfulness ≠ accuracy（忠實度 ≠ 正確率） faithfulness = 答案本於 retrieved evidence → ac≠robust 的技術具象化 → 獨立 faithfulness gate 的必要性 🔵 原文依據 · blue (quotes) 「no prior work asks whether compression damages faithfulness」「faithfulness and accuracy are not equivalent: a model can produce a correct answer that is no longer supported by the context it was given」「int4 reduces accuracy and, more critically, even among answers that remain factually correct, over 90% of faithfulness changes are negative」「accuracy metrics are blind to this regression」「faithfulness must be audited before compressed caches are deployed」 🟠 我的想法 · takeaway 想法：這是 ac≠robust 的技術具象化——答對了（ac）≠ 本於檢索證據（robust） → int4 量化是「靜默失效」路徑之一：metrics 綠燈，faithfulness 在暗中退化 → 對 judge-pilot：評分不能只看 em/f1，要有獨立 faithfulness gate → 噪聲檢索＋多 chunk 讓退化更嚴重——評測環境越貼近 real-world 越難隱藏">
       <div class="id">2026-12-09</div>
       <h2 style="margin:4px 0 2px">Faithfulness Is Not Free — KV-cache 量化，答對了不等於 RAG 值得信任<span class="en">Faithfulness Is Not Free — Auditing KV-Cache Quantization in RAG</span></h2>
