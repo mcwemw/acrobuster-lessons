@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>競賽解題 7 支柱 — 互動視覺化 | ACROBUSTER</title>
+<style>
+  :root{--green:#34C759;--red:#E74238;--navy:#182046;--teal:#0CA7A0;--blue:#2F6BFF;--orange:#F5A623;--purple:#8B5CF6;--indigo:#6366F1;--bg:#0A0A0F;--s1:#14141c;--s2:#1e1e2a;--tx:#eef1f8;--mut:#9aa3b5;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:system-ui,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--tx);padding:16px;line-height:1.55;}
+  h1{font-size:20px;margin-bottom:4px;}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:14px;}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .tab{padding:7px 12px;border-radius:999px;border:2px solid var(--navy);background:var(--s2);color:var(--tx);font-weight:700;font-size:13px;cursor:pointer;}
+  .tab.on{background:var(--green);color:var(--navy);border-color:var(--navy);}
+  .panel{display:none;background:var(--s1);border:2px solid var(--navy);border-radius:14px;padding:16px;}
+  .panel.on{display:block;}
+  .panel h2{font-size:17px;margin-bottom:6px;}
+  .panel .why{color:var(--mut);font-size:13px;margin-bottom:12px;}
+  .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+  button.act{padding:7px 13px;border-radius:9px;border:2px solid var(--navy);background:var(--green);color:var(--navy);font-weight:800;cursor:pointer;font-size:13px;}
+  button.act.alt{background:var(--s2);color:var(--tx);}
+  input,select{padding:6px 9px;border-radius:8px;border:2px solid #333;background:#0f0f16;color:var(--tx);font-size:14px;font-family:ui-monospace,monospace;}
+  .msg{font-weight:800;margin-top:10px;font-size:14px;}
+  .chip{display:inline-block;padding:4px 9px;border-radius:7px;background:var(--s2);border:1px solid #333;font-family:ui-monospace,monospace;font-weight:700;margin:3px;}
+  .mono{font-family:ui-monospace,monospace;}
+  svg{max-width:100%;height:auto;background:#0f0f16;border-radius:10px;}
+  .stackbox{display:flex;flex-direction:column-reverse;gap:4px;min-height:140px;padding:8px;background:#0f0f16;border-radius:10px;min-width:90px;}
+  .scell{padding:6px 10px;background:var(--teal);color:#042;border-radius:6px;font-weight:800;text-align:center;font-family:ui-monospace,monospace;}
+  .row9{display:flex;gap:4px;flex-wrap:wrap;}
+  .cell{width:38px;height:38px;text-align:center;font-size:18px;padding:0;}
+  .bits{display:flex;gap:3px;margin-top:8px;}
+  .bit{width:26px;height:26px;border-radius:5px;background:#222;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mut);font-family:ui-monospace,monospace;}
+  .bit.on{background:var(--blue);color:#fff;font-weight:800;}
+  .bars{display:flex;gap:16px;align-items:flex-end;height:150px;margin:10px 0;}
+  .bar{width:70px;background:var(--red);border-radius:6px 6px 0 0;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:800;font-size:12px;padding-top:4px;min-height:4px;}
+  .bar.memo{background:var(--green);color:#042;}
+  .barwrap{text-align:center;font-size:12px;color:var(--mut);}
+  table.mult{border-collapse:collapse;font-family:ui-monospace,monospace;margin-top:8px;}
+  table.mult td{padding:3px 8px;text-align:right;}
+  .hl{color:var(--green);font-weight:800;}
+  .flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;}
+</style>
+</head>
+<body>
+<h1>競賽解題 7 支柱 · 互動視覺化 🦞</h1>
+<div class="sub">點分頁切換,每柱一個可操作的小 demo。ACROBUSTER 研究講義站 · 原創。</div>
+<div class="tabs" id="tabs"></div>
+
+<div class="panel" data-k="geo">
+  <h2>柱一 · 整數幾何:比平方不比根號</h2>
+  <div class="why">點圖面加點,判斷是否在圓(r=100)內。顏色=結果,標籤顯示 x²+y²(全程不開根號)。</div>
+  <div class="ctl"><button class="act alt" id="geo-clear">清除</button><span class="msg" id="geo-msg">點一下圖面加點</span></div>
+  <svg id="geo-svg" viewBox="0 0 320 320" width="320" height="320"></svg>
+</div>
+
+<div class="panel" data-k="gcd">
+  <h2>柱二 · 數論:gcd = 反覆切掉最大正方形</h2>
+  <div class="why">輸入 a、b,每按一次切掉一個最大正方形(歐幾里得);兩邊相等時即 gcd。</div>
+  <div class="ctl">
+    a <input id="gcd-a" type="number" value="48" style="width:80px"/>
+    b <input id="gcd-b" type="number" value="18" style="width:80px"/>
+    <button class="act" id="gcd-step">切一步</button>
+    <button class="act alt" id="gcd-reset">重設</button>
+  </div>
+  <svg id="gcd-svg" viewBox="0 0 440 260" width="440" height="260"></svg>
+  <div class="msg" id="gcd-msg"></div>
+</div>
+
+<div class="panel" data-k="str">
+  <h2>柱三 · 字串:兩層解析 + 反序</h2>
+  <div class="why">輸入一行數字(可多重空白),即時看切 token → 反轉。</div>
+  <div class="ctl">輸入 <input id="str-in" value="4 6 3 69 234" style="width:260px"/></div>
+  <div>切出 token:<div id="str-tok" style="margin:6px 0"></div></div>
+  <div>反轉輸出:<div id="str-rev" style="margin:6px 0"></div></div>
+  <div class="msg mono" id="str-out"></div>
+</div>
+
+<div class="panel" data-k="stk">
+  <h2>柱四 · 堆疊:後序求值</h2>
+  <div class="why">輸入後序運算式,逐步執行,右邊看堆疊變化。</div>
+  <div class="ctl">
+    <input id="stk-in" value="3 5 * 5 +" style="width:220px"/>
+    <button class="act" id="stk-step">下一步</button>
+    <button class="act alt" id="stk-reset">重設</button>
+  </div>
+  <div class="flex">
+    <div><div style="color:var(--mut);font-size:12px;margin-bottom:4px">token</div><div id="stk-toks"></div></div>
+    <div><div style="color:var(--mut);font-size:12px;margin-bottom:4px">堆疊 stack</div><div class="stackbox" id="stk-stack"></div></div>
+  </div>
+  <div class="msg" id="stk-msg"></div>
+</div>
+
+<div class="panel" data-k="grid">
+  <h2>柱五 · 網格 bitmask:集合壓成一個整數</h2>
+  <div class="why">填一列 9 格(1–9,0=空),檢查時由左往右掃;bit 亮起=該數已見,遇已亮 bit 即第一個重複。</div>
+  <div class="ctl"><span id="grid-cells" class="row9"></span><button class="act" id="grid-check">檢查</button></div>
+  <div>bitmask(bit 1–9):<div class="bits" id="grid-bits"></div></div>
+  <div class="msg" id="grid-msg"></div>
+</div>
+
+<div class="panel" data-k="big">
+  <h2>柱六 · 大數:數字陣列 + 逐位進位</h2>
+  <div class="why">小學直式大數乘法。輸入兩數,看每位部分積相加(結果以 BigInt 驗證)。</div>
+  <div class="ctl">
+    <input id="big-a" value="123" style="width:120px"/> ×
+    <input id="big-b" value="456" style="width:120px"/>
+    <button class="act" id="big-go">計算</button>
+  </div>
+  <div id="big-work"></div>
+  <div class="msg" id="big-msg"></div>
+</div>
+
+<div class="panel" data-k="dp">
+  <h2>柱七 · 記憶化 DP:重疊子問題就建表</h2>
+  <div class="why">費氏數列:純遞迴呼叫數指數爆炸 vs 記憶化只算一次。拉 n 看差距。</div>
+  <div class="ctl">n = <input id="dp-n" type="range" min="1" max="30" value="10"/> <span class="mono" id="dp-nv">10</span></div>
+  <div class="bars" id="dp-bars"></div>
+  <div class="msg" id="dp-msg"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var PILLARS=[["geo","① 幾何"],["gcd","② 數論"],["str","③ 字串"],["stk","④ 堆疊"],["grid","⑤ 網格"],["big","⑥ 大數"],["dp","⑦ DP"]];
+  var tabs=document.getElementById("tabs");
+  PILLARS.forEach(function(p,i){
+    var b=document.createElement("button");b.className="tab"+(i===0?" on":"");b.textContent=p[1];b.dataset.k=p[0];
+    b.onclick=function(){
+      document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on");});
+      document.querySelectorAll(".panel").forEach(function(t){t.classList.remove("on");});
+      b.classList.add("on");
+      document.querySelector('.panel[data-k="'+p[0]+'"]').classList.add("on");
+    };
+    tabs.appendChild(b);
+  });
+  document.querySelector('.panel[data-k="geo"]').classList.add("on");
+
+  // ---- 1 geometry ----
+  (function(){
+    var svg=document.getElementById("geo-svg"),msg=document.getElementById("geo-msg");
+    var CX=160,CY=160,R=100; // 1 svg-unit = 1 coord-unit, center shown
+    function base(){
+      svg.innerHTML=
+        '<line x1="0" y1="160" x2="320" y2="160" stroke="#333" stroke-width="1"/>'+
+        '<line x1="160" y1="0" x2="160" y2="320" stroke="#333" stroke-width="1"/>'+
+        '<circle cx="160" cy="160" r="100" fill="rgba(52,199,89,.08)" stroke="#34C759" stroke-width="2"/>';
+    }
+    base();
+    svg.addEventListener("click",function(e){
+      var r=svg.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width*320, py=(e.clientY-r.top)/r.height*320;
+      var x=Math.round(px-CX), y=Math.round(CY-py); // math y up
+      var d2=x*x+y*y, inside=d2<=R*R;
+      var col=inside?"#34C759":"#E74238";
+      svg.innerHTML+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="5" fill="'+col+'" stroke="#fff" stroke-width="1"/>';
+      msg.textContent="("+x+","+y+")  x²+y²="+d2+(inside?" ≤ 10000 → inside":" > 10000 → outside");
+      msg.style.color=col;
+    });
+    document.getElementById("geo-clear").onclick=function(){base();msg.textContent="點一下圖面加點";msg.style.color="";};
+  })();
+
+  // ---- 2 gcd ----
+  (function(){
+    var svg=document.getElementById("gcd-svg"),msg=document.getElementById("gcd-msg");
+    var a0,b0,w,h,steps;
+    function reset(){
+      a0=Math.max(1,Math.min(1000,parseInt(document.getElementById("gcd-a").value)||1));
+      b0=Math.max(1,Math.min(1000,parseInt(document.getElementById("gcd-b").value)||1));
+      w=a0;h=b0;steps=0;draw([]);
+      msg.textContent="矩形 "+w+"×"+h+"  (按「切一步」)";msg.style.color="";
+    }
+    function draw(cuts){
+      var maxpx=400, scale=maxpx/Math.max(a0,b0,1);
+      var W=w*scale, H=h*scale;
+      var s='<g transform="translate(20,20)">';
+      cuts.forEach(function(c){
+        s+='<rect x="'+(c.x*scale).toFixed(1)+'" y="'+(c.y*scale).toFixed(1)+'" width="'+(c.s*scale).toFixed(1)+'" height="'+(c.s*scale).toFixed(1)+'" fill="rgba(231,66,56,.18)" stroke="#E74238" stroke-width="1"/>';
+      });
+      s+='<rect x="'+(cutsOffX*scale).toFixed(1)+'" y="'+(cutsOffY*scale).toFixed(1)+'" width="'+W.toFixed(1)+'" height="'+H.toFixed(1)+'" fill="rgba(52,199,89,.10)" stroke="#34C759" stroke-width="2"/>';
+      s+='</g>';
+      svg.innerHTML=s;
+    }
+    var cutsOffX=0,cutsOffY=0,allCuts=[];
+    function fullReset(){cutsOffX=0;cutsOffY=0;allCuts=[];reset();}
+    document.getElementById("gcd-reset").onclick=fullReset;
+    document.getElementById("gcd-a").oninput=fullReset;
+    document.getElementById("gcd-b").oninput=fullReset;
+    document.getElementById("gcd-step").onclick=function(){
+      if(w===h){msg.textContent="✓ 兩邊相等 → gcd = "+w;msg.style.color="#34C759";return;}
+      var s=Math.min(w,h);
+      if(w>h){ allCuts.push({x:cutsOffX,y:cutsOffY,s:s}); cutsOffX+=s; w-=s; }
+      else   { allCuts.push({x:cutsOffX,y:cutsOffY,s:s}); cutsOffY+=s; h-=s; }
+      steps++;draw(allCuts);
+      if(w===h){ allCuts.push({x:cutsOffX,y:cutsOffY,s:w}); draw(allCuts); msg.textContent="✓ 切 "+(steps)+" 刀後兩邊皆 "+w+" → gcd = "+w;msg.style.color="#34C759"; }
+      else { msg.textContent="切掉一個 "+s+"×"+s+" 正方形 → 剩 "+w+"×"+h;msg.style.color="";}
+    };
+    fullReset();
+  })();
+
+  // ---- 3 string ----
+  (function(){
+    var inp=document.getElementById("str-in"),tok=document.getElementById("str-tok"),rev=document.getElementById("str-rev"),out=document.getElementById("str-out");
+    function render(){
+      var t=inp.value.split(/\s+/).filter(function(x){return x.length;});
+      tok.innerHTML=t.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join("");
+      var r=t.slice().reverse();
+      rev.innerHTML=r.map(function(x){return '<span class="chip" style="background:#1b3a1b;border-color:#34C759">'+esc(x)+'</span>';}).join("");
+      out.textContent='輸出: "'+r.join(" ")+'"';
+    }
+    inp.oninput=render;render();
+  })();
+
+  // ---- 4 postfix ----
+  (function(){
+    var inp=document.getElementById("stk-in"),toksEl=document.getElementById("stk-toks"),stackEl=document.getElementById("stk-stack"),msg=document.getElementById("stk-msg");
+    var toks,i,stack;
+    function reset(){toks=inp.value.split(/\s+/).filter(function(x){return x.length;});i=0;stack=[];render("重設完成,按「下一步」");}
+    function isOp(t){return t.length===1 && "+-*/%".indexOf(t)>=0;}
+    function render(m){
+      toksEl.innerHTML=toks.map(function(t,k){return '<span class="chip"'+(k===i?' style="background:#F5A623;color:#042"':'')+'>'+esc(t)+'</span>';}).join("");
+      stackEl.innerHTML=stack.map(function(v){return '<div class="scell">'+v+'</div>';}).join("");
+      msg.textContent=m;msg.style.color="";
+    }
+    document.getElementById("stk-reset").onclick=reset;
+    inp.oninput=reset;
+    document.getElementById("stk-step").onclick=function(){
+      if(i>=toks.length){ msg.textContent=stack.length===1?("✓ 完成,答案 = "+stack[0]):"結束"; msg.style.color="#34C759"; return;}
+      var t=toks[i];
+      if(isOp(t)){
+        if(stack.length<2){reset();return;}
+        var b=stack.pop(),a=stack.pop(),r;
+        if(t==="+")r=a+b;else if(t==="-")r=a-b;else if(t==="*")r=a*b;else if(t==="/")r=Math.trunc(a/b);else r=a%b;
+        stack.push(r);i++;render("運算 "+a+" "+t+" "+b+" = "+r+"(b 先彈=右運算元)");
+      } else { stack.push(parseInt(t,10)); i++; render("push "+t); }
+    };
+    reset();
+  })();
+
+  // ---- 5 grid bitmask ----
+  (function(){
+    var wrap=document.getElementById("grid-cells"),bits=document.getElementById("grid-bits"),msg=document.getElementById("grid-msg");
+    var init=[1,2,0,5,2,0,0,8,0];
+    for(var k=0;k<9;k++){var inp=document.createElement("input");inp.className="cell";inp.maxLength=1;inp.value=init[k];wrap.appendChild(inp);}
+    function drawbits(seen,hl){
+      var s="";for(var v=1;v<=9;v++){var on=(seen>>v)&1;s+='<div class="bit'+(on?" on":"")+(hl===v?'" style="background:#E74238;color:#fff"':'"')+'>'+v+'</div>';}
+      bits.innerHTML=s;
+    }
+    drawbits(0,-1);
+    document.getElementById("grid-check").onclick=function(){
+      var cells=wrap.querySelectorAll(".cell");var seen=0,dup=-1,at=-1;
+      for(var c=0;c<9;c++){
+        var v=parseInt(cells[c].value,10);if(isNaN(v))v=0;
+        if(v>=1&&v<=9){ if((seen>>v)&1){dup=v;at=c;break;} seen|=(1<<v); }
+      }
+      drawbits(seen,dup);
+      cells.forEach(function(e){e.style.outline="";});
+      if(dup>=0){cells[at].style.outline="3px solid #E74238";msg.textContent="第 "+(at+1)+" 格掃到已見的 "+dup+" → 輸出 row #"+dup;msg.style.color="#E74238";}
+      else{msg.textContent="✓ 無重複 → true";msg.style.color="#34C759";}
+    };
+  })();
+
+  // ---- 6 big mult ----
+  (function(){
+    var msg=document.getElementById("big-msg"),work=document.getElementById("big-work");
+    document.getElementById("big-go").onclick=function(){
+      var a=(document.getElementById("big-a").value||"").replace(/[^0-9]/g,"");
+      var b=(document.getElementById("big-b").value||"").replace(/[^0-9]/g,"");
+      if(!a||!b){msg.textContent="請輸入兩個非負整數";msg.style.color="#E74238";return;}
+      var rows="",sum=0n;
+      for(var j=b.length-1;j>=0;j--){
+        var d=BigInt(b[j]);var shift=b.length-1-j;
+        var part=BigInt(a)*d*(10n**BigInt(shift));
+        rows+='<tr><td class="mono" style="color:#9aa3b5">'+a+' × '+b[j]+(shift?(' ×10^'+shift):'')+'</td><td class="mono hl">'+part.toString()+'</td></tr>';
+        sum+=part;
+      }
+      var real=BigInt(a)*BigInt(b);
+      work.innerHTML='<table class="mult">'+rows+'<tr><td class="mono">合計</td><td class="mono" style="color:#34C759;font-weight:800;border-top:2px solid #34C759">'+sum.toString()+'</td></tr></table>';
+      msg.textContent="結果 = "+real.toString()+(real===sum?"  ✓ 與逐位部分積一致":"");
+      msg.style.color="#34C759";
+    };
+    document.getElementById("big-go").click();
+  })();
+
+  // ---- 7 dp fib ----
+  (function(){
+    var rng=document.getElementById("dp-n"),nv=document.getElementById("dp-nv"),bars=document.getElementById("dp-bars"),msg=document.getElementById("dp-msg");
+    function fib(n){var a=0,b=1;for(var k=0;k<n;k++){var t=a+b;a=b;b=t;}return a;}
+    function render(){
+      var n=parseInt(rng.value,10);nv.textContent=n;
+      var naive=2*fib(n+1)-1;        // 純遞迴呼叫數
+      var memo=Math.max(1,2*n-1);    // 記憶化呼叫數
+      var mx=Math.max(naive,memo), H=150;
+      function bar(val,cls,lab){var h=Math.max(4,Math.round(val/mx*H));return '<div class="barwrap"><div class="bar '+cls+'" style="height:'+h+'px">'+val.toLocaleString()+'</div><div>'+lab+'</div></div>';}
+      bars.innerHTML=bar(naive,"","純遞迴")+bar(memo,"memo","記憶化");
+      msg.innerHTML="fib("+n+") = <span class='hl'>"+fib(n)+"</span> ｜ 純遞迴呼叫 "+naive.toLocaleString()+" 次(≈O(φⁿ)) vs 記憶化 "+memo+" 次(O(n)) → 省 "+(naive/memo).toFixed(naive/memo>=100?0:1)+"×";
+    }
+    rng.oninput=render;render();
+  })();
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+})();
+</script>
+</body>
+</html>

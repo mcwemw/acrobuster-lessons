@@ -20,6 +20,17 @@ links: []
 
 ---
 
+## 動手玩 · Live Interactive
+
+七柱各配一個可操作的小 demo:圈裡點點看平方比較、拉 gcd 看切正方形、單步跑後序堆疊、檢查 bitmask 重複、看大數逐位進位、拉 n 比記憶化省幾倍呼叫。原創、單檔、免安裝。
+
+<figure class="lesson-hero">
+<iframe src="../cp-viz/7-pillars/" title="競賽解題 7 支柱互動視覺化" style="width:100%;height:640px;border:2px solid #182046;border-radius:14px;background:#0A0A0F" loading="lazy"></iframe>
+<figcaption>七柱互動視覺化:點分頁切換,每柱一個可操作 demo。<span class="en">Seven-pillar interactive visualization: switch tabs, each pillar is a hands-on demo.</span></figcaption>
+</figure>
+
+---
+
 ## 柱一 · 整數幾何:比平方,不比根號
 
 **題型**:給座標,判斷點是否落在以原點為心、半徑 r 的圓內(含圓周)。
