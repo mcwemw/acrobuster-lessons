@@ -1,0 +1,179 @@
+---
+id: "110"
+slug: aima-ch08-first-order-logic
+tag: AI/AIMA
+title: "AIMA Ch08：一階邏輯——從「談事實」升級到「談物件與關係」，一條量化公理替代指數多命題"
+title_en: "AIMA Ch08: First-Order Logic — From Talking About Facts to Talking About Objects and Relations; One Quantified Axiom for Exponentially Many Propositions"
+title_short: AIMA Ch08 一階邏輯
+summary: 我的統整觀點：Ch7 把知識寫成宣告式句子，但那些句子只能在一組固定命題上開關真假；Ch8 的真正突破是換了本體論承諾（ontological commitment）——承認世界由物件、關係、函數組成，於是可以量化（∀／∃）。一旦能量化，一條公理 ∀x,y Sibling(x,y)⇔… 就替代了指數多條命題 ground facts。全章四件事：①表示法階梯（命題⊂一階⊂高階，一階剛好夠用又不過貴）；②語法與語義（項/原子/量詞、自由 vs 約束變數）；③合一（unification 找最一般合一子 MGU，就是變數綁定的祖先）；④知識工程六步（§8.4，先定詞彙再推理——這是今天 context/schema engineering 的祖先）。代價：一階邏輯的蘊涵只半可判定。一句話：承諾物件與關係，就換到量化這把替代指數的槓桿。
+summary_en: "My unifying view: Ch7 made knowledge declarative sentences, but those sentences only flip truth over a fixed set of propositions; Ch8's real breakthrough is a change of ontological commitment — admit that the world is made of objects, relations, and functions, so you can quantify (∀/∃). Once you can quantify, one axiom ∀x,y Sibling(x,y)⇔… replaces exponentially many propositional ground facts. Four things: (1) the representation ladder (propositional ⊂ first-order ⊂ higher-order; FOL is just enough without being too costly); (2) syntax & semantics (terms/atoms/quantifiers, free vs bound variables); (3) unification (finding the most general unifier, MGU — the ancestor of variable binding); (4) the six-step knowledge-engineering process (§8.4 — decide vocabulary before you reason; the ancestor of today's context/schema engineering). The price: first-order entailment is only semi-decidable. In one line: commit to objects and relations and you buy quantification — the lever that replaces the exponential."
+links: []
+---
+## 是什麼 · What it is
+
+<figure class="lesson-hero">
+<img src="../assets/110-aima-ch08-first-order-logic.png?v=1" alt="ACROBUSTER AIMA Ch08 圖卡：一階邏輯＝換本體論承諾。命題邏輯只承諾事實(真/假)；一階邏輯承諾物件×關係×函數→可量化(∀/∃)。一條量化公理 ∀x,y Sibling(x,y)⇔∃z Parent(z,x)∧Parent(z,y)∧x≠y 替代指數多條 ground 命題。四件事：①表示法階梯 命題⊂一階⊂高階(一階剛好夠用)；②語法/語義 項·原子·量詞·自由 vs 約束變數；③合一 unification 找最一般合一子 MGU(=變數綁定祖先)；④知識工程六步(先定詞彙再推理)。代價：蘊涵只半可判定。" />
+<figcaption>一階邏輯＝換掉本體論承諾：不只談「事實真假」，而是談「物件×關係×函數」，於是能量化。一條量化公理替代指數多命題。<span class="en">First-order logic changes the ontological commitment: not just facts being true/false, but objects × relations × functions — so you can quantify. One quantified axiom replaces exponentially many propositions.</span></figcaption>
+</figure>
+
+**本體論承諾的階梯（§8.1）**——不同邏輯語言「承諾世界由什麼組成」：
+
+| 語言 | 承諾世界有… | 能表達 | 代價 |
+|---|---|---|---|
+| **命題邏輯** | 只有**事實**（真/假） | 「下雨」為真 | 無法談物件之間的關係 |
+| **一階邏輯** | **物件＋關係＋函數**，可量化 | ∀x (King(x)∧Greedy(x)⇒Evil(x)) | 蘊涵**只半可判定** |
+| **高階邏輯** | 還能對**關係與函數本身**量化 | ∀P∀Q (P⊆Q⇒…) | 更難處理 |
+
+> 我的統整：Ch7 把知識變成**宣告式句子**，但那些句子只能在**一組固定命題**上開關真假——想說「所有手足都共有父母」，你得把每一對人的 ground 事實一條條寫出來。Ch8 的突破不是「又一種邏輯」，而是**換了本體論承諾**：承認世界由**物件、關係、函數**組成，於是能用 ∀／∃ **量化**。一旦能量化，**一條** `∀x,y Sibling(x,y)⇔∃z (Parent(z,x)∧Parent(z,y)∧x≠y)` 就替代了**指數多條**命題。這就是從「談事實」升級到「談物件與關係」——表示法變了，槓桿就出現。一階邏輯剛好**夠用又不過貴**（高階更強但更難搞），這是它成為知識表示主力的原因。
+
+::: en
+**The ontological-commitment ladder (§8.1):** propositional logic commits only to *facts* (true/false) and can't talk about relations between objects; first-order logic commits to *objects + relations + functions* and can quantify (∀x (King(x)∧Greedy(x)⇒Evil(x))) — at the price that entailment is only *semi-decidable*; higher-order logic can even quantify over relations/functions themselves, harder still. My point: Ch7 made knowledge declarative sentences, but over a *fixed set of propositions* — to say "all siblings share a parent" you'd spell out ground facts for every pair. Ch8's breakthrough isn't "another logic" but a *change of ontological commitment*: admit objects, relations, functions, and you can *quantify*. One axiom `∀x,y Sibling(x,y)⇔∃z (Parent(z,x)∧Parent(z,y)∧x≠y)` then replaces *exponentially many* propositions. That's the upgrade from talking about facts to talking about objects and relations — change the representation and the lever appears. FOL is *just enough without being too costly*, which is why it's the workhorse of knowledge representation.
+:::
+
+::: src
+出處 Source：Russell & Norvig, *AIMA* 3rd ed., §8.1（representation revisited / ontological & epistemological commitment），作者改寫重述與統整。「換本體論承諾→買到量化」為作者論述軸。Paraphrased/synthesised from R&N §8.1; the "change ontological commitment → buy quantification" axis is the author's framing.
+:::
+
+---
+
+**語法、語義、合一（§8.2）**——有了物件與關係，句子由**項（term）**與**原子（atom）**組成，用**量詞**綁變數；推論的核心機械是**合一**。
+
+- **項**：常數（`John`）、變數（`x`）、函數應用（`FatherOf(John)`）——指向**物件**。
+- **原子**：謂詞應用（`Sibling(x, y)`）或等式（`x = y`）——有真值。
+- **量詞**：`∀x`（全稱，對所有物件）、`∃x`（存在，至少一個物件）；一個變數被最近的量詞**約束（bound）**，否則**自由（free）**。
+- **合一 unification（Robinson）**：找兩個項的**最一般合一子（MGU）**——一組變數→項的替換 θ，使兩項相等。`f(x, g(y))` 與 `f(a, g(b))` 合一成功得 `θ={x/a, y/b}`；`f(x, x)` 與 `f(a, b)` **失敗**（x 不能同時綁 a 又綁 b）。
+
+> 我的統整：**合一就是「變數綁定」的祖先。** MGU 把「這個模板的哪個洞該填什麼值」算出來——這正是後來邏輯程式（Prolog）、型別推論、乃至今天**結構化提示／工具呼叫**裡「把 template 的 slot 綁到檢索到的值」的同一件事。還有一個初學者最常摔的坑：**∀ 要配 ⇒，∃ 要配 ∧**。寫 `∀x (Student(x) ∧ Smart(x))` 是在說「天下人人都是聰明學生」（太強、幾乎必假）；你要的是 `∀x (Student(x) ⇒ Smart(x))`。對偶地，`∃x (Student(x) ⇒ Smart(x))` 幾乎恆真（找個非學生就滿足前件假），你要的是 `∃x (Student(x) ∧ Smart(x))`。**量詞的精確性，正是語言模型「大概對」時最容易失手的地方。**
+
+::: en
+**Syntax, semantics, unification (§8.2).** Sentences are built from *terms* (constants `John`, variables `x`, function applications `FatherOf(John)` — pointing at objects) and *atoms* (predicate applications `Sibling(x,y)` or equalities `x=y` — truth-valued), with *quantifiers* binding variables (`∀x` universal, `∃x` existential; a variable is *bound* by the nearest quantifier else *free*). The core machinery is *unification*: Robinson's algorithm finds the *most general unifier* (MGU) θ — a variable→term substitution making two terms equal. `f(x,g(y))` unifies with `f(a,g(b))` giving `θ={x/a,y/b}`; `f(x,x)` with `f(a,b)` *fails* (x can't bind both a and b). My point: **unification is the ancestor of variable binding** — it computes which slot of a template takes which value, exactly what logic programming (Prolog), type inference, and today's structured prompting / tool-calling do when they bind template slots to retrieved values. And the classic beginner trap: **∀ pairs with ⇒, ∃ pairs with ∧.** `∀x (Student(x)∧Smart(x))` says everyone is a smart student (too strong, usually false); you want `∀x (Student(x)⇒Smart(x))`. Dually `∃x (Student(x)⇒Smart(x))` is almost always vacuously true; you want `∃x (Student(x)∧Smart(x))`. Quantifier precision is exactly where language models slip when they are "mostly" right.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §8.2（syntax & semantics of FOL, terms/atoms/quantifiers；unification, MGU；Robinson's algorithm），作者改寫重述。「unification＝變數綁定祖先」「∀配⇒、∃配∧」為作者論述。Paraphrased from R&N §8.2; the "unification = ancestor of variable binding" and the ∀/∃ pairing gloss are the author's.
+:::
+
+---
+
+**知識工程六步（§8.4）**——把一個領域寫成 KB 的系統化流程：①界定任務（KB 要回答什麼）→②彙整相關知識→③**決定詞彙**（謂詞/函數/常數＝本體論承諾）→④編碼一般知識（公理）→⑤編碼特定實例（ground 事實）→⑥提查詢並除錯。
+
+> 我的統整：**第 3 步「決定詞彙」就是今天 context／schema engineering 的祖先。** 在任何代理能「忠實地」推理或檢索之前，得先有人決定本體——實體、關係、謂詞叫什麼。選錯詞彙，後面公理再漂亮也白搭。這和 RAG 系統「先設計檢索 schema／知識庫結構，才決定系統到底能說什麼」是同一回事。Ch8 用邏輯把這個流程**顯式化、可檢查**；今天我們做 context engineering，其實是在重走這六步，只是常常沒把它寫下來。
+
+::: en
+**Knowledge engineering, six steps (§8.4):** (1) identify the task → (2) assemble relevant knowledge → (3) *decide the vocabulary* (predicates/functions/constants = the ontological commitment) → (4) encode general knowledge (axioms) → (5) encode specific instances (ground facts) → (6) pose queries and debug. My point: **step 3 is the ancestor of today's context/schema engineering.** Before any agent can reason or retrieve *faithfully*, someone must fix the ontology — what the entities, relations and predicates are called. Pick the wrong vocabulary and no amount of elegant axioms saves you. This is the same act as designing a RAG system's retrieval schema / KB structure, which governs what the system can even say. Ch8 makes the process *explicit and checkable* with logic; today's context engineering is re-walking these six steps, often without writing them down.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §8.4（the knowledge-engineering process），作者改寫重述。「決定詞彙＝context/schema engineering 祖先」為作者原創論述。Paraphrased from R&N §8.4; the "decide-the-vocabulary = ancestor of context/schema engineering" bridge is the author's.
+:::
+
+## 為什麼重要 · Why it matters
+
+Ch8 是「命題邏輯」到「一階邏輯」的門檻，也是 Ch9（一階推論）、Ch10（知識表示）、規劃的直接前奏。它延續了全書那條**表示法階梯**：原子黑箱（Ch3）→〈變數＋值域＋約束〉的 factored 狀態（Ch6）→宣告式句子（Ch7）→**能談物件×關係、可量化的句子（Ch8）**。每上一階，都買到更多**重用**。
+
+**選邏輯（PREP 論述結構）**
+
+> **Point（論點）**：拿到一個推理任務，先問「我的領域裡**有沒有物件、以及會重複出現的關係**？」有，就別硬用命題邏輯——升到一階，用量化換重用。
+>
+> **Reason（理由）**：因為命題邏輯要把每個物件、每條關係 ground 成一條條命題，物件一多就**指數爆炸**（見練習 6：模型數隨 D、符號數組合爆炸）。一階邏輯用**一條量化公理**涵蓋所有實例——但代價是蘊涵**只半可判定**（能證的終會證出，不成立的可能永不停機）。表達力與可判定性是**此消彼長**。
+>
+> **Example（例證）**：親屬/電路/地圖這種「物件多、關係反覆」的領域（`∀x,y Sibling(x,y)⇔…`）→ **一階邏輯**；只有少數扁平命題、且要**保證判定**（像踩地雷單格安不安全的 SAT 查詢）→ 退回**命題邏輯＋DPLL**（Ch7，可判定）；要對「關係本身」量化（如「存在一個遞移關係使…」）→ 才動用**高階**。
+>
+> **Point（結論）**：把「要不要用一階邏輯」換成「**我的領域有沒有可量化的物件與關係**」，答案就浮出來：有且會重複 → 一階（量化換重用）；扁平、要判定 → 命題。
+
+> **一個我想接起來的橋：ontological commitment 就是 schema engineering 的祖先，unification 就是 variable binding 的祖先。** 一階邏輯逼你**先決定詞彙再推理**（§8.4 第 3 步）——這正是今天做 RAG／agent 要先設計知識 schema、檢索欄位、工具參數的那件事；詞彙決定了系統**能說什麼**。而合一（把 template 的洞綁到值）正是結構化提示、工具呼叫參數綁定、函式簽章對齊的底層動作。經典 AI 把這些做成**可證明、可檢查**；生成式時代我們退而用 schema 設計與驗證去近似。這條「承諾→詞彙→綁定」的線，是我把 Ch8 接回自己 trustworthy／context engineering 研究的主軸。
+
+::: en
+Ch8 is the threshold from propositional to first-order logic, and the direct prelude to FOL inference (Ch9), knowledge representation (Ch10), and planning. It continues the book's representation ladder: atomic black box (Ch3) → factored state ⟨vars, domains, constraints⟩ (Ch6) → declarative sentences (Ch7) → **quantified sentences over objects and relations (Ch8)** — each rung buys more reuse. **P-R-E-P:** **Point** — ask "does my domain have objects and relations that recur?"; if yes, don't force propositional logic — go first-order and trade quantification for reuse. **Reason** — propositional logic must ground every object/relation into separate propositions, exploding exponentially as objects grow (ex 6: the model count blows up in D and the symbol counts), whereas one quantified axiom covers all instances — at the price that entailment is only *semi-decidable* (provable things are eventually proved; non-entailments may never halt). Expressiveness and decidability trade off. **Example** — object-rich, relation-repeating domains (kinship/circuits/maps, `∀x,y Sibling(x,y)⇔…`) → first-order; a few flat propositions needing *guaranteed decidability* (a minesweeper "is this cell safe" SAT query) → propositional + DPLL (Ch7, decidable); quantifying over relations themselves → higher-order. **Point** — replace "should I use FOL?" with "does my domain have quantifiable objects and relations?" and the answer surfaces. **A bridge I want to draw: ontological commitment is the ancestor of schema engineering, and unification is the ancestor of variable binding.** FOL forces you to *decide the vocabulary before reasoning* (§8.4 step 3) — exactly what building a RAG/agent needs (design the knowledge schema, retrieval fields, tool parameters); the vocabulary decides what the system *can say*. And unification (binding template slots to values) is the underlying act of structured prompting, tool-call argument binding, and function-signature alignment. Classical AI made these *provable and checkable*; in the generative era we approximate them with schema design and verification. This "commit → vocabulary → bind" line is my axis for wiring Ch8 back into my own trustworthy / context-engineering work.
+:::
+
+::: src
+出處 Source：AIMA 3rd ed. §8.1–8.4 及作者觀點整合（「有無可量化物件」選型軸、「ontological commitment＝schema engineering 祖先」「unification＝variable binding 祖先」為作者原創論述，非 R&N 原文）。Author's synthesis based on R&N §8.1–8.4; the selection axis and the two "ancestor" bridges are the author's original framing.
+:::
+
+## 互動視覺化導覽 · Interactive Visualisation Guide
+
+**jsurrea AIMA Visualizations — First-Order Logic**（MIT）用六個互動模組覆蓋 §8.1–8.4，正好把上面「本體論階梯 → 語法/合一 → 知識工程」的論述走一遍：
+
+| § | 模組 | 核心互動 | 學習點 |
+|---|---|---|---|
+| 8.1 | **表示法（Representation）** | 比較命題／一階／高階的表達力×複雜度與例子 | 一階剛好夠用又不過貴 |
+| 8.2 | **語法樹（Syntax Tree）** | 看 ∀x (Human(x)⇒∃y (Loves(x,y)∧¬Mortal(y))) 的剖析樹、顏色分語法範疇 | 項/原子/量詞如何組成句子 |
+| 8.2 | **合一（Unification）** | 逐步播放 Robinson 演算法，看 θ 綁定累積；切成功例與失敗例 | MGU＝變數綁定；為何 f(x,x)≈f(a,b) 失敗 |
+| 8.2 | **量詞範圍（Quantifiers）** | 逐步掃量詞、看巢狀深度與自由 vs 約束變數 | ∀／∃ 的作用域與綁定 |
+| 8.3 | **親屬 KB（Kinship）** | 點任一 FOL 語句看結構與自然語言說明 | 一條量化公理如何定義一個關係 |
+| 8.4 | **知識工程（Knowledge Eng.）** | 點六步中任一步看目的、例子、產出成品 | 先定詞彙再推理的系統化流程 |
+
+::: en
+The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels that walk the arc above (ontological ladder → syntax/unification → knowledge engineering): **Representation** (compare propositional / first-order / higher-order by expressiveness × complexity with examples — FOL is just enough without being too costly), **Syntax Tree** (parse ∀x (Human(x)⇒∃y (Loves(x,y)∧¬Mortal(y))) with colours by syntactic category), **Unification** (step Robinson's algorithm watching θ bindings accumulate; toggle a success vs a failure case — MGU = variable binding, why f(x,x)≈f(a,b) fails), **Quantifier Scope** (step through quantifiers, nesting depth, free vs bound variables), **Kinship KB** (click any FOL sentence to see its structure and natural-language gloss — how one quantified axiom defines a relation), and **Knowledge Engineering** (click any of the six steps for purpose, example, artifacts — the systematic "decide vocabulary before reasoning" process).
+:::
+
+::: src
+出處 Source：jsurrea, *AIMA Visualizations*, First-Order Logic，開源 MIT，`github.com/jsurrea/aima-visualizations`（2026-12-09 閱覽），作者觀點重述。章內容對應 AIMA 3rd ed. 第 8 章。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch8.
+:::
+
+**動畫互動 · Live Interactive**——下面直接嵌入 Ch08 互動頁，可當場操作（§8.1–8.4）；右上角「中」鈕可切換中英：
+
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-08/" title="AIMA Ch08 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：比較三種表示語言、看 FOL 公式的語法樹、逐步跑合一（看 θ 綁定與失敗）、掃量詞的自由/約束變數、點親屬 KB 語句、走知識工程六步。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-08/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-08-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，中文介面為本站依原始碼重建、非 overlay，非本站作者原創演算法。<span class="en">Interact live: compare the three representation languages, see the syntax tree of a FOL formula, step unification (watch θ bindings and a failure), scan quantifiers' free/bound variables, click kinship-KB sentences, and walk the six knowledge-engineering steps. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-08/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-08-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a source-level rebuild (not an overlay). Not this author's original algorithm work.</span></figcaption>
+</figure>
+
+## 練習題與解答 · Exercises & Answers
+
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch8；解答為作者依 AIMA §8.1–8.4 概念推導的原創版本。
+
+**練習 8.4 — 寫一條邏輯句子，使「每個讓它為真的世界都恰含一個物件」。**
+
+> `∃x ∀y (x = y)`。<br>
+> 讀法：存在一個 x，使得**所有** y 都等於 x——即世界裡每個物件都是 x，故**恰一個**物件。<br>
+> 教學點：這就是用**量詞＋等式**表達**基數（cardinality）**的範式；「恰一個」＝「至少一個（∃）」∧「至多一個（∀都相等）」，一句話同時打包。
+
+**練習 8.6 — 設詞彙含 c 個常數、各元數 k 的 pₖ 個謂詞與 fₖ 個函數（1≤k≤A），論域固定為 D 個元素。推導可能模型數的公式（函數允許部分輸入無值＝不可見物件）。**
+
+> 逐類數可能的解釋：<br>
+> • **常數**：每個常數映到 D 個物件之一 → **D^c**。<br>
+> • **元數 k 的謂詞**：一個 k 元關係＝ Dᵏ 個輸入元組的任意子集 → 2^(Dᵏ) 種；共 pₖ 個 → **2^(pₖ·Dᵏ)**。<br>
+> • **元數 k 的函數**：每個 Dᵏ 輸入元組可映到 D 個物件**或「不可見物件」(無值)** → (D+1) 種；共 fₖ 個 → **(D+1)^(fₖ·Dᵏ)**。<br>
+> 全部相乘：<br>
+> &nbsp;&nbsp;**模型數 ＝ D^c · ∏_{k=1}^{A} 2^(pₖ·Dᵏ) · (D+1)^(fₖ·Dᵏ)**。<br>
+> 教學點：D 固定時模型數**有限但天文數字**；但論域 D 可無上限 → **模型無窮多**。這正是一階邏輯**蘊涵只半可判定**的根源：你沒辦法像命題邏輯那樣枚舉完所有模型。**表達力的代價寫在這條公式裡。**
+
+**練習 8.11 — 用給定詞彙（`Occupation(p,o)`、`Customer(p1,p2)`、`Boss(p1,p2)`；常數 Doctor/Surgeon/Lawyer/Actor、Emily/Joe）把下列敘述寫成一階邏輯。**
+
+> 1. Emily 是外科醫師或律師：`Occupation(Emily, Surgeon) ∨ Occupation(Emily, Lawyer)`。<br>
+> 2. Joe 是演員，但還有另一份工作：`Occupation(Joe, Actor) ∧ ∃o (o ≠ Actor ∧ Occupation(Joe, o))`。<br>
+> 3. 所有外科醫師都是醫師：`∀p (Occupation(p, Surgeon) ⇒ Occupation(p, Doctor))`。 ← **∀ 配 ⇒**<br>
+> 4. Joe 沒有律師（不是任何律師的顧客）：`¬∃p (Occupation(p, Lawyer) ∧ Customer(Joe, p))`。<br>
+> 5. Emily 有一個當律師的老闆：`∃p (Boss(p, Emily) ∧ Occupation(p, Lawyer))`。 ← **∃ 配 ∧**<br>
+> 6. 存在一個律師，其所有顧客都是醫師：`∃p (Occupation(p, Lawyer) ∧ ∀q (Customer(q, p) ⇒ Occupation(q, Doctor)))`。<br>
+> 7. 每個外科醫師都有一個律師：`∀p (Occupation(p, Surgeon) ⇒ ∃q (Occupation(q, Lawyer) ∧ Customer(p, q)))`。<br>
+> 教學點：全章最該練到反射的一件事——**∀ 幾乎總是配 ⇒，∃ 幾乎總是配 ∧**。把第 3 句寫成 `∀p (Occupation(p,Surgeon) ∧ …)` 就變成「天下人人都是外科醫師」；把第 5 句寫成 `∃p (Boss(p,Emily) ⇒ …)` 幾乎恆真（隨便找個非老闆讓前件假）。量詞與連接詞的**配對**，決定你說的是不是你想說的。
+
+**練習 8.16 — 踩地雷/wumpus：「方格通風 ⇔ 有相鄰坑」的雙條件。(1) 寫診斷規則並證其合取等價於雙條件；(2) 寫因果規則、說明為何不完整、補上缺的公理。**
+
+> 設 `Breezy(s)`＝方格 s 通風、`Pit(r)`＝r 有坑、`Adj(r,s)`＝相鄰。標準雙條件：`∀s Breezy(s) ⇔ ∃r (Adj(r,s) ∧ Pit(r))`。<br>
+> **(1) 診斷規則（由觀察效果→隱藏原因）**：<br>
+> &nbsp;&nbsp;• 通風 ⇒ 有相鄰坑：`∀s Breezy(s) ⇒ ∃r (Adj(r,s) ∧ Pit(r))`。<br>
+> &nbsp;&nbsp;• 不通風 ⇒ 無相鄰坑：`∀s ¬Breezy(s) ⇒ ¬∃r (Adj(r,s) ∧ Pit(r))`。<br>
+> &nbsp;&nbsp;**證等價**：第一條就是雙條件的「⇒」向；第二條的**逆否（contrapositive）**＝「∃相鄰坑 ⇒ Breezy」＝雙條件的「⇐」向。兩向合取 ＝ `Breezy(s) ⇔ ∃r (Adj(r,s)∧Pit(r))`。∎<br>
+> **(2) 因果規則（由原因→效果）**：`∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))`（坑讓所有相鄰格通風）。<br>
+> &nbsp;&nbsp;**為何不完整**：它只保證「有相鄰坑的格會通風」，卻**沒禁止**「沒有相鄰坑的格也通風」——少了「無坑則不通風」這個方向。<br>
+> &nbsp;&nbsp;**補上的公理（封閉/逆向）**：`∀s (¬∃r (Adj(r,s) ∧ Pit(r))) ⇒ ¬Breezy(s)`。<br>
+> 教學點：**因果規則給你「原因→效果」，但要再補一條封閉公理去釘住「效果何時不出現」**；雙條件（⇔）之所以好用，正因為它**一次打包兩個方向**。這也呼應 Ch7：把世界的規律寫成可檢查的邏輯，是知識工程的核心手藝。
+
+::: en
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch8; answers are the author's own derivations from AIMA §8.1–8.4. **8.4 — a sentence true only in worlds with exactly one object:** `∃x ∀y (x=y)` — there is an x that everything equals, so there is exactly one object; the paradigm for expressing cardinality with quantifiers + equality ("exactly one" = "at least one (∃)" ∧ "at most one (all equal)"). **8.6 — count the models:** constants → D^c; a k-ary predicate = any subset of Dᵏ input tuples → 2^(Dᵏ), with pₖ of them → 2^(pₖ·Dᵏ); a k-ary function maps each of Dᵏ tuples to D objects *or the invisible object* → (D+1)^(Dᵏ), with fₖ of them → (D+1)^(fₖ·Dᵏ). Total = **D^c · ∏_{k=1}^{A} 2^(pₖ·Dᵏ) · (D+1)^(fₖ·Dᵏ)**. Lesson: for fixed D the count is finite but astronomical; over unbounded D there are *infinitely many* models — the root of why FOL entailment is only semi-decidable (you can't enumerate all models as in propositional logic). **8.11 — write FOL assertions** (vocabulary `Occupation(p,o)`, `Customer(p1,p2)`, `Boss(p1,p2)`): (1) `Occupation(Emily,Surgeon) ∨ Occupation(Emily,Lawyer)`; (2) `Occupation(Joe,Actor) ∧ ∃o (o≠Actor ∧ Occupation(Joe,o))`; (3) `∀p (Occupation(p,Surgeon) ⇒ Occupation(p,Doctor))`; (4) `¬∃p (Occupation(p,Lawyer) ∧ Customer(Joe,p))`; (5) `∃p (Boss(p,Emily) ∧ Occupation(p,Lawyer))`; (6) `∃p (Occupation(p,Lawyer) ∧ ∀q (Customer(q,p) ⇒ Occupation(q,Doctor)))`; (7) `∀p (Occupation(p,Surgeon) ⇒ ∃q (Occupation(q,Lawyer) ∧ Customer(p,q)))`. Lesson: the reflex to drill — **∀ almost always pairs with ⇒, ∃ with ∧**; `∀p (…∧…)` would say "everyone is a surgeon", `∃p (…⇒…)` is nearly vacuous. The quantifier–connective pairing decides whether you said what you meant. **8.16 — breezy biconditional.** Let `Breezy(s)`, `Pit(r)`, `Adj(r,s)`; the axiom is `∀s Breezy(s) ⇔ ∃r (Adj(r,s)∧Pit(r))`. (1) Diagnostic rules: `∀s Breezy(s) ⇒ ∃r (Adj(r,s)∧Pit(r))` and `∀s ¬Breezy(s) ⇒ ¬∃r (Adj(r,s)∧Pit(r))`; the first is the ⇒ direction, the second's contrapositive is the ⇐ direction, so their conjunction is the biconditional. (2) Causal rule `∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))` is *incomplete*: it forces breezy where a pit is adjacent but doesn't forbid breezy with no adjacent pit; the missing closure axiom is `∀s (¬∃r (Adj(r,s)∧Pit(r))) ⇒ ¬Breezy(s)`. Lesson: causal rules give effects-from-causes but need a closure axiom to pin down when effects are *absent* — which is exactly why the biconditional (⇔), packing both directions, is so useful.
+:::
+
+::: src
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch8 ex_4 / ex_6 / ex_11 / ex_16（2026-12-09 閱覽）；解答為作者原創，依 AIMA §8.1–8.4 概念推導。ex_6 模型數公式為 AIMA 標準結果。Questions © aima-exercises (MIT); answers authored here.
+:::
+
+## 一句話帶走 · Takeaway
+
+一階邏輯不是「又一種邏輯」，而是**換了本體論承諾**：從只談「事實真假」，升級到談「物件×關係×函數」，於是能**量化**。一旦能量化，**一條公理替代指數多命題**（代價是蘊涵只半可判定）。推論的核心機械是**合一（找 MGU）**，初學鐵律是**∀配⇒、∃配∧**；而知識工程六步的第 3 步「**先決定詞彙再推理**」最值得帶走——它就是今天 **context／schema engineering** 的祖先，合一則是 **variable binding** 的祖先。拿到領域先問一句「**有沒有可量化的物件與關係**」，有就升一階、用量化換重用。
+
+::: en
+First-order logic isn't "another logic" — it's a *change of ontological commitment*: from facts being true/false to objects × relations × functions, so you can *quantify*. Once you can, *one axiom replaces exponentially many propositions* (at the price that entailment is only semi-decidable). The core machinery is *unification* (find the MGU), the beginner's iron rule is *∀ with ⇒, ∃ with ∧*, and the one to keep from the six-step knowledge-engineering process is step 3 — *decide the vocabulary before you reason* — the ancestor of today's context/schema engineering, with unification the ancestor of variable binding. Given a domain, ask "are there quantifiable objects and relations?"; if yes, go first-order and trade quantification for reuse.
+:::
