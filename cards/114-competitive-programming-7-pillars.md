@@ -238,6 +238,43 @@ long long A(int m,int n){
 
 ---
 
+## 選語言 · C / C++ / Python:同一支柱,三種語法骨架
+
+上面七柱的 AC 解我全寫 C++,不是巧合。但競賽常可自選語言,而**換語言不是換關鍵字,是換「語法結構的重心」**。我把差異收斂成四軸——**型別、容器、I/O、區塊劃分**;選語言 = 選這四軸的取捨。
+
+| 語法結構軸 | C | C++ | Python |
+|---|---|---|---|
+| **型別系統** | 靜態顯式,手動選 `int / long long`;**溢位自己防**(柱一/柱六的量級陷阱) | 同 C,多了 `template` 泛型、`auto` 推導 | 動態;`int` **任意精度**,不會溢位 |
+| **容器 / 結構** | 裸陣列 + 指標,堆疊 / map 得自刻 | STL 現成:`vector / stack / map / set / priority_queue`(柱三~五全靠它) | 內建 `list / dict / set / tuple` + 切片,語法糖最多 |
+| **I/O 慣用** | `scanf / printf` 格式字串 | `cin / cout` + `stringstream` 切 token(柱三的兩層解析) | `input() / sys.stdin` + `.split()`,一行吃掉多重空白 |
+| **區塊 / 執行** | 大括號 `{}` + 分號,**編譯**成機器碼,最快最貼硬體 | 同 C 語法,編譯;速度等級同 C(柱七深遞迴 / 柱四緊迴圈不怕) | **縮排**定義區塊、無分號,**直譯**;常數開銷慢約 10–100× |
+
+**同一題,兩種骨架看最清楚**。拿柱六大數 `123 × 456`:
+
+```cpp
+// C++：柱六那整套「數字陣列 + 逐位進位」,十幾行(因為原生型別裝不下)
+vector<int> n(1,0);
+for(char c:X){ long long cy=dv(c);
+    for(size_t i=0;i<n.size();i++){ long long t=(long long)n[i]*B1+cy; n[i]=t%B2; cy=t/B2; }
+    while(cy){ n.push_back(cy%B2); cy/=B2; } }
+```
+```python
+# Python：int 任意精度 → 柱六整根支柱被語言「吃掉」
+print(int("123") * int("456"))
+```
+
+柱三反轉單字也一樣:C++ 要 `getline` + `stringstream` + `vector` 反序迴圈約 8 行;Python 一行 `print(*input().split()[::-1])`(`.split()` 吃空白、`[::-1]` 切片反序)。**容器 + 切片 + 任意精度,是 Python 在「大數 / 字串 / 原型」上把程式碼縮到幾分之一的結構性原因。**
+
+**但反過來才是競賽的真取捨**:柱七那種 62500 狀態的深遞迴、柱四上百萬 token 的緊掃描,Python 直譯的常數開銷會把**同一個演算法**拖到 TLE,而 C++ 編譯後快 10–100×。所以我的預設紀律是:
+
+- **C++ = 預設**:STL 省掉自刻結構、`long long` 夠大、編譯夠快——七柱通吃。
+- **Python = 利器但防 TLE**:大數(吃掉柱六)、字串處理、快速原型驗演算法對不對;但緊迴圈 / 大量遞迴前先估呼叫數,會爆就改寫或換 C++。
+- **純 C = 幾乎只在被指定、或要極致控制記憶體時**;競賽裡 C++ 幾乎是 C 的超集,沒理由退回手刻容器。
+
+> **帶走**:選語言看四軸——**型別範圍、容器現成度、I/O 慣用、區塊與執行模型**。Python 用「任意精度 + 切片 + 內建容器」換簡潔,C/C++ 用「顯式型別 + 編譯」換速度與控制;**認清哪一柱吃語言的簡潔、哪一柱吃語言的速度,再下手。**<span class="en">Pick a language by four axes — numeric range, built-in containers, I/O idiom, block & execution model. Python trades brevity via arbitrary-precision ints, slicing and built-in containers; C/C++ trade explicit types and compilation for speed and control. Know which pillar eats a language's brevity and which eats its speed, then choose.</span>
+
+---
+
 ## 為什麼重要 · 策略思考技巧(8 條)
 
 把七柱收束成可遷移的方法論:

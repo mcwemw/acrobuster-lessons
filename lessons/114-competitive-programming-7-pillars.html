@@ -216,6 +216,39 @@ long long A(int m,int n){
     </section>
 
     <section class="card">
+      <h2>選語言 <span class="en">· C / C++ / Python:同一支柱,三種語法骨架</span></h2>
+      <p>上面七柱的 AC 解我全寫 C++,不是巧合。但競賽常可自選語言,而<strong>換語言不是換關鍵字,是換「語法結構的重心」</strong>。我把差異收斂成四軸——<strong>型別、容器、I/O、區塊劃分</strong>;選語言 = 選這四軸的取捨。</p>
+          <table>
+          <thead>
+          <tr><th>語法結構軸</th><th>C</th><th>C++</th><th>Python</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><strong>型別系統</strong></td><td>靜態顯式,手動選 `int / long long`;<strong>溢位自己防</strong>(柱一/柱六的量級陷阱)</td><td>同 C,多了 `template` 泛型、`auto` 推導</td><td>動態;`int` <strong>任意精度</strong>,不會溢位</td></tr>
+          <tr><td><strong>容器 / 結構</strong></td><td>裸陣列 + 指標,堆疊 / map 得自刻</td><td>STL 現成:`vector / stack / map / set / priority_queue`(柱三~五全靠它)</td><td>內建 `list / dict / set / tuple` + 切片,語法糖最多</td></tr>
+          <tr><td><strong>I/O 慣用</strong></td><td>`scanf / printf` 格式字串</td><td>`cin / cout` + `stringstream` 切 token(柱三的兩層解析)</td><td>`input() / sys.stdin` + `.split()`,一行吃掉多重空白</td></tr>
+          <tr><td><strong>區塊 / 執行</strong></td><td>大括號 `{}` + 分號,<strong>編譯</strong>成機器碼,最快最貼硬體</td><td>同 C 語法,編譯;速度等級同 C(柱七深遞迴 / 柱四緊迴圈不怕)</td><td><strong>縮排</strong>定義區塊、無分號,<strong>直譯</strong>;常數開銷慢約 10–100×</td></tr>
+          </tbody>
+          </table>
+      <p><strong>同一題,兩種骨架看最清楚</strong>。拿柱六大數 `123 × 456`:</p>
+      <pre><code class="language-cpp">// C++：柱六那整套「數字陣列 + 逐位進位」,十幾行(因為原生型別裝不下)
+vector&lt;int&gt; n(1,0);
+for(char c:X){ long long cy=dv(c);
+    for(size_t i=0;i&lt;n.size();i++){ long long t=(long long)n[i]*B1+cy; n[i]=t%B2; cy=t/B2; }
+    while(cy){ n.push_back(cy%B2); cy/=B2; } }</code></pre>
+      <pre><code class="language-python"># Python：int 任意精度 → 柱六整根支柱被語言「吃掉」
+print(int(&quot;123&quot;) * int(&quot;456&quot;))</code></pre>
+      <p>柱三反轉單字也一樣:C++ 要 `getline` + `stringstream` + `vector` 反序迴圈約 8 行;Python 一行 `print(*input().split()[::-1])`(`.split()` 吃空白、`[::-1]` 切片反序)。<strong>容器 + 切片 + 任意精度,是 Python 在「大數 / 字串 / 原型」上把程式碼縮到幾分之一的結構性原因。</strong></p>
+      <p><strong>但反過來才是競賽的真取捨</strong>:柱七那種 62500 狀態的深遞迴、柱四上百萬 token 的緊掃描,Python 直譯的常數開銷會把<strong>同一個演算法</strong>拖到 TLE,而 C++ 編譯後快 10–100×。所以我的預設紀律是:</p>
+      <ul>
+        <li><strong>C++ = 預設</strong>:STL 省掉自刻結構、`long long` 夠大、編譯夠快——七柱通吃。</li>
+        <li><strong>Python = 利器但防 TLE</strong>:大數(吃掉柱六)、字串處理、快速原型驗演算法對不對;但緊迴圈 / 大量遞迴前先估呼叫數,會爆就改寫或換 C++。</li>
+        <li><strong>純 C = 幾乎只在被指定、或要極致控制記憶體時</strong>;競賽裡 C++ 幾乎是 C 的超集,沒理由退回手刻容器。</li>
+      </ul>
+      <blockquote><strong>帶走</strong>:選語言看四軸——<strong>型別範圍、容器現成度、I/O 慣用、區塊與執行模型</strong>。Python 用「任意精度 + 切片 + 內建容器」換簡潔,C/C++ 用「顯式型別 + 編譯」換速度與控制;<strong>認清哪一柱吃語言的簡潔、哪一柱吃語言的速度,再下手。</strong><span class="en">Pick a language by four axes — numeric range, built-in containers, I/O idiom, block & execution model. Python trades brevity via arbitrary-precision ints, slicing and built-in containers; C/C++ trade explicit types and compilation for speed and control. Know which pillar eats a language's brevity and which eats its speed, then choose.</span></blockquote>
+      <p>---</p>
+    </section>
+
+    <section class="card">
       <h2>為什麼重要 <span class="en">· 策略思考技巧(8 條)</span></h2>
       <p>把七柱收束成可遷移的方法論:</p>
       <p>1. <strong>先估量級、再定型別</strong>(柱一/四/七)——動手前心算 max 值,選 `int / long long / 大數`。<strong>省掉最多 WA 的一步</strong>。
