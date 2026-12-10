@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-11",
+    "title": "更多檢索真的更好嗎？cost-aware 策略揭開 evidence 與 faithfulness 的斷點",
+    "title_en": "When Is Additional Retrieval Worthwhile? Cost-Aware Evidence vs. Answer Reliability",
+    "source": "Zhao 2026 · arXiv preprint · key 9IPKPNPV",
+    "img": "2026-12-11_cost-aware-rag-retrieval.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-10",
     "title": "OA-RAG — 用 ontology 正式推理強化 RAG 忠實度",
     "title_en": "OA-RAG — Ontology-based Agentic RAG for Faithful LLM Reasoning",
