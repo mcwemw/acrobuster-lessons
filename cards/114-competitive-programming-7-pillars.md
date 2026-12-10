@@ -307,7 +307,14 @@ print(st[-1])
 
 **三份都 AC,差異全在語法結構**:① 堆疊——C 手開陣列+自記 `top`、C++ 現成 `vector.push_back/pop_back`、Python 現成 `list.append/pop`;② 型別——C/C++ 每個變數前置宣告 `long long`,Python 完全不宣告但要小心除法;③ 區塊——C/C++ 靠 `{}`+`;`,Python 靠縮排;④ **最陰的坑**:`-7/2` 在 C/C++ 是 `-3`(向 0)、Python `-7//2` 是 `-4`(向 −∞)→ 負數測資會讓「直接用 `//`」的 Python 版 WA;要對齊得 **`abs` 整除再補號**(別用 `int(a/b)`,大到超過 2⁵³ 會 float 失準)。這是「同樣能 AC」前提下最常被忽略的語意差。
 
-**另一面——Python 一行吃掉整柱**:柱六大數 `print(int("123")*int("456"))`(任意精度,免寫數字陣列+進位);柱三反轉單字 `print(*input().split()[::-1])`(切片反序)。容器+切片+任意精度,是 Python 把某些柱縮到一行的結構性原因。
+**另一面——Python 一行吃掉整柱**:同樣能 AC,有些柱 Python 一行搞定(任意精度免寫大數、切片免寫反轉迴圈):
+
+```python
+print(int("123") * int("456"))      # 柱六大數:int 任意精度,免「數字陣列+進位」
+print(*input().split()[::-1])       # 柱三反轉單字:split 吃空白、[::-1] 切片反序
+```
+
+容器 + 切片 + 任意精度,是 Python 把某些柱縮到一行的結構性原因。
 
 > **帶走**:同樣能 AC 時,C / C++ / Python 差在五軸——**型別宣告、容器現成度、I/O 慣用、區塊劃分、整數除法語意**。Python 用任意精度+切片換簡潔(柱三/柱六一行);C/C++ 用顯式型別+編譯換控制與速度。**最容易 WA 的不是演算法,是 `//` 向 −∞ vs `/` 向 0 這種跨語言語意差——移植解法先對齊整數除法。**<span class="en">When all three can AC, C / C++ / Python differ on five axes — type declaration, built-in containers, I/O idiom, block delimitation, and integer-division semantics. Python trades brevity via arbitrary precision and slicing; C/C++ trade explicit types and compilation for control and speed. The sharpest trap porting a solution isn't the algorithm — it's `//` (floor, toward −∞) vs `/` (truncate, toward 0): align integer division first.</span>
 
