@@ -318,6 +318,8 @@ print(*input().split()[::-1])       # 柱三反轉單字:split 吃空白、[::-1
 
 > **帶走**:同樣能 AC 時,C / C++ / Python 差在五軸——**型別宣告、容器現成度、I/O 慣用、區塊劃分、整數除法語意**。Python 用任意精度+切片換簡潔(柱三/柱六一行);C/C++ 用顯式型別+編譯換控制與速度。**最容易 WA 的不是演算法,是 `//` 向 −∞ vs `/` 向 0 這種跨語言語意差——移植解法先對齊整數除法。**<span class="en">When all three can AC, C / C++ / Python differ on five axes — type declaration, built-in containers, I/O idiom, block delimitation, and integer-division semantics. Python trades brevity via arbitrary precision and slicing; C/C++ trade explicit types and compilation for control and speed. The sharpest trap porting a solution isn't the algorithm — it's `//` (floor, toward −∞) vs `/` (truncate, toward 0): align integer division first.</span>
 
+📦 **完整可查驗備存**:七柱每柱都附 C / C++ / Python 三語言完整 AC 程式 + 測資,一支 `verify_all.sh` 查「三語言輸出彼此相同、且等於預期」(14 測例全過)。→ <a href="https://github.com/mcwemw/acrobuster-lessons/tree/main/code/cp-7pillars-ac" target="_blank" rel="noopener">`code/cp-7pillars-ac/`</a><span class="en">Full verifiable archive: every pillar ships complete AC programs in C / C++ / Python plus test data; one `verify_all.sh` checks that all three languages agree and match the expected output (14/14 cases pass).</span>
+
 ---
 
 ## 為什麼重要 · 策略思考技巧(8 條)

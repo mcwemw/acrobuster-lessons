@@ -1,0 +1,5 @@
+.binc
+.bincpp
+*.o
+postfix_c
+postfix_cpp
