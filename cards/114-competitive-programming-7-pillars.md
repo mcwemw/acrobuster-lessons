@@ -238,40 +238,78 @@ long long A(int m,int n){
 
 ---
 
-## 選語言 · C / C++ / Python:同一支柱,三種語法骨架
+## 選語言 · C / C++ / Python:同樣能 AC,語法結構差在哪
 
-上面七柱的 AC 解我全寫 C++,不是巧合。但競賽常可自選語言,而**換語言不是換關鍵字,是換「語法結構的重心」**。我把差異收斂成四軸——**型別、容器、I/O、區塊劃分**;選語言 = 選這四軸的取捨。
+**前提講死**:這裡比的是「**三者都拿得到 AC**」時,同一個演算法在三種語言的**語法結構差異**——不是比誰快(緊迴圈 / 深遞迴下 Python 可能 TLE,那就不在這前提,見柱四/柱七量級)。只要都能 AC,換語言不是換關鍵字,是換五個軸的重心:**型別、容器、I/O、區塊、整數語意**。
 
 | 語法結構軸 | C | C++ | Python |
 |---|---|---|---|
-| **型別系統** | 靜態顯式,手動選 `int / long long`;**溢位自己防**(柱一/柱六的量級陷阱) | 同 C,多了 `template` 泛型、`auto` 推導 | 動態;`int` **任意精度**,不會溢位 |
+| **型別系統** | 靜態顯式,手動選 `int / long long`;**溢位自己防**(柱一/柱六量級陷阱) | 同 C,多了 `template` 泛型、`auto` 推導 | 動態;`int` **任意精度**,不會溢位 |
 | **容器 / 結構** | 裸陣列 + 指標,堆疊 / map 得自刻 | STL 現成:`vector / stack / map / set / priority_queue`(柱三~五全靠它) | 內建 `list / dict / set / tuple` + 切片,語法糖最多 |
-| **I/O 慣用** | `scanf / printf` 格式字串 | `cin / cout` + `stringstream` 切 token(柱三的兩層解析) | `input() / sys.stdin` + `.split()`,一行吃掉多重空白 |
-| **區塊 / 執行** | 大括號 `{}` + 分號,**編譯**成機器碼,最快最貼硬體 | 同 C 語法,編譯;速度等級同 C(柱七深遞迴 / 柱四緊迴圈不怕) | **縮排**定義區塊、無分號,**直譯**;常數開銷慢約 10–100× |
+| **I/O 慣用** | `scanf / printf` 格式字串 | `cin / cout` + `stringstream` 切 token(柱三兩層解析) | `input() / sys.stdin` + `.split()`,一行吃多重空白 |
+| **區塊劃分** | 大括號 `{}` + 分號,型別前置宣告;**編譯** | 同 C 語法,編譯 | **縮排**定義區塊、無分號、變數免宣告;**直譯** |
+| **整數除法 / 取餘** | 向 **0** 截斷(`-7/2 = -3`、`-7%2 = -1`) | 同 C,向 0 截斷 | `//` 向 **−∞** 取整(`-7//2 = -4`)、`%` 與除數同號——**負數時與 C/C++ 不一致,要 AC 得自己對齊** |
 
-**同一題,兩種骨架看最清楚**。拿柱六大數 `123 × 456`:
+### 同一題,三份 AC 並排:柱四後序求值
+同一個「push 運算元、遇運算子 pop 兩個算完再 push」的演算法,看三種語法骨架:
 
+```c
+/* C:裸陣列當堆疊,scanf 讀 token,型別全手宣告 */
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int main(){ char t[64]; long long st[1000]; int top=0;
+    while(scanf("%63s",t)==1){
+        if(t[1]==0 && strchr("+-*/%",t[0])){
+            long long b=st[--top], a=st[--top], r=0;
+            switch(t[0]){case '+':r=a+b;break; case '-':r=a-b;break; case '*':r=a*b;break;
+                         case '/':r=a/b;break; case '%':r=a%b;break;}   /* 向 0 截斷 */
+            st[top++]=r;
+        } else st[top++]=atoll(t);
+    }
+    printf("%lld\n", st[top-1]);
+}
+```
 ```cpp
-// C++：柱六那整套「數字陣列 + 逐位進位」,十幾行(因為原生型別裝不下)
-vector<int> n(1,0);
-for(char c:X){ long long cy=dv(c);
-    for(size_t i=0;i<n.size();i++){ long long t=(long long)n[i]*B1+cy; n[i]=t%B2; cy=t/B2; }
-    while(cy){ n.push_back(cy%B2); cy/=B2; } }
+// C++:STL vector 當堆疊,cin>>t 自動切 token,stoll 轉型
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+int main(){ string t; vector<long long> st;
+    while(cin>>t){
+        if(t.size()==1 && string("+-*/%").find(t[0])!=string::npos){
+            long long b=st.back(); st.pop_back();
+            long long a=st.back(); st.pop_back();
+            long long r=0;
+            switch(t[0]){case '+':r=a+b;break; case '-':r=a-b;break; case '*':r=a*b;break;
+                         case '/':r=a/b;break; case '%':r=a%b;break;}   // 同向 0 截斷
+            st.push_back(r);
+        } else st.push_back(stoll(t));
+    }
+    printf("%lld\n", st.back());
+}
 ```
 ```python
-# Python：int 任意精度 → 柱六整根支柱被語言「吃掉」
-print(int("123") * int("456"))
+# Python:list 當堆疊、縮排分區塊、int 任意精度;但除法要手動對齊成「向 0 截斷」才與 C/C++ 同 AC
+import sys
+st = []
+for t in sys.stdin.read().split():          # .split() 一次吃掉所有空白
+    if len(t) == 1 and t in "+-*/%":
+        b = st.pop(); a = st.pop()
+        q = abs(a) // abs(b)                  # ← 關鍵:向 0 截斷才與 C/C++ 同
+        if (a < 0) != (b < 0): q = -q         #    別直接 a//b(它向 −∞);int(a/b) 大值會 float 失準
+        st.append({'+':a+b, '-':a-b, '*':a*b, '/':q, '%':a-q*b}[t])
+    else:
+        st.append(int(t))
+print(st[-1])
 ```
 
-柱三反轉單字也一樣:C++ 要 `getline` + `stringstream` + `vector` 反序迴圈約 8 行;Python 一行 `print(*input().split()[::-1])`(`.split()` 吃空白、`[::-1]` 切片反序)。**容器 + 切片 + 任意精度,是 Python 在「大數 / 字串 / 原型」上把程式碼縮到幾分之一的結構性原因。**
+**三份都 AC,差異全在語法結構**:① 堆疊——C 手開陣列+自記 `top`、C++ 現成 `vector.push_back/pop_back`、Python 現成 `list.append/pop`;② 型別——C/C++ 每個變數前置宣告 `long long`,Python 完全不宣告但要小心除法;③ 區塊——C/C++ 靠 `{}`+`;`,Python 靠縮排;④ **最陰的坑**:`-7/2` 在 C/C++ 是 `-3`(向 0)、Python `-7//2` 是 `-4`(向 −∞)→ 負數測資會讓「直接用 `//`」的 Python 版 WA;要對齊得 **`abs` 整除再補號**(別用 `int(a/b)`,大到超過 2⁵³ 會 float 失準)。這是「同樣能 AC」前提下最常被忽略的語意差。
 
-**但反過來才是競賽的真取捨**:柱七那種 62500 狀態的深遞迴、柱四上百萬 token 的緊掃描,Python 直譯的常數開銷會把**同一個演算法**拖到 TLE,而 C++ 編譯後快 10–100×。所以我的預設紀律是:
+**另一面——Python 一行吃掉整柱**:柱六大數 `print(int("123")*int("456"))`(任意精度,免寫數字陣列+進位);柱三反轉單字 `print(*input().split()[::-1])`(切片反序)。容器+切片+任意精度,是 Python 把某些柱縮到一行的結構性原因。
 
-- **C++ = 預設**:STL 省掉自刻結構、`long long` 夠大、編譯夠快——七柱通吃。
-- **Python = 利器但防 TLE**:大數(吃掉柱六)、字串處理、快速原型驗演算法對不對;但緊迴圈 / 大量遞迴前先估呼叫數,會爆就改寫或換 C++。
-- **純 C = 幾乎只在被指定、或要極致控制記憶體時**;競賽裡 C++ 幾乎是 C 的超集,沒理由退回手刻容器。
-
-> **帶走**:選語言看四軸——**型別範圍、容器現成度、I/O 慣用、區塊與執行模型**。Python 用「任意精度 + 切片 + 內建容器」換簡潔,C/C++ 用「顯式型別 + 編譯」換速度與控制;**認清哪一柱吃語言的簡潔、哪一柱吃語言的速度,再下手。**<span class="en">Pick a language by four axes — numeric range, built-in containers, I/O idiom, block & execution model. Python trades brevity via arbitrary-precision ints, slicing and built-in containers; C/C++ trade explicit types and compilation for speed and control. Know which pillar eats a language's brevity and which eats its speed, then choose.</span>
+> **帶走**:同樣能 AC 時,C / C++ / Python 差在五軸——**型別宣告、容器現成度、I/O 慣用、區塊劃分、整數除法語意**。Python 用任意精度+切片換簡潔(柱三/柱六一行);C/C++ 用顯式型別+編譯換控制與速度。**最容易 WA 的不是演算法,是 `//` 向 −∞ vs `/` 向 0 這種跨語言語意差——移植解法先對齊整數除法。**<span class="en">When all three can AC, C / C++ / Python differ on five axes — type declaration, built-in containers, I/O idiom, block delimitation, and integer-division semantics. Python trades brevity via arbitrary precision and slicing; C/C++ trade explicit types and compilation for control and speed. The sharpest trap porting a solution isn't the algorithm — it's `//` (floor, toward −∞) vs `/` (truncate, toward 0): align integer division first.</span>
 
 ---
 
