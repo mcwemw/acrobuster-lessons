@@ -56,6 +56,60 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article class="note" data-tag="RAG" data-search="2026-12-12 coverage-aware rag — 覆蓋率感知選文與生成自我回饋 decompose, estimate, select — coverage-aware context construction for long-form rag tu, kurumthottam &amp; suel 2026 · arxiv preprint · zotero ahj3fsud rag 核心問題 · question 相關性搜尋讓某些 sub-aspect 沒有文件支撐——覆蓋率感知選文能填補嗎？生成端又能「用上」嗎？ 🔴 背景與痛點 · red tu, kurumthottam &amp; suel (2026)，arxiv preprint，zotero rag evaluation / ahj3fsud 痛點：長篇問題跨多 aspect，relevance 排名選多餘文件、漏掉部分子問題；即使給 oracle 文件，生成端仍可能忽略 授權：arxiv preprint（研究導讀用途可用） 🟡 概念 · yellow query decomposition 子問題分解 bi-encoder coverage 訓練 coverage matrix（cross-encoder 預測 document×subquestion） greedy maximum-marginal coverage 選文 α-ndcg@10（新增 nugget 獎勵、冗餘扣分） v_strict（vital nugget 完整支持率） grounded self-feedback loop → 取回 ≠ 用上：retrieval coverage ≠ answer coverage → 評測要量「generator 有沒有真的用到 evidence」 🔵 原文依據 · blue (quotes) 「relevance-based retrieval may return redundant evidence while leaving some aspects unsupported」 「decomposes queries into subquestions, ranks candidates with a coverage-trained bi-encoder, predicts a document×subquestion coverage matrix with a cross-encoder」 「α-ndcg@10 … from 0.625 to 0.702, approaching the 0.718 gold-nugget upper bound without sacrificing relevance」 「ground-truth oracle retrieval … delivers no more nugget coverage to the answer than our estimated selection」 「answer completeness depends not only on what evidence is retrieved, but also on how effectively the generator uses it」 「grounded self-feedback loop … raising v_strict … by 0.086 over two passes while largely preserving faithfulness」 🟠 我的想法 · takeaway 想法：「取回 ≠ 用上」是我 faithfulness 研究的核心張力——oracle 文件仍會被生成端忽略，這正是 warn 類別的反面鏡像（context 有、但 generator 未採用） → 子問題分解 + coverage matrix 可對映 algocoach 多步驟評估閘門設計，確保每個評分維度都有對應文件 → grounded self-feedback loop 是可驗證生成端有沒有「真的用到檢索段」的機制，與 llm-judge faithfulness 閘門互補">
+      <div class="id">2026-12-12</div>
+      <h2 style="margin:4px 0 2px">Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋<span class="en">Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG</span></h2>
+      <div class="src">出處 Source：Tu, Kurumthottam & Suel 2026 · arXiv preprint · Zotero AHJ3FSUD</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>相關性搜尋讓某些 sub-aspect 沒有文件支撐——覆蓋率感知選文能填補嗎？生成端又能「用上」嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Tu, Kurumthottam & Suel (2026)，arXiv preprint，Zotero RAG Evaluation / AHJ3FSUD</li>
+        <li>痛點：長篇問題跨多 aspect，relevance 排名選多餘文件、漏掉部分子問題；即使給 oracle 文件，生成端仍可能忽略</li>
+        <li>授權：arXiv preprint（研究導讀用途可用）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>query decomposition 子問題分解</li>
+        <li>bi-encoder coverage 訓練</li>
+        <li>coverage matrix（cross-encoder 預測 document×subquestion）</li>
+        <li>greedy maximum-marginal coverage 選文</li>
+        <li>α-nDCG@10（新增 nugget 獎勵、冗餘扣分）</li>
+        <li>V_strict（vital nugget 完整支持率）</li>
+        <li>grounded self-feedback loop</li>
+        <li>→ 取回 ≠ 用上：retrieval coverage ≠ answer coverage</li>
+        <li>→ 評測要量「generator 有沒有真的用到 evidence」</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「relevance-based retrieval may return redundant evidence while leaving some aspects unsupported」</blockquote>
+      <blockquote>「decomposes queries into subquestions, ranks candidates with a coverage-trained bi-encoder, predicts a document×subquestion coverage matrix with a cross-encoder」</blockquote>
+      <blockquote>「α-nDCG@10 … from 0.625 to 0.702, approaching the 0.718 gold-nugget upper bound without sacrificing relevance」</blockquote>
+      <blockquote>「ground-truth oracle retrieval … delivers no more nugget coverage to the answer than our estimated selection」</blockquote>
+      <blockquote>「answer completeness depends not only on what evidence is retrieved, but also on how effectively the generator uses it」</blockquote>
+      <blockquote>「grounded self-feedback loop … raising V_strict … by 0.086 over two passes while largely preserving faithfulness」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：「取回 ≠ 用上」是我 faithfulness 研究的核心張力——oracle 文件仍會被生成端忽略，這正是 WARN 類別的反面鏡像（context 有、但 generator 未採用）</li>
+        <li>→ 子問題分解 + coverage matrix 可對映 AlgoCoach 多步驟評估閘門設計，確保每個評分維度都有對應文件</li>
+        <li>→ grounded self-feedback loop 是可驗證生成端有沒有「真的用到檢索段」的機制，與 LLM-judge faithfulness 閘門互補</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-12_coverage-aware-rag.png" alt="Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-12-11 更多檢索真的更好嗎？cost-aware 策略揭開 evidence 與 faithfulness 的斷點 when is additional retrieval worthwhile? cost-aware evidence vs. answer reliability zhao 2026 · arxiv preprint · key 9ipkpnpv rag 核心問題 · question 額外的檢索真的能讓 rag 答案更可靠？evidence 命中率提升是否等同於生成 faithfulness 的改善？ 🔴 背景與痛點 · red zhao, zhouting (2026-10-27)，arxiv preprint 痛點：升級為混合式檢索（hybrid lexical-dense）成本高，但是否值得缺乏系統評估 關鍵張力：evidence hit@10 提升 ≠ 生成答案的正確性或 faithfulness 改善 授權：arxiv preprint（非 cc，學術閱讀用） 🟡 概念 · yellow cost-aware retrieval policy：成本感知的兩動作路由策略 two-action policy：dense+reranking 基線 vs hybrid lexical-dense 升級 evidence hit@10：檢索命中率（前 10 段中含正確 evidence 的比例） answer reliability：生成答案的可靠性（正確性 + faithfulness） routing decision：依問題特徵在檢索前決定升不升級 → 檢索層 vs 生成層 faithfulness 是兩個不同指標 → 何時升級檢索比全面升級更有效 🔵 原文依據 · blue (quotes) 「extra retrieval may be unnecessary for many questions」「gains in evidence retrieval may not translate into faithful or correct answers」「the policy triggers hybrid retrieval on 46 questions (24.5%)」「obtains the same evidence hit@10 as always-hybrid retrieval (78.70%)」「no clear correctness or faithfulness improvement after partial review, despite the evidence-retrieval result」「important distinction between retrieving relevant evidence efficiently and improving the reliability of the generated answer」 🟠 我的想法 · takeaway 核心洞察：evidence 命中率 ≠ 答案 faithfulness 提升——生成層存在獨立的斷點 我的 faithfulness 研究：評測指標要分「檢索層 faithfulness」vs「生成層 faithfulness」兩個維度 只有 24.5% 問題真正需要混合升級：cost-aware 閘門比無差別升級更 cost-effective warn 類別（事實正確但脈絡外）可能正是這個生成層斷點的典型呈現——retrieval 給對了，generation 仍偏移">
       <div class="id">2026-12-11</div>
       <h2 style="margin:4px 0 2px">更多檢索真的更好嗎？cost-aware 策略揭開 evidence 與 faithfulness 的斷點<span class="en">When Is Additional Retrieval Worthwhile? Cost-Aware Evidence vs. Answer Reliability</span></h2>

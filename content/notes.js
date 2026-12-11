@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-12",
+    "title": "Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋",
+    "title_en": "Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG",
+    "source": "Tu, Kurumthottam & Suel 2026 · arXiv preprint · Zotero AHJ3FSUD",
+    "img": "2026-12-12_coverage-aware-rag.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-11",
     "title": "更多檢索真的更好嗎？cost-aware 策略揭開 evidence 與 faithfulness 的斷點",
     "title_en": "When Is Additional Retrieval Worthwhile? Cost-Aware Evidence vs. Answer Reliability",
