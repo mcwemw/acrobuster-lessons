@@ -4,6 +4,7 @@ tag: 模型原理
 title: AI 期末複習：8 題範例 → 概念卡導航
 title_en: AI Final Review — 8 Sample Problems Mapped to Concept Cards
 source: NYCU Spr2026《Artificial Intelligence》期末範例考題（王才沛）· 範例題目，非真題
+mindmap: 2026-11-15_ai-final-exam-review_mindmap.png
 ---
 
 ## 核心問題 · Question

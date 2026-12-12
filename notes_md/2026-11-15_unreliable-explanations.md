@@ -5,6 +5,7 @@ title: 解釋不可盡信 — few-shot 的解釋可能不本於輸入，但能�
 title_en: The Unreliability of Explanations in Few-shot Prompting for Textual Reasoning
 source: Ye & Durrett 2022 · arXiv:2205.03401 · arXiv 預設授權
 img: 2026-11-15_unreliable-explanations.png
+mindmap: 2026-11-15_unreliable-explanations_mindmap.png
 zotero: W3JTQ6UC
 ---
 

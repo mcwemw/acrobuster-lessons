@@ -5,6 +5,7 @@ title: The Instruction Hierarchy — 教 LLM 分指令優先級、擋越權
 title_en: The Instruction Hierarchy — teaching LLMs to prioritize privileged instructions
 source: Wallace et al. 2024 · OpenAI · arXiv:2404.13208
 img: 2026-11-13_instruction-hierarchy.png
+mindmap: 2026-11-13_instruction-hierarchy_mindmap.png
 zotero: UZ2E5I2I
 ---
 

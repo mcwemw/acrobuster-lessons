@@ -1351,6 +1351,7 @@
         <li>→ 連結 AlgoCoach：用 OPRO 式搜尋自動調教練提示，勝過手工 prompt（呼應 X-driven 驗證紀律）</li>
       </ul>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-17_opro_mindmap.png" alt="筆記心智圖 OPRO — 讓 LLM 當優化器，用自然語言迭代出更好的解與 prompt" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-17_opro.png" alt="OPRO — 讓 LLM 當優化器，用自然語言迭代出更好的解與 prompt" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="提示工程">提示工程</span>
     </article>
@@ -1398,6 +1399,7 @@
         <li>→ 連結 coach/RAG：multi-hop 檢索 + 控制 agent 迴圈可模組化，評分器=編譯目標，不再手刻 prompt</li>
       </ul>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-16_dspy_mindmap.png" alt="筆記心智圖 DSPy — 把 LM pipeline 寫成可編譯程式，自動優化到一個指標" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-16_dspy.png" alt="DSPy — 把 LM pipeline 寫成可編譯程式，自動優化到一個指標" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="代理工程">代理工程</span>
     </article>
@@ -1446,6 +1448,7 @@
         <li>→ 連結 coach：把「解釋是否本於檢索段落」當閘門，不合格的推理不計分、改走事後驗證</li>
       </ul>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-15_unreliable-explanations_mindmap.png" alt="筆記心智圖 解釋不可盡信 — few-shot 的解釋可能不本於輸入，但能拿來事後驗證" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-15_unreliable-explanations.png" alt="解釋不可盡信 — few-shot 的解釋可能不本於輸入，但能拿來事後驗證" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="提示工程">提示工程</span>
     </article>
@@ -1476,6 +1479,7 @@
       <h2>一條貫穿線 <span class="en">· The through-line</span></h2>
       <p>八題背後其實是同一句話：<strong>你優化的代理訊號 ≠ 你真正要的，中間永遠要插一道獨立驗證</strong>。loss／reward 是代理（<a href="lessons/33-loss-is-the-classifier-worldview.html">卡 33</a>／<a href="lessons/37-reward-is-rl-loss-credit-assignment.html">37</a>），SimCLR 的 loss≠objective 要靠下游任務驗（<a href="lessons/39-simclr-loss-is-not-objective.html">卡 39</a>），bias-variance 要靠交叉驗證而非訓練誤差（<a href="lessons/32-bias-variance-complexity-knob.html">卡 32</a>）。懂了這條線，題目換皮也答得出來。</p>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-15_ai-final-exam-review_mindmap.png" alt="筆記心智圖 AI 期末複習：8 題範例 → 概念卡導航" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
       <span class="note-tag" data-tag="模型原理">模型原理</span>
     </article>
     <article class="note" data-tag="RAG" data-search="2026-11-14 ragas — 不靠人工標準答案，自動評 rag 的多個維度 ragas — reference-free automated evaluation of rag pipelines es et al. 2023 · arxiv:2309.15217 · cc-by-4.0 rag 核心問題 · question 沒有人工標準答案時，怎麼評一條 rag pipeline 的檢索品質、生成忠實度、答案品質？ 🔴 背景與痛點 · red es, james, espinosa-anke, schockaert (2023)，arxiv:2309.15217 痛點：評 rag 要靠人工標 ground truth，慢；且要同時看多個維度 授權：cc by 4.0（可商用，需署名） 🟡 概念 · yellow reference-free evaluation 無參考評估 faithfulness 忠實度（生成是否本於檢索段落） retrieval relevance 檢索相關性 generation quality 生成品質 → 我的 faithfulness llm-judge → coach 評分可免人工標 🔵 原文依據 · blue (quotes) 「ragas … a framework for reference-free evaluation of retrieval augmented generation (rag) pipelines」「the ability of the llm to exploit such passages in a faithful way」「a suite of metrics … without having to rely on ground truth human annotations」「contribute to faster evaluation cycles of rag architectures」 🟠 我的想法 · takeaway 想法：這正是我 faithfulness llm-judge 的學術母本——reference-free 評「忠實度」 → 三維度（檢索相關／生成忠實／生成品質）可對應我 coach 的評分 rubric 與閘門 → 免 ground truth = 評測可規模化、迭代更快；但要防 llm-judge 本身的可靠度風險">
@@ -1521,6 +1525,7 @@
         <li>→ 免 ground truth = 評測可規模化、迭代更快；但要防 LLM-judge 本身的可靠度風險</li>
       </ul>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-14_ragas_mindmap.png" alt="筆記心智圖 Ragas — 不靠人工標準答案，自動評 RAG 的多個維度" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-14_ragas.png" alt="Ragas — 不靠人工標準答案，自動評 RAG 的多個維度" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="RAG">RAG</span>
     </article>
@@ -1567,6 +1572,7 @@
         <li>→ prompt injection 防禦 = trustworthy 一環；可當 lesson／論文相關工作素材</li>
       </ul>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-13_instruction-hierarchy_mindmap.png" alt="筆記心智圖 The Instruction Hierarchy — 教 LLM 分指令優先級、擋越權" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-13_instruction-hierarchy.png" alt="The Instruction Hierarchy — 教 LLM 分指令優先級、擋越權" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="軟體工程">軟體工程</span>
     </article>
@@ -1613,6 +1619,7 @@
         <li>→ 可當 ACROBUSTER 站 lesson 06 素材（prompt 技術地圖，用自己的話重述）</li>
       </ul>
     </section>
+      <figure style="margin:14px 0"><img src="notes/2026-11-12_prompt-report_mindmap.png" alt="筆記心智圖 The Prompt Report — prompt 技術的系統性 survey" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-11-12_prompt-report.png" alt="The Prompt Report — prompt 技術的系統性 survey" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="提示工程">提示工程</span>
     </article>

@@ -5,6 +5,7 @@ title: The Prompt Report — prompt 技術的系統性 survey
 title_en: The Prompt Report — a systematic survey of prompt engineering
 source: Schulhoff et al. 2024 · arXiv:2406.06608 · CC-BY-4.0
 img: 2026-11-12_prompt-report.png
+mindmap: 2026-11-12_prompt-report_mindmap.png
 zotero: 436TJJKP
 ---
 
