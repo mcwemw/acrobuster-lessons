@@ -5,6 +5,7 @@ title: Faithful in Steps — QDRAG 拆題消 over-citation
 title_en: Faithful in Steps — Improving Generalization and Citation in RAG via Query Decomposition
 source: Liu et al. 2026 · arXiv preprint · Zotero RAG Evaluation (A46GMFFW)
 img: 2026-11-28_qdrag-faithful-steps.png
+mindmap: 2026-11-28_qdrag-faithful-steps_mindmap.png
 zotero: A46GMFFW
 ---
 

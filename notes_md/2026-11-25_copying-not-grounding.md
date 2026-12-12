@@ -5,6 +5,7 @@ title: Copying Is Not Grounding — faithfulness reward 被複製 hack 了
 title_en: Copying Is Not Grounding — Training Faithful Long-Form RAG with Authored-Sentence Credit
 source: Pham et al. 2026-10-13 · arXiv preprint · 授權待查
 img: 2026-11-25_copying-not-grounding.png
+mindmap: 2026-11-25_copying-not-grounding_mindmap.png
 zotero: 245MJVU8
 ---
 

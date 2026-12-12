@@ -5,6 +5,7 @@ title: Rubric Semantics or Numerical Priors? — LLM 評審的量表方向偏誤
 title_en: Rubric Semantics or Numerical Priors? Auditing Scale-Direction Bias in LLM Judges
 source: Kim et al. 2026 · arXiv preprint · 非 CC 授權，僅供研究引用
 img: 2026-11-24_rubric-semantics-llm-judge.png
+mindmap: 2026-11-24_rubric-semantics-llm-judge_mindmap.png
 zotero: D4JSTCVM
 ---
 

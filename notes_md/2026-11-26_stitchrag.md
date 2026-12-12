@@ -5,6 +5,7 @@ title: StitchRAG — 壓縮 context 仍保真：anchor + diffusion 縫合
 title_en: StitchRAG — Compact and Evidence-Preserving RAG Context via Diffusion-Based Stitching
 source: Kim et al. 2026 · arXiv preprint
 img: 2026-11-26_stitchrag.png
+mindmap: 2026-11-26_stitchrag_mindmap.png
 zotero: UIV7T8AT
 ---
 

@@ -5,6 +5,7 @@ title: 不確定性什麼時候能量測 RAG 幻覺風險?
 title_en: When Does Uncertainty Measure RAG Hallucination Risk?
 source: Ansari & Agrahari (2026) · arXiv preprint · Zotero RAG Evaluation (RJIEUA44)
 img: 2026-11-27_uncertainty-rag-hallucination.png
+mindmap: 2026-11-27_uncertainty-rag-hallucination_mindmap.png
 zotero: RJIEUA44
 ---
 

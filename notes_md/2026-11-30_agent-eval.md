@@ -5,6 +5,7 @@ title: LLM Agent Evaluation and Benchmarking — 評測框架的系統性整理
 title_en: Evaluation and Benchmarking of LLM Agents: A Survey
 source: Mohammadi, Li, Lo, Yip (2025) · arXiv preprint · Research Methodology & Eval collection
 img: 2026-11-30_agent-eval.png
+mindmap: 2026-11-30_agent-eval_mindmap.png
 zotero: P2X7MSGM
 ---
 

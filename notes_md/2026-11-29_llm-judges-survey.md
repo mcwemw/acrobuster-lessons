@@ -5,6 +5,7 @@ title: LLMs-as-Judges — LLM 評審的全景 survey（五視角）
 title_en: LLMs-as-Judges — A Comprehensive Survey on LLM-based Evaluation Methods
 source: Li et al. 2024 · arXiv:2412.05579 · arXiv preprint（學術引用可用，非 CC）
 img: 2026-11-29_llm-judges-survey.png
+mindmap: 2026-11-29_llm-judges-survey_mindmap.png
 zotero: ZMIMN6RQ
 ---
 
