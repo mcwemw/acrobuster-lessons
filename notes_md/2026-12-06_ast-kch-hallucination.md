@@ -5,6 +5,7 @@ title: 確定性 AST — LLM 程式碼幻覺的靜態偵測與自動修正
 title_en: Detecting and Correcting Hallucinations in LLM-Generated Code via Deterministic AST Analysis
 source: Khati et al. 2026 · arXiv preprint · arXiv non-CC
 img: 2026-12-06_ast-kch-hallucination.png
+mindmap: 2026-12-06_ast-kch-hallucination_mindmap.png
 zotero: 5SRQ337V
 ---
 

@@ -5,6 +5,7 @@ title: Agent 評估全景 — 首篇 LLM-based Agent 評估全面綜述
 title_en: Survey on Evaluation of LLM-based Agents
 source: Yehudai et al. 2025 · arXiv:2503.16416 · Research Methodology
 img: 2026-12-04_agent-eval-survey.png
+mindmap: 2026-12-04_agent-eval-survey_mindmap.png
 zotero: G3AR7WD5
 ---
 

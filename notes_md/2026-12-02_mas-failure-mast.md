@@ -5,6 +5,7 @@ title: Why Do Multi-Agent LLM Systems Fail? — MAST 失敗分類框架
 title_en: Why Do Multi-Agent LLM Systems Fail? — MAST taxonomy for MAS failure modes
 source: Cemri et al. 2025 · arXiv:2503.13657 · arXiv preprint
 img: 2026-12-02_mas-failure-mast.png
+mindmap: 2026-12-02_mas-failure-mast_mindmap.png
 zotero: DJCC97BG
 ---
 

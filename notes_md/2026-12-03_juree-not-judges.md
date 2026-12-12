@@ -5,6 +5,7 @@ title: JurEE not Judges — 輕量 encoder ensemble 取代 LLM 判官
 title_en: JurEE not Judges — encoder ensembles for LLM interaction safeguards
 source: Nasrabadi 2024 · arXiv:2410.08579 · arXiv OA
 img: 2026-12-03_juree-not-judges.png
+mindmap: 2026-12-03_juree-not-judges_mindmap.png
 zotero: WH9GIB3Z
 ---
 

@@ -5,6 +5,7 @@ title: Vibe Coding 的沉默失效 — 能跑≠正確
 title_en: Is Vibe Coding the Future? Silent Failure Rate in LLM-Generated Code
 source: Uddin 2026 · arXiv:2504.10460 · arXiv non-CC
 img: 2026-12-05_vibe-coding-silent-failure.png
+mindmap: 2026-12-05_vibe-coding-silent-failure_mindmap.png
 zotero: 37MHNUDF
 ---
 
