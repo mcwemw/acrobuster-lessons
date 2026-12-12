@@ -5,6 +5,7 @@ title: CHyD — 用硬解碼約束保證 RAG 引用逐字忠實
 title_en: CHyD — Guaranteeing Faithful Verbatim Evidence Extraction in Speculative RAG
 source: Signé et al. 2026 · arXiv · arXiv standard
 img: 2026-12-13_chyd-faithful-verbatim.png
+mindmap: 2026-12-13_chyd-faithful-verbatim_mindmap.png
 zotero: NR4J62TW
 ---
 
