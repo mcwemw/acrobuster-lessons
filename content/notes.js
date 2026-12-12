@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-13",
+    "title": "CHyD — 用硬解碼約束保證 RAG 引用逐字忠實",
+    "title_en": "CHyD — Guaranteeing Faithful Verbatim Evidence Extraction in Speculative RAG",
+    "source": "Signé et al. 2026 · arXiv · arXiv standard",
+    "img": "2026-12-13_chyd-faithful-verbatim.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-12",
     "title": "Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋",
     "title_en": "Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG",

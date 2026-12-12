@@ -56,6 +56,60 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article class="note" data-tag="RAG" data-search="2026-12-13 chyd — 用硬解碼約束保證 rag 引用逐字忠實 chyd — guaranteeing faithful verbatim evidence extraction in speculative rag signé et al. 2026 · arxiv · arxiv standard rag 核心問題 · question rag 系統能保證引用的原文「一字不差」嗎？還是引用本身也會幻覺？ 🔴 背景與痛點 · red signé, boughanem, moreno, belkacem (2026-09)，arxiv — zotero rag evaluation (nr4j62tw) 痛點：現有 rag/hybrid 方法頻繁產生與來源文件不符的「引用幻覺」 技術域風險：aircraft maintenance 等安全關鍵場景，引用必須與文件一字不差 授權：arxiv 標準條款（非 cc，學術導讀可用，請引原論文） 🟡 概念 · yellow speculative decoding 推測解碼（加速推理技術） chyd = constrained hybrid decoding 約束混合解碼 hard decoding constraint 硬性解碼約束 verbatim extraction 逐字抽取 faithfulness ≠ accuracy 忠實度 ≠ 答案正確性 extraction mode 抽取模式 / abstractive mode 生成模式 → 重要區分：accuracy 對了但 faithfulness 未必（答對不代表引用來自文件） 🔵 原文依據 · blue (quotes) 「existing hybrid methods frequently hallucinate quoted spans, with exact extraction accuracy dropping below 40% in technical domains」 「chyd repurposes this [speculative decoding] architecture to ensure faithful verbatim evidence extraction when the extraction mode is correctly triggered」 「hard decoding constraints that restrict generation to continuous spans present in the retrieved documents」 「our approach achieves near-perfect extraction faithfulness regardless of the model used」 「enforcing hard constraints introduces a trade-off with fluency-oriented metrics」 🟠 我的想法 · takeaway 核心洞察：rag 的「引用」與「答案正確」是兩回事——答對不代表真從文件裡抄的 → 與我的 warn 類別直接呼應：系統生成的內容可能準確但並非來自檢索證據 → chyd 用硬約束把「引用時一定逐字抽取」當成不可違背的 invariant → 安全關鍵域（飛機維修/醫療）= 完美 faithfulness 比流暢度更重要的場景 → 研究方向：我的 faithfulness judge 是軟判斷；chyd 提供硬保證作為對照基線">
+      <div class="id">2026-12-13</div>
+      <h2 style="margin:4px 0 2px">CHyD — 用硬解碼約束保證 RAG 引用逐字忠實<span class="en">CHyD — Guaranteeing Faithful Verbatim Evidence Extraction in Speculative RAG</span></h2>
+      <div class="src">出處 Source：Signé et al. 2026 · arXiv · arXiv standard</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 系統能保證引用的原文「一字不差」嗎？還是引用本身也會幻覺？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Signé, Boughanem, Moreno, Belkacem (2026-09)，arXiv — Zotero RAG Evaluation (NR4J62TW)</li>
+        <li>痛點：現有 RAG/hybrid 方法頻繁產生與來源文件不符的「引用幻覺」</li>
+        <li>技術域風險：aircraft maintenance 等安全關鍵場景，引用必須與文件一字不差</li>
+        <li>授權：arXiv 標準條款（非 CC，學術導讀可用，請引原論文）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>speculative decoding 推測解碼（加速推理技術）</li>
+        <li>CHyD = Constrained Hybrid Decoding 約束混合解碼</li>
+        <li>hard decoding constraint 硬性解碼約束</li>
+        <li>verbatim extraction 逐字抽取</li>
+        <li>faithfulness ≠ accuracy 忠實度 ≠ 答案正確性</li>
+        <li>extraction mode 抽取模式 / abstractive mode 生成模式</li>
+        <li>→ 重要區分：accuracy 對了但 faithfulness 未必（答對不代表引用來自文件）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「existing hybrid methods frequently hallucinate quoted spans, with exact extraction accuracy dropping below 40% in technical domains」</blockquote>
+      <blockquote>「CHyD repurposes this [speculative decoding] architecture to ensure faithful verbatim evidence extraction when the extraction mode is correctly triggered」</blockquote>
+      <blockquote>「hard decoding constraints that restrict generation to continuous spans present in the retrieved documents」</blockquote>
+      <blockquote>「our approach achieves near-perfect extraction faithfulness regardless of the model used」</blockquote>
+      <blockquote>「enforcing hard constraints introduces a trade-off with fluency-oriented metrics」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞察：RAG 的「引用」與「答案正確」是兩回事——答對不代表真從文件裡抄的</li>
+        <li>→ 與我的 WARN 類別直接呼應：系統生成的內容可能準確但並非來自檢索證據</li>
+        <li>→ CHyD 用硬約束把「引用時一定逐字抽取」當成不可違背的 invariant</li>
+        <li>→ 安全關鍵域（飛機維修/醫療）= 完美 faithfulness 比流暢度更重要的場景</li>
+        <li>→ 研究方向：我的 faithfulness judge 是軟判斷；CHyD 提供硬保證作為對照基線</li>
+      </ul>
+    </section>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-13_chyd-faithful-verbatim.png" alt="CHyD — 用硬解碼約束保證 RAG 引用逐字忠實" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-12-12 coverage-aware rag — 覆蓋率感知選文與生成自我回饋 decompose, estimate, select — coverage-aware context construction for long-form rag tu, kurumthottam &amp; suel 2026 · arxiv preprint · zotero ahj3fsud rag 核心問題 · question 相關性搜尋讓某些 sub-aspect 沒有文件支撐——覆蓋率感知選文能填補嗎？生成端又能「用上」嗎？ 🔴 背景與痛點 · red tu, kurumthottam &amp; suel (2026)，arxiv preprint，zotero rag evaluation / ahj3fsud 痛點：長篇問題跨多 aspect，relevance 排名選多餘文件、漏掉部分子問題；即使給 oracle 文件，生成端仍可能忽略 授權：arxiv preprint（研究導讀用途可用） 🟡 概念 · yellow query decomposition 子問題分解 bi-encoder coverage 訓練 coverage matrix（cross-encoder 預測 document×subquestion） greedy maximum-marginal coverage 選文 α-ndcg@10（新增 nugget 獎勵、冗餘扣分） v_strict（vital nugget 完整支持率） grounded self-feedback loop → 取回 ≠ 用上：retrieval coverage ≠ answer coverage → 評測要量「generator 有沒有真的用到 evidence」 🔵 原文依據 · blue (quotes) 「relevance-based retrieval may return redundant evidence while leaving some aspects unsupported」 「decomposes queries into subquestions, ranks candidates with a coverage-trained bi-encoder, predicts a document×subquestion coverage matrix with a cross-encoder」 「α-ndcg@10 … from 0.625 to 0.702, approaching the 0.718 gold-nugget upper bound without sacrificing relevance」 「ground-truth oracle retrieval … delivers no more nugget coverage to the answer than our estimated selection」 「answer completeness depends not only on what evidence is retrieved, but also on how effectively the generator uses it」 「grounded self-feedback loop … raising v_strict … by 0.086 over two passes while largely preserving faithfulness」 🟠 我的想法 · takeaway 想法：「取回 ≠ 用上」是我 faithfulness 研究的核心張力——oracle 文件仍會被生成端忽略，這正是 warn 類別的反面鏡像（context 有、但 generator 未採用） → 子問題分解 + coverage matrix 可對映 algocoach 多步驟評估閘門設計，確保每個評分維度都有對應文件 → grounded self-feedback loop 是可驗證生成端有沒有「真的用到檢索段」的機制，與 llm-judge faithfulness 閘門互補">
       <div class="id">2026-12-12</div>
       <h2 style="margin:4px 0 2px">Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋<span class="en">Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG</span></h2>
