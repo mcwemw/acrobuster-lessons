@@ -199,6 +199,12 @@ def render_note(meta, body):
            f'<p><img src="notes/{img}" alt="{esc_attr(meta.get("title",""))}" '
            f'style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>\n'
            if img else "")
+    mind = meta.get("mindmap", "")
+    mindfig = (f'      <figure style="margin:14px 0">'
+               f'<img src="notes/{mind}" alt="筆記心智圖 {esc_attr(meta.get("title",""))}" '
+               f'style="width:100%;border:1px solid var(--line);border-radius:10px">'
+               f'<figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>\n'
+               if mind else "")
     return (
         f'    <article class="note" data-tag="{tag}" data-search="{search}">\n'
         f'      <div class="id">{meta.get("date","")}</div>\n'
@@ -206,6 +212,7 @@ def render_note(meta, body):
         f'<span class="en">{build.inline(meta.get("title_en",""))}</span></h2>\n'
         f'      <div class="src">出處 Source：{build.inline(meta.get("source",""))}</div>\n'
         f'{sections}'
+        f'{mindfig}'
         f'{fig}'
         f'      <span class="note-tag" data-tag="{tag}">{tag}</span>\n'
         f'    </article>\n'

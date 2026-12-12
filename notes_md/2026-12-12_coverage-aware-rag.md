@@ -5,6 +5,7 @@ title: Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋
 title_en: Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG
 source: Tu, Kurumthottam & Suel 2026 · arXiv preprint · Zotero AHJ3FSUD
 img: 2026-12-12_coverage-aware-rag.png
+mindmap: 2026-12-12_coverage-aware-rag_mindmap.png
 zotero: AHJ3FSUD
 ---
 
