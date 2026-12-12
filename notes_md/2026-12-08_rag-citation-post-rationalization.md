@@ -5,6 +5,7 @@ title: Post-Rationalization in RAG Citations — 答對了，但引文是後掛�
 title_en: Attributable Post-Rationalization in RAG Citations — RLVR does not fix citation faithfulness
 source: Khan & Bhuyan 2026 · arXiv preprint · arXiv (導讀/學術引用可用)
 img: 2026-12-08_rag-citation-post-rationalization.png
+mindmap: 2026-12-08_rag-citation-post-rationalization_mindmap.png
 zotero: 6BS26J6Q
 ---
 

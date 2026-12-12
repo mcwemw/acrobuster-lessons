@@ -5,6 +5,7 @@ title: 更多檢索真的更好嗎？cost-aware 策略揭開 evidence 與 faithf
 title_en: When Is Additional Retrieval Worthwhile? Cost-Aware Evidence vs. Answer Reliability
 source: Zhao 2026 · arXiv preprint · key 9IPKPNPV
 img: 2026-12-11_cost-aware-rag-retrieval.png
+mindmap: 2026-12-11_cost-aware-rag-retrieval_mindmap.png
 zotero: 9IPKPNPV
 ---
 

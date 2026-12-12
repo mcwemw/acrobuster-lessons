@@ -5,6 +5,7 @@ title: Faithfulness Is Not Free — KV-cache 量化，答對了不等於 RAG 值
 title_en: Faithfulness Is Not Free — Auditing KV-Cache Quantization in RAG
 source: Asad et al. 2026 · preprint · Zotero KCGC66RA
 img: 2026-12-09_faithfulness-not-free-kv-cache.png
+mindmap: 2026-12-09_faithfulness-not-free-kv-cache_mindmap.png
 zotero: KCGC66RA
 ---
 

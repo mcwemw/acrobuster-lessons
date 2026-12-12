@@ -5,6 +5,7 @@ title: OA-RAG — 用 ontology 正式推理強化 RAG 忠實度
 title_en: OA-RAG — Ontology-based Agentic RAG for Faithful LLM Reasoning
 source: Yang, Chen, Gao 2026 · arXiv preprint (2026-10-26)
 img: 2026-12-10_oa-rag-ontology-faithful.png
+mindmap: 2026-12-10_oa-rag-ontology-faithful_mindmap.png
 zotero: ZEKV62DN
 ---
 

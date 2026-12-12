@@ -5,6 +5,7 @@ title: 幻覺感知多代理 RAG — 注意力頭信號 × PPO 忠實度訓練
 title_en: Hallucination-Aware Multi-Agent RAG via Internal Attention Rewards
 source: Jia et al. 2026 · arXiv preprint · arXiv non-CC
 img: 2026-12-07_hallucination-aware-multiagent-rag.png
+mindmap: 2026-12-07_hallucination-aware-multiagent-rag_mindmap.png
 zotero: B4HG3B4H
 ---
 
