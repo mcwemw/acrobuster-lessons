@@ -6,6 +6,7 @@ title_en: The Prompt Report — a systematic survey of prompt engineering
 source: Schulhoff et al. 2024 · arXiv:2406.06608 · CC-BY-4.0
 img: 2026-11-12_prompt-report.png
 mindmap: 2026-11-12_prompt-report_mindmap.png
+figures: [2026-11-12_prompt-report_tax_blue.png|文字 Prompt 技術 6 家族(實列 55;論文宣稱 58), 2026-11-12_prompt-report_tax_green.png|Prompt 術語 5 群(實列 34;論文宣稱 33), 2026-11-12_prompt-report_tax_orange.png|其他模態/跨語言(實列 29;論文宣稱 40)]
 zotero: 436TJJKP
 ---
 

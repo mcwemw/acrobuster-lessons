@@ -205,6 +205,26 @@ def render_note(meta, body):
                f'style="width:100%;border:1px solid var(--line);border-radius:10px">'
                f'<figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>\n'
                if mind else "")
+    # 完整版大圖(選用):frontmatter figures: [檔名|說明, ...],摺疊呈現,卡片仍為摘要
+    figs = meta.get("figures", "")
+    if isinstance(figs, str):
+        figs = [figs] if figs else []
+    extra = ""
+    if figs:
+        inner = ""
+        for spec in figs:
+            fn, _, cap = spec.partition("|")
+            fn = fn.strip()
+            if not fn:
+                continue
+            caphtml = (f'<figcaption style="font-size:.85em;color:var(--mute);'
+                       f'margin:4px 0 14px">{build.inline(cap.strip())}</figcaption>' if cap.strip() else "")
+            inner += (f'<figure style="margin:8px 0"><img src="notes/{fn}" '
+                      f'alt="{esc_attr(cap.strip() or meta.get("title",""))}" '
+                      f'style="width:100%;border:1px solid var(--line);border-radius:10px">'
+                      f'{caphtml}</figure>')
+        extra = (f'    <details><summary>完整版大圖 Full taxonomy</summary>'
+                 f'<div style="margin-top:8px">{inner}</div></details>\n')
     return (
         f'    <article class="note" data-tag="{tag}" data-search="{search}">\n'
         f'      <div class="id">{meta.get("date","")}</div>\n'
@@ -214,6 +234,7 @@ def render_note(meta, body):
         f'{sections}'
         f'{mindfig}'
         f'{fig}'
+        f'{extra}'
         f'      <span class="note-tag" data-tag="{tag}">{tag}</span>\n'
         f'    </article>\n'
     )
