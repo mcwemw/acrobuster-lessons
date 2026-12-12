@@ -5,6 +5,7 @@ title: Risk-certified LLM-as-a-judge — 有統計保證的裁判 prompt 選擇
 title_en: Risk-certified prompt optimization for LLM-as-a-judge guardrails
 source: Jawad et al. 2026 · arXiv · RAG Evaluation (UQUHTUCQ)
 img: 2026-11-23_risk-certified-llm-judge.png
+mindmap: 2026-11-23_risk-certified-llm-judge_mindmap.png
 zotero: UQUHTUCQ
 ---
 

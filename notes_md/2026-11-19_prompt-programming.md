@@ -5,6 +5,7 @@ title: Prompt Programming — 把 prompt 當自然語言寫的「程式」
 title_en: Prompt Programming for Large Language Models — Beyond the Few-Shot Paradigm
 source: Reynolds & McDonell 2021 · arXiv:2102.07350 · CC-BY-4.0
 img: 2026-11-19_prompt-programming.png
+mindmap: 2026-11-19_prompt-programming_mindmap.png
 zotero: RMDHNTT4
 ---
 

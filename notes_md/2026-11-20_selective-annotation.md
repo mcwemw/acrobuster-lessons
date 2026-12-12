@@ -5,6 +5,7 @@ title: Selective Annotation — 用圖挑「最少又最有代表」的範例來
 title_en: Selective Annotation Makes Language Models Better Few-Shot Learners
 source: Su et al. 2022 · arXiv:2209.01975 · arXiv-license
 img: 2026-11-20_selective-annotation.png
+mindmap: 2026-11-20_selective-annotation_mindmap.png
 zotero: 873NN7KJ
 ---
 

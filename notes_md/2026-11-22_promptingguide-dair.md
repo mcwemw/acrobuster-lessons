@@ -5,6 +5,7 @@ title: Prompt Engineering Guide — DAIR.AI 一站式提示技術實作庫
 title_en: Prompt Engineering Guide — one-stop reference for prompting techniques
 source: Saravia, Elvis · DAIR.AI 2023 · promptingguide.ai · 無明確 CC 授權
 img: 2026-11-22_promptingguide-dair.png
+mindmap: 2026-11-22_promptingguide-dair_mindmap.png
 zotero: SITM6P7P
 ---
 

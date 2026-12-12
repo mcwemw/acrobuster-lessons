@@ -5,6 +5,7 @@ title: Self-Consistency — 取樣多條推理路徑，用多數一致挑最可�
 title_en: Self-Consistency improves chain-of-thought reasoning in language models
 source: Wang et al. 2022 · arXiv:2203.11171 · arXiv 預設授權（非 CC；重用前宜洽作者）
 img: 2026-11-18_self-consistency.png
+mindmap: 2026-11-18_self-consistency_mindmap.png
 zotero: ZJVIMAHF
 ---
 
