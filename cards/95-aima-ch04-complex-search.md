@@ -52,6 +52,24 @@ links: []
 出處 Source：AIMA §4.1（hill climbing / simulated annealing / local beam / genetic algorithms）、§4.2（continuous spaces / gradient），作者改寫重述；「兩個旋鈕」統整為作者論述。Paraphrased from R&N §4.1–4.2; the "two-knob" unification is the author's framing.
 :::
 
+**為什麼純爬山會「卡住」——三種地形**——把目標函數想成一片高低起伏的**狀態地景**（橫軸＝狀態、縱軸＝好壞分數），純爬山＝隨機旋鈕轉到 0，**只接受「嚴格更好」的下一步**。以下三種地形都讓「下一步嚴格更好」不成立、或走不到，貪婪就停擺：
+
+| 地形 | 是什麼 | 為什麼爬山會卡 | 怎麼脫困 |
+|---|---|---|---|
+| 局部最佳 Local optimum | 比所有鄰居高、但低於全域最高峰的小山頭 | 所有鄰居都更差 → 貪婪不肯下坡，停在「假山頂」誤以為到頂 | random-restart 換起點重爬；SA 以機率接受下坡翻過山谷 |
+| 高原 Plateau | 一整片分數相等的平地（可能是「平的局部最佳」四周無出口，也可能是還能再上的「肩部 shoulder」） | 沒有「更好」只有「一樣」→ 無坡度可循；不准平移就當場停住，准平移又可能在平地上亂走迷路 | 允許**有限次** sideways move 走過肩部，設次數上限防原地繞圈 |
+| 山脊 Ridge | 一道向上延伸但狹窄的斜脊（像一排並列的小山峰連成的稜線） | 脊是**斜著**往上，但鄰居只能沿座標軸走單步 → 從脊上任一點，每個單步鄰居都往下或持平，只能左右鋸齒、到不了脊頂 | SA／隨機接受非改善步斜切而上；或改用能「斜走」的 operator |
+
+> 我的統整：三者其實是**同一個病**——貪婪只認「單步嚴格更好」。局部最佳是「沒有更好的鄰居」、高原是「沒有更好、只有一樣」、山脊是「有更好、但你一步走不到」。把隨機旋鈕從 0 轉大（random-restart／SA／sideways move），本質都是**買回「暫時變差、以換到更高處」的能力**——這正是下方〈為什麼要故意走壞步〉的根據。
+
+::: en
+**Why pure hill-climbing gets stuck — three landscape traps.** Picture the objective as a bumpy *state landscape* (x = state, y = score); pure hill-climbing = the randomness knob at 0, accepting only a *strictly better* next step. Three terrains break that. **Local optimum** — a peak higher than every neighbour but below the global peak; all neighbours are worse, so the greedy rule refuses to descend and halts at a false summit (escape: random-restart; SA accepting downhill moves to cross the valley). **Plateau** — a flat region of equal-scoring neighbours (a *flat local maximum* with no uphill exit, or a *shoulder* from which you can still climb); there is no "better", only "equal", so there is no gradient — the search halts, or, if sideways moves are allowed, wanders and can get lost (escape: allow a *bounded* number of sideways moves, capped to avoid looping). **Ridge** — a narrow crest that ascends *diagonally* while neighbours are axis-aligned single steps, so from any point on the ridge every available step goes down or stays level and the search zig-zags without reaching the top (escape: SA/random non-improving steps, or operators that can move diagonally). My point: all three are one disease — greed trusting only a single strictly-better step (local optimum = no better neighbour; plateau = no better, only equal; ridge = better exists but is one step out of reach). Turning the randomness knob up buys the ability to get temporarily worse in order to reach something higher — the basis for "why deliberately take bad steps" below.
+:::
+
+::: src
+出處 Source：AIMA §4.1（hill-climbing 的 local maxima / plateaux / ridges 三種失效地形與 sideways move / random-restart），作者改寫重述。Paraphrased from R&N §4.1.
+:::
+
 ---
 
 **第二條線：放掉「可觀察＋確定」→ 解從序列升級成條件計畫（§4.3–4.5）**——當動作結果不唯一、或代理人看不清自己在哪，「一條路徑」不夠用：
