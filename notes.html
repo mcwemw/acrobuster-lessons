@@ -111,6 +111,61 @@
     <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-13_chyd-faithful-verbatim.png" alt="CHyD — 用硬解碼約束保證 RAG 引用逐字忠實" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
       <span class="note-tag" data-tag="RAG">RAG</span>
     </article>
+    <article class="note" data-tag="RAG" data-search="2026-12-13 attribution blind spot — 診斷與控制 rag 來源依賴的表徵分離 the attribution blind spot: layerwise trajectory diagnostics for source reliance in rag yu et al. 2026 · arxiv · arxiv standard rag 核心問題 · question rag 模型「匹配」文件不等於「依賴」文件——能用隱藏狀態的內部軌跡，診斷並控制模型的來源選擇嗎?而診斷用的表徵方向和控制用的方向是同一個嗎? 🔴 背景與痛點 · red yu, xing, wei, yang, ye, li, han (2026-10)，arxiv，zotero 9um3qvke 痛點：rag 模型可以輸出與文件相符的答案，卻未真正依賴該文件 現有評測只看預測正確性，無法區分「真依賴」vs「碰巧相符」 研究缺口：哪些內部表徵方向最適合「診斷」vs「控制」來源選擇? 授權：arxiv 標準條款（學術導讀可用，引用請引原論文） 🟡 概念 · yellow knowledge conflict 知識衝突：讓模型先驗與外部文件矛盾，使來源選擇可觀測 latent trajectory shift (lts)：帶符號投影到第一主成分（pc1）的隱藏狀態偏移量 pc1（第一主成分）：訓練時擬合的來源選擇線性方向 state-change magnitude 狀態改變量：預測來源選擇的強度較強 signed pc1 帶符號pc1：控制來源選擇的選擇性更強 診斷 vs 控制分離：診斷用表徵 ≠ 控制用表徵（核心發現） 🔵 原文依據 · blue (quotes) 「a retrieval-augmented model can match a document without relying on it.」 「state-change magnitude is often the stronger predictor, whereas signed pc1 is the stronger selective controller」 「equal-norm interventions change source preference while better preserving non-target behavior」 「the frozen direction transfers across the tested datasets and aligned model pairs」 「representations that diagnose what a model will choose need not be the representations that best control that choice」 🟠 我的想法 · takeaway 核心洞察：診斷「用了哪個來源」與控制「選哪個」是兩個分離的表徵問題 → 我的 faithfulness judge 是黑箱診斷；lts 提供白箱對照——量化真實來源依賴 → knowledge conflict 測試框架可嫁接到我的評測集：加衝突文件測信號強度 → 軟判斷（pass/warn/fail）+ 硬控制（signed pc1 介入）可能是未來互補架構 → 研究方向：lts 分數能否當 faithfulness 評測的輔助特徵?">
+      <div class="id">2026-12-13</div>
+      <h2 style="margin:4px 0 2px">Attribution Blind Spot — 診斷與控制 RAG 來源依賴的表徵分離<span class="en">The Attribution Blind Spot: Layerwise Trajectory Diagnostics for Source Reliance in RAG</span></h2>
+      <div class="src">出處 Source：Yu et al. 2026 · arXiv · arXiv standard</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 模型「匹配」文件不等於「依賴」文件——能用隱藏狀態的內部軌跡，診斷並控制模型的來源選擇嗎?而診斷用的表徵方向和控制用的方向是同一個嗎?</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Yu, Xing, Wei, Yang, Ye, Li, Han (2026-10)，arXiv，Zotero 9UM3QVKE</li>
+        <li>痛點：RAG 模型可以輸出與文件相符的答案，卻未真正依賴該文件</li>
+        <li>現有評測只看預測正確性，無法區分「真依賴」vs「碰巧相符」</li>
+        <li>研究缺口：哪些內部表徵方向最適合「診斷」vs「控制」來源選擇?</li>
+        <li>授權：arXiv 標準條款（學術導讀可用，引用請引原論文）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>knowledge conflict 知識衝突：讓模型先驗與外部文件矛盾，使來源選擇可觀測</li>
+        <li>Latent Trajectory Shift (LTS)：帶符號投影到第一主成分（PC1）的隱藏狀態偏移量</li>
+        <li>PC1（第一主成分）：訓練時擬合的來源選擇線性方向</li>
+        <li>state-change magnitude 狀態改變量：預測來源選擇的強度較強</li>
+        <li>signed PC1 帶符號PC1：控制來源選擇的選擇性更強</li>
+        <li>診斷 vs 控制分離：診斷用表徵 ≠ 控制用表徵（核心發現）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「A retrieval-augmented model can match a document without relying on it.」</blockquote>
+      <blockquote>「state-change magnitude is often the stronger predictor, whereas signed PC1 is the stronger selective controller」</blockquote>
+      <blockquote>「equal-norm interventions change source preference while better preserving non-target behavior」</blockquote>
+      <blockquote>「the frozen direction transfers across the tested datasets and aligned model pairs」</blockquote>
+      <blockquote>「representations that diagnose what a model will choose need not be the representations that best control that choice」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞察：診斷「用了哪個來源」與控制「選哪個」是兩個分離的表徵問題</li>
+        <li>→ 我的 faithfulness judge 是黑箱診斷；LTS 提供白箱對照——量化真實來源依賴</li>
+        <li>→ knowledge conflict 測試框架可嫁接到我的評測集：加衝突文件測信號強度</li>
+        <li>→ 軟判斷（PASS/WARN/FAIL）+ 硬控制（signed PC1 介入）可能是未來互補架構</li>
+        <li>→ 研究方向：LTS 分數能否當 faithfulness 評測的輔助特徵?</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-13_attribution-blind-spot_mindmap.png" alt="筆記心智圖 Attribution Blind Spot — 診斷與控制 RAG 來源依賴的表徵分離" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-13_attribution-blind-spot.png" alt="Attribution Blind Spot — 診斷與控制 RAG 來源依賴的表徵分離" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="RAG" data-search="2026-12-12 coverage-aware rag — 覆蓋率感知選文與生成自我回饋 decompose, estimate, select — coverage-aware context construction for long-form rag tu, kurumthottam &amp; suel 2026 · arxiv preprint · zotero ahj3fsud rag 核心問題 · question 相關性搜尋讓某些 sub-aspect 沒有文件支撐——覆蓋率感知選文能填補嗎？生成端又能「用上」嗎？ 🔴 背景與痛點 · red tu, kurumthottam &amp; suel (2026)，arxiv preprint，zotero rag evaluation / ahj3fsud 痛點：長篇問題跨多 aspect，relevance 排名選多餘文件、漏掉部分子問題；即使給 oracle 文件，生成端仍可能忽略 授權：arxiv preprint（研究導讀用途可用） 🟡 概念 · yellow query decomposition 子問題分解 bi-encoder coverage 訓練 coverage matrix（cross-encoder 預測 document×subquestion） greedy maximum-marginal coverage 選文 α-ndcg@10（新增 nugget 獎勵、冗餘扣分） v_strict（vital nugget 完整支持率） grounded self-feedback loop → 取回 ≠ 用上：retrieval coverage ≠ answer coverage → 評測要量「generator 有沒有真的用到 evidence」 🔵 原文依據 · blue (quotes) 「relevance-based retrieval may return redundant evidence while leaving some aspects unsupported」 「decomposes queries into subquestions, ranks candidates with a coverage-trained bi-encoder, predicts a document×subquestion coverage matrix with a cross-encoder」 「α-ndcg@10 … from 0.625 to 0.702, approaching the 0.718 gold-nugget upper bound without sacrificing relevance」 「ground-truth oracle retrieval … delivers no more nugget coverage to the answer than our estimated selection」 「answer completeness depends not only on what evidence is retrieved, but also on how effectively the generator uses it」 「grounded self-feedback loop … raising v_strict … by 0.086 over two passes while largely preserving faithfulness」 🟠 我的想法 · takeaway 想法：「取回 ≠ 用上」是我 faithfulness 研究的核心張力——oracle 文件仍會被生成端忽略，這正是 warn 類別的反面鏡像（context 有、但 generator 未採用） → 子問題分解 + coverage matrix 可對映 algocoach 多步驟評估閘門設計，確保每個評分維度都有對應文件 → grounded self-feedback loop 是可驗證生成端有沒有「真的用到檢索段」的機制，與 llm-judge faithfulness 閘門互補">
       <div class="id">2026-12-12</div>
       <h2 style="margin:4px 0 2px">Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋<span class="en">Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG</span></h2>

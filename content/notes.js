@@ -9,6 +9,14 @@ const NOTES = [
     "tag": "RAG"
   },
   {
+    "date": "2026-12-13",
+    "title": "Attribution Blind Spot — 診斷與控制 RAG 來源依賴的表徵分離",
+    "title_en": "The Attribution Blind Spot: Layerwise Trajectory Diagnostics for Source Reliance in RAG",
+    "source": "Yu et al. 2026 · arXiv · arXiv standard",
+    "img": "2026-12-13_attribution-blind-spot.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-12",
     "title": "Coverage-Aware RAG — 覆蓋率感知選文與生成自我回饋",
     "title_en": "Decompose, Estimate, Select — Coverage-Aware Context Construction for Long-Form RAG",
