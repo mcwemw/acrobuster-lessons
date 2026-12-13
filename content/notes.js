@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-14",
+    "title": "Vibe Coding × 經驗落差 — 感知一致、行動分歧",
+    "title_en": "From Prompting to Verification — How Experience Shapes Vibe Coding Practices",
+    "source": "Fawzy, Tahir, Blincoe 2026 · arXiv:2505.17093 · arXiv standard",
+    "img": "2026-12-14_vibe-coding-experience-gap.png",
+    "tag": "AI工程"
+  },
+  {
     "date": "2026-12-13",
     "title": "CHyD — 用硬解碼約束保證 RAG 引用逐字忠實",
     "title_en": "CHyD — Guaranteeing Faithful Verbatim Evidence Extraction in Speculative RAG",
