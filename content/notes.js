@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-15",
+    "title": "凍結 LLM 正確性訊號定位 — 一次前向傳遞讀出「這個答案對不對」",
+    "title_en": "Locating Answer-Correctness Signals in Frozen Large Language Models",
+    "source": "Liu, Tang, Tung (2026) · arXiv preprint · Zotero RAG Evaluation (N5558PPR)",
+    "img": "2026-12-15_answer-correctness-signals.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-14",
     "title": "Vibe Coding × 經驗落差 — 感知一致、行動分歧",
     "title_en": "From Prompting to Verification — How Experience Shapes Vibe Coding Practices",

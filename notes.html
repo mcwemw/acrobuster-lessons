@@ -56,6 +56,54 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article class="note" data-tag="RAG" data-search="2026-12-15 凍結 llm 正確性訊號定位 — 一次前向傳遞讀出「這個答案對不對」 locating answer-correctness signals in frozen large language models liu, tang, tung (2026) · arxiv preprint · zotero rag evaluation (n5558ppr) rag 核心問題 · question 凍結的 llm 在哪裡藏著「這個答案對不對」的訊號？能不靠額外生成就讀出來嗎？ 🔴 背景與痛點 · red liu, tang, tung (2026)，arxiv preprint，zotero rag evaluation n5558ppr 痛點：現有探針只盯一種訊號族或一層，分布偏移下容易脆；rag 中忠實度探針與正確性會分離 授權：arxiv preprint — 導讀/教材可引用，請核原始授權後再商用 🟡 概念 · yellow 正確性訊號（answer-correctness signals） 五族：隱藏態 / token 機率 / 殘差流 / 注意力 / 融合（fusion） 單次前向傳遞（frozen, no extra generation） 正確性 ≠ 忠實度：rag 中兩者可分離 正確性集中在答案 span → warn 失效類別佐證（真實事實但脈絡外） → 探針可作輕量 judge，無需 reference 🔵 原文依據 · blue (quotes) 「language models expose internal signals that predict whether an answer is correct, readable from a single forward pass of a frozen model without additional generations」「many specialized detectors instead target passage faithfulness, which can diverge from correctness when retrieved evidence is unhelpful or conflicting」「correctness concentrates in the answer span, recovered from the answer tokens even under retrieval」「the families carry it complementarily, so fusing them helps most out of distribution」「the protocol … gates a retrieval controller as one downstream use」 🟠 我的想法 · takeaway 想法：正確性 ≠ 忠實度 —— 這正是我 warn 類別的機制底：模型回傳真實事實卻不紮根脈絡 → 此探針框架可當輕量 judge：單次 forward、不用 reference、能分辨正確性 vs. 忠實度 → 下游「檢索控制器閘門」直接對應 algocoach adaptive retrieval 研究方向">
+      <div class="id">2026-12-15</div>
+      <h2 style="margin:4px 0 2px">凍結 LLM 正確性訊號定位 — 一次前向傳遞讀出「這個答案對不對」<span class="en">Locating Answer-Correctness Signals in Frozen Large Language Models</span></h2>
+      <div class="src">出處 Source：Liu, Tang, Tung (2026) · arXiv preprint · Zotero RAG Evaluation (N5558PPR)</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>凍結的 LLM 在哪裡藏著「這個答案對不對」的訊號？能不靠額外生成就讀出來嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Liu, Tang, Tung (2026)，arXiv preprint，Zotero RAG Evaluation N5558PPR</li>
+        <li>痛點：現有探針只盯一種訊號族或一層，分布偏移下容易脆；RAG 中忠實度探針與正確性會分離</li>
+        <li>授權：arXiv preprint — 導讀/教材可引用，請核原始授權後再商用</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>正確性訊號（answer-correctness signals）</li>
+        <li>五族：隱藏態 / token 機率 / 殘差流 / 注意力 / 融合（fusion）</li>
+        <li>單次前向傳遞（frozen, no extra generation）</li>
+        <li>正確性 ≠ 忠實度：RAG 中兩者可分離</li>
+        <li>正確性集中在答案 span</li>
+        <li>→ WARN 失效類別佐證（真實事實但脈絡外）</li>
+        <li>→ 探針可作輕量 judge，無需 reference</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「language models expose internal signals that predict whether an answer is correct, readable from a single forward pass of a frozen model without additional generations」<br>「many specialized detectors instead target passage faithfulness, which can diverge from correctness when retrieved evidence is unhelpful or conflicting」<br>「correctness concentrates in the answer span, recovered from the answer tokens even under retrieval」<br>「the families carry it complementarily, so fusing them helps most out of distribution」<br>「the protocol … gates a retrieval controller as one downstream use」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>想法：正確性 ≠ 忠實度 —— 這正是我 WARN 類別的機制底：模型回傳真實事實卻不紮根脈絡</li>
+        <li>→ 此探針框架可當輕量 judge：單次 forward、不用 reference、能分辨正確性 vs. 忠實度</li>
+        <li>→ 下游「檢索控制器閘門」直接對應 AlgoCoach adaptive retrieval 研究方向</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-15_answer-correctness-signals_mindmap.png" alt="筆記心智圖 凍結 LLM 正確性訊號定位 — 一次前向傳遞讀出「這個答案對不對」" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-15_answer-correctness-signals.png" alt="凍結 LLM 正確性訊號定位 — 一次前向傳遞讀出「這個答案對不對」" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article class="note" data-tag="AI工程" data-search="2026-12-14 vibe coding × 經驗落差 — 感知一致、行動分歧 from prompting to verification — how experience shapes vibe coding practices fawzy, tahir, blincoe 2026 · arxiv:2505.17093 · arxiv standard ai工程 核心問題 · question vibe coding 在三類使用者(非程式設計者/新手/專業者)之間——動機與 qa 實踐有無差異？是否真的「民主化」了軟體開發？ 🔴 背景與痛點 · red fawzy, tahir, blincoe (2026-05-23)，arxiv preprint 痛點：ai 程式生成工具既有研究多聚焦專業開發者，忽略跨經驗層級的差異 方法：162 位 vibe coders 問卷，三組：非程式設計者、新手、專業開發者 授權：arxiv preprint（學術導讀可用，引用請引原論文） 🟡 概念 · yellow vibe coding：以自然語言提示生成軟體，主要靠「執行結果」評估 perception-action gap 感知行動落差：風險意識普遍 ≠ 驗證能力普遍 interaction style 互動策略 quality assurance (qa) 品質保證實踐 partially democratising 部分民主化：拓寬接觸面，但未均等化評估專業 → controlled vibe coding：harness + 驗證閘補行動端缺口 🔵 原文依據 · blue (quotes) 「vibe coding, a practice in which users generate software via natural-language prompts, evaluate outputs primarily by execution」「experiences and perceptions of code quality are broadly similar across groups」「motivations, interaction styles, and quality assurance practices diverge with experience」「a perception--action gap: a general awareness of risks … broadly distributed, but the capacity to evaluate, debug, and verify remains experience-dependent」「vibe coding is partially democratising as it broadens access without equally distributing the expertise to evaluate it」 🟠 我的想法 · takeaway 核心洞察：感知一致、行動分歧——所有人都知道風險，但只有專業者有能力真正驗證 → controlled vibe coding 正當性：用 harness + 驗證閘補非專業者的驗證能力缺口 → 閘門教育意涵：教「驗證怎麼做」比教「不要用 ai」更有槓桿——對 algocoach / emi 設計成立 → perception-action gap 可量化：測量不同使用者用 llm 後的驗證行為差距是可研究方向">
       <div class="id">2026-12-14</div>
       <h2 style="margin:4px 0 2px">Vibe Coding × 經驗落差 — 感知一致、行動分歧<span class="en">From Prompting to Verification — How Experience Shapes Vibe Coding Practices</span></h2>
