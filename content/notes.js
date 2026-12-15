@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-16",
+    "title": "AutoPI — 分類法導引提示注入紅隊：覆蓋率取代 ASR",
+    "title_en": "AutoPI: Taxonomy-Guided Adaptive Red Teaming for Prompt Injection in LLM Agents",
+    "source": "Damianakis & Psounis 2026 · arXiv preprint · arXiv standard",
+    "img": "2026-12-16_autopi-prompt-injection.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-15",
     "title": "凍結 LLM 正確性訊號定位 — 一次前向傳遞讀出「這個答案對不對」",
     "title_en": "Locating Answer-Correctness Signals in Frozen Large Language Models",
