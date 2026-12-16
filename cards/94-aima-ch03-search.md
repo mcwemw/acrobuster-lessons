@@ -94,28 +94,132 @@ links: []
 出處 Source：AIMA §3.5–3.6（greedy / A\* / admissibility / consistency / heuristic dominance / relaxed problems），作者改寫重述。Paraphrased from R&N §3.5–3.6.
 :::
 
+---
+
+**每個演算法配一個生活例子**——把七個演算法各綁一個「一看就懂」的場景：
+
+| 演算法 | 一句話例子 |
+|---|---|
+| **BFS**（先來先展開，一層一層） | 社群「幾度人脈」找最短關係鏈：每多一層就是多一跳，一層層往外擴，第一次碰到對方就是最少跳數。 |
+| **UCS**（挑已走 g 最小，＝Dijkstra） | 開車找**最少里程**，而每條路段公里數不同：永遠先展開「目前累積里程最短」的那條。 |
+| **DFS**（挑最深的、一路走到底） | 走迷宮一條路走到撞牆，再退回上一個岔路換下一條；或檔案總管往資料夾深處一層層鑽進去找檔。 |
+| **DLS 深度限制**（DFS ＋ 只准走 ℓ 層） | 西洋棋「只往下想 4 步」就停；或網路爬蟲「只爬到第 3 層連結」不再深入。 |
+| **IDS 迭代加深**（DLS 把 ℓ 從 1 逐層加大） | 不知道迷宮出口多深、記憶體又有限：先找「1 步內有沒有」、再「2 步內」、再「3 步內」…逐層放寬。 |
+| **Greedy**（只挑估計 h 最小） | 即時遊戲 NPC 只顧「朝玩家的方向直線衝」，不管前面會不會撞牆繞遠——快，但常不是最短。 |
+| **A\***（挑 f＝g＋h 最小） | GPS 導航算最短路：把**已開的里程 g** ＋ **到終點的直線距離 h** 加起來排序；8-puzzle 解法也靠它。 |
+
+::: en
+**One example per algorithm** — each of the seven tied to a scene you can picture:
+
+| Algorithm | One-line example |
+|---|---|
+| **BFS** (first-in first-expanded, layer by layer) | "Degrees of connection" shortest chain: each extra layer is one more hop; expand outward layer by layer, the first time you reach the person is the fewest hops. |
+| **UCS** (pick smallest travelled g = Dijkstra) | Driving for **fewest kilometres** where road segments differ in length: always expand the route with the smallest running distance so far. |
+| **DFS** (pick the deepest, follow to the end) | Walking a maze down one path until you hit a wall, then backtrack to the last fork; or a file explorer drilling deep into folders to find a file. |
+| **DLS depth-limited** (DFS + only ℓ levels) | Chess "look only 4 moves ahead" then stop; or a crawler that only follows links 3 levels deep. |
+| **IDS iterative deepening** (DLS with ℓ grown 1,2,3…) | Maze exit of unknown depth with limited memory: try "within 1 step," then "within 2," then "within 3"… widening each round. |
+| **Greedy** (pick smallest estimate h) | A game NPC just charging straight toward the player, ignoring walls that force a detour — fast, but often not shortest. |
+| **A\*** (pick smallest f = g+h) | GPS shortest-route: rank by **kilometres driven g** + **straight-line distance to goal h**; the 8-puzzle solver uses it too. |
+:::
+
+::: src
+出處 Source：各演算法定義見 AIMA §3.4–3.6；對應的生活例子為作者自編。Algorithm definitions from R&N §3.4–3.6; the everyday examples are the author's own.
+:::
+
 ## 為什麼重要 · Why it matters
 
 這一章是全書搜尋線（Ch3→Ch4 local、Ch5 對抗、Ch6 CSP）的根。考試與工程都靠同一條判斷鏈。
 
 **選演算法（PREP 論述結構）**
 
-> **Point（論點）**：「給一個狀態空間，要選哪個搜尋？」答案不是背五個演算法，是先問三件事：有沒有好的 h？步成本等不等？空間夠不夠？
->
-> **Reason（理由）**：因為所有搜尋共用 GENERAL-SEARCH 骨架，差別只在 frontier 排序鍵——所以「選演算法」等於「選排序鍵」，而排序鍵該用 g、h 還是 g+h，由上述三個問題決定。
->
-> **Example（例證）**：有 admissible h → **A\***（f=g+h，最優又有方向）；沒有 h、但步成本不一 → **UCS**（g）；沒有 h、步成本相等、要省記憶體 → **IDS**（結構 ＋ 迭代加深）；只求快、容忍次優 → **Greedy**（h）。8-puzzle 有曼哈頓距離 → A\*；純迷宮無額外資訊、要省空間 → IDS。
->
-> **Point（結論）**：記住「演算法＝frontier 排序鍵」這條統整，五選一就變成三個問題的查表，不必死背每個的完備性/最優性。
+**先講白話：這一步到底在「選」什麼？**　電腦要自己從起點找到終點（地圖上的一條路、拼圖的一組解）。做法是：從起點開始，把「下一步可能到的地方」一個個攤開來試，直到碰到終點。問題是——**同一時間通常有好幾個地方可以試，要先試哪一個？** 這個「先試哪個」的規則，就是搜尋演算法之間的**全部**差別。所以「選演算法」其實是**選一條『先試哪個』的規則**，不是去背五支不同的程式。
 
-> **A\* 最優性的直覺**：f=g+h 且 h 不高估 → 第一次從 frontier 取出目標節點時，不可能存在更便宜的未探路徑（否則它的 f 會更小、會先被取出）。這就是「admissible ⇒ 最優」的一句話證明骨架。
+**先認識幾個詞（完全白話版）**
+
+- **狀態**：世界現在的樣子（你人在哪座城市、拼圖現在怎麼排）。
+- **待探清單（frontier）**：已經看到、但還沒輪到去展開的地方。搜尋的每一步＝從這張清單挑一個出來展開。
+- **展開**：把某個地方「再走一步能到哪」全列出來，加進待探清單。
+- **g（已走成本）**：從起點到這個地方，目前**實際**走了多少。
+- **h（估計剩餘，又叫「啟發式 heuristic」）**：站在某個地方，**猜**「從這裡到終點大概還要多遠」。是快速估計值，不保證準、也不是真值。
+  - **它在判斷什麼？** 不是判斷「對或錯」，而是**替待探清單裡每個候選地方各打一個『看起來離終點多近』的分數**，好讓演算法決定**下一個先試誰**——分數看起來越近的、越優先試。換句話說，h 是在替「要往哪個方向走」給方向感。
+  - **h 具體是什麼？要看問題：** 地圖導航的 h ＝ 兩點**直線距離**（不管路多彎，拉一條直線量幾公里）；8-puzzle 的 h ＝ **曼哈頓距離**（每一塊離它該在的位置，橫向＋縱向還差幾格，全部加起來）。同一個問題可以有好幾種 h，估得越貼近真實、又不高估，搜尋就越省力。
+- **admissible（可採納）**：這個 h 的猜測**永遠不會比真實距離大**（只會剛好或低估）。這點是關鍵——正因為它從不把「還要走多遠」講得比實際更樂觀，A\* 才不會被哄著跳過一條其實更短的路。
+- **step cost（步成本）**：走一步要付的代價（公里、時間，或固定都算 1）。
+- **完備**：只要有解，一定找得到；**最優**：找到的那條一定是最便宜的。
+
+> **Point（論點）**：拿到一個問題別急著回想五個演算法。先走一條**三問決策階梯**，答案會自己浮出來：**① 有沒有可採納的 h（猜離終點多遠、而且從不高估）？② 每一步的成本相不相等？③ 記憶體夠不夠、解可能多深？**
+>
+> **Reason（理由）**：因為五個搜尋本來就是同一套骨架（都在「展開待探清單裡的一個地方」），只差**先挑哪一個**的規則。所以「選演算法」＝「選這條挑選規則」——而規則要照 g（已走）、h（估剩）、g+h 還是純粹先來後到，恰好由上面三問決定：**有 h 才談得上把 h 放進規則裡；步成本不等才需要按 g 排；記憶體緊才需要用「逐層加深」換空間。** 三問不是口訣，是把規則逼出來的因果鏈。
+>
+> **決策流程（把三問分解成可照做的步驟）**：
+>
+> 0. **先把問題寫成五元件**（起點／可做的動作／做了到哪／怎樣算到終點／每步成本）——沒這一步，就沒有「空間」可搜。
+> 1. **問 h**：有沒有可採納的 h（從不高估剩餘）？
+>     - 有 → **1a 要保證走到最短嗎？** 要 → **A\***（規則＝挑 f=g+h 最小）；只趕時間、容忍不是最短 → **Greedy**（規則＝挑 h 最小）。→ 完成。
+>     - 沒有 → 進第 2 步。
+> 2. **問步成本**：每一步成本都相等嗎？
+>     - 不等 → **UCS**（規則＝挑 g 最小，等於 Dijkstra）。→ 完成。
+>     - 相等 → 進第 3 步。
+> 3. **問空間**：記憶體存得下「整整一層」的待探清單嗎（或解會不會很深）？
+>     - 存得下 → **BFS**（規則＝先來先展開，一層一層往下）。
+>     - 存不下／可能很深 → **IDS**（先限制只走 ℓ 層的深入搜，ℓ 從 1 逐層加大）。
+>
+> **完成＝選定了「先挑哪個」的規則。**
+
+**手把手跑一遍 A\*（用真數字，看規則怎麼運作）**
+
+一張小地圖：起點 **A**、終點 **G**，中間兩座城市 **B**、**C**。道路（數字＝該路段公里＝step cost）：
+
+| 路段 | 公里 |
+|---|---|
+| A→B | 1 |
+| A→C | 1 |
+| B→G | 5 |
+| C→G | 2 |
+
+- 兩條可能的路：**A→C→G ＝ 1+2 ＝ 3 公里**（較短）、A→B→G ＝ 1+5 ＝ 6 公里。
+- 每個地方「直線距離」估計 h（都 ≤ 真正還要走的，所以 admissible）：h(A)=3、h(B)=4、h(C)=2、h(G)=0。
+- A\* 的規則：每次從待探清單挑 **f ＝ g＋h 最小**的那個展開。
+
+1. 待探清單：`{ A：f = 0+3 = 3 }`。挑 **A**。
+2. 展開 A，生出 B 和 C：B `g=1, h=4, f=5`、C `g=1, h=2, f=3`。清單：`{ B:5, C:3 }`。挑 **C**（f=3 比 5 小）。
+3. 展開 C，生出 G：`g=1+2=3, h=0, f=3`。清單：`{ B:5, G:3 }`。挑 **G**（f=3）。**碰到終點！**
+
+**結果：A→C→G，總長 3 公里＝最短路。** 關鍵看點：**B（f=5）從頭到尾沒被展開過**——h 給的方向感，讓 A\* 自動略過那條繞遠的路。這就是「又快又保證最短」的具體長相。
+（對照 **Greedy**：它只看 h、不看 g。萬一某個地方的 h 把繞遠方向誤看成「比較近」，它會一頭栽進去、不保證最短；A\* 因為把實際走過的 g 一起加進來，不會被這種估計騙到。）
+
+> **Example（四個真實情境，每個都照上面步驟跑一遍，並說明為何不選其他）**：
+>
+> **① 開車導航（Google Maps 類）**　**問①有 h 嗎？** 有：兩點直線距離（實際道路只會更繞，所以直線距離從不高估 ⇒ admissible）——第一問就命中。**→ A\*。** 為何不 UCS？UCS 只看已走的 g、沒有「該往哪走」的方向感，會朝四面八方均勻鋪開；有了直線距離當方向，A\* 要試的地方少很多。為何不 Greedy？只看估計會為了貼近終點而繞遠、不保證最短。
+>
+> **② 社群「幾度人脈」／捷運最少轉乘**　**問①有 h 嗎？** 沒有——你根本不知道任兩人還差幾層關係。這條路直接斷，落到 **問②步成本等嗎？** 等：每一跳都算 1。**→ BFS。** 成本都相等時，一層一層往外找，第一個碰到目標的就是最少跳數，連 g 都不用算。為何不 UCS？成本全相等時 UCS 會退化成 BFS，多算一個 g 是白費力。
+>
+> **③ 8-puzzle 滑塊拼圖**　**問②步成本等嗎？**（先放一下問①）每滑一步都算 1，等——但這種拼圖可達狀態多達 181,440 種，只靠「一層一層找」（BFS）會先把記憶體塞爆。回頭補 **問①有 h 嗎？** 有：曼哈頓距離（每塊離它該在的位置還差幾格加總），admissible。**→ A\*。** 這裡選 A\* 不是為了最短（BFS 也最短），而是**為了跑得完**：h 把要試的狀態數壓下來，這是「跑得出來 vs 記憶體爆掉」的差別。
+>
+> **④ 排班／拼圖只要「找到任何一個可行解」且記憶體吃緊**　**問①有 h 嗎？** 沒有。**問②步成本？** 不重要（只要可行、不要求最短）。真正的限制在 **問③記憶體夠嗎？** 緊，而且解的深度有上限。**→ IDS。** 為何不 BFS？BFS 要同時存住整整一層，地方一多記憶體就爆；IDS 只存「目前這條往下鑽的路」，用少很多的記憶體拿到同樣「有解一定找得到」。為何不純深入搜（DFS）？DFS 遇到繞圈或無底深度會卡死找不到；IDS 從淺到深逐層放寬，正好補掉這個洞。
+>
+> **Point（結論）**：記住「演算法＝那條『先挑哪個』的規則」，五選一就塌縮成**一條三問查表**——先看有沒有 h（有→A\*；只趕時間、容忍不是最短→Greedy），沒 h 再看步成本（不等→UCS），最後看空間（成本相等又記憶體緊→IDS，否則 BFS）。不必死背每個的完備性／最優性，它們全是這條規則推出來的結果。
+
+> **A\* 為什麼保證最短？（一句話直覺）**：因為規則是挑 f=g+h 最小、而 h 從不高估，所以**第一次把終點從清單挑出來時，不可能還有另一條更便宜卻沒試過的路**——真有的話，那條路的 f 會更小、早就先被挑走了。這就是「h 不高估 ⇒ 保證最短」的證明骨架。
 
 ::: en
-This chapter roots the whole search line (Ch4 local, Ch5 adversarial, Ch6 CSP). Exam/engineering use one decision chain. **P-R-E-P:** **Point** — "which search for this state space?" isn't memorizing five algorithms but asking three questions: is there a good h? are step costs equal? is space tight? **Reason** — since all search shares GENERAL-SEARCH and differs only in the frontier ordering key, "choosing an algorithm" is "choosing the key," and whether to use g, h, or g+h follows from those questions. **Example** — admissible h → **A\***; no h but varying step costs → **UCS**; no h, equal costs, tight memory → **IDS**; just want speed, tolerate suboptimal → **Greedy**. **Point** — holding "algorithm = frontier ordering key" turns a five-way choice into a three-question lookup. A\* optimality intuition: with f=g+h and non-overestimating h, when the goal is first popped no cheaper unexplored path can exist (it would have a smaller f and be popped first) — the one-line sketch of "admissible ⇒ optimal."
+This chapter roots the whole search line (Ch4 local, Ch5 adversarial, Ch6 CSP). Exam/engineering use one decision chain.
+
+**Plain version — what are you even "choosing"?** The computer has to find its own way from a start to a goal (a route on a map, a solution to a puzzle). It does this by starting at the start and laying out "where one more step could take me," one place at a time, until it hits the goal. The catch: usually several places are waiting to be tried at once — **which one do you try first?** That "which first" rule is the *entire* difference between search algorithms. So "choosing an algorithm" really means **choosing a 'which-to-try-first' rule**, not memorizing five different programs.
+
+**A few words in plain English:** **state** = what the world looks like now (which city you're in, how the puzzle sits). **frontier** = the to-try list: seen but not yet expanded. **expand** = list out "one more step from here" and add them to the to-try list. **g** = how far you've *actually* travelled from the start to here. **h** (the *heuristic*) = a *guess*, from where you stand, of how much farther to the goal — a quick estimate, not the truth. *What is it judging?* Not right-vs-wrong: it gives every candidate place on the to-try list a "how close to the goal does this look" score, so the algorithm can decide *which to try next* — lower-looking scores go first. It supplies a sense of direction. *What is h concretely? Depends on the problem:* for map navigation h = straight-line distance (a ruler-straight line, ignoring how roads bend); for the 8-puzzle h = Manhattan distance (for each tile, the row+column gap to where it belongs, summed). One problem can have several h's; the closer to the truth without overestimating, the less work. **admissible** = that guess is *never bigger than the real distance* (only equal or an underestimate) — because it never sounds more optimistic than reality, A\* can't be talked into skipping a genuinely shorter path. **step cost** = what one step costs (km, time, or just 1). **complete** = if a solution exists, it will be found; **optimal** = the one found is the cheapest.
+
+**P-R-E-P:** **Point** — don't reach for five algorithms; walk a **three-question ladder**: ① is there an admissible h (a guess of distance-to-goal that never overestimates)? ② are the step costs equal? ③ is memory tight / can the solution be deep? **Reason** — the five searches are one shared skeleton (all just "expand one place from the to-try list"); they differ only in *which one to pick first*. So "choosing an algorithm" = "choosing that pick rule," and the three questions fix it: you can only put h in the rule if you *have* an h; you only need g when step costs differ; you only trade down to iterative deepening when memory is tight.
+
+**Decision procedure (steps you can follow):** 0. Write the problem as five components (start / actions / where-each-leads / goal test / step cost) — no state space otherwise. 1. *h?* admissible h available? Yes → 1a *need shortest guaranteed?* yes → **A\*** (rule = pick smallest f=g+h); only want speed, tolerate non-shortest → **Greedy** (rule = pick smallest h). Done. No → step 2. 2. *step cost?* all equal? Unequal → **UCS** (pick smallest g = Dijkstra). Done. Equal → step 3. 3. *space?* can memory hold a whole layer of the to-try list (or is the solution deep)? Fits → **BFS** (first-in first-expanded, layer by layer). Tight / deep → **IDS** (depth-limited search with the limit ℓ grown 1, 2, 3…). Done = the pick rule is chosen.
+
+**Work A\* by hand (real numbers).** Tiny map: start **A**, goal **G**, two cities **B**, **C** in between. Roads (number = km = step cost): A→B 1, A→C 1, B→G 5, C→G 2. Two routes: **A→C→G = 3 km** (shorter), A→B→G = 6 km. Straight-line guesses h (all ≤ true remaining, so admissible): h(A)=3, h(B)=4, h(C)=2, h(G)=0. A\*'s rule: each turn pick the smallest **f = g+h**. (1) to-try `{A: f=0+3=3}` → pick A. (2) expand A → B `g1,h4,f5`, C `g1,h2,f3`; to-try `{B:5, C:3}` → pick **C** (3<5). (3) expand C → G `g=3,h0,f3`; to-try `{B:5, G:3}` → pick **G**. **Hit the goal: A→C→G, 3 km = shortest.** The point to notice: **B (f=5) was never expanded** — h's sense of direction let A\* skip the detour. That's what "fast *and* guaranteed shortest" looks like concretely. (Contrast **Greedy**: it looks only at h, not g; if some place's h makes a detour *look* closer it dives in and may not find the shortest — A\* isn't fooled because it adds the real travelled g.)
+
+**Example (four real scenarios, each run through the steps, with why-not-the-others)** — **① Car navigation (Google-Maps-style):** *Q1 h?* Yes — straight-line distance (real roads only go longer, so it never overestimates ⇒ admissible); Q1 hits. **→ A\*.** Not UCS: g-only has no sense of direction and spreads out all ways; with straight-line distance A\* tries far fewer places. Not Greedy: estimate-only detours and isn't guaranteed shortest. **② "Degrees of connection" / fewest transfers:** *Q1 h?* No — you can't tell how many links apart two people are, so that path is out. *Q2 equal costs?* Yes, every hop = 1. **→ BFS** — searching layer by layer, the first goal touched is the fewest hops, no g needed. Not UCS: with all-equal costs it degenerates into BFS. **③ 8-puzzle:** *Q2 equal costs?* (park Q1) each slide = 1, equal — but 181,440 reachable states, so layer-by-layer (BFS) jams memory first. Back to *Q1 h?* Yes: Manhattan distance, admissible. **→ A\*** — not for shortest (BFS is shortest too) but *to finish at all*: h shrinks the states tried, the line between "runs" and "out of memory." **④ Any feasible solution, tight memory (scheduling / puzzles):** *Q1 h?* No. *Q2 cost?* Doesn't matter (feasible, not shortest). The real limit is *Q3 memory?* tight, depth bounded. **→ IDS** — not BFS (it holds a whole layer, memory blows up); IDS holds only the current path down, same "will find a solution" at far less memory. Not plain DFS (it can get lost on cycles/infinite depth); IDS's growing depth limit patches exactly that. **Point** — "algorithm = the which-to-try-first rule" collapses a five-way choice into one three-question lookup. **Why A\* is guaranteed shortest (one-line intuition):** since the rule picks smallest f=g+h and h never overestimates, the first time the goal is pulled off the list no cheaper untried path can still exist — it would have a smaller f and would have been pulled first.
 :::
 
 ::: src
-出處 Source：AIMA §3.4–3.6 及作者觀點整合（「演算法＝frontier 排序鍵」統整、三問選型、A\* 最優性直覺為作者論述）。Author's synthesis based on R&N §3.4–3.6.
+出處 Source：AIMA §3.4–3.6 及作者觀點整合（白話名詞解說、「演算法＝『先挑哪個』規則」統整、三問決策階梯、A\* 手算範例與數字、四個真實情境選型、A\* 最優性直覺皆為作者論述與自編例子）。Author's synthesis and worked example based on R&N §3.4–3.6.
 :::
 
 ## 互動視覺化導覽 · Interactive Visualisation Guide
