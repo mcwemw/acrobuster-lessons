@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-17",
+    "title": "Agent Harness 活鎖 — 委派終止判斷讓攻擊者把 agent 困死",
+    "title_en": "Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems",
+    "source": "Hasan et al. (2026-12-06) · arXiv preprint · Zotero RAG Evaluation (WVE4EITE)",
+    "img": "2026-12-17_livelock-agent-harness.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-16",
     "title": "AutoPI — 分類法導引提示注入紅隊：覆蓋率取代 ASR",
     "title_en": "AutoPI: Taxonomy-Guided Adaptive Red Teaming for Prompt Injection in LLM Agents",
