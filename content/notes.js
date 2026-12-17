@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-18",
+    "title": "幻覺嚴重度評估 — 以不合理性×影響力取代二元標籤",
+    "title_en": "Evaluating Hallucination Severity — implausibility × impact beyond binary labels",
+    "source": "Ramprasad et al. 2026 · preprint · non-CC academic use",
+    "img": "2026-12-18_hallucination-severity-eval_cornell.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-17",
     "title": "Agent Harness 活鎖 — 委派終止判斷讓攻擊者把 agent 困死",
     "title_en": "Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems",
