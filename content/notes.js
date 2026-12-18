@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-19",
+    "title": "CARE — 推論期代表編輯緩解 RAG 知識衝突幻覺",
+    "title_en": "Conflict-Aware Representation Editing for RAG Knowledge Conflicts",
+    "source": "Jung, Seo, Lim 2026 · preprint · non-CC academic use",
+    "img": "2026-12-19_care-rag-knowledge-conflict.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-18",
     "title": "幻覺嚴重度評估 — 以不合理性×影響力取代二元標籤",
     "title_en": "Evaluating Hallucination Severity — implausibility × impact beyond binary labels",
