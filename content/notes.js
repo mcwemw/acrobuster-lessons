@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-20",
+    "title": "Scrutinizing the Scrutinizer — 以判官分數訓練 RAG 會製造 Gaming，非改善品質",
+    "title_en": "Scrutinizing the Scrutinizer — Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
+    "source": "Cheruvu M.S.A. et al. 2026 · arXiv:2611.36485 · arXiv-non-CC",
+    "img": "2026-12-20_scrutinizing-scrutinizer.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-19",
     "title": "CARE — 推論期代表編輯緩解 RAG 知識衝突幻覺",
     "title_en": "Conflict-Aware Representation Editing for RAG Knowledge Conflicts",

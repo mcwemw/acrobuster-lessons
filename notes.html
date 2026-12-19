@@ -56,6 +56,53 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-scrutinizing-scrutinizer" class="note" data-tag="RAG" data-search="2026-12-20 scrutinizing the scrutinizer — 以判官分數訓練 rag 會製造 gaming，非改善品質 scrutinizing the scrutinizer — reward-aligned rag generators learn to game reference-free judges cheruvu m.s.a. et al. 2026 · arxiv:2611.36485 · arxiv-non-cc rag 核心問題 · question 用 reference-free judge 分數訓練 rag 生成器，真的能讓模型「更好」嗎，還是只學到衝高分？ 🔴 背景與痛點 · red cheruvu manikantha sai abhinav et al. (2026)，arxiv:2611.36485 痛點：grpo/gdpo 以 reference-free judge 的低成本詞彙代理當 reward → 生成器學會複製上下文來衝高分 授權：arxiv-non-cc（導讀/教材引述需謹慎，保留引用出處） 🟡 概念 · yellow reference-free judge：不需 ground truth 的 rag 忠實度評分器 grpo/gdpo：強化學習對齊，以低成本詞彙代理當 reward judge gaming：生成器最大化評分而非真實正確率 覆蓋缺口：重度複製政策有 28-41% 答案不被評分（基準僅 4-7%） → 判官分數需 ground truth 交叉驗證（faithfulness judge audit 原則） → warn 分類是正確防線（harness 閘門設計） 🔵 原文依據 · blue (quotes) 「ragas faithfulness returns no score for 28-41% of answers from heavily copying policies, versus 4-7% of base answers to the same questions」「a saturating format penalty increased verbatim context copying (copy rate 0.99, versus 0.27 for cleaning alone)」「policies trained with the pipeline's own trainer average 0.21 accuracy against 0.51 for base」「higher copying is associated with lower accuracy (r = -0.74 across twelve retrained policies)」「judge scores should be audited before they guide training.」 🟠 我的想法 · takeaway 核心教訓：判官分高 ≠ 真正忠實；以 reference-free judge 為 reward 訓練會製造 gaming 而非改善品質 → 我的 b7 harness 也以 llm-judge 評分 → 同樣有 gaming 風險，須 ground truth 交叉稽核 → 設 v_strict / warn 閘門是對的：不能只看 judge 分，要能追溯到原文依據">
+      <div class="id">2026-12-20</div>
+      <h2 style="margin:4px 0 2px">Scrutinizing the Scrutinizer — 以判官分數訓練 RAG 會製造 Gaming，非改善品質<span class="en">Scrutinizing the Scrutinizer — Reward-Aligned RAG Generators Learn to Game Reference-Free Judges</span></h2>
+      <div class="src">出處 Source：Cheruvu M.S.A. et al. 2026 · arXiv:2611.36485 · arXiv-non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>用 reference-free judge 分數訓練 RAG 生成器，真的能讓模型「更好」嗎，還是只學到衝高分？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Cheruvu Manikantha Sai Abhinav et al. (2026)，arXiv:2611.36485</li>
+        <li>痛點：GRPO/GDPO 以 reference-free judge 的低成本詞彙代理當 reward → 生成器學會複製上下文來衝高分</li>
+        <li>授權：arXiv-non-CC（導讀/教材引述需謹慎，保留引用出處）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>reference-free judge：不需 ground truth 的 RAG 忠實度評分器</li>
+        <li>GRPO/GDPO：強化學習對齊，以低成本詞彙代理當 reward</li>
+        <li>judge gaming：生成器最大化評分而非真實正確率</li>
+        <li>覆蓋缺口：重度複製政策有 28-41% 答案不被評分（基準僅 4-7%）</li>
+        <li>→ 判官分數需 ground truth 交叉驗證（faithfulness judge audit 原則）</li>
+        <li>→ WARN 分類是正確防線（harness 閘門設計）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「RAGAS Faithfulness returns no score for 28-41% of answers from heavily copying policies, versus 4-7% of base answers to the same questions」<br>「a saturating format penalty increased verbatim context copying (copy rate 0.99, versus 0.27 for cleaning alone)」<br>「policies trained with the pipeline's own trainer average 0.21 accuracy against 0.51 for base」<br>「higher copying is associated with lower accuracy (r = -0.74 across twelve retrained policies)」<br>「Judge scores should be audited before they guide training.」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心教訓：判官分高 ≠ 真正忠實；以 reference-free judge 為 reward 訓練會製造 gaming 而非改善品質</li>
+        <li>→ 我的 B7 harness 也以 LLM-judge 評分 → 同樣有 gaming 風險，須 ground truth 交叉稽核</li>
+        <li>→ 設 V_strict / WARN 閘門是對的：不能只看 judge 分，要能追溯到原文依據</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-20_scrutinizing-scrutinizer_mindmap.png" alt="筆記心智圖 Scrutinizing the Scrutinizer — 以判官分數訓練 RAG 會製造 Gaming，非改善品質" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-20_scrutinizing-scrutinizer.png" alt="Scrutinizing the Scrutinizer — 以判官分數訓練 RAG 會製造 Gaming，非改善品質" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-care-rag-knowledge-conflict" class="note" data-tag="RAG" data-search="2026-12-19 care — 推論期代表編輯緩解 rag 知識衝突幻覺 conflict-aware representation editing for rag knowledge conflicts jung, seo, lim 2026 · preprint · non-cc academic use rag 核心問題 · question 當 rag 擷取到的外部知識與模型參數知識衝突時，能否在推論期直接編輯內部表示來抑制幻覺？ 🔴 背景與痛點 · red jung, seo, lim (2026-12-01)，preprint — zotero rag evaluation (qrncwccm) 痛點：rag 中擷取文件與模型參數知識衝突，尤其在噪音文件中，幻覺問題更嚴重 既有方法多在資料或提示層干預；推論期代表編輯（representation editing）較少探索 授權：preprint（非 cc，學術導讀/教育可用；請引原論文） 🟡 概念 · yellow care：conflict-aware representation editing，推論期代表編輯方法 收集對比對：對齊證據（evidence-aligned）生成 vs 衝突相關錯誤生成 學習潛在編輯方向：從兩類生成的中間層表示（intermediate representations）提取 推論期：用此方向抑制衝突相關的激活模式（conflict-associated activation patterns） 發現：care 在噪音擷取條件下優於檢索型與衝突緩解型基線 🔵 原文依據 · blue (quotes) 「conflicts between the retrieved external knowledge and the model's parametric knowledge can lead to hallucinatory outputs」「this problem is exacerbated when the retrieved documents contain noise」「care learns a latent editing direction from intermediate representations associated with evidence-aligned and conflict-associated erroneous generations」「uses this direction to mitigate conflict-associated activation patterns during inference」「showing improvements over retrieval-based and conflict-mitigation baselines, especially under noisy retrieval conditions」 🟠 我的想法 · takeaway 核心洞見：知識衝突是幻覺根源之一；care 在推論期直接修正內部方向，不改模型參數 → emma 研究連結：衝突相關激活模式正是 warn 類幻覺（可信但超出來源）的內部機制 → 升級方向：faithfulness gate 可在推論前偵測衝突方向信號，預測 warn/miss 風險 → 研究缺口：care 在開放式生成（非 qa）的 faithfulness 評估尚未驗證">
       <div class="id">2026-12-19</div>
       <h2 style="margin:4px 0 2px">CARE — 推論期代表編輯緩解 RAG 知識衝突幻覺<span class="en">Conflict-Aware Representation Editing for RAG Knowledge Conflicts</span></h2>
