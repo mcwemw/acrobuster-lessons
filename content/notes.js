@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-21",
+    "title": "Pro Devs Don't Vibe, They Control — 經驗者的 Agent 控制策略",
+    "title_en": "Professional Software Developers Don't Vibe, They Control — AI Agent Use for Coding in 2025",
+    "source": "Huang et al. 2025 · arXiv preprint · arXiv-non-CC",
+    "img": "2026-12-21_pro-devs-control-not-vibe.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-20",
     "title": "Scrutinizing the Scrutinizer — 以判官分數訓練 RAG 會製造 Gaming，非改善品質",
     "title_en": "Scrutinizing the Scrutinizer — Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
