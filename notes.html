@@ -56,6 +56,58 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-why-llm-hallucinate" class="note" data-tag="RAG" data-search="2026-12-22 幻覺根源：激勵設計缺陷 why language models hallucinate https://arxiv.org/abs/2509.04664 rag 核心問題 · question llm 為什麼幻覺？訓練與評估激勵如何系統性地獎勵猜測而懲罰「不確定」？ 🔴 背景與痛點 · red kalai, nachum, vempala, zhang (2025-09-04)，preprint — zotero rag evaluation (vxnnzt9v) 痛點：幻覺問題即便在最先進 llm 中依然存在，根本原因未被正視 現有評測框架持續獎勵猜測：答不確定比答錯更不利於排行榜分數 授權：preprint / arxiv-non-cc，學術導讀/教育可用；請引原論文 🟡 概念 · yellow 幻覺 = 二元分類錯誤：不實陳述若無法與事實區分，訓練時自然累積統計壓力 預訓練統計壓力：生成模糊/錯誤答案若能通過標記，就會被強化 評估問題：模型被訓練成「好的考試機器」——猜測比承認不確定能拿更高分 benchmark 評分偏移：現有榜單懲罰不確定回應，導致幻覺全域流行 解法主張：修改現有 benchmark 評分方式（社會技術干預），非增加新評測 🔵 原文依據 · blue (quotes) 「language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty」 「hallucinations need not be mysterious -- they originate simply as errors in binary classification」 「if incorrect statements cannot be distinguished from facts, then hallucinations in pretrained language models will arise through natural statistical pressures」 「language models are optimized to be good test-takers, and guessing when uncertain improves test performance」 「modifying the scoring of existing benchmarks that are misaligned but dominate leaderboards, rather than introducing additional hallucination evaluations」 🟠 我的想法 · takeaway 核心洞見：幻覺非神秘現象，而是激勵設計缺陷在訓練與評估兩層同時作用的結果 emma 研究連結：llm judge 評估若同樣獎勵猜測，faithfulness 判定會系統性高估 研究缺口接點：ragtruth warn 類（事實正確但脈絡外）正是「猜測通過閘門」的具體表現 升級方向：評估設計要顯式獎勵「我不確定」回應，judge-pilot calibration 需納入此原則">
+      <div class="id">2026-12-22</div>
+      <h2 style="margin:4px 0 2px">幻覺根源：激勵設計缺陷<span class="en">Why Language Models Hallucinate</span></h2>
+      <div class="src">出處 Source：https://arxiv.org/abs/2509.04664</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM 為什麼幻覺？訓練與評估激勵如何系統性地獎勵猜測而懲罰「不確定」？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Kalai, Nachum, Vempala, Zhang (2025-09-04)，preprint — Zotero RAG Evaluation (VXNNZT9V)</li>
+        <li>痛點：幻覺問題即便在最先進 LLM 中依然存在，根本原因未被正視</li>
+        <li>現有評測框架持續獎勵猜測：答不確定比答錯更不利於排行榜分數</li>
+        <li>授權：preprint / arXiv-non-CC，學術導讀/教育可用；請引原論文</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>幻覺 = 二元分類錯誤：不實陳述若無法與事實區分，訓練時自然累積統計壓力</li>
+        <li>預訓練統計壓力：生成模糊/錯誤答案若能通過標記，就會被強化</li>
+        <li>評估問題：模型被訓練成「好的考試機器」——猜測比承認不確定能拿更高分</li>
+        <li>Benchmark 評分偏移：現有榜單懲罰不確定回應，導致幻覺全域流行</li>
+        <li>解法主張：修改現有 benchmark 評分方式（社會技術干預），非增加新評測</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty」</blockquote>
+      <blockquote>「Hallucinations need not be mysterious -- they originate simply as errors in binary classification」</blockquote>
+      <blockquote>「if incorrect statements cannot be distinguished from facts, then hallucinations in pretrained language models will arise through natural statistical pressures」</blockquote>
+      <blockquote>「language models are optimized to be good test-takers, and guessing when uncertain improves test performance」</blockquote>
+      <blockquote>「modifying the scoring of existing benchmarks that are misaligned but dominate leaderboards, rather than introducing additional hallucination evaluations」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞見：幻覺非神秘現象，而是激勵設計缺陷在訓練與評估兩層同時作用的結果</li>
+        <li>Emma 研究連結：LLM judge 評估若同樣獎勵猜測，faithfulness 判定會系統性高估</li>
+        <li>研究缺口接點：RAGTruth WARN 類（事實正確但脈絡外）正是「猜測通過閘門」的具體表現</li>
+        <li>升級方向：評估設計要顯式獎勵「我不確定」回應，judge-pilot calibration 需納入此原則</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-22_why-llm-hallucinate_mindmap.png" alt="筆記心智圖 幻覺根源：激勵設計缺陷" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-22_why-llm-hallucinate.png" alt="幻覺根源：激勵設計缺陷" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-pro-devs-control-not-vibe" class="note" data-tag="AI 工程" data-search="2026-12-21 pro devs don't vibe, they control — 經驗者的 agent 控制策略 professional software developers don't vibe, they control — ai agent use for coding in 2025 huang et al. 2025 · arxiv preprint · arxiv-non-cc ai 工程 核心問題 · question 有經驗的工程師如何透過「控制」而非「vibe」有效使用 ai agent？感知到 ai 風險是否等於能夠驗證和修復？ 🔴 背景與痛點 · red huang, ruanqianqian et al. (2025-12-16)，arxiv preprint 痛點：ai agents 降低軟體生產門檻，但感知風險 ≠ 能力驗證（perception-action gap） vibe coding「部分民主化」：開放生產、無法同步分配驗證能力 授權：arxiv preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow vibe coding：只憑執行結果評估、缺深層驗證的程式生成方式 perception-action gap：感知 ai 生成風險 ≠ 能力驗證/修復 有經驗者：保留軟體 design 主體、以 expertise 控制 agent 行為 動機分歧：非開發者→可及性、新手→學習、專業者→生產力 品質保證實踐與驗證能力皆隨經驗增長 → 受控 vibe 工程契約（vibe-coding-controlled-contract） → 驗證先於接受（x-driven-verification-discipline） 🔵 原文依據 · blue (quotes) &quot;experienced developers value agents as a productivity boost, they retain their agency in software design and implementation out of insistence on fundamental software quality attributes&quot; &quot;employing strategies for controlling agent behavior leveraging their expertise&quot; &quot;a perception--action gap: a general awareness of risks … broadly distributed, but the capacity to evaluate, debug, and verify remains experience-dependent&quot; &quot;vibe coding is partially democratising as it broadens access to software creation without equally distributing the expertise to evaluate it&quot; 🟠 我的想法 · takeaway 核心教訓：ai agents 開放軟體生產但無法同步分配驗證能力→非對稱民主化 → emma 的 harness/delivery-verifier/maker-checker 是「有經驗者控制策略」的具現化 → judge-pilot 研究意義：為沒有 expertise 的使用者提供系統性驗證基礎設施">
       <div class="id">2026-12-21</div>
       <h2 style="margin:4px 0 2px">Pro Devs Don't Vibe, They Control — 經驗者的 Agent 控制策略<span class="en">Professional Software Developers Don't Vibe, They Control — AI Agent Use for Coding in 2025</span></h2>

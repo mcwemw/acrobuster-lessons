@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-22",
+    "title": "幻覺根源：激勵設計缺陷",
+    "title_en": "Why Language Models Hallucinate",
+    "source": "https://arxiv.org/abs/2509.04664",
+    "img": "2026-12-22_why-llm-hallucinate.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-21",
     "title": "Pro Devs Don't Vibe, They Control — 經驗者的 Agent 控制策略",
     "title_en": "Professional Software Developers Don't Vibe, They Control — AI Agent Use for Coding in 2025",
