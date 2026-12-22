@@ -56,6 +56,54 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-lag-logic-augmented-generation" class="note" data-tag="RAG" data-search="2026-12-23 lag — 笛卡兒式邏輯分解讓 rag 步步扎根，消除複雜推理幻覺 lag — logic-augmented generation for complex reasoning in rag xiao et al. 2026 · tois a-tier · academic use rag 核心問題 · question rag 為何在複雜推理失效？lag 如何用邏輯分解取代直接語意檢索來消除幻覺？ 🔴 背景與痛點 · red xiao, zhou, zhang, zhang, dong, chen, yang, huang (2026-12-08)，tois a-tier — zotero rag evaluation (sxzp4s6x) 痛點：標準 rag 直接語意檢索、缺乏結構邏輯，複雜推理時錯誤累積 lag 靈感：笛卡兒《方法論》(discours de la méthode) 系統性問題分解原則 授權：journalarticle / tois，學術導讀/教育可用；請引原論文 🟡 概念 · yellow lag 核心：將複雜問題分解為原子子問題，依邏輯依賴排序後順序解析 依賴感知檢索：前一子問題答案作為下一子問題的檢索上下文，步步扎根 邏輯終止機制：遇到無法回答的子問題時終止推理，防止錯誤傳播 原子記憶庫：儲存並重用原子知識單元，避免重複檢索同一事實 四個 benchmark 實驗：推理穩健性提升、幻覺降低、對齊人類認知方式 🔵 原文依據 · blue (quotes) 「lag first decomposes complex questions into atomic sub-questions ordered by logical dependencies」「resolves these sequentially, using prior answers to guide context retrieval for subsequent sub-questions, ensuring stepwise grounding in logical chain」「lag incorporates a logical termination mechanism that halts inference upon encountering unanswerable sub-questions and reduces wasted computation」「lag incorporates an atomic memory bank to reuse atomic knowledge units」「consistently enhances reasoning robustness, reduces hallucination, and aligns llm problem-solving with human cognition」 🟠 我的想法 · takeaway 核心洞見：rag 的幻覺根源在於語意跳躍——直接從問題跳到答案，跳過中間邏輯步驟 emma 研究連結：lag 的「步步扎根」對應 faithfulness gate 的 stepwise grounding 概念 研究缺口接點：warn 類幻覺（事實正確但脈絡外）可能因邏輯鏈斷裂而產生，lag 可防 升級方向：judge-pilot 閘門設計可引入子問題覆蓋率指標，對接 lag 邏輯鏈完整性驗證">
+      <div class="id">2026-12-23</div>
+      <h2 style="margin:4px 0 2px">LAG — 笛卡兒式邏輯分解讓 RAG 步步扎根，消除複雜推理幻覺<span class="en">LAG — Logic-Augmented Generation for Complex Reasoning in RAG</span></h2>
+      <div class="src">出處 Source：Xiao et al. 2026 · TOIS A-tier · academic use</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 為何在複雜推理失效？LAG 如何用邏輯分解取代直接語意檢索來消除幻覺？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Xiao, Zhou, Zhang, Zhang, Dong, Chen, Yang, Huang (2026-12-08)，TOIS A-tier — Zotero RAG Evaluation (SXZP4S6X)</li>
+        <li>痛點：標準 RAG 直接語意檢索、缺乏結構邏輯，複雜推理時錯誤累積</li>
+        <li>LAG 靈感：笛卡兒《方法論》(Discours de la méthode) 系統性問題分解原則</li>
+        <li>授權：journalArticle / TOIS，學術導讀/教育可用；請引原論文</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>LAG 核心：將複雜問題分解為原子子問題，依邏輯依賴排序後順序解析</li>
+        <li>依賴感知檢索：前一子問題答案作為下一子問題的檢索上下文，步步扎根</li>
+        <li>邏輯終止機制：遇到無法回答的子問題時終止推理，防止錯誤傳播</li>
+        <li>原子記憶庫：儲存並重用原子知識單元，避免重複檢索同一事實</li>
+        <li>四個 benchmark 實驗：推理穩健性提升、幻覺降低、對齊人類認知方式</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>「LAG first decomposes complex questions into atomic sub-questions ordered by logical dependencies」<br>「resolves these sequentially, using prior answers to guide context retrieval for subsequent sub-questions, ensuring stepwise grounding in logical chain」<br>「LAG incorporates a logical termination mechanism that halts inference upon encountering unanswerable sub-questions and reduces wasted computation」<br>「LAG incorporates an atomic memory bank to reuse atomic knowledge units」<br>「consistently enhances reasoning robustness, reduces hallucination, and aligns LLM problem-solving with human cognition」</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞見：RAG 的幻覺根源在於語意跳躍——直接從問題跳到答案，跳過中間邏輯步驟</li>
+        <li>Emma 研究連結：LAG 的「步步扎根」對應 faithfulness gate 的 stepwise grounding 概念</li>
+        <li>研究缺口接點：WARN 類幻覺（事實正確但脈絡外）可能因邏輯鏈斷裂而產生，LAG 可防</li>
+        <li>升級方向：judge-pilot 閘門設計可引入子問題覆蓋率指標，對接 LAG 邏輯鏈完整性驗證</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-23_lag-logic-augmented-generation_mindmap.png" alt="筆記心智圖 LAG — 笛卡兒式邏輯分解讓 RAG 步步扎根，消除複雜推理幻覺" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-23_lag-logic-augmented-generation.png" alt="LAG — 笛卡兒式邏輯分解讓 RAG 步步扎根，消除複雜推理幻覺" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-why-llm-hallucinate" class="note" data-tag="RAG" data-search="2026-12-22 幻覺根源：激勵設計缺陷 why language models hallucinate https://arxiv.org/abs/2509.04664 rag 核心問題 · question llm 為什麼幻覺？訓練與評估激勵如何系統性地獎勵猜測而懲罰「不確定」？ 🔴 背景與痛點 · red kalai, nachum, vempala, zhang (2025-09-04)，preprint — zotero rag evaluation (vxnnzt9v) 痛點：幻覺問題即便在最先進 llm 中依然存在，根本原因未被正視 現有評測框架持續獎勵猜測：答不確定比答錯更不利於排行榜分數 授權：preprint / arxiv-non-cc，學術導讀/教育可用；請引原論文 🟡 概念 · yellow 幻覺 = 二元分類錯誤：不實陳述若無法與事實區分，訓練時自然累積統計壓力 預訓練統計壓力：生成模糊/錯誤答案若能通過標記，就會被強化 評估問題：模型被訓練成「好的考試機器」——猜測比承認不確定能拿更高分 benchmark 評分偏移：現有榜單懲罰不確定回應，導致幻覺全域流行 解法主張：修改現有 benchmark 評分方式（社會技術干預），非增加新評測 🔵 原文依據 · blue (quotes) 「language models hallucinate because the training and evaluation procedures reward guessing over acknowledging uncertainty」 「hallucinations need not be mysterious -- they originate simply as errors in binary classification」 「if incorrect statements cannot be distinguished from facts, then hallucinations in pretrained language models will arise through natural statistical pressures」 「language models are optimized to be good test-takers, and guessing when uncertain improves test performance」 「modifying the scoring of existing benchmarks that are misaligned but dominate leaderboards, rather than introducing additional hallucination evaluations」 🟠 我的想法 · takeaway 核心洞見：幻覺非神秘現象，而是激勵設計缺陷在訓練與評估兩層同時作用的結果 emma 研究連結：llm judge 評估若同樣獎勵猜測，faithfulness 判定會系統性高估 研究缺口接點：ragtruth warn 類（事實正確但脈絡外）正是「猜測通過閘門」的具體表現 升級方向：評估設計要顯式獎勵「我不確定」回應，judge-pilot calibration 需納入此原則">
       <div class="id">2026-12-22</div>
       <h2 style="margin:4px 0 2px">幻覺根源：激勵設計缺陷<span class="en">Why Language Models Hallucinate</span></h2>

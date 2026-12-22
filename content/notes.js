@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-23",
+    "title": "LAG — 笛卡兒式邏輯分解讓 RAG 步步扎根，消除複雜推理幻覺",
+    "title_en": "LAG — Logic-Augmented Generation for Complex Reasoning in RAG",
+    "source": "Xiao et al. 2026 · TOIS A-tier · academic use",
+    "img": "2026-12-23_lag-logic-augmented-generation.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-22",
     "title": "幻覺根源：激勵設計缺陷",
     "title_en": "Why Language Models Hallucinate",
