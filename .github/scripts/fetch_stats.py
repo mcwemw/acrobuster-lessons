@@ -1,4 +1,4 @@
-import json, os, sys, time, glob, urllib.request, urllib.parse
+import json, os, sys, time, glob, urllib.request, urllib.parse, urllib.error
 
 SITE  = os.environ["GC_SITE"].rstrip("/")
 TOKEN = os.environ["GC_TOKEN"]
@@ -12,8 +12,12 @@ def api(params):
     url = SITE + "/api/v0/stats/hits?" + urllib.parse.urlencode(params, doseq=True)
     req = urllib.request.Request(url, headers={
         "Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:                 # 印出 GoatCounter 回應內文(不含 token)便於定位
+        body = e.read(1000).decode("utf-8", "replace").strip()
+        raise RuntimeError("HTTP %s from stats/hits :: %s" % (e.code, body)) from None
 
 
 def fetch_all():                                  # fail-closed:任何不完整/重複一律拋例外
