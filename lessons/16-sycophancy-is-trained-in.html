@@ -48,7 +48,24 @@
   </article>
 </main>
 <button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
-<footer class="site">ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded</footer>
+<footer class="site">
+  ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded
+  <div class="counter" style="margin-top:8px;font-size:.82em;opacity:.7">
+    <span id="busuanzi_container_site_pv">本站總瀏覽 Site views <span id="busuanzi_value_site_pv">…</span></span>
+    　·
+    <span id="busuanzi_container_site_uv">本站訪客 Site visitors <span id="busuanzi_value_site_uv">…</span></span>
+    　·
+    <span id="busuanzi_container_page_pv">本頁瀏覽 Page views <span id="busuanzi_value_page_pv">…</span></span>
+    　·
+    <span>本頁造訪 Page visits <span id="gc_page_visits">—</span></span>
+  </div>
+  <div style="margin-top:4px;font-size:.72em;opacity:.55">
+    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重,為累計造訪數、非永久辨識自然人數,與前三項口徑不同)<span id="gc_updated"></span>
+  </div>
+</footer>
+<script defer src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://mcwemw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
 #totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
 #totop:hover{background:#34C759}
@@ -56,6 +73,18 @@
 </style>
 <script>
 (function(){var t=document.getElementById('totop');window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>window.innerHeight);});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+(function(){
+  fetch('../stats.json?'+Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d.generated_at || !d.pages) throw 0;
+      var el=document.getElementById('gc_page_visits');
+      if(el){ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'?n:0); }
+      var u=document.getElementById('gc_updated');
+      if(u&&d.generated_at) u.textContent=' · 更新 '+d.generated_at.slice(0,16).replace('T',' ')+' UTC';
+    })
+    .catch(function(){ var el=document.getElementById('gc_page_visits'); if(el) el.textContent='—'; });
+})();
 </script>
 </body>
 </html>

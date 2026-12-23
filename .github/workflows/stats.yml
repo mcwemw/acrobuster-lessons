@@ -1,0 +1,40 @@
+name: Update visitor stats
+on:
+  schedule:
+    - cron: '17 */6 * * *'         # 每 6 小時(UTC),每天 4 次
+  workflow_dispatch:               # 保留手動觸發
+permissions:
+  contents: write
+concurrency:
+  group: visitor-stats
+  cancel-in-progress: false
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch GoatCounter per-page visits
+        env:
+          GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          GC_SITE:  https://mcwemw.goatcounter.com
+          GC_START: '2026-12-23T00:00:00Z'
+          GC_BASE:  /acrobuster-lessons
+          GC_EXPECT_COUNT: '114'          # 精確鎖定;日後增刪課程須同步改此值
+        run: python3 .github/scripts/fetch_stats.py
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet stats.json; then echo "no change"; exit 0; fi
+          git config user.name  "stats-bot"
+          git config user.email "stats-bot@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore(stats): update visitor stats [skip ci]"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main; then
+              git push origin main && exit 0
+            else
+              git rebase --abort 2>/dev/null || true    # 安全中止未完成的 rebase
+            fi
+            git fetch origin main || true                # 重新 fetch 最新
+            echo "push retry $i"; sleep 5
+          done
+          echo "push failed after retries; NOT force-pushing, remote left intact"; exit 1
