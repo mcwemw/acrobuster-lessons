@@ -149,6 +149,36 @@ links: []
 >
 > **白話譬喻**:像一桌人排座位——先隨便坐,每輪挑一個「跟鄰座吵最兇」的人,把他換到「最少人會吵」的空位;一輪輪下去,**就算整桌上百萬人,通常也幾十輪就全安靜**。(動的看:上方互動頁 §6.4 面板調 N 看皇后往最少衝突列移。)
 
+**實際演練（4 皇后，三劍客合演）**——min-conflicts 的一種可能過程,**3 步**把衝突降到 0:
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 360" width="100%" role="img" aria-label="4 皇后 min-conflicts 逐步：每欄一個皇后，從全在第 0 列(6 對衝突)開始，每步把最受攻擊的皇后移到同欄中衝突最少的列，3 步得到解 [1,3,0,2]，0 衝突。">
+<rect x="0" y="0" width="720" height="360" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">4 皇后 min-conflicts · 一種可能過程 (3 步 → 0 衝突)</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#F2C14E" text-anchor="middle" font-weight="700">
+<text x="265" y="62">c0 → 列1</text><text x="440" y="62">c1 → 列3</text><text x="615" y="62">c3 → 列2</text>
+</g>
+<g stroke="#8892b0" stroke-width="3" fill="none"><path d="M158 130 L198 130" marker-end="url(#ar)"/><path d="M333 130 L373 130" marker-end="url(#ar)"/><path d="M508 130 L548 130" marker-end="url(#ar)"/></g>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8892b0"/></marker></defs>
+<g stroke="#3A4680" stroke-width="1">
+<g transform="translate(30,70)"><rect x="0" y="0" width="120" height="120" fill="#1A2246" stroke="#3A4680" stroke-width="2"/><line x1="30" y1="0" x2="30" y2="120"/><line x1="60" y1="0" x2="60" y2="120"/><line x1="90" y1="0" x2="90" y2="120"/><line x1="0" y1="30" x2="120" y2="30"/><line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="90" x2="120" y2="90"/><g fill="#F2C14E" stroke="none"><circle cx="15" cy="15" r="9"/><circle cx="45" cy="15" r="9"/><circle cx="75" cy="15" r="9"/><circle cx="105" cy="15" r="9"/></g></g>
+<g transform="translate(205,70)"><rect x="0" y="0" width="120" height="120" fill="#1A2246" stroke="#3A4680" stroke-width="2"/><line x1="30" y1="0" x2="30" y2="120"/><line x1="60" y1="0" x2="60" y2="120"/><line x1="90" y1="0" x2="90" y2="120"/><line x1="0" y1="30" x2="120" y2="30"/><line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="90" x2="120" y2="90"/><g fill="#F2C14E" stroke="none"><circle cx="15" cy="45" r="9"/><circle cx="45" cy="15" r="9"/><circle cx="75" cy="15" r="9"/><circle cx="105" cy="15" r="9"/></g><circle cx="15" cy="45" r="13" fill="none" stroke="#E74238" stroke-width="3"/></g>
+<g transform="translate(380,70)"><rect x="0" y="0" width="120" height="120" fill="#1A2246" stroke="#3A4680" stroke-width="2"/><line x1="30" y1="0" x2="30" y2="120"/><line x1="60" y1="0" x2="60" y2="120"/><line x1="90" y1="0" x2="90" y2="120"/><line x1="0" y1="30" x2="120" y2="30"/><line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="90" x2="120" y2="90"/><g fill="#F2C14E" stroke="none"><circle cx="15" cy="45" r="9"/><circle cx="45" cy="105" r="9"/><circle cx="75" cy="15" r="9"/><circle cx="105" cy="15" r="9"/></g><circle cx="45" cy="105" r="13" fill="none" stroke="#E74238" stroke-width="3"/></g>
+<g transform="translate(555,70)"><rect x="0" y="0" width="120" height="120" fill="#1A2246" stroke="#34C759" stroke-width="3"/><line x1="30" y1="0" x2="30" y2="120"/><line x1="60" y1="0" x2="60" y2="120"/><line x1="90" y1="0" x2="90" y2="120"/><line x1="0" y1="30" x2="120" y2="30"/><line x1="0" y1="60" x2="120" y2="60"/><line x1="0" y1="90" x2="120" y2="90"/><g fill="#F2C14E" stroke="none"><circle cx="15" cy="45" r="9"/><circle cx="45" cy="105" r="9"/><circle cx="75" cy="15" r="9"/><circle cx="105" cy="75" r="9"/></g><circle cx="105" cy="75" r="13" fill="none" stroke="#34C759" stroke-width="3"/></g>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#C8D0E8">
+<text x="90" y="210">衝突 6</text><text x="265" y="210">衝突 4</text><text x="440" y="210">衝突 1</text><text x="615" y="210" fill="#34C759">衝突 0 → 解出</text>
+</g>
+<image href="../assets/acro-ikari.png" x="70" y="246" width="60" height="72"/>
+<text x="100" y="336" text-anchor="middle" fill="#E74238" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">先數幾對在打架</text>
+<image href="../assets/acro-5a10.png" x="320" y="246" width="68" height="72"/>
+<text x="354" y="336" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">挑最吵的先搬</text>
+<image href="../assets/acro-manten.png" x="560" y="246" width="75" height="72"/>
+<text x="598" y="336" text-anchor="middle" fill="#1E88E5" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">搬到同欄最少衝突的列</text>
+</svg>
+<figcaption>↑ <strong>三劍客合演 min-conflicts（4 皇后）</strong>：每欄固定一個皇后,開局全擠第 0 列(金點＝皇后、紅圈＝這步要搬的那隻)。**IKARI** 先數衝突(6 對),**5A10** 挑最受攻擊的皇后,**Manten** 把它搬到同欄裡「衝突最少」的列。3 步:`[0,0,0,0]`(6)→`[1,0,0,0]`(4)→`[1,3,0,0]`(1)→`[1,3,0,2]`(0,綠框＝解出)。min-conflicts 是隨機起手、這是其中一條路徑;重點是它<strong>滾下坡、很少回頭</strong>,所以百萬皇后也幾十步解完。<span class="en">The trio run min-conflicts on 4-queens: one queen per column, all starting on row 0 (gold = queen, red ring = the queen moved this step). IKARI counts conflicts, 5A10 picks the most-attacked queen, Manten slides it to the least-conflicting row in its column. Three moves: 6→4→1→0 conflicts, ending at the solution [1,3,0,2] (green = solved). Min-conflicts starts randomly; this is one such path — it rolls downhill and rarely backtracks, which is why even a million queens finish in tens of steps.</span></figcaption>
+</figure>
+
 **武器四：利用結構（§6.5）**——因為狀態被 factor 成一張約束圖,「這題長什麼樣」就變得可以分析、對症下藥。
 - **樹狀 CSP → O(n·d²) 快解**:約束圖若是一棵**樹**(沒有迴圈),有保證不回溯的解法——先拓撲排序,從葉往根做一遍弧相容,再從根往葉指派,一路無矛盾。
 - **一般圖 → cutset 條件化**:圖有迴圈時,拿掉**一小組點(cutset)**讓剩下變成樹,再對 cutset 的每種賦值各解一次樹。
