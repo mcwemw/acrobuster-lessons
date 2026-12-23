@@ -36,23 +36,104 @@ links: []
 
 ---
 
-**武器一：約束傳播／弧相容 AC-3（§6.2）**——在搜尋**之前或之間**先刪掉不可能的值。核心概念是**弧相容(arc consistency)**：弧 `(Xᵢ,Xⱼ)` 相容 ⟺ 對 `Dᵢ` 裡每個值,`Dⱼ` 裡**至少有一個**值能滿足約束。**AC-3** 維護一個待檢查弧的佇列,反覆「revise」直到所有弧都相容;一旦某個值域變**空(∅)**,就證明**當前局部賦值無解**——而且這是在**不做任何回溯搜尋**的情況下偵測到的(見下方 ex 6.11)。
+**武器一：約束傳播／弧相容 AC-3（§6.2）**——在搜尋**之前或之間**,先把「根本不可能用到的值」刪掉。白話:不是等你猜到一半才撞牆,而是先看約束、把注定沒戲的選項直接劃掉。
+核心是**弧相容(arc consistency)**:一條弧 `(Xᵢ,Xⱼ)` 相容 ⟺ `Dᵢ` 裡**每個**值,都能在 `Dⱼ` 裡**至少找到一個**不衝突的夥伴;找不到夥伴的值,就從 `Dᵢ` 刪掉。**AC-3** 就是拿一個佇列裝待檢查的弧,反覆「revise(修剪)」直到全部相容;只要有任何值域被刪成**空(∅)**,當下的局部賦值就**確定無解**——而且這是**完全沒開回溯搜尋**就偵測到的。
+> **實例(AIMA 的 `X = Y²`,§6.2)**:`X, Y ∈ {0..9}`,約束 `X = Y²`。修剪弧 `(X,Y)`:X 的值得在 `{0..9}` 裡找得到平方根,只有 `{0,1,4,9}` 存活 → `Dₓ` 從 10 個砍到 **4** 個。再修剪 `(Y,X)`:Y 的平方要落在 `Dₓ={0,1,4,9}`,只有 `{0,1,2,3}` → `D_Y` 砍到 **4** 個。還沒開搜,搜尋空間就從 10×10=100 掉到 4×4 ＝ **16**。(澳洲版見下方 ex 6.11:`WA=green`、`V=red` 傳播到 `Q` 值域清空 ∅,直接證明無解。)
 
-**武器二：回溯 ＋ 排序啟發式 ＋ 前向檢查（§6.3）**——`BACKTRACKING-SEARCH` 一次指派一個變數、遇矛盾就回溯。加速靠三招:
-- **MRV（Minimum Remaining Values，選最受限變數）**：挑**剩餘合法值最少**的變數先指派＝**fail-first**：讓快失敗的分支早點失敗,砍掉樹根附近的大子樹。
-- **LCV（Least-Constraining Value，選最不設限的值）**：對選定的變數,先試**排除鄰居選項最少**的值,讓子問題盡量保持可解。
-- **前向檢查（forward checking）／MAC**：每次賦值後,立刻從鄰居值域刪掉衝突值(MAC＝再跑一次 AC-3)——把 inference 塞進 search 的每一步。
+*表 Table — `X = Y²` 弧修剪：*
 
-**武器三：局部搜尋 min-conflicts（§6.4）**——從一個**完整但可能違反**的賦值出發,每步挑一個衝突變數,移到**讓總衝突最少**的值。對 n 皇后這類大型 CSP 出奇地強(百萬皇后秒解)。
+| 弧修剪 Revise | 變數 Var | 初始 Initial | 修剪後 After | 變化 |
+|---|---|---|---|---|
+| `(X,Y)` | X | `{0..9}` | `{0,1,4,9}` | 10 → 4 |
+| `(Y,X)` | Y | `{0..9}` | `{0,1,2,3}` | 10 → 4 |
 
-**武器四：利用結構（§6.5）**——factored representation 讓「問題長怎樣」變得可分析:**樹狀 CSP** 可在 **O(n·d²)** 時間求解(先拓撲排序、反向做弧相容、再前向指派,無回溯);一般圖靠 **cutset 條件化**——拿掉一小組變數(cutset,如澳洲的 SA)使剩餘圖變成樹,對 cutset 的每種賦值解一次樹。
+→ 搜尋空間 Search space：10×10 = 100 → 4×4 ＝ **16**（未開搜 before any search）。動的看：上方互動頁 §6.2 面板可逐步跑佇列。
+
+**武器二：回溯 ＋ 排序啟發式 ＋ 前向檢查（§6.3）**——`BACKTRACKING-SEARCH` 一次指派一個變數、撞到矛盾就退回上一步。白話:就是「一格一格填、填錯就擦掉重填」,三招讓它別亂填:
+- **MRV（選最受限變數）**：先填**剩下合法值最少**的那格 ＝ **fail-first**。白話:先攻最難的,要死早點死,免得填一堆才發現是死路。
+- **LCV（選最不設限的值）**：同一格要填時,先試**卡到鄰居最少**的顏色,讓後面盡量還有路走。
+- **前向檢查（forward checking）／MAC**：每填一格,**立刻**去鄰居的值域把衝突值刪掉(MAC ＝ 順便再跑一次 AC-3)——把「推論」塞進每一步,不是填完才檢查。
+> **實例(澳洲 3 色,MRV ＋ 前向檢查,全程 0 次回溯)**:
+> ① `WA=red` → 前向檢查:鄰居 `NT{G,B}`、`SA{G,B}`(各從 3 掉到 2)。
+> ② MRV 挑 SA(連 5 個鄰居、最受限),`SA=blue` → `NT{G}`、`Q{R,G}`、`NSW{R,G}`、`V{R,G}`。
+> ③ MRV 挑只剩一色的 `NT{G}` → `NT=green` → `Q{R}`(Q 挨著 NT,去掉 green)。
+> ④ `Q=red` → `NSW{G}`;`NSW=green` → `V{R}`;`V=red`;`T` 獨立,隨意。
+> 整條填完**一次回溯都沒有**——排序＋前向檢查讓每一步都只剩唯一合法值,等於邊填邊把死路先堵掉。
+
+*表 Table — 澳洲 3 色無回溯 trace：*
+
+| 步 Step | MRV 選＋指派 Assign | 前向檢查後鄰居值域 Neighbour domains after FC |
+|---|---|---|
+| 1 | `WA=red` | `NT{G,B}`、`SA{G,B}` |
+| 2 | `SA=blue`（5 鄰居最受限 most-constrained） | `NT{G}`、`Q{R,G}`、`NSW{R,G}`、`V{R,G}` |
+| 3 | `NT=green`（只剩一色 singleton） | `Q{R}` |
+| 4 | `Q=red` | `NSW{G}` |
+| 5 | `NSW=green` | `V{R}` |
+| 6 | `V=red`；`T` 隨意 | 完成 done — **0 回溯 / 0 backtracks** |
+
+動的看：上方互動頁 §6.3 面板可開關前向檢查、比較回溯次數。
+
+<figure class="lesson-hero" style="margin-top:14px">
+<svg viewBox="0 0 560 480" width="100%" role="img" aria-label="澳洲約束圖的一組合法 3 著色：WA=紅、NT=綠、SA=藍、Q=紅、NSW=綠、V=紅、T=綠，相鄰區域皆不同色。Australia constraint graph, one valid 3-colouring; adjacent regions differ.">
+<rect x="0" y="0" width="560" height="480" rx="16" fill="#0F1535"/>
+<text x="280" y="34" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">澳洲 7 區的一組合法 3 著色 · a valid 3-colouring</text>
+<g stroke="#8892b0" stroke-width="3" stroke-opacity="0.65">
+<line x1="100" y1="250" x2="220" y2="120"/>
+<line x1="100" y1="250" x2="255" y2="255"/>
+<line x1="220" y1="120" x2="255" y2="255"/>
+<line x1="220" y1="120" x2="390" y2="140"/>
+<line x1="255" y1="255" x2="390" y2="140"/>
+<line x1="255" y1="255" x2="420" y2="275"/>
+<line x1="255" y1="255" x2="335" y2="365"/>
+<line x1="390" y1="140" x2="420" y2="275"/>
+<line x1="420" y1="275" x2="335" y2="365"/>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#0A0A0F" stroke-width="3" fill="#FFFFFF">
+<circle cx="100" cy="250" r="30" fill="#E53935" stroke="#0A0A0F" stroke-width="2"/><text x="100" y="256" stroke="none">WA</text>
+<circle cx="220" cy="120" r="30" fill="#43A047" stroke="#0A0A0F" stroke-width="2"/><text x="220" y="126" stroke="none">NT</text>
+<circle cx="255" cy="255" r="30" fill="#1E88E5" stroke="#0A0A0F" stroke-width="2"/><text x="255" y="261" stroke="none">SA</text>
+<circle cx="390" cy="140" r="30" fill="#E53935" stroke="#0A0A0F" stroke-width="2"/><text x="390" y="146" stroke="none">Q</text>
+<circle cx="420" cy="275" r="30" fill="#43A047" stroke="#0A0A0F" stroke-width="2"/><text x="420" y="281" stroke="none" font-size="13">NSW</text>
+<circle cx="335" cy="365" r="30" fill="#E53935" stroke="#0A0A0F" stroke-width="2"/><text x="335" y="371" stroke="none">V</text>
+<circle cx="470" cy="400" r="30" fill="#43A047" stroke="#0A0A0F" stroke-width="2"/><text x="470" y="406" stroke="none">T</text>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" fill="#C8D0E8" text-anchor="start">
+<circle cx="40" cy="452" r="9" fill="#E53935"/><text x="56" y="457" stroke="none">red</text>
+<circle cx="130" cy="452" r="9" fill="#43A047"/><text x="146" y="457" stroke="none">green</text>
+<circle cx="240" cy="452" r="9" fill="#1E88E5"/><text x="256" y="457" stroke="none">blue</text>
+<text x="330" y="457" fill="#8892b0">T 無邊＝孤立 (no edges, isolated)</text>
+</g>
+</svg>
+<figcaption>↑ 上表那條賦值序跑完的<strong>實際著色樣態</strong>：7 區用 3 色、每條連線兩端都不同色 ＝ 一組合法解。連線＝相鄰約束；SA 連 5 個鄰居(degree 最高)、T 無連線(孤立)。<span class="en">The actual coloured state the trace above produces: 7 regions, 3 colours, every edge joins two different colours = one valid solution. Edges are adjacency constraints; SA has 5 neighbours (highest degree), T is isolated.</span></figcaption>
+</figure>
+
+**武器三：局部搜尋 min-conflicts（§6.4）**——不從空盤慢慢填,而是**先全部填滿(容忍一堆衝突)**,再一步步修。白話:先亂擺,然後每次挑一個「正在打架」的變數,把它移到**衝突最少**的位置,像滾下坡一樣把總衝突數降下去。
+> **實例(8 皇后)**:8 個皇后各佔一欄,開局隨便放、彼此攻擊;每步挑一個被攻擊的皇后,在**它那一欄**內移到「跟其他皇后衝突最少」的列。驚人之處:這招的步數**幾乎不隨盤面變大而增加**——AIMA 記載連 **100 萬皇后**也約 **~50 步**內解完,而標準回溯在這種規模早就爆掉。所以約束密、解很多、規模巨大的題,首選它。
+>
+> **白話譬喻**:像一桌人排座位——先隨便坐,每輪挑一個「跟鄰座吵最兇」的人,把他換到「最少人會吵」的空位;一輪輪下去,**就算整桌上百萬人,通常也幾十輪就全安靜**。(動的看:上方互動頁 §6.4 面板調 N 看皇后往最少衝突列移。)
+
+**武器四：利用結構（§6.5）**——因為狀態被 factor 成一張約束圖,「這題長什麼樣」就變得可以分析、對症下藥。
+- **樹狀 CSP → O(n·d²) 快解**:約束圖若是一棵**樹**(沒有迴圈),有保證不回溯的解法——先拓撲排序,從葉往根做一遍弧相容,再從根往葉指派,一路無矛盾。
+- **一般圖 → cutset 條件化**:圖有迴圈時,拿掉**一小組點(cutset)**讓剩下變成樹,再對 cutset 的每種賦值各解一次樹。
+> **實例**:(樹)鏈狀 `A–B–C–D–E`、各 `{R,G,B}`、相鄰不同色 → n=5、d=3,約 `n·d² = 5·9 = 45` 的工作量,無回溯。(cutset)澳洲圖有三角形、不是樹,但拿掉 **SA 這 1 個點**剩下就是樹 → cutset 大小 1,SA 的 3 色各解一次樹即可(呼應下方「選方法」算的 **162 vs 2187**)。
+
+*表 Table — 看約束圖長相挑招：*
+
+| 約束圖長相 Graph shape | 用哪招 Method | 代價 Cost |
+|---|---|---|
+| 一棵樹（無迴圈）tree | 拓撲排序＋反向弧相容＋前向指派 | **O(n·d²)**，無回溯 |
+| 近樹／能砍小 cutset near-tree | cutset 條件化（砍 SA）| `dᶜ ×` 樹解（c = cutset 大小）|
+| 一般圖、約束密 dense | 回溯＋MRV＋LCV＋前向檢查 | 最壞指數，啟發式大幅剪枝 |
+| 大而密、解多 huge & dense | min-conflicts 區域搜尋 | 經驗上步數近常數 |
+
+動的看：上方互動頁 §6.5 面板可「移除 cutset SA」把澳洲圖變成樹。
 
 ::: en
-**Weapon 1 — constraint propagation / AC-3 (§6.2).** Delete impossible values *before or during* search. Arc `(Xᵢ,Xⱼ)` is arc-consistent ⟺ for every value in `Dᵢ` there is *some* value in `Dⱼ` satisfying the constraint. **AC-3** keeps a queue of arcs and revises until all are consistent; if any domain becomes **empty (∅)**, the current partial assignment is proven unsolvable — detected **without backtracking** (ex 6.11). **Weapon 2 — backtracking + ordering + forward checking (§6.3).** Assign one variable at a time, backtrack on contradiction; speed it up with **MRV** (pick the variable with fewest legal values = *fail-first*, pruning big subtrees near the root), **LCV** (try the value that rules out the fewest neighbour choices, keeping the subproblem solvable), and **forward checking / MAC** (after each assignment prune neighbour domains — inference inside every search step). **Weapon 3 — min-conflicts local search (§6.4):** start from a complete-but-inconsistent assignment and repeatedly move a conflicted variable to the value minimising total conflicts — astonishingly strong on large CSPs like n-queens. **Weapon 4 — exploit structure (§6.5):** **tree-CSPs** solve in **O(n·d²)** (topological order, backward arc consistency, forward assignment — no backtracking); general graphs use **cutset conditioning** — remove a small cutset (e.g. SA in Australia) so the rest is a tree, then solve the tree for each cutset assignment.
+**Weapon 1 — constraint propagation / AC-3 (§6.2).** Before or during search, delete values that can't possibly work — don't wait to hit the wall mid-guess; read the constraints and cross out the doomed options first. Arc `(Xᵢ,Xⱼ)` is arc-consistent ⟺ *every* value in `Dᵢ` has *at least one* non-conflicting partner in `Dⱼ`; a value with no partner is deleted from `Dᵢ`. **AC-3** holds a queue of arcs and "revises" until all are consistent; if any domain hits **empty (∅)**, the partial assignment is proven unsolvable — **without any backtracking**. *Example (AIMA's `X = Y²`, §6.2):* `X, Y ∈ {0..9}`, constraint `X = Y²`. Revising `(X,Y)` keeps only X-values with a square root in range → `Dₓ` shrinks 10 → **{0,1,4,9} = 4**; revising `(Y,X)` keeps only Y whose square lands in `Dₓ` → `D_Y` → **{0,1,2,3} = 4**. Before search even starts, the space drops from 10×10=100 to 4×4 = **16**. (Australia version in ex 6.11: fixing `WA=green`, `V=red` propagates until `Q` empties to ∅.) **Weapon 2 — backtracking + ordering + forward checking (§6.3).** Fill one variable at a time, erase and retry on contradiction; three tricks keep it from filling blindly — **MRV** (do the cell with fewest legal values first = *fail-first*: attack the hardest, die early rather than deep), **LCV** (for that cell, try the colour that boxes neighbours in least), **forward checking / MAC** (after each fill, immediately prune conflicting values from neighbours — inference inside every step). *Example (Australia 3-colour, MRV + forward checking, zero backtracks):* `WA=red` ⇒ `NT{G,B}, SA{G,B}`; MRV picks SA (5 neighbours, most constrained), `SA=blue` ⇒ `NT{G}, Q{R,G}, NSW{R,G}, V{R,G}`; MRV picks the singleton `NT=green` ⇒ `Q{R}`; `Q=red` ⇒ `NSW{G}`; `NSW=green` ⇒ `V{R}`; `V=red`; `T` free — a full solution with **no backtracking**, because ordering + forward checking leave each step a single legal value. **Weapon 3 — min-conflicts local search (§6.4):** don't build up from empty — start *fully assigned* (conflicts and all), then repeatedly pick a conflicted variable and slide it to the value with fewest conflicts, rolling downhill on total conflicts. *Example (8-queens):* one queen per column, placed badly; each step move an attacked queen *within its column* to the least-conflicting row. The striking part: step count barely grows with size — AIMA reports even **a million queens** solved in about **~50 steps**, where generic backtracking has long since blown up. Best for dense constraints, many solutions, huge scale. **Weapon 4 — exploit structure (§6.5):** because the state is a constraint *graph*, you can diagnose the problem's shape and treat it accordingly. **Tree-CSPs** solve in **O(n·d²)** with no backtracking (topological order, one backward arc-consistency pass, then forward assignment); general graphs use **cutset conditioning** — remove a small cutset so the rest is a tree, then solve the tree per cutset assignment. *Example:* a chain `A–B–C–D–E`, each `{R,G,B}`, adjacent-differ → n=5, d=3, work ≈ `n·d² = 5·9 = 45`, no backtracking; Australia isn't a tree (triangle), but removing the single node **SA** makes it one → cutset size 1, solve the tree once per SA colour (the **162 vs 2187** figure in "choosing a method" below). *Aids:* the `X=Y²` prune, the Australia no-backtrack trace, and the graph-shape→method map are tabulated above (bilingual headers), and each weapon's live panel sits in the embedded interactive (§6.2–6.5). Plain analogy for min-conflicts — a table of people seated at random: each round, take whoever clashes most with a neighbour and move them to the emptiest-of-conflict seat; even a million people usually go quiet in tens of rounds.
 :::
 
 ::: src
-出處 Source：AIMA 3rd ed. §6.2（arc consistency / AC-3）、§6.3（backtracking / MRV / LCV / forward checking / MAC）、§6.4（min-conflicts local search）、§6.5（tree-structured CSPs / cutset conditioning），作者改寫重述。Paraphrased from R&N §6.2–6.5.
+出處 Source：AIMA 3rd ed. §6.2（arc consistency / AC-3）、§6.3（backtracking / MRV / LCV / forward checking / MAC）、§6.4（min-conflicts local search）、§6.5（tree-structured CSPs / cutset conditioning），作者改寫重述。實例皆取自 AIMA 標準範例：`X=Y²` 弧相容修剪為 §6.2 原例；澳洲 3 色前向檢查賦值序為作者依地圖鄰接關係推導的無回溯 trace；min-conflicts 百萬皇后 ~50 步為 §6.4 記載之經驗結果；鏈狀樹 O(n·d²)、SA cutset 為 §6.5。Worked examples from R&N's own cases (§6.2 `X=Y²`; §6.4 million-queens ~50 steps; §6.5 tree/cutset); the Australia forward-checking trace is the author's own no-backtrack derivation from the map's adjacencies. 著色樣態圖為作者自製 SVG(標準澳洲鄰接圖 + 上述 trace 產生的合法解),非第三方素材。The coloured-graph SVG is the author's own (standard Australia adjacencies + the solution from the trace above), not third-party.
 :::
 
 ## 為什麼重要 · Why it matters
