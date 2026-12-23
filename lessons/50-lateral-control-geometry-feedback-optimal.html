@@ -43,6 +43,15 @@
     </section>
   </article>
 </main>
+<button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
 <footer class="site">ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded</footer>
+<style>
+#totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
+#totop:hover{background:#34C759}
+#totop.show{display:block}
+</style>
+<script>
+(function(){var t=document.getElementById('totop');window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>window.innerHeight);});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+</script>
 </body>
 </html>
