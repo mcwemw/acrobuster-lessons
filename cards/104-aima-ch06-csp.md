@@ -448,6 +448,40 @@ Why MRV and LCV point in opposite directions yet are both right: choose the *var
 出處 Source：CSP 應用類別(排程／資源指派／暫存器配置／配置問題等)為標準教材內容(AIMA §6.1 及通識);婚宴排座、排課表、暫存器配置三則白話對照為作者自製類比,暫存器配置化約為圖著色屬編譯器理論常識。Application categories are standard (AIMA §6.1); the three plain-language mappings are the author's own illustrations (register allocation = graph colouring is textbook compiler theory).
 :::
 
+---
+
+## CSP 的親戚家族 · Knowledge Map
+
+> CSP 不是孤兒——它是一整支「**約束式思考**」家族的源頭。把約束換個形式,就長出 SAT、SMT、CP、ILP 四個親戚,各管不同種類的約束,撐起現代**驗證**與**最佳化**半邊天。學會 CSP,整個家族都看得懂,因為底層都用同一套「回溯＋約束傳播＋啟發式」。
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 400" width="100%" role="img" aria-label="CSP 家族知識地圖：CSP 是源頭，分出四個親戚。SAT 把變數砍到只剩真假、用 DPLL/CDCL 引擎、做形式驗證；SMT 是 SAT 再加算術陣列等理論、工具 Z3、做程式驗證；CP 約束規劃加高階約束與強傳播、工具 OR-Tools、做排班排程；ILP 整數線性規劃加線性目標去找最佳解、做供應鏈與排程最佳化。共同 DNA 是回溯加約束傳播加啟發式，全家都在一堆限制下找合法或最佳的賦值。">
+<rect x="0" y="0" width="720" height="400" rx="16" fill="#0F1535"/>
+<text x="360" y="24" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">CSP 家族知識地圖：約束滿足的親戚們</text>
+<defs><marker id="arKM" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8892b0"/></marker></defs>
+<rect x="285" y="42" width="150" height="38" rx="10" fill="#182046" stroke="#F2C14E" stroke-width="2.5"/><text x="360" y="66" text-anchor="middle" fill="#F2C14E" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">CSP 約束滿足</text>
+<g stroke="#8892b0" stroke-width="2" fill="none"><path d="M322 80 L140 148" marker-end="url(#arKM)"/><path d="M360 80 L360 148" marker-end="url(#arKM)"/><path d="M398 80 L580 148" marker-end="url(#arKM)"/><path d="M135 228 L135 254" marker-end="url(#arKM)"/></g>
+<g fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle"><text x="205" y="112">砍到剩真/假</text><text x="388" y="116">加高階約束</text><text x="512" y="112">加「找最好」</text><text x="168" y="246">加數學理論</text></g>
+<rect x="40" y="150" width="190" height="78" rx="8" fill="#141B3A" stroke="#1E88E5" stroke-width="2"/>
+<rect x="265" y="150" width="190" height="78" rx="8" fill="#141B3A" stroke="#34C759" stroke-width="2"/>
+<rect x="490" y="150" width="190" height="78" rx="8" fill="#141B3A" stroke="#F2C14E" stroke-width="2"/>
+<rect x="40" y="256" width="190" height="72" rx="8" fill="#141B3A" stroke="#9B6DFF" stroke-width="2"/>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="start"><text x="52" y="172" fill="#1E88E5" font-size="12.5" font-weight="700">SAT 布林可滿足</text><text x="52" y="192" fill="#E8ECF8" font-size="10.5">變數只有 真/假;公式 AND/OR/NOT</text><text x="52" y="210" fill="#C8D0E8" font-size="10.5">引擎 DPLL/CDCL · 用:形式驗證</text><text x="277" y="172" fill="#34C759" font-size="12.5" font-weight="700">CP 約束規劃</text><text x="277" y="192" fill="#E8ECF8" font-size="10.5">加高階約束(all-different)+強傳播</text><text x="277" y="210" fill="#C8D0E8" font-size="10.5">OR-Tools · 用:排班/排程</text><text x="502" y="172" fill="#F2C14E" font-size="12.5" font-weight="700">ILP 整數線性規劃</text><text x="502" y="192" fill="#E8ECF8" font-size="10.5">加線性目標 → 找「最佳」非只可行</text><text x="502" y="210" fill="#C8D0E8" font-size="10.5">用:供應鏈/排程最佳化</text><text x="52" y="278" fill="#B79BFF" font-size="12.5" font-weight="700">SMT = SAT + 理論</text><text x="52" y="298" fill="#E8ECF8" font-size="10.5">再加算術/陣列/位元向量</text><text x="52" y="316" fill="#C8D0E8" font-size="10.5">工具 Z3 · 用:程式驗證</text></g>
+<rect x="265" y="256" width="340" height="72" rx="8" fill="#182046" stroke="#34C759" stroke-width="2"/>
+<text x="435" y="282" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">共同 DNA：回溯 ＋ 約束傳播 ＋ 聰明啟發式</text>
+<text x="435" y="304" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">全家都在「一堆限制下,找合法(或最佳)的賦值」</text>
+<text x="435" y="320" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10.5">→ 先學 CSP,整個家族都看得懂</text>
+<image href="../assets/acro-family.png" x="612" y="256" width="92" height="38"/>
+<text x="658" y="320" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">約束式思考一家</text>
+<text x="360" y="356" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">CSP→SAT(最精簡,引擎最猛) · SAT→SMT(會算數) · CSP→CP(工業版) · CSP→ILP(從「可行」升級到「最佳」)</text>
+</svg>
+<figcaption>↑ <strong>CSP 家族知識地圖</strong>:以 CSP 為源頭,把「約束」換個形式就長出四個親戚。<strong>SAT</strong>(布林可滿足)＝最精簡版,變數只有真/假、約束是布林公式,靠 <strong>DPLL/CDCL</strong>(衝突時學一條新子句、不再犯)成為超強引擎,主攻**形式驗證**;<strong>SMT</strong>＝SAT 再加「背景理論」(算術、陣列、位元),能處理 `x+y<10` 這種帶數學的約束,代表工具 <strong>Z3</strong>,主攻**程式驗證**;<strong>CP</strong>(約束規劃)＝工業強化版,內建 all-different、累積資源等高階約束與強傳播,代表 <strong>OR-Tools</strong>,是業界**排班排程**主力;<strong>ILP</strong>(整數線性規劃)＝把約束與目標寫成線性式,比 CSP 多一步——不只問「有沒有解」,還要在所有解裡**找最佳**,主攻**供應鏈與排程最佳化**。四者<strong>共同 DNA</strong> 都是「回溯＋約束傳播＋啟發式」,本質都在「一堆限制下找合法或最佳的賦值」——這就是為什麼先學 CSP,整個家族都看得懂。<span class="en">CSP family knowledge map. From CSP, reshaping "constraints" grows four relatives. SAT (boolean satisfiability) is the leanest — variables are just true/false, constraints are boolean formulas, and DPLL/CDCL (learn a new clause on conflict) make it a powerhouse for formal verification. SMT = SAT plus background theories (arithmetic, arrays, bit-vectors), handling constraints like x+y<10; tool: Z3, for program verification. CP (constraint programming) is the industrial version with high-level constraints (all-different, cumulative) and strong propagation; tool: OR-Tools, the workhorse for scheduling/rostering. ILP (integer linear programming) writes constraints and an objective as linear expressions — one step beyond CSP: not just "is there a solution?" but "find the best"; used for supply-chain and scheduling optimisation. All four share the same DNA — backtracking + constraint propagation + heuristics — all finding a legal (or optimal) assignment under constraints, which is why learning CSP lets you read the whole family.</span></figcaption>
+</figure>
+
+::: src
+出處 Source：SAT/SMT/CP/ILP 與 CSP 的關係為標準教材知識(AIMA §6 延伸、計算理論與最佳化通識);DPLL/CDCL、Z3、OR-Tools 為各領域代表技術/工具。家譜關係與「共同 DNA」串接為作者整理。The CSP↔SAT/SMT/CP/ILP relationships are standard; DPLL/CDCL, Z3, OR-Tools are well-known representatives. The family-tree framing is the author's synthesis.
+:::
+
 ## 互動視覺化導覽 · Interactive Visualisation Guide
 
 **jsurrea AIMA Visualizations — Constraint Satisfaction**（MIT）用五個互動模組覆蓋 §6.1–6.5，正好對應上面四件武器：
