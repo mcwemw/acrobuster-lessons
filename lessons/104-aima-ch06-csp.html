@@ -179,6 +179,39 @@
         <li><strong>一般圖 → cutset 條件化</strong>:圖有迴圈時,拿掉<strong>一小組點(cutset)</strong>讓剩下變成樹,再對 cutset 的每種賦值各解一次樹。</li>
       </ul>
       <blockquote><strong>實例</strong>:(樹)鏈狀 `A–B–C–D–E`、各 `{R,G,B}`、相鄰不同色 → n=5、d=3,約 `n·d² = 5·9 = 45` 的工作量,無回溯。(cutset)澳洲圖有三角形、不是樹,但拿掉 <strong>SA 這 1 個點</strong>剩下就是樹 → cutset 大小 1,SA 的 3 色各解一次樹即可(呼應下方「選方法」算的 <strong>162 vs 2187</strong>)。</blockquote>
+      <p><strong>實際演練（樹狀 CSP，三劍客合演）</strong>——鏈狀 `A–B–C–D–E`、各 `{R,G,B}`、相鄰不同色。樹只走<strong>兩遍</strong>就解完、保證不回溯:<strong>5A10</strong> 先定根 A、排出處理順序;<strong>IKARI</strong> 從葉往根做一遍弧相容(確認每個父節點都有子節點能搭,值域沒被削空＝保證有解);<strong>Manten</strong> 再從根往葉上色,每格只要跟左鄰不同色,一路不回頭。</p>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 400" width="100%" role="img" aria-label="樹狀 CSP 兩遍解法演練：鏈 A-B-C-D-E，各值域 {R,G,B}，相鄰不同色。第一遍反向弧相容從葉 E 到根 A，每條弧都有支持、值域不空；第二遍前向指派從根 A 到葉 E，每格只要不同於左鄰，得解 A紅 B綠 C紅 D綠 E紅，無回溯，工作量約 n·d²=5·9。">
+<rect x="0" y="0" width="720" height="400" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">樹狀 CSP · 兩遍解完 (鏈 A–B–C–D–E · 各 {R,G,B} · 相鄰≠)</text>
+<defs>
+<marker id="arR2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#34C759"/></marker>
+<marker id="arL2" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#F2C14E"/></marker>
+</defs>
+<g stroke="#8892b0" stroke-width="2"><line x1="142" y1="84" x2="218" y2="84"/><line x1="262" y1="84" x2="338" y2="84"/><line x1="382" y1="84" x2="458" y2="84"/><line x1="502" y1="84" x2="578" y2="84"/></g>
+<g fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="700"><text x="180" y="78">≠</text><text x="300" y="78">≠</text><text x="420" y="78">≠</text><text x="540" y="78">≠</text></g>
+<g stroke="#8892b0" stroke-width="2"><circle cx="120" cy="84" r="22" fill="#2A3357"/><circle cx="240" cy="84" r="22" fill="#2A3357"/><circle cx="360" cy="84" r="22" fill="#2A3357"/><circle cx="480" cy="84" r="22" fill="#2A3357"/><circle cx="600" cy="84" r="22" fill="#2A3357"/></g>
+<g fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle"><text x="120" y="90">A</text><text x="240" y="90">B</text><text x="360" y="90">C</text><text x="480" y="90">D</text><text x="600" y="90">E</text></g>
+<text x="120" y="58" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle">根 root</text>
+<text x="600" y="58" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle">葉 leaf</text>
+<path d="M600 128 L120 128" stroke="#F2C14E" stroke-width="3" fill="none" marker-end="url(#arL2)"/>
+<text x="360" y="150" text-anchor="middle" fill="#F2C14E" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">① IKARI 反向弧相容（葉 E → 根 A）：每條弧都有支持 → 值域不空 → 保證有解、不回溯</text>
+<g stroke="#8892b0" stroke-width="2"><line x1="142" y1="206" x2="218" y2="206"/><line x1="262" y1="206" x2="338" y2="206"/><line x1="382" y1="206" x2="458" y2="206"/><line x1="502" y1="206" x2="578" y2="206"/></g>
+<g fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="700"><text x="180" y="200">≠</text><text x="300" y="200">≠</text><text x="420" y="200">≠</text><text x="540" y="200">≠</text></g>
+<g stroke="#0A0A0F" stroke-width="1.5"><circle cx="120" cy="206" r="22" fill="#E74238"/><circle cx="240" cy="206" r="22" fill="#34C759"/><circle cx="360" cy="206" r="22" fill="#E74238"/><circle cx="480" cy="206" r="22" fill="#34C759"/><circle cx="600" cy="206" r="22" fill="#E74238"/></g>
+<g fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle"><text x="120" y="212">A</text><text x="240" y="212">B</text><text x="360" y="212">C</text><text x="480" y="212">D</text><text x="600" y="212">E</text></g>
+<path d="M120 250 L600 250" stroke="#34C759" stroke-width="3" fill="none" marker-end="url(#arR2)"/>
+<text x="360" y="272" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">② Manten 前向指派（根 A → 葉 E）：每格只要 ≠ 左鄰,一路不回頭</text>
+<text x="360" y="296" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">解：A=紅 · B=綠 · C=紅 · D=綠 · E=紅 ｜ 只走兩遍 · 工作量 ∝ n·d² = 5·9 · 無回溯</text>
+<image href="../assets/acro-ikari.png" x="70" y="312" width="52" height="62"/>
+<text x="96" y="390" text-anchor="middle" fill="#F2C14E" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">①弧相容那遍</text>
+<image href="../assets/acro-5a10.png" x="320" y="312" width="58" height="62"/>
+<text x="349" y="390" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">定根·排順序</text>
+<image href="../assets/acro-manten.png" x="556" y="312" width="64" height="62"/>
+<text x="588" y="390" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">②前向上色</text>
+</svg>
+<figcaption>↑ <strong>三劍客合演 樹狀 CSP（鏈 A–B–C–D–E）</strong>：樹沒有迴圈,所以能保證**兩遍解完、零回溯**。<strong>5A10</strong> 先定根(取 A)、排出從葉到根的處理順序;<strong>IKARI</strong> 跑第①遍<strong>反向弧相容</strong>(從葉 E 往根 A,逐條確認父節點的每個值都有子節點能搭)——只要跑完沒有任何值域被削成空,就**保證有解**;<strong>Manten</strong> 跑第②遍<strong>前向指派</strong>(從根 A 往葉 E 上色,每格只要跟左鄰不同色),一路不回頭,得解 A=紅 B=綠 C=紅 D=綠 E=紅。對比回溯的最壞指數,樹只要 <strong>O(n·d²)</strong>——這就是「看懂約束圖長相、對症下藥」的威力。(迴圈圖見下方 K₃ 與「拿掉 SA → 樹」兩圖:cutset 把一般圖砍成樹再套這招。)<span class="en">The trio run the tree-CSP solver on a chain A–B–C–D–E. A tree has no cycles, so two passes solve it with zero backtracking. 5A10 picks a root (A) and orders variables leaf-to-root; IKARI runs pass ① backward arc consistency (from leaf E toward root A, checking every parent value has a supporting child) — if no domain empties, a solution is guaranteed; Manten runs pass ② forward assignment (root A to leaf E, each node just differs from its parent), never backtracking, giving A=red B=green C=red D=green E=red. Versus the worst-case exponential of backtracking, a tree costs only O(n·d²) — the payoff of reading the constraint-graph shape. (For cyclic graphs see the K₃ and "remove SA → tree" figures below: cutset conditioning cuts a general graph down to a tree, then applies this.)</span></figcaption>
+</figure>
       <p><em>表 Table — 看約束圖長相挑招：</em></p>
           <table>
           <thead>
