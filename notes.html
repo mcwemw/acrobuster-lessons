@@ -56,6 +56,59 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-sam-elo" class="note" data-tag="AI 工程" data-search="2026-12-24 sam-elo — 把標注者異質性從誤差轉為訊號的穩定競技場式評估 sam-elo — stable annotator modeling elo for arena-based llm evaluation liu et al. 2026 · arxiv preprint · arxiv-non-cc ai 工程 核心問題 · question 標注者異質性會讓競技場式 llm 排名不穩定嗎？sam-elo 怎麼解？ 🔴 背景與痛點 · red liu, zi-rui et al. (2026-12-04)，arxiv preprint，zotero rag evaluation (xpqgrfar) 痛點：現有競技場式 elo 框架假設標注者同質，忽略偏好異質性，導致排名有偏差且不穩定 忽略標注者的 expertise、判斷標準、偏好型態差異 = 系統性測量誤差 授權：arxiv preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow am-elo：為每位標注者建立個體偏好模型，提升 elo 系統表達力 sam-elo = am-elo + so（穩定優化）+ si（穩定初始化） so：穩定聯合估計，解 am-elo 非凸優化問題 si：穩定初始化，保證收斂至經驗全局最小值 實驗：真實資料集 + 合成資料集皆驗證有效 → judge-pilot 多元判官可靠度建模 → 跨語言標注者系統偏差修正 🔵 原文依據 · blue (quotes) &quot;existing arena-based evaluation frameworks rely on a simplifying assumption that all annotators are homogeneous&quot; &quot;human annotators exhibit substantial heterogeneity in expertise, judgment criteria, and preference patterns&quot; &quot;ignoring such variability can lead to biased rankings and unstable evaluation outcomes&quot; &quot;sam-elo can produce not only effective annotator discriminativity, but also stable model rankings that better align with human consensus&quot; &quot;at least one si-initialized so trajectory converges to an empirical global minimizer&quot; 🟠 我的想法 · takeaway 核心教訓：標注者偏好異質性本是訊號，不是雜訊——建模個體差異才能還原真實能力排名 → judge-pilot 設計意涵：招募多元判官（背景異質）並建模可靠度，優於平均投票 → 跨語言標注研究：標注者系統偏差可用類似框架（個體建模 + 穩定估計）修正">
+      <div class="id">2026-12-24</div>
+      <h2 style="margin:4px 0 2px">Sam-ELO — 把標注者異質性從誤差轉為訊號的穩定競技場式評估<span class="en">Sam-ELO — Stable Annotator Modeling ELO for Arena-Based LLM Evaluation</span></h2>
+      <div class="src">出處 Source：Liu et al. 2026 · arXiv preprint · arXiv-non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>標注者異質性會讓競技場式 LLM 排名不穩定嗎？Sam-ELO 怎麼解？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Liu, Zi-Rui et al. (2026-12-04)，arXiv preprint，Zotero RAG Evaluation (XPQGRFAR)</li>
+        <li>痛點：現有競技場式 ELO 框架假設標注者同質，忽略偏好異質性，導致排名有偏差且不穩定</li>
+        <li>忽略標注者的 expertise、判斷標準、偏好型態差異 = 系統性測量誤差</li>
+        <li>授權：arXiv preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>am-ELO：為每位標注者建立個體偏好模型，提升 ELO 系統表達力</li>
+        <li>Sam-ELO = am-ELO + SO（穩定優化）+ SI（穩定初始化）</li>
+        <li>SO：穩定聯合估計，解 am-ELO 非凸優化問題</li>
+        <li>SI：穩定初始化，保證收斂至經驗全局最小值</li>
+        <li>實驗：真實資料集 + 合成資料集皆驗證有效</li>
+        <li>→ judge-pilot 多元判官可靠度建模</li>
+        <li>→ 跨語言標注者系統偏差修正</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"existing arena-based evaluation frameworks rely on a simplifying assumption that all annotators are homogeneous"</blockquote>
+      <blockquote>"human annotators exhibit substantial heterogeneity in expertise, judgment criteria, and preference patterns"</blockquote>
+      <blockquote>"Ignoring such variability can lead to biased rankings and unstable evaluation outcomes"</blockquote>
+      <blockquote>"Sam-ELO can produce not only effective annotator discriminativity, but also stable model rankings that better align with human consensus"</blockquote>
+      <blockquote>"at least one SI-initialized SO trajectory converges to an empirical global minimizer"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心教訓：標注者偏好異質性本是訊號，不是雜訊——建模個體差異才能還原真實能力排名</li>
+        <li>→ judge-pilot 設計意涵：招募多元判官（背景異質）並建模可靠度，優於平均投票</li>
+        <li>→ 跨語言標注研究：標注者系統偏差可用類似框架（個體建模 + 穩定估計）修正</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-24_sam-elo_mindmap.png" alt="筆記心智圖 Sam-ELO — 把標注者異質性從誤差轉為訊號的穩定競技場式評估" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-24_sam-elo.png" alt="Sam-ELO — 把標注者異質性從誤差轉為訊號的穩定競技場式評估" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="AI 工程">AI 工程</span>
+    </article>
     <article id="note-lag-logic-augmented-generation" class="note" data-tag="RAG" data-search="2026-12-23 lag — 笛卡兒式邏輯分解讓 rag 步步扎根，消除複雜推理幻覺 lag — logic-augmented generation for complex reasoning in rag xiao et al. 2026 · tois a-tier · academic use rag 核心問題 · question rag 為何在複雜推理失效？lag 如何用邏輯分解取代直接語意檢索來消除幻覺？ 🔴 背景與痛點 · red xiao, zhou, zhang, zhang, dong, chen, yang, huang (2026-12-08)，tois a-tier — zotero rag evaluation (sxzp4s6x) 痛點：標準 rag 直接語意檢索、缺乏結構邏輯，複雜推理時錯誤累積 lag 靈感：笛卡兒《方法論》(discours de la méthode) 系統性問題分解原則 授權：journalarticle / tois，學術導讀/教育可用；請引原論文 🟡 概念 · yellow lag 核心：將複雜問題分解為原子子問題，依邏輯依賴排序後順序解析 依賴感知檢索：前一子問題答案作為下一子問題的檢索上下文，步步扎根 邏輯終止機制：遇到無法回答的子問題時終止推理，防止錯誤傳播 原子記憶庫：儲存並重用原子知識單元，避免重複檢索同一事實 四個 benchmark 實驗：推理穩健性提升、幻覺降低、對齊人類認知方式 🔵 原文依據 · blue (quotes) 「lag first decomposes complex questions into atomic sub-questions ordered by logical dependencies」「resolves these sequentially, using prior answers to guide context retrieval for subsequent sub-questions, ensuring stepwise grounding in logical chain」「lag incorporates a logical termination mechanism that halts inference upon encountering unanswerable sub-questions and reduces wasted computation」「lag incorporates an atomic memory bank to reuse atomic knowledge units」「consistently enhances reasoning robustness, reduces hallucination, and aligns llm problem-solving with human cognition」 🟠 我的想法 · takeaway 核心洞見：rag 的幻覺根源在於語意跳躍——直接從問題跳到答案，跳過中間邏輯步驟 emma 研究連結：lag 的「步步扎根」對應 faithfulness gate 的 stepwise grounding 概念 研究缺口接點：warn 類幻覺（事實正確但脈絡外）可能因邏輯鏈斷裂而產生，lag 可防 升級方向：judge-pilot 閘門設計可引入子問題覆蓋率指標，對接 lag 邏輯鏈完整性驗證">
       <div class="id">2026-12-23</div>
       <h2 style="margin:4px 0 2px">LAG — 笛卡兒式邏輯分解讓 RAG 步步扎根，消除複雜推理幻覺<span class="en">LAG — Logic-Augmented Generation for Complex Reasoning in RAG</span></h2>

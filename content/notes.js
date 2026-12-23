@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-24",
+    "title": "Sam-ELO — 把標注者異質性從誤差轉為訊號的穩定競技場式評估",
+    "title_en": "Sam-ELO — Stable Annotator Modeling ELO for Arena-Based LLM Evaluation",
+    "source": "Liu et al. 2026 · arXiv preprint · arXiv-non-CC",
+    "img": "2026-12-24_sam-elo.png",
+    "tag": "AI 工程"
+  },
+  {
     "date": "2026-12-23",
     "title": "LAG — 笛卡兒式邏輯分解讓 RAG 步步扎根，消除複雜推理幻覺",
     "title_en": "LAG — Logic-Augmented Generation for Complex Reasoning in RAG",
