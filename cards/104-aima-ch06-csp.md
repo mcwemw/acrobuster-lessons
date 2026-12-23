@@ -413,6 +413,41 @@ Why MRV and LCV point in opposite directions yet are both right: choose the *var
 出處 Source：AIMA 3rd ed. §6.1–6.5 及作者觀點整合（「能否 factor」選型軸、MRV/LCV 的 fail-first vs succeed-first 對比為作者論述）。案例數值皆可溯源：3⁷=2187 為 7 區×3 色全賦值數；2 色 0 組／3 色 18 組同練習 6.1（AIMA 標準結果）；SA 為 §6.5 指定 cutset、樹狀 O(n·d²) 為 §6.5；∅ 清空見練習 6.11。O(n·d²)≈6·3²=54 之 n=6 為移除 SA 後其餘區數，屬作者示例代入。Author's synthesis based on R&N §6.1–6.5; worked numbers trace to §6.1/§6.5 and ex 6.1/6.11 (the 54/162 arithmetic is the author's illustrative substitution).
 :::
 
+---
+
+## CSP 用在哪裡 · 白話範例
+
+> 一句話:只要問題能寫成「**一堆東西要擺、擺法彼此有限制**」,它就是 CSP。把它拆成 **變數(要決定什麼)＋值域(每個有哪些選項)＋約束(誰不能跟誰衝突)**,就能丟給同一套求解器。下面三個看似八竿子打不著的場景,骨子裡其實是同一題:
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 360" width="100%" role="img" aria-label="三個 CSP 白話範例：婚宴排座位(變數=賓客、值域=桌號、約束=前任仇人不同桌、每桌最多10人)、學校排課表(變數=每門課、值域=時段乘教室、約束=同師同班不同時段、體育課要體育館)、編譯器配暫存器(變數=程式變數、值域=暫存器、約束=同時活著的變數不能用同一個)。三者共同套路：變數是要決定的東西、值域是選項、約束是誰不能跟誰衝突，本質都是著色。">
+<rect x="0" y="0" width="720" height="360" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">同一招吃三題：都是「變數＋值域＋約束」（本質＝著色）</text>
+<rect x="24" y="48" width="212" height="30" rx="6" fill="#E74238"/><text x="130" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">婚宴排座位</text>
+<rect x="24" y="78" width="212" height="168" rx="6" fill="#141B3A" stroke="#E74238" stroke-width="2"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start"><text x="36" y="102" fill="#F2C14E" font-weight="700">變數</text><text x="78" y="102" fill="#E8ECF8">每位賓客</text><text x="36" y="128" fill="#F2C14E" font-weight="700">值域</text><text x="78" y="128" fill="#E8ECF8">桌號 {1,2,3,…}</text><text x="36" y="154" fill="#F2C14E" font-weight="700">約束</text><text x="36" y="176" fill="#C8D0E8" font-size="11">· 前任／仇人 ≠ 同桌</text><text x="36" y="194" fill="#C8D0E8" font-size="11">· 每桌 ≤ 10 人</text></g>
+<text x="130" y="230" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10.5">賓客=區域、桌=顏色</text>
+<rect x="254" y="48" width="212" height="30" rx="6" fill="#1E88E5"/><text x="360" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">學校排課表</text>
+<rect x="254" y="78" width="212" height="168" rx="6" fill="#141B3A" stroke="#1E88E5" stroke-width="2"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start"><text x="266" y="102" fill="#F2C14E" font-weight="700">變數</text><text x="308" y="102" fill="#E8ECF8">每一門課</text><text x="266" y="128" fill="#F2C14E" font-weight="700">值域</text><text x="308" y="128" fill="#E8ECF8">時段 × 教室</text><text x="266" y="154" fill="#F2C14E" font-weight="700">約束</text><text x="266" y="176" fill="#C8D0E8" font-size="11">· 同師／同班 ≠ 同時段</text><text x="266" y="194" fill="#C8D0E8" font-size="11">· 體育課 → 體育館</text></g>
+<text x="360" y="230" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10.5">每室同時段只能 1 課</text>
+<rect x="484" y="48" width="212" height="30" rx="6" fill="#34C759"/><text x="590" y="68" text-anchor="middle" fill="#0A1A0E" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">編譯器配暫存器</text>
+<rect x="484" y="78" width="212" height="168" rx="6" fill="#141B3A" stroke="#34C759" stroke-width="2"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="12" text-anchor="start"><text x="496" y="102" fill="#F2C14E" font-weight="700">變數</text><text x="538" y="102" fill="#E8ECF8">程式變數</text><text x="496" y="128" fill="#F2C14E" font-weight="700">值域</text><text x="538" y="128" fill="#E8ECF8">暫存器 {R1..R4}</text><text x="496" y="154" fill="#F2C14E" font-weight="700">約束</text><text x="496" y="176" fill="#C8D0E8" font-size="11">· 同時「活著」的 2 變數</text><text x="496" y="194" fill="#C8D0E8" font-size="11">　 ≠ 同一暫存器</text></g>
+<text x="590" y="230" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10.5">暫存器=顏色、衝突=相鄰</text>
+<rect x="24" y="262" width="580" height="48" rx="8" fill="#182046" stroke="#F2C14E" stroke-width="2"/>
+<text x="314" y="283" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">共同套路：變數＝要決定的東西 · 值域＝每個的選項 · 約束＝誰不能跟誰衝突</text>
+<text x="314" y="301" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11.5">三件套一填,問題就「變成 CSP」→ 剩下丟給求解器</text>
+<image href="../assets/acro-family.png" x="612" y="266" width="92" height="40"/>
+<text x="360" y="340" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">其他同款：數獨 · 八皇后 · 基地台頻率 · 排班 · 貨櫃裝箱 · 晶片佈線……</text>
+</svg>
+<figcaption>↑ <strong>三個白話範例,同一個骨架</strong>:①<strong>婚宴排座位</strong>——賓客要分桌,前任／仇人不能同桌、每桌有人數上限;②<strong>學校排課表</strong>——每門課要排進(時段×教室),同老師／同班級的課不能撞時段、體育課只能進體育館;③<strong>編譯器配暫存器</strong>——程式裡的變數要塞進少少幾個 CPU 暫存器,兩個「同時都還要用」的變數不能共用一個。三題看起來毫無關係,但拆開來<strong>全是「變數＋值域＋約束」</strong>,而且本質都等於<strong>地圖著色</strong>(把衝突連成圖、相鄰的塗不同色)。這就是為什麼學 CSP 划算:<strong>一套模型與求解器,通吃排程、配置、佈線一大片真實問題</strong>。<span class="en">Three plain examples, one skeleton. ① Wedding seating — guests go to tables; exes/feuding pairs can't share a table, each table has a capacity. ② School timetable — each class goes to a (slot × room); same-teacher/same-cohort classes can't clash in a slot, PE must go to the gym. ③ Register allocation — program variables must fit into a few CPU registers; two variables "live at the same time" can't share one. Utterly different on the surface, but each factors into variables + domains + constraints, and all reduce to graph colouring (link the conflicts, colour adjacent nodes differently). That's why learning CSP pays off: one model and one solver cover scheduling, configuration, and layout across a huge range of real problems.</span></figcaption>
+</figure>
+
+::: src
+出處 Source：CSP 應用類別(排程／資源指派／暫存器配置／配置問題等)為標準教材內容(AIMA §6.1 及通識);婚宴排座、排課表、暫存器配置三則白話對照為作者自製類比,暫存器配置化約為圖著色屬編譯器理論常識。Application categories are standard (AIMA §6.1); the three plain-language mappings are the author's own illustrations (register allocation = graph colouring is textbook compiler theory).
+:::
+
 ## 互動視覺化導覽 · Interactive Visualisation Guide
 
 **jsurrea AIMA Visualizations — Constraint Satisfaction**（MIT）用五個互動模組覆蓋 §6.1–6.5，正好對應上面四件武器：
