@@ -77,6 +77,7 @@ links: []
 <svg viewBox="0 0 560 480" width="100%" role="img" aria-label="澳洲約束圖的一組合法 3 著色：WA=紅、NT=綠、SA=藍、Q=紅、NSW=綠、V=紅、T=綠，相鄰區域皆不同色。Australia constraint graph, one valid 3-colouring; adjacent regions differ.">
 <rect x="0" y="0" width="560" height="480" rx="16" fill="#0F1535"/>
 <text x="280" y="34" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">澳洲 7 區的一組合法 3 著色 · a valid 3-colouring</text>
+<image href="../assets/acro-family.png" x="436" y="52" width="110" height="36"/>
 <g stroke="#8892b0" stroke-width="3" stroke-opacity="0.65">
 <line x1="100" y1="250" x2="220" y2="120"/>
 <line x1="100" y1="250" x2="255" y2="255"/>
@@ -157,9 +158,61 @@ CSP 是「搜尋」線的轉折點:前面(Ch3–5)把狀態當黑箱,CSP 第一�
 > **② 先讓「結構」幫你省力——有些答案不搜就知道。** 把約束圖畫出來會看到 **WA–NT–SA 兩兩相鄰 ＝ 一個三角形(K₃)**。光這個三角形就給你兩個免搜的結論:
 > - 只有 **2 色**時:K₃ 不可能 2 著色 → 解數 ＝ **0**。方法選擇到此結束,連搜都不用開。
 > - **3 色**時:解是存在的(全圖共 **18 組**,見下方練習 6.1)——值得往下解。
->
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 440 320" width="100%" role="img" aria-label="WA、NT、SA 三者兩兩相鄰構成三角形 K3；三個點彼此必須不同色，所以至少需要 3 色，2 色無法著色。">
+<rect x="0" y="0" width="440" height="320" rx="16" fill="#0F1535"/>
+<text x="220" y="32" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">WA - NT - SA : K3 (all mutually adjacent)</text>
+<image href="../assets/acro-family.png" x="314" y="46" width="104" height="34"/>
+<g stroke="#F2C14E" stroke-width="4" stroke-opacity="0.9">
+<line x1="110" y1="225" x2="220" y2="95"/>
+<line x1="220" y1="95" x2="330" y2="225"/>
+<line x1="110" y1="225" x2="330" y2="225"/>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+<circle cx="110" cy="225" r="32" fill="#E53935" stroke="#0A0A0F" stroke-width="2"/><text x="110" y="231">WA</text>
+<circle cx="220" cy="95" r="32" fill="#43A047" stroke="#0A0A0F" stroke-width="2"/><text x="220" y="101">NT</text>
+<circle cx="330" cy="225" r="32" fill="#1E88E5" stroke="#0A0A0F" stroke-width="2"/><text x="330" y="231">SA</text>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="14" fill="#F2C14E" text-anchor="middle">
+<text x="150" y="150">≠</text><text x="290" y="150">≠</text><text x="220" y="250">≠</text>
+</g>
+<text x="220" y="298" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="13">3 colours OK · 2 colours → one edge clashes → 0 solutions</text>
+</svg>
+<figcaption>↑ 步驟②的三角形：WA、NT、SA 三者<strong>兩兩相鄰</strong>(三條邊、每條都要求兩端不同色),所以<strong>至少要 3 色</strong>。只給 2 色,三個點塞兩色必有一條邊兩端同色 → 無法著色 → <strong>0 解</strong>。<span class="en">The K₃ triangle from step ②: WA, NT, SA are pairwise adjacent (every edge demands different colours), so you need ≥3 colours; with only 2, two of the three must share a colour on some edge → not colourable → 0 solutions.</span></figcaption>
+</figure>
+
 > **③ 圖有三角形＝不是樹,但差一點點。** 樹狀 O(n·d²) 快解需要圖是一棵樹;澳洲圖有迴圈,不是樹。但只要拿掉 **SA 這 1 個點**(它連 5 個鄰居、degree 最高),剩下的圖就變成樹了 → **cutset ＝ {SA}、大小 1**。於是用 **cutset 條件化**:SA 的 **3** 種顏色各解一次樹,每次樹解是多項式級 **O(n·d²) ≈ 6·3² ＝ 54** 的工作量,合計約 **3 × 54 ＝ 162**——用結構把 2187 的指數級壓成 162 的多項式級。
->
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 560 340" width="100%" role="img" aria-label="拿掉 SA 後，剩下的 WA–NT–Q–NSW–V 連成一條鏈（樹），T 孤立，整張圖沒有迴圈。">
+<rect x="0" y="0" width="560" height="340" rx="16" fill="#0F1535"/>
+<text x="280" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">remove SA (cutset) -&gt; the rest is a tree (a path)</text>
+<g opacity="0.33">
+<circle cx="500" cy="78" r="26" fill="#1E88E5" stroke="#F5F7FC" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="500" y="83" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">SA</text>
+</g>
+<text x="500" y="122" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12">cutset removed</text>
+<g stroke="#43A047" stroke-width="5" stroke-opacity="0.9">
+<line x1="70" y1="175" x2="175" y2="175"/>
+<line x1="175" y1="175" x2="280" y2="175"/>
+<line x1="280" y1="175" x2="385" y2="175"/>
+<line x1="385" y1="175" x2="490" y2="175"/>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFFFF">
+<circle cx="70" cy="175" r="28" fill="#2A3566" stroke="#0A0A0F" stroke-width="2"/><text x="70" y="180">WA</text>
+<circle cx="175" cy="175" r="28" fill="#2A3566" stroke="#0A0A0F" stroke-width="2"/><text x="175" y="180">NT</text>
+<circle cx="280" cy="175" r="28" fill="#2A3566" stroke="#0A0A0F" stroke-width="2"/><text x="280" y="180">Q</text>
+<circle cx="385" cy="175" r="28" fill="#2A3566" stroke="#0A0A0F" stroke-width="2"/><text x="385" y="180" font-size="12">NSW</text>
+<circle cx="490" cy="175" r="28" fill="#2A3566" stroke="#0A0A0F" stroke-width="2"/><text x="490" y="180">V</text>
+<circle cx="280" cy="268" r="28" fill="#2A3566" stroke="#0A0A0F" stroke-width="2"/><text x="280" y="273">T</text>
+</g>
+<text x="280" y="314" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="13">chain WA-NT-Q-NSW-V + isolated T = tree (no cycle) -&gt; tree-CSP O(n d^2), no backtracking</text>
+<image href="../assets/acro-family.png" x="24" y="250" width="112" height="37"/>
+</svg>
+<figcaption>↑ 步驟③：拿掉 <strong>SA</strong>(它連 5 個鄰居、degree 最高)後,剩下的 WA–NT–Q–NSW–V 連成<strong>一條鏈</strong>、T 孤立——整張圖<strong>沒有迴圈＝一棵樹</strong>,於是能用樹狀 <strong>O(n·d²)</strong> 無回溯秒解。所以 SA 是天然的 <strong>cutset(大小 1)</strong>。<span class="en">Step ③: remove SA (degree 5, the highest) and WA–NT–Q–NSW–V form a chain with T isolated — no cycle = a tree, solvable by tree O(n·d²) with no backtracking. SA is the natural size-1 cutset.</span></figcaption>
+</figure>
+
 > **④ 若不做 cutset、走標準回溯,排序＋傳播又省多少?** 用 MRV 先挑 SA(它最受限),一指派,**前向檢查**立刻把它 5 個鄰居的值域從 **3 砍到 2**;再用 LCV 挑最不卡鄰居的顏色。效果是:矛盾會在樹根附近就被約束傳播變成一次值域清空(見下方練習 6.11,`Q` 的值域被清成 ∅),而不是深搜老半天才回溯。
 >
 > **一句話收束**：同一題,「能不能 factor」回答完之後,接著讓約束圖的**結構數字**說話——三角形 → 2 色 0 解、cutset 大小 1 → 162 vs 2187——該用哪招就自己浮出來了。這就是「選方法」實際的推論過程。
