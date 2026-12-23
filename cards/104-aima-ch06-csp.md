@@ -338,6 +338,40 @@ CSP 是「搜尋」線的轉折點:前面(Ch3–5)把狀態當黑箱,CSP 第一�
 <figcaption>↑ 步驟③：拿掉 <strong>SA</strong>(它連 5 個鄰居、degree 最高)後,剩下的 WA–NT–Q–NSW–V 連成<strong>一條鏈</strong>、T 孤立——整張圖<strong>沒有迴圈＝一棵樹</strong>,於是能用樹狀 <strong>O(n·d²)</strong> 無回溯秒解。所以 SA 是天然的 <strong>cutset(大小 1)</strong>。<span class="en">Step ③: remove SA (degree 5, the highest) and WA–NT–Q–NSW–V form a chain with T isolated — no cycle = a tree, solvable by tree O(n·d²) with no backtracking. SA is the natural size-1 cutset.</span></figcaption>
 </figure>
 
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 400" width="100%" role="img" aria-label="cutset 條件化枚舉：固定 SA 的三種顏色各解一次樹。SA=紅時剩下的鏈 WA-NT-Q-NSW-V 用綠藍交替、T 綠；SA=綠時用紅藍交替、T 紅；SA=藍時用紅綠交替、T 紅。每次樹解約 54 工作量，合計 3 乘 54 等於 162，遠小於硬解 3 的 7 次方 2187。">
+<rect x="0" y="0" width="720" height="400" rx="16" fill="#0F1535"/>
+<text x="340" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">cutset 條件化圖例：固定 SA 每種顏色 → 各解一次樹</text>
+<image href="../assets/acro-family.png" x="596" y="34" width="100" height="33"/>
+<defs><marker id="arCut" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8892b0"/></marker></defs>
+<text x="40" y="52" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12.5">① 砍掉 cutset {SA}（迴圈上 degree 最高的 1 點）→ 剩下 WA–NT–Q–NSW–V 成鏈、T 孤立 ＝ 樹</text>
+<text x="40" y="74" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12.5">② 固定 SA 的每種顏色,各解一次樹（每次 O(n·d²) ≈ 54 工作量）：</text>
+<g fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle"><text x="200" y="116">WA</text><text x="262" y="116">NT</text><text x="324" y="116">Q</text><text x="386" y="116">NSW</text><text x="448" y="116">V</text><text x="512" y="116">T</text></g>
+<g stroke="#8892b0" stroke-width="3"><line x1="214" y1="146" x2="248" y2="146"/><line x1="276" y1="146" x2="310" y2="146"/><line x1="338" y1="146" x2="372" y2="146"/><line x1="400" y1="146" x2="434" y2="146"/></g>
+<text x="40" y="151" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">SA=</text>
+<circle cx="92" cy="146" r="18" fill="#E74238" stroke="#F5F7FC" stroke-width="2"/><text x="92" y="151" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">SA</text>
+<path d="M118 146 L168 146" stroke="#8892b0" stroke-width="2" fill="none" marker-end="url(#arCut)"/>
+<g stroke="#0A0A0F" stroke-width="1.5"><circle cx="200" cy="146" r="14" fill="#34C759"/><circle cx="262" cy="146" r="14" fill="#1E88E5"/><circle cx="324" cy="146" r="14" fill="#34C759"/><circle cx="386" cy="146" r="14" fill="#1E88E5"/><circle cx="448" cy="146" r="14" fill="#34C759"/><circle cx="512" cy="146" r="14" fill="#34C759"/></g>
+<text x="548" y="151" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">✓ 解樹 ≈54</text>
+<g stroke="#8892b0" stroke-width="3"><line x1="214" y1="210" x2="248" y2="210"/><line x1="276" y1="210" x2="310" y2="210"/><line x1="338" y1="210" x2="372" y2="210"/><line x1="400" y1="210" x2="434" y2="210"/></g>
+<text x="40" y="215" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">SA=</text>
+<circle cx="92" cy="210" r="18" fill="#34C759" stroke="#F5F7FC" stroke-width="2"/><text x="92" y="215" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">SA</text>
+<path d="M118 210 L168 210" stroke="#8892b0" stroke-width="2" fill="none" marker-end="url(#arCut)"/>
+<g stroke="#0A0A0F" stroke-width="1.5"><circle cx="200" cy="210" r="14" fill="#E74238"/><circle cx="262" cy="210" r="14" fill="#1E88E5"/><circle cx="324" cy="210" r="14" fill="#E74238"/><circle cx="386" cy="210" r="14" fill="#1E88E5"/><circle cx="448" cy="210" r="14" fill="#E74238"/><circle cx="512" cy="210" r="14" fill="#E74238"/></g>
+<text x="548" y="215" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">✓ 解樹 ≈54</text>
+<g stroke="#8892b0" stroke-width="3"><line x1="214" y1="274" x2="248" y2="274"/><line x1="276" y1="274" x2="310" y2="274"/><line x1="338" y1="274" x2="372" y2="274"/><line x1="400" y1="274" x2="434" y2="274"/></g>
+<text x="40" y="279" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">SA=</text>
+<circle cx="92" cy="274" r="18" fill="#1E88E5" stroke="#F5F7FC" stroke-width="2"/><text x="92" y="279" text-anchor="middle" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">SA</text>
+<path d="M118 274 L168 274" stroke="#8892b0" stroke-width="2" fill="none" marker-end="url(#arCut)"/>
+<g stroke="#0A0A0F" stroke-width="1.5"><circle cx="200" cy="274" r="14" fill="#E74238"/><circle cx="262" cy="274" r="14" fill="#34C759"/><circle cx="324" cy="274" r="14" fill="#E74238"/><circle cx="386" cy="274" r="14" fill="#34C759"/><circle cx="448" cy="274" r="14" fill="#E74238"/><circle cx="512" cy="274" r="14" fill="#E74238"/></g>
+<text x="548" y="279" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">✓ 解樹 ≈54</text>
+<line x1="40" y1="312" x2="680" y2="312" stroke="#2A3357" stroke-width="1.5"/>
+<text x="360" y="340" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">③ 合計 ＝ dᶜ × 樹解 ＝ 3¹ × 54 ＝ 162　≪　硬解 3⁷ ＝ 2187</text>
+<text x="360" y="366" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">用結構把指數級（2187）壓成多項式級（162）——這就是 cutset 條件化的省法</text>
+</svg>
+<figcaption>↑ <strong>cutset 條件化的完整圖例</strong>：把<strong>一道有迴圈的難題</strong>,拆成<strong>幾道簡單的樹問題</strong>。① 砍掉 cutset `{SA}`(1 點)後剩下就是樹;② <strong>SA 只有 3 種顏色</strong>,就固定它、各解一次樹——而且 SA 一旦固定,它 5 個鄰居都只剩 2 色可用,鏈就變成乾淨的<strong>兩色交替</strong>(圖中每列的綠藍／紅藍／紅綠),一遍樹解(≈54)就收;③ 合計 `dᶜ × 樹解 = 3¹ × 54 = 162`,遠小於硬解的 `3⁷ = 2187`。關鍵:<strong>cutset 大小 c 坐在指數上</strong>(代價 `dᶜ ×`),所以要砍「拿掉後能變樹、而且個數最少」的那組點。<span class="en">The full cutset-conditioning picture: turn one cyclic hard problem into a few easy tree problems. ① Removing the size-1 cutset {SA} leaves a tree; ② SA has only 3 colours, so fix each and solve the tree once — once SA is fixed, its 5 neighbours drop to 2 colours each, so the chain becomes a clean two-colour alternation (green/blue, red/blue, red/green in the rows), one tree pass (~54) each; ③ total dᶜ × tree = 3¹ × 54 = 162, far below brute force 3⁷ = 2187. Key: the cutset size c sits in the exponent (cost dᶜ ×), so pick the smallest node set whose removal yields a tree.</span></figcaption>
+</figure>
+
 > **④ 若不做 cutset、走標準回溯,排序＋傳播又省多少?** 用 MRV 先挑 SA(它最受限),一指派,**前向檢查**立刻把它 5 個鄰居的值域從 **3 砍到 2**;再用 LCV 挑最不卡鄰居的顏色。效果是:矛盾會在樹根附近就被約束傳播變成一次值域清空(見下方練習 6.11,`Q` 的值域被清成 ∅),而不是深搜老半天才回溯。
 >
 > **一句話收束**：同一題,「能不能 factor」回答完之後,接著讓約束圖的**結構數字**說話——三角形 → 2 色 0 解、cutset 大小 1 → 162 vs 2187——該用哪招就自己浮出來了。這就是「選方法」實際的推論過程。
