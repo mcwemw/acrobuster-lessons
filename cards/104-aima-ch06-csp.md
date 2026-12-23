@@ -228,6 +228,30 @@ links: []
 | 一般圖、約束密 dense | 回溯＋MRV＋LCV＋前向檢查 | 最壞指數，啟發式大幅剪枝 |
 | 大而密、解多 huge & dense | min-conflicts 區域搜尋 | 經驗上步數近常數 |
 
+**為什麼這樣挑？（決定因素 → 對症的招）**——同一題,約束圖的「長相」決定哪招划算。依序問三件事:① **有沒有迴圈**(無＝樹→可用保證不回溯的樹法);② 有迴圈就問**砍掉一小組點能不能變成樹**(能→cutset 把難題縮成幾個樹);③ 都不行,再看**規模與解的密度**(巨大且解多→min-conflicts 滾下坡,否則一般密圖用回溯靠啟發式剪枝)。下圖是 5A10 的「選招流程」:
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 730 460" width="100%" role="img" aria-label="選方法決策流程：先看約束圖有沒有迴圈——無迴圈(樹)用樹-CSP，O(n·d²) 無回溯；有迴圈但砍掉小 cutset 就變樹，則用 cutset 條件化，d 的 c 次方乘以樹解；規模巨大解又多，用 min-conflicts 區域搜尋；否則一般密圖用回溯加 MRV、LCV、前向檢查。決定因素依序是：有無迴圈、cutset 砍得夠小嗎、規模與解的密度。">
+<rect x="0" y="0" width="730" height="460" rx="16" fill="#0F1535"/>
+<text x="340" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">選方法：看約束圖長相挑招（5A10 的選招流程）</text>
+<image href="../assets/acro-5a10.png" x="636" y="30" width="42" height="46"/>
+<defs><marker id="arD3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8892b0"/></marker></defs>
+<rect x="95" y="40" width="160" height="30" rx="8" fill="#1A2246" stroke="#8892b0" stroke-width="1.5"/>
+<text x="175" y="60" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">約束圖長什麼樣？</text>
+<g stroke="#8892b0" stroke-width="2" fill="none"><path d="M175 70 L175 80" marker-end="url(#arD3)"/><path d="M223 110 L330 110" marker-end="url(#arD3)"/><path d="M175 140 L175 174" marker-end="url(#arD3)"/><path d="M223 205 L330 205" marker-end="url(#arD3)"/><path d="M175 235 L175 269" marker-end="url(#arD3)"/><path d="M223 300 L330 300" marker-end="url(#arD3)"/><path d="M175 330 L175 366" marker-end="url(#arD3)"/></g>
+<g fill="#1A2246" stroke="#8892b0" stroke-width="1.5"><polygon points="175,80 223,110 175,140 127,110"/><polygon points="175,175 223,205 175,235 127,205"/><polygon points="175,270 223,300 175,330 127,300"/></g>
+<g fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle"><text x="175" y="114">有迴圈？</text><text x="175" y="200">砍小點集</text><text x="175" y="214">就變樹？</text><text x="175" y="295">規模巨大</text><text x="175" y="309">解又多？</text></g>
+<g fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700"><text x="276" y="104" text-anchor="middle">無迴圈＝樹</text><text x="182" y="160">有迴圈</text><text x="276" y="199" text-anchor="middle">砍得小→樹</text><text x="182" y="256">仍多迴圈</text><text x="276" y="294" text-anchor="middle">巨大·解多</text><text x="182" y="353">一般密圖</text></g>
+<rect x="330" y="86" width="385" height="48" rx="8" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<rect x="330" y="181" width="385" height="48" rx="8" fill="#0F3330" stroke="#2BB3A3" stroke-width="2"/>
+<rect x="330" y="276" width="385" height="48" rx="8" fill="#122A44" stroke="#1E88E5" stroke-width="2"/>
+<rect x="95" y="368" width="430" height="50" rx="8" fill="#3A2A10" stroke="#F2C14E" stroke-width="2"/>
+<g font-family="Helvetica,Arial,sans-serif" text-anchor="start"><text x="342" y="106" fill="#F5F7FC" font-size="13" font-weight="700">樹-CSP：拓撲排序＋反向弧相容＋前向指派</text><text x="342" y="124" fill="#C8D0E8" font-size="11">代價 O(n·d²)、保證不回溯 — 結構紅利</text><text x="342" y="201" fill="#F5F7FC" font-size="13" font-weight="700">cutset 條件化：砍掉小點集(如 SA)→變成樹</text><text x="342" y="219" fill="#C8D0E8" font-size="11">代價 dᶜ × 樹解 (c＝cutset 大小) — 難題縮成幾個樹</text><text x="342" y="296" fill="#F5F7FC" font-size="13" font-weight="700">min-conflicts 區域搜尋：亂擺→每步修最吵的</text><text x="342" y="314" fill="#C8D0E8" font-size="11">步數近常數(百萬皇后 ~50 步) — 快但不保證完備</text><text x="108" y="391" fill="#F5F7FC" font-size="13" font-weight="700">回溯＋MRV＋LCV＋前向檢查</text><text x="108" y="409" fill="#C8D0E8" font-size="11">最壞指數,但啟發式大幅剪枝 — 完備·通用</text></g>
+<text x="365" y="446" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">決定因素：① 有沒有迴圈 → ② cutset 砍得夠小嗎 → ③ 規模大不大／解多不多</text>
+</svg>
+<figcaption>↑ <strong>5A10 的選招流程</strong>：先看約束圖**有沒有迴圈**——無迴圈(樹)就能用<span style="color:#34C759;font-weight:700">樹-CSP</span>(兩遍、O(n·d²)、零回溯);有迴圈就問**砍掉一小組點能不能變成樹**,能的話用<span style="color:#2BB3A3;font-weight:700">cutset 條件化</span>(把一道難題縮成 dᶜ 個樹問題);若 cutset 砍不小,再看規模——**巨大又解多**用<span style="color:#1E88E5;font-weight:700">min-conflicts</span>(滾下坡、步數近常數,但不保證完備),一般密圖就用<span style="color:#F2C14E;font-weight:700">回溯＋MRV＋LCV＋前向檢查</span>(完備通用,靠啟發式把指數空間剪小)。**三個決定因素**(有無迴圈 → cutset 大小 → 規模/解密度)對應四招的特色:樹法吃「結構紅利」、cutset 吃「化整為零」、min-conflicts 吃「大數法則」、回溯吃「完備＋啟發式」。<span class="en">5A10's method-picker. First ask whether the constraint graph has a cycle: no cycle (a tree) → tree-CSP (two passes, O(n·d²), zero backtracking). Has a cycle → can a small node set be removed to make it a tree? If yes → cutset conditioning (turn one hard problem into dᶜ tree problems). If the cutset can't be made small, look at scale: huge with many solutions → min-conflicts (rolls downhill, near-constant steps, but not complete); otherwise a general dense graph → backtracking + MRV + LCV + forward checking (complete and general, heuristics prune the exponential space). The three deciding factors — cycle? cutset size? scale/solution-density — map to four distinct strengths: structure dividend, divide-and-conquer, law of large numbers, and completeness-plus-heuristics.</span></figcaption>
+</figure>
+
 動的看：上方互動頁 §6.5 面板可「移除 cutset SA」把澳洲圖變成樹。
 
 ::: en
