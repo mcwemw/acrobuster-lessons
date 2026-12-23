@@ -61,22 +61,40 @@ CSP 是「搜尋」線的轉折點:前面(Ch3–5)把狀態當黑箱,CSP 第一�
 
 **選方法（PREP 論述結構）**
 
-> **Point（論點）**：拿到一個問題,先問「它能不能寫成〈變數＋值域＋約束〉?」能,就不要用 Ch3 的盲目搜尋——改用 CSP 的武器。
+> **Point（論點）**：拿到題目別急著挑演算法。先問一句白話的問題：「這題能不能寫成〈變數＋值域＋約束〉?」能——就別再用 Ch3 那種把整個狀態當黑箱、硬搜的方法。
 >
-> **Reason（理由）**：因為一旦狀態是 factored 的,你就能在搜尋**之外**做 inference(約束傳播),並用**狀態內部資訊**排序(MRV/LCV)——這些 Ch3 的原子黑箱狀態根本做不到。所以「能否 factor」直接決定你能不能動用傳播與結構這兩把利器。
+> **Reason（理由）**：因為狀態一旦被拆開(factored),你會多兩件黑箱根本做不到的事。第一,可以在真正開始搜尋**之前**就用約束把不可能的值刪掉(約束傳播)。第二,可以看進狀態內部、挑「最快會卡住」的變數先做(MRV)。狀態是黑箱時這兩件都辦不到——所以「能不能拆開」就直接決定你手上有沒有這些工具。
 >
-> **Example（例證）**：地圖/排課/數獨/頻率指派(相鄰互斥)→ 標準 CSP:**AC-3 預處理 ＋ 回溯＋MRV＋LCV＋前向檢查**;約束密、解稀疏且規模大(n 皇后、排班)→ **min-conflicts 區域搜尋**;約束圖接近樹或能砍出小 cutset(鏈狀、稀疏地圖)→ **樹狀 O(n·d²) ／ cutset 條件化**,別硬跑一般回溯。
+> **Example（例證）**：拆得開之後,再看它的**約束圖長什麼樣**,方法就跟著定。一般的地圖／排課／數獨／頻率指派(相鄰互斥)→ 標準 CSP:**AC-3 先清一遍 ＋ 回溯＋MRV＋LCV＋前向檢查**;約束很密、解很少又規模很大(n 皇后、排大班表)→ **min-conflicts 區域搜尋**;約束圖接近一棵樹、或拿掉幾個點就變成樹(鏈狀、稀疏地圖)→ 走 **樹狀 O(n·d²)／cutset 條件化**,別硬跑一般回溯。
 >
-> **Point（結論）**：把「要不要用 CSP」換成「**狀態能不能 factor**」,方法就自己浮出來:能 factor → 傳播＋排序＋結構;不能 → 退回 Ch3 的 frontier 搜尋。
+> **Point（結論）**：把「要不要用 CSP」這個問題,換成「**狀態能不能 factor**」。能 factor → 傳播＋排序＋結構三件一起上;不能 → 乖乖退回 Ch3 的 frontier 搜尋。
+
+**案例數值推論：澳洲 7 區著色，到底該用哪招？**（把上面的選法走一遍、帶數字看）
+
+> **① 能不能 factor?** 變數＝7 個區 `{WA,NT,Q,NSW,V,SA,T}`、值域＝3 色、約束＝相鄰不同色 → 能。先把 Ch3 盲搜的代價算出來:7 個區各 3 色 ＝ **3⁷ ＝ 2187** 種完整塗法,黑箱搜尋等於要在這 2187 種裡亂試。既然能 factor,就不該這樣搜。
+>
+> **② 先讓「結構」幫你省力——有些答案不搜就知道。** 把約束圖畫出來會看到 **WA–NT–SA 兩兩相鄰 ＝ 一個三角形(K₃)**。光這個三角形就給你兩個免搜的結論:
+> - 只有 **2 色**時:K₃ 不可能 2 著色 → 解數 ＝ **0**。方法選擇到此結束,連搜都不用開。
+> - **3 色**時:解是存在的(全圖共 **18 組**,見下方練習 6.1)——值得往下解。
+>
+> **③ 圖有三角形＝不是樹,但差一點點。** 樹狀 O(n·d²) 快解需要圖是一棵樹;澳洲圖有迴圈,不是樹。但只要拿掉 **SA 這 1 個點**(它連 5 個鄰居、degree 最高),剩下的圖就變成樹了 → **cutset ＝ {SA}、大小 1**。於是用 **cutset 條件化**:SA 的 **3** 種顏色各解一次樹,每次樹解是多項式級 **O(n·d²) ≈ 6·3² ＝ 54** 的工作量,合計約 **3 × 54 ＝ 162**——用結構把 2187 的指數級壓成 162 的多項式級。
+>
+> **④ 若不做 cutset、走標準回溯,排序＋傳播又省多少?** 用 MRV 先挑 SA(它最受限),一指派,**前向檢查**立刻把它 5 個鄰居的值域從 **3 砍到 2**;再用 LCV 挑最不卡鄰居的顏色。效果是:矛盾會在樹根附近就被約束傳播變成一次值域清空(見下方練習 6.11,`Q` 的值域被清成 ∅),而不是深搜老半天才回溯。
+>
+> **一句話收束**：同一題,「能不能 factor」回答完之後,接著讓約束圖的**結構數字**說話——三角形 → 2 色 0 解、cutset 大小 1 → 162 vs 2187——該用哪招就自己浮出來了。這就是「選方法」實際的推論過程。
 
 > **為什麼 MRV 與 LCV 方向相反卻都對**：**選變數要 fail-first(挑最受限的),選值要 succeed-first(挑最不設限的)**。差別在:變數是「先問哪一題」——問最可能卡住的,好早點剪枝;值是「先試哪個答案」——一個變數只需**一個**值成功,所以先試最可能讓子問題續命的。narrow the tree, then walk the branch most likely to bear fruit。(見 ex 6.9)
 
 ::: en
-CSP is the turning point of the search line: Ch3–5 treat a state as a black box; CSP first **opens the state's internal structure**, making it a prelude to logic (Ch7+), planning, and probabilistic graphical models — all of which rely on factored/structured representations. **P-R-E-P:** **Point** — first ask "can this be written as ⟨variables, domains, constraints⟩?"; if yes, don't use Ch3's blind search — use CSP's weapons. **Reason** — once the state is factored you can do inference *outside* search (propagation) and order by *internal* information (MRV/LCV), which atomic black-box states can't. **Example** — map/timetabling/Sudoku/frequency-assignment → standard CSP (AC-3 preprocessing + backtracking + MRV + LCV + forward checking); dense constraints, sparse solutions, large scale (n-queens, scheduling) → min-conflicts local search; near-tree constraint graphs or a small cutset → tree O(n·d²) / cutset conditioning. **Point** — replace "should I use CSP?" with "can the state be factored?" and the method surfaces. Why MRV and LCV point in opposite directions yet are both right: choose the *variable* fail-first (most-constrained, to prune early) but the *value* succeed-first (least-constraining, since one working value suffices) — narrow the tree, then walk the branch most likely to bear fruit (ex 6.9).
+CSP is the turning point of the search line: Ch3–5 treat a state as a black box; CSP first **opens the state's internal structure**, making it a prelude to logic (Ch7+), planning, and probabilistic graphical models — all of which rely on factored/structured representations. **Choosing a method (P-R-E-P), in plain terms:** **Point** — before reaching for an algorithm, ask one plain question: "can this be written as ⟨variables, domains, constraints⟩?" If yes, don't use Ch3's blind, treat-the-state-as-a-black-box search. **Reason** — factoring the state buys two things a black box can't: you can delete impossible values *before* you even start searching (propagation), and you can look inside the state to assign the variable most likely to get stuck first (MRV). No factoring, no tools. **Example** — once it factors, let the *shape of the constraint graph* pick the method: ordinary map/timetabling/Sudoku/frequency-assignment → standard CSP (AC-3 preprocessing + backtracking + MRV + LCV + forward checking); dense constraints, few solutions, large scale (n-queens, big rosters) → min-conflicts local search; a near-tree graph, or one that becomes a tree after removing a few nodes → tree O(n·d²) / cutset conditioning — don't grind generic backtracking. **Point** — replace "should I use CSP?" with "can the state be factored?" and the method surfaces.
+
+**Worked numerical reasoning — Australia's 7 regions: which method?** (running the selection above, with numbers): **(1) Does it factor?** Variables = 7 regions `{WA,NT,Q,NSW,V,SA,T}`, domain = 3 colours, constraint = adjacent-differ → yes. Ch3 blind search would face **3⁷ = 2187** complete colourings to flail through; since it factors, don't. **(2) Let structure answer for free:** `WA–NT–SA` form a triangle (K₃). That triangle alone gives two no-search answers — with **2 colours**, K₃ isn't 2-colourable → **0** solutions (stop, don't even search); with **3 colours**, solutions exist (**18** total, see ex 6.1). **(3) Triangle ⇒ not a tree, but close:** tree O(n·d²) needs a tree; Australia has a cycle. Remove the single node **SA** (degree 5, the highest) and the rest *is* a tree → **cutset = {SA}, size 1**. So cutset-condition: solve the tree once per SA colour, **3 × O(n·d²) ≈ 3 × (6·3²) = 3 × 54 = 162** — structure turns the exponential 2187 into a polynomial 162. **(4) If you skip the cutset and run plain backtracking:** MRV picks SA first (most constrained); one assignment and forward checking shrinks its 5 neighbours' domains **3 → 2**; LCV then picks the colour that boxes neighbours in least. Contradictions collapse to a domain wipe-out near the root (ex 6.11: `Q` empties to ∅) instead of surfacing after a deep, wasted descent. **One line:** after "does it factor?" the *structure numbers* (triangle → 0 solutions at 2 colours; cutset size 1 → 162 vs 2187) make the method obvious — that is what method-selection reasoning actually looks like.
+
+Why MRV and LCV point in opposite directions yet are both right: choose the *variable* fail-first (most-constrained, to prune early) but the *value* succeed-first (least-constraining, since one working value suffices) — narrow the tree, then walk the branch most likely to bear fruit (ex 6.9).
 :::
 
 ::: src
-出處 Source：AIMA 3rd ed. §6.1–6.5 及作者觀點整合（「能否 factor」選型軸、MRV/LCV 的 fail-first vs succeed-first 對比為作者論述）。Author's synthesis based on R&N §6.1–6.5.
+出處 Source：AIMA 3rd ed. §6.1–6.5 及作者觀點整合（「能否 factor」選型軸、MRV/LCV 的 fail-first vs succeed-first 對比為作者論述）。案例數值皆可溯源：3⁷=2187 為 7 區×3 色全賦值數；2 色 0 組／3 色 18 組同練習 6.1（AIMA 標準結果）；SA 為 §6.5 指定 cutset、樹狀 O(n·d²) 為 §6.5；∅ 清空見練習 6.11。O(n·d²)≈6·3²=54 之 n=6 為移除 SA 後其餘區數，屬作者示例代入。Author's synthesis based on R&N §6.1–6.5; worked numbers trace to §6.1/§6.5 and ex 6.1/6.11 (the 54/162 arithmetic is the author's illustrative substitution).
 :::
 
 ## 互動視覺化導覽 · Interactive Visualisation Guide
