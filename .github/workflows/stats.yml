@@ -19,7 +19,8 @@ jobs:
           GC_SITE:  https://mcwemw.goatcounter.com
           GC_START: '2026-12-23T00:00:00Z'
           GC_BASE:  /acrobuster-lessons
-          GC_EXPECT_COUNT: '114'          # 精確鎖定;日後增刪課程須同步改此值
+          # 期望篇數由 build.py 自動帶出(content/lesson-count.txt),增刪課程重 build 即同步,不必動此檔。
+          # 要臨時手動覆蓋可設 GC_EXPECT_COUNT。
         run: python3 .github/scripts/fetch_stats.py
       - name: Commit & push if changed
         run: |

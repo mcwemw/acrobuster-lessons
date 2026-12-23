@@ -4,8 +4,18 @@ SITE  = os.environ["GC_SITE"].rstrip("/")
 TOKEN = os.environ["GC_TOKEN"]
 START = os.environ.get("GC_START", "2026-12-23T00:00:00Z")   # beacon 上線日
 BASE  = os.environ.get("GC_BASE", "/acrobuster-lessons")      # Pages 專案子路徑
-EXPECT_COUNT = int(os.environ.get("GC_EXPECT_COUNT", "114"))  # 精確鎖定篇數(變更課程數須同步改)
+COUNT_FILE = os.environ.get("GC_COUNT_FILE", "content/lesson-count.txt")  # build.py 自動帶出的權威篇數
 OUT   = "stats.json"
+
+
+def expected_count():
+    """期望篇數:優先讀環境變數 GC_EXPECT_COUNT(選用手動覆蓋),
+    否則讀 build.py 生成的 content/lesson-count.txt。兩者皆無→拋例外(fail-closed)。"""
+    env = os.environ.get("GC_EXPECT_COUNT", "").strip()
+    if env:
+        return int(env)
+    with open(COUNT_FILE, encoding="utf-8") as f:
+        return int(f.read().strip())
 
 
 def api(params):
@@ -69,8 +79,9 @@ def expected_paths():                             # 排除 _ 開頭的模板/部
 
 def main():
     exp = expected_paths()
-    if len(exp) != EXPECT_COUNT:                   # 精確斷言:少抓/多抓任一篇都中止
-        sys.stderr.write("expected_paths=%d != GC_EXPECT_COUNT=%d, aborting\n" % (len(exp), EXPECT_COUNT))
+    want = expected_count()                        # 權威篇數(來自 lesson-count.txt 或 env 覆蓋)
+    if len(exp) != want:                           # 精確斷言:少抓/多抓任一篇都中止
+        sys.stderr.write("lessons/*.html=%d != expected=%d (content/lesson-count.txt), aborting\n" % (len(exp), want))
         return 1
     try:
         fetched = fetch_all()                      # 完整分頁成功才往下

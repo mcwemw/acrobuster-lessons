@@ -48,7 +48,7 @@ CARD_TMPL = """<!DOCTYPE html>
     <span>本頁造訪 Page visits <span id="gc_page_visits">—</span></span>
   </div>
   <div style="margin-top:4px;font-size:.72em;opacity:.55">
-    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重,為累計造訪數、非永久辨識自然人數,與前三項口徑不同)<span id="gc_updated"></span>
+    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重、非永久辨識自然人數,與前三項口徑不同;本頁至少計入你這次造訪)<span id="gc_updated"></span>
   </div>
 </footer>
 <script defer src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
@@ -67,7 +67,7 @@ CARD_TMPL = """<!DOCTYPE html>
     .then(function(d){{
       if(!d.generated_at || !d.pages) throw 0;
       var el=document.getElementById('gc_page_visits');
-      if(el){{ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'?n:0); }}
+      if(el){{ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'&&n>0?n:1); }}  // 本頁至少計入本次造訪
       var u=document.getElementById('gc_updated');
       if(u&&d.generated_at) u.textContent=' · 更新 '+d.generated_at.slice(0,16).replace('T',' ')+' UTC';
     }})
@@ -281,6 +281,11 @@ def main(argv):
           json.dumps(index, ensure_ascii=False, indent=2) + ";\n")
     open(os.path.join(out_dir, "content", "lessons.js"), "w", encoding="utf-8").write(js)
     print("built content/lessons.js  (%d cards)" % len(index))
+    # content/lesson-count.txt:權威篇數(=卡片數),供 stats workflow 自動帶出 GC_EXPECT_COUNT,
+    # 免得增刪課程時忘了手改 .github/workflows/stats.yml。生成檔,勿手改。
+    cnt_path = os.path.join(out_dir, "content", "lesson-count.txt")
+    open(cnt_path, "w", encoding="utf-8").write("%d\n" % len(index))
+    print("built content/lesson-count.txt  (%d)" % len(index))
     return 0
 
 
