@@ -331,6 +331,63 @@ links: []
 出處 Source：作者原創生活化比喻（萌蝦家族晚餐），把 AIMA §7.5–7.7 五個推論法映射到日常推理；角色僅為教學擬人，非 R&N 原文。Author's original everyday analogy (crayfish-family dinner) mapping R&N §7.5–7.7 inference methods to daily reasoning; mascots are pedagogical personification, not from R&N.
 :::
 
+**WalkSAT 白話特寫：萌蝦家族亂試湊菜單 · WalkSAT up close**——五法裡 WalkSAT 最難懂（它「不完備」），單獨用一桌菜把它演一遍。WalkSAT ＝「**懶得推理，直接亂試再修**」：
+
+> **情境**：今晚菜單要同時討好三隻——**IKARI 要有湯**、**5A10 別全冷盤**、**Manten 要甜點**（三條偏好＝三個子句）。<br>
+> **怎麼走**：隨便先擺一版 → 看誰皺眉 → **翻動一道菜**讓更多隻滿意 → 重複，幾輪就湊到**全員點頭**。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 312" width="100%" role="img" aria-label="WalkSAT 白話演練圖：三條偏好（IKARI 要有湯、5A10 別全冷盤、Manten 要甜點）。版本①隨機擺只滿足 1/3，翻一道加湯變 2/3，再翻一道加甜點變 3/3 全員滿意。下方提醒：若偏好互斥根本湊不出，WalkSAT 會一直翻、永遠到不了全滿足，也不宣告無解（不完備）。">
+<rect x="0" y="0" width="720" height="312" rx="16" fill="#0F1535"/>
+<defs><marker id="ws109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">WalkSAT 白話：亂試湊菜單，翻到全員滿意</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="24" y="48" width="188" height="150" rx="11" fill="#F5F7FC"/>
+<rect x="24" y="48" width="188" height="28" rx="11" fill="#182046"/>
+<text x="118" y="67" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">① 隨機擺</text>
+<text x="40" y="104" fill="#E74238" font-size="12" font-weight="700">✗ 要有湯</text>
+<text x="40" y="130" fill="#1a7e38" font-size="12" font-weight="700">✓ 別全冷盤</text>
+<text x="40" y="156" fill="#E74238" font-size="12" font-weight="700">✗ 要甜點</text>
+<text x="118" y="186" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">滿足 1/3</text>
+<rect x="266" y="48" width="188" height="150" rx="11" fill="#F5F7FC"/>
+<rect x="266" y="48" width="188" height="28" rx="11" fill="#182046"/>
+<text x="360" y="67" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">② 翻：加一道湯</text>
+<text x="282" y="104" fill="#1a7e38" font-size="12" font-weight="700">✓ 要有湯</text>
+<text x="282" y="130" fill="#1a7e38" font-size="12" font-weight="700">✓ 別全冷盤</text>
+<text x="282" y="156" fill="#E74238" font-size="12" font-weight="700">✗ 要甜點</text>
+<text x="360" y="186" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">滿足 2/3</text>
+<rect x="508" y="48" width="188" height="150" rx="11" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/>
+<rect x="508" y="48" width="188" height="28" rx="11" fill="#34C759"/>
+<text x="602" y="67" text-anchor="middle" fill="#0F2E18" font-size="13" font-weight="700">③ 翻：加甜點</text>
+<text x="524" y="104" fill="#1a7e38" font-size="12" font-weight="700">✓ 要有湯</text>
+<text x="524" y="130" fill="#1a7e38" font-size="12" font-weight="700">✓ 別全冷盤</text>
+<text x="524" y="156" fill="#1a7e38" font-size="12" font-weight="700">✓ 要甜點</text>
+<text x="602" y="186" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">滿足 3/3 全員 ✓</text>
+<line x1="214" y1="123" x2="264" y2="123" stroke="#34C759" stroke-width="3" marker-end="url(#ws109)"/>
+<line x1="456" y1="123" x2="506" y2="123" stroke="#34C759" stroke-width="3" marker-end="url(#ws109)"/>
+<text x="239" y="113" text-anchor="middle" fill="#8892b0" font-size="10">翻一道</text>
+<text x="481" y="113" text-anchor="middle" fill="#8892b0" font-size="10">翻一道</text>
+<rect x="24" y="222" width="672" height="72" rx="10" fill="#2A1618" stroke="#E74238" stroke-width="1.5"/>
+<text x="40" y="246" fill="#E74238" font-size="13" font-weight="700">🔴 但它不完備</text>
+<text x="40" y="270" fill="#F5F7FC" font-size="12">若三條偏好互斥（如「全部冷盤」又「一定要熱湯」）根本湊不出 → WalkSAT 只會一直翻、永遠到不了全 ✓，</text>
+<text x="40" y="288" fill="#F5F7FC" font-size="12">也不敢宣布「今晚辦不成」。要確定「真的湊不出」＝改用會窮盡的 DPLL／會證矛盾的 resolution。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>WalkSAT ＝亂試＋局部修</strong>：隨機先擺一版菜單（滿足 1/3）→ 每次<strong>翻動一道菜</strong>讓更多隻滿意（2/3 → 3/3）→ 湊到全員點頭。<strong style="color:#1a7e38">湊得出時超快</strong>（大桌菜不必窮舉）；但<strong style="color:#c0392b">不完備</strong>——若偏好互斥、根本湊不出，它只會一直翻、永遠不敢說「辦不成」（找不到 ≠ 證明無解）。<span class="en">WalkSAT = random guess + local repair: start from a random menu (1/3 satisfied), flip one dish each step to satisfy more crayfish (2/3 → 3/3), until everyone's happy. Very fast when a solution *exists* (no need to enumerate every menu); but **incomplete** — if the preferences are mutually exclusive and no menu works, it just keeps flipping and never dares declare "impossible" (not finding ≠ proving unsatisfiable). To be sure it's truly impossible, switch to DPLL (exhaustive) or resolution (proves the contradiction). Author's original mascot analogy of R&N §7.7.</span></figcaption>
+</figure>
+
+- ✅ **湊得出時超快**：大桌菜（很多道、很多偏好）只要「存在一種擺法大家都 OK」，WalkSAT 翻幾下就中，不必像 IKARI 窮舉所有菜單。
+- 🔴 **但它不完備**：偏好互相打架、根本湊不出時，WalkSAT <span class="tag-warn">一直翻、永遠到不了全 ✓</span>，也**不敢宣布「辦不成」**——找不到 ≠ 證明無解。
+- **要確定「真的湊不出」**：換會窮盡的 **DPLL**／會證矛盾的 **resolution**（＝符號版 ③ 的「證 `KB∧¬R` 不可滿足」）。
+
+::: en
+**WalkSAT up close (plain version).** Tonight's menu must please three crayfish at once — IKARI wants soup, 5A10 wants "not all cold dishes," Manten wants dessert (three preferences = three clauses). WalkSAT = *guess then repair*: lay out a random menu (1/3 satisfied), flip one dish each round to satisfy more of them (2/3 → 3/3) until everyone nods. Very fast when a satisfying menu *exists* (no enumerating every menu); but **incomplete** — if the preferences are mutually exclusive so no menu works, WalkSAT just keeps flipping forever and never declares "impossible" (not finding ≠ proving unsatisfiable). To be certain it's truly impossible, use the exhaustive DPLL or the contradiction-proving resolution (the symbolic version's step ③: prove `KB∧¬R` unsatisfiable).
+:::
+
+::: src
+出處 Source：作者原創生活化比喻（萌蝦家族湊菜單），示範 WalkSAT 的局部搜尋與「不完備」；依 AIMA 3rd ed. §7.7（WalkSAT, local search for SAT）。Author's original crayfish analogy illustrating WalkSAT's local search and incompleteness, per R&N §7.7.
+:::
+
 **進階：有別的可以煮嗎？——當「不確定是哪個食材」· reasoning by cases**——把故事升級一格，就能看出「KB 子句形狀」怎麼逼你換工具：
 
 > **升級版 KB**：規則 `有麵 → 能煮`、`有飯 → 能煮`；事實 `有麵 ∨ 有飯`（冰箱**至少有一個，但不知道是哪個**）；查詢：**能煮嗎？**
