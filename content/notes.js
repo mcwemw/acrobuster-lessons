@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-25",
+    "title": "Does RAG Know When Retrieval Is Wrong? — CDD 診斷 Context Compliance",
+    "title_en": "Diagnosing Context Compliance under Knowledge Conflict with Context-Driven Decomposition",
+    "source": "Chen et al. 2026 · arXiv:2605.14473 · arXiv preprint · non-CC",
+    "img": "2026-12-25_rag-context-compliance.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-24",
     "title": "Sam-ELO — 把標注者異質性從誤差轉為訊號的穩定競技場式評估",
     "title_en": "Sam-ELO — Stable Annotator Modeling ELO for Arena-Based LLM Evaluation",

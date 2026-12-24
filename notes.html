@@ -56,6 +56,54 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-rag-context-compliance" class="note" data-tag="RAG" data-search="2026-12-25 does rag know when retrieval is wrong? — cdd 診斷 context compliance diagnosing context compliance under knowledge conflict with context-driven decomposition chen et al. 2026 · arxiv:2605.14473 · arxiv preprint · non-cc rag 核心問題 · question rag 給出正確答案，但它真的「讀了」retrieved context 嗎？答對 ≠ 依據 context，怎麼測？ 🔴 背景與痛點 · red chen, yihang; qian, pin; wang, su; zhang, sipeng; xu, huan; lin, shuhuai; wei, xinpeng (2026-05-14)，arxiv:2605.14473 痛點：rag 評估只看最終答案正確與否，無法區分「讀了 context」vs「依賴先備知識」vs「事後合理化引用」三種行為 知識衝突下 standard rag：truthfulqa 最惡劣探測正確率僅 15.0% 授權：arxiv preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow context compliance：retrieved context 控制答案的程度（即使與先備知識衝突） cdd（context-driven decomposition）：推斷時的診斷干預工具 cdd 四步：引出 contextual/prior 答案 → 隔離衝突前提 → 記錄 resolution trace → 擾動測試可觀測行為 壓力測試：epi-scale · truthfulqa misconception injection · entity swap · logical contradiction entity swap 表現：88.0% vs 79.3%（cdd vs conflict-aware 指令基線） → judge-pilot 中 warn 類別：模型用先備知識但答對 = compliance 低點，非真 hallucination 🔵 原文依據 · blue (quotes) &quot;did the model follow retrieved evidence, rely on its parametric prior, or produce a post-hoc rationale?&quot;&quot;we study this as context compliance, the regime in which retrieved context controls the answer even when it conflicts with the model's prior knowledge.&quot;&quot;standard rag reaches only 15.0%&quot; (worst-case misconception injection)&quot;explicit decomposition improves controlled-conflict robustness over a conflict-aware instruction baseline&quot;&quot;we frame rag conflict handling as an observability problem.&quot; 🟠 我的想法 · takeaway 核心教訓：「正確答案」≠「讀了 context」—— compliance 才是 faithfulness 的真實測量軸 judge-pilot 意涵：warn（正確但靠先備知識）vs hallucination（錯誤）= compliance 分層，cdd 可提供診斷依據 研究機會：cdd 作診斷工具可擴充三層分類框架（hallucination/warn/faithful）的可解釋性，讓 faithfulness 評估從「答案對不對」進化到「機制對不對」">
+      <div class="id">2026-12-25</div>
+      <h2 style="margin:4px 0 2px">Does RAG Know When Retrieval Is Wrong? — CDD 診斷 Context Compliance<span class="en">Diagnosing Context Compliance under Knowledge Conflict with Context-Driven Decomposition</span></h2>
+      <div class="src">出處 Source：Chen et al. 2026 · arXiv:2605.14473 · arXiv preprint · non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 給出正確答案，但它真的「讀了」retrieved context 嗎？答對 ≠ 依據 context，怎麼測？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Chen, Yihang; Qian, Pin; Wang, Su; Zhang, Sipeng; Xu, Huan; Lin, Shuhuai; Wei, Xinpeng (2026-05-14)，arXiv:2605.14473</li>
+        <li>痛點：RAG 評估只看最終答案正確與否，無法區分「讀了 context」vs「依賴先備知識」vs「事後合理化引用」三種行為</li>
+        <li>知識衝突下 Standard RAG：TruthfulQA 最惡劣探測正確率僅 15.0%</li>
+        <li>授權：arXiv preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>Context Compliance：retrieved context 控制答案的程度（即使與先備知識衝突）</li>
+        <li>CDD（Context-Driven Decomposition）：推斷時的診斷干預工具</li>
+        <li>CDD 四步：引出 contextual/prior 答案 → 隔離衝突前提 → 記錄 resolution trace → 擾動測試可觀測行為</li>
+        <li>壓力測試：Epi-Scale · TruthfulQA misconception injection · Entity Swap · Logical Contradiction</li>
+        <li>Entity Swap 表現：88.0% vs 79.3%（CDD vs conflict-aware 指令基線）</li>
+        <li>→ judge-pilot 中 WARN 類別：模型用先備知識但答對 = compliance 低點，非真 hallucination</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"did the model follow retrieved evidence, rely on its parametric prior, or produce a post-hoc rationale?"<br>"We study this as context compliance, the regime in which retrieved context controls the answer even when it conflicts with the model's prior knowledge."<br>"Standard RAG reaches only 15.0%" (worst-case misconception injection)<br>"explicit decomposition improves controlled-conflict robustness over a conflict-aware instruction baseline"<br>"We frame RAG conflict handling as an observability problem."</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心教訓：「正確答案」≠「讀了 context」—— compliance 才是 faithfulness 的真實測量軸</li>
+        <li>judge-pilot 意涵：WARN（正確但靠先備知識）vs HALLUCINATION（錯誤）= compliance 分層，CDD 可提供診斷依據</li>
+        <li>研究機會：CDD 作診斷工具可擴充三層分類框架（HALLUCINATION/WARN/FAITHFUL）的可解釋性，讓 faithfulness 評估從「答案對不對」進化到「機制對不對」</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-25_rag-context-compliance_mindmap.png" alt="筆記心智圖 Does RAG Know When Retrieval Is Wrong? — CDD 診斷 Context Compliance" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-25_rag-context-compliance.png" alt="Does RAG Know When Retrieval Is Wrong? — CDD 診斷 Context Compliance" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-sam-elo" class="note" data-tag="AI 工程" data-search="2026-12-24 sam-elo — 把標注者異質性從誤差轉為訊號的穩定競技場式評估 sam-elo — stable annotator modeling elo for arena-based llm evaluation liu et al. 2026 · arxiv preprint · arxiv-non-cc ai 工程 核心問題 · question 標注者異質性會讓競技場式 llm 排名不穩定嗎？sam-elo 怎麼解？ 🔴 背景與痛點 · red liu, zi-rui et al. (2026-12-04)，arxiv preprint，zotero rag evaluation (xpqgrfar) 痛點：現有競技場式 elo 框架假設標注者同質，忽略偏好異質性，導致排名有偏差且不穩定 忽略標注者的 expertise、判斷標準、偏好型態差異 = 系統性測量誤差 授權：arxiv preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow am-elo：為每位標注者建立個體偏好模型，提升 elo 系統表達力 sam-elo = am-elo + so（穩定優化）+ si（穩定初始化） so：穩定聯合估計，解 am-elo 非凸優化問題 si：穩定初始化，保證收斂至經驗全局最小值 實驗：真實資料集 + 合成資料集皆驗證有效 → judge-pilot 多元判官可靠度建模 → 跨語言標注者系統偏差修正 🔵 原文依據 · blue (quotes) &quot;existing arena-based evaluation frameworks rely on a simplifying assumption that all annotators are homogeneous&quot; &quot;human annotators exhibit substantial heterogeneity in expertise, judgment criteria, and preference patterns&quot; &quot;ignoring such variability can lead to biased rankings and unstable evaluation outcomes&quot; &quot;sam-elo can produce not only effective annotator discriminativity, but also stable model rankings that better align with human consensus&quot; &quot;at least one si-initialized so trajectory converges to an empirical global minimizer&quot; 🟠 我的想法 · takeaway 核心教訓：標注者偏好異質性本是訊號，不是雜訊——建模個體差異才能還原真實能力排名 → judge-pilot 設計意涵：招募多元判官（背景異質）並建模可靠度，優於平均投票 → 跨語言標注研究：標注者系統偏差可用類似框架（個體建模 + 穩定估計）修正">
       <div class="id">2026-12-24</div>
       <h2 style="margin:4px 0 2px">Sam-ELO — 把標注者異質性從誤差轉為訊號的穩定競技場式評估<span class="en">Sam-ELO — Stable Annotator Modeling ELO for Arena-Based LLM Evaluation</span></h2>
