@@ -275,6 +275,102 @@ links: []
 <figcaption>↑ <strong>選推論法流程圖</strong>：把「用哪個演算法」換成「<strong>我的 KB 是什麼子句形狀</strong>」，工具就自己浮出來。先確認能寫成宣告式 KB（不能就先建模／回 Ch3–6 搜尋）；能，再看形狀：<strong style="color:#1a7e38">全是定句</strong>→前向／後向<strong>鏈結</strong>（線性、別動 resolution 大砲）；<strong>一般 CNF 且要保證完備</strong>→<strong>resolution 反證</strong>（證 ¬β 矛盾）；<strong style="color:#b8860b">只需判斷存不存在滿足世界</strong>→<strong>DPLL</strong>（要完備）或 <strong>WalkSAT</strong>（規模大、求快、容忍不完備）。<span class="en">Pick-the-engine flowchart: replace "which algorithm?" with "what clause shape is my KB?" First check it can be a declarative KB (if not, model it / fall back to Ch3–6 search); if yes, read the shape — **all definite clauses** → forward/backward **chaining** (linear; don't wheel out the resolution cannon); **general CNF needing guaranteed completeness** → **resolution refutation** (show ¬β contradicts); **just need whether a satisfying world exists** → **DPLL** (complete) or **WalkSAT** (large instances, fast, tolerates incompleteness). Author's decision-flow synthesis of R&N §7.5–7.7.</span></figcaption>
 </figure>
 
+**方法演練：同一個 KB 跑五條路 · one KB, five engines**——為了讓五個演算法可直接對照，全用**同一個最小 KB**：
+
+> **共用設定 setup**（命題邏輯，三個符號 P、Q、R）<br>
+> 事實 fact：`P`　｜　規則 rules：`P⇒Q`、`Q⇒R`　｜　查詢 query β：`R`——問 **`KB ⊨ R`？**<br>
+> 等價 CNF 子句（給 DPLL／resolution 用）：`{P}`、`{¬P, Q}`、`{¬Q, R}`；測蘊涵再加否定查詢 `{¬R}`。
+
+**① TT-ENTAILS?（列真值表）**——3 符號 → 2³＝8 列。只保留讓 KB（＝`P ∧ (P⇒Q) ∧ (Q⇒R)`）為真的列，看 R 是否也真（`–` 表「整組、不必展開」）：
+
+| P | Q | R | KB 為真? | 則 R |
+|---|---|---|---|---|
+| T | T | T | <span class="tag-pass">✓ 唯一</span> | T |
+| T | T | F | <span class="tag-fail">✗</span> Q⇒R 假 | – |
+| T | F | – | <span class="tag-fail">✗</span> P⇒Q 假 | – |
+| F | – | – | <span class="tag-fail">✗</span> P 假 | – |
+
+> 8 列裡只有 **P=Q=R=T** 一列讓 KB 真，其中 R=T → **KB⊨R**。概念最乾淨，但符號一多就 O(2ⁿ) 爆掉。
+
+**② DPLL（測 `KB∧¬R` 是否 UNSAT）**——子句 `{P} {¬P,Q} {¬Q,R} {¬R}`：
+
+> 單元傳播：`{P}`→**P=T** ⟹ `{¬P,Q}` 塌成單元 `{Q}`→**Q=T** ⟹ `{¬Q,R}` 塌成 `{R}`→**R=T**；但 `{¬R}` 要 R=F → <span class="tag-fail">衝突</span>。一路單元傳播、**零分支**就得 UNSAT → **KB⊨R**。（這就是 DPLL 在定句上退化成線性傳播的樣子。）
+
+**③ WalkSAT（示範：它*證不了*這題）**——
+
+> WalkSAT 只找「滿足賦值」，**不宣告 UNSAT**。對可滿足的 KB 單跑：從隨機賦值 `P=T,Q=F,R=F`（違反 `P⇒Q`）→ 翻 `Q→T`（滿足 P⇒Q、破 Q⇒R）→ 翻 `R→T` → 命中 **P=Q=R=T** 全滿足。但要證蘊涵得判 `KB∧¬R` **不可滿足**——它只會一直翻、永遠找不到，也 <span class="tag-warn">不敢說無解</span>（不完備）。→ 證蘊涵請改用 DPLL／resolution。
+
+**④ resolution（反證：`KB∧¬R` 解消到 ∅）**——
+
+> `{P}`＋`{¬P,Q}` → `{Q}`　；　`{Q}`＋`{¬Q,R}` → `{R}`　；　`{R}`＋`{¬R}` → **∅**（空子句＝矛盾）。推到空子句 → `KB∧¬R` 不可滿足 → **KB⊨R**。∎
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="resolution 反證樹：底本子句 {P}、{¬P,Q}、{¬Q,R}、{¬R}。{P} 與 {¬P,Q} 解消得 {Q}；{Q} 與 {¬Q,R} 解消得 {R}；{R} 與 {¬R} 解消得空子句 ∅，代表 KB∧¬R 矛盾，故 KB⊨R。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">resolution 反證樹：KB∧¬R → ∅ · refutation to empty clause</text>
+<g font-family="Helvetica,Arial,sans-serif" stroke="#5566AA" stroke-width="2">
+<line x1="88" y1="80" x2="190" y2="116"/>
+<line x1="234" y1="80" x2="190" y2="116"/>
+<line x1="190" y1="152" x2="370" y2="188"/>
+<line x1="430" y1="80" x2="370" y2="188"/>
+<line x1="370" y1="224" x2="565" y2="252"/>
+<line x1="616" y1="80" x2="565" y2="252"/>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="middle">
+<rect x="50" y="46" width="76" height="34" rx="8" fill="#F5F7FC"/><text x="88" y="68" fill="#182046">{P}</text>
+<rect x="176" y="46" width="116" height="34" rx="8" fill="#F5F7FC"/><text x="234" y="68" fill="#182046">{¬P, Q}</text>
+<rect x="372" y="46" width="116" height="34" rx="8" fill="#F5F7FC"/><text x="430" y="68" fill="#182046">{¬Q, R}</text>
+<rect x="570" y="46" width="92" height="34" rx="8" fill="#F5F7FC"/><text x="616" y="68" fill="#182046">{¬R}</text>
+<rect x="150" y="116" width="80" height="34" rx="8" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/><text x="190" y="138" fill="#182046">{Q}</text>
+<rect x="330" y="188" width="80" height="34" rx="8" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/><text x="370" y="210" fill="#182046">{R}</text>
+<rect x="520" y="250" width="90" height="36" rx="8" fill="#FBE0DE" stroke="#E74238" stroke-width="2.5"/><text x="565" y="273" fill="#E74238">∅ 矛盾</text>
+</g>
+<text x="300" y="296" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">每步對一組互補文字解消；推到 ∅ = KB∧¬R 不可滿足 = 證得 KB⊨R ∎</text>
+</svg>
+<figcaption>↑ <strong>resolution 反證樹</strong>：四條底本子句兩兩對<strong>互補文字</strong>解消（消去 P／Q／R），一路併到<strong style="color:#c0392b">空子句 ∅</strong>——代表 `KB∧¬R` 自相矛盾，於是 `KB⊨R` 成立。這就是「要證 β，就證 ¬β 會矛盾」的反證法骨架。<span class="en">Resolution refutation tree: the four base clauses resolve pairwise on complementary literals (cancelling P / Q / R) down to the **empty clause ∅** — meaning KB∧¬R is contradictory, so KB⊨R holds. This is the skeleton of "prove β by showing ¬β contradicts." Author's worked example from R&N §7.5.</span></figcaption>
+</figure>
+
+**⑤ 前向／後向鏈結（本例全是定句，皆適用）**——
+
+> **前向 forward（資料驅動）**：已知 `P` → 觸發 `P⇒Q` 得 `Q` → 觸發 `Q⇒R` 得 `R`。查詢 R 出現 → **KB⊨R**。<br>
+> **後向 backward（目標驅動，Prolog）**：目標 `R` ← 需 `Q`（規則 `Q⇒R`）← 需 `P`（規則 `P⇒Q`）← `P` 是事實 <span class="tag-pass">✓</span>。回填 Q✓→R✓ → **KB⊨R**。<br>
+> 兩向都在**線性時間**走完同一條 P→Q→R 鏈：前向從左推到右、後向從右回推到左。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="鏈結演練圖：P⇒Q⇒R 定句鏈。前向鏈結是資料驅動，從事實 P 沿規則推到 Q 再到 R（上方綠色左到右箭頭）。後向鏈結是目標驅動，從查詢目標 R 回推需要 Q、再需要 P，P 是事實即達成（下方琥珀右到左箭頭，即 Prolog 執行模型）。">
+<rect x="0" y="0" width="720" height="250" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">鏈結演練：P⇒Q⇒R · forward vs backward chaining</text>
+<defs>
+<marker id="chF109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker>
+<marker id="chB109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker>
+</defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<circle cx="150" cy="130" r="32" fill="#F5F7FC"/><text x="150" y="138" text-anchor="middle" fill="#182046" font-size="20" font-weight="700">P</text>
+<circle cx="360" cy="130" r="32" fill="#F5F7FC"/><text x="360" y="138" text-anchor="middle" fill="#182046" font-size="20" font-weight="700">Q</text>
+<circle cx="570" cy="130" r="32" fill="#F5F7FC"/><text x="570" y="138" text-anchor="middle" fill="#182046" font-size="20" font-weight="700">R</text>
+<text x="150" y="182" text-anchor="middle" fill="#8892b0" font-size="11">事實 fact</text>
+<text x="570" y="182" text-anchor="middle" fill="#8892b0" font-size="11">查詢 query</text>
+<text x="255" y="139" text-anchor="middle" fill="#C8D0E8" font-size="12">P⇒Q</text>
+<text x="465" y="139" text-anchor="middle" fill="#C8D0E8" font-size="12">Q⇒R</text>
+<line x1="188" y1="100" x2="322" y2="100" stroke="#34C759" stroke-width="3" marker-end="url(#chF109)"/>
+<line x1="398" y1="100" x2="532" y2="100" stroke="#34C759" stroke-width="3" marker-end="url(#chF109)"/>
+<text x="360" y="60" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">前向 forward：資料驅動（P → Q → R）</text>
+<line x1="532" y1="165" x2="398" y2="165" stroke="#F2C14E" stroke-width="3" marker-end="url(#chB109)"/>
+<line x1="322" y1="165" x2="188" y2="165" stroke="#F2C14E" stroke-width="3" marker-end="url(#chB109)"/>
+<text x="360" y="214" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">後向 backward：目標驅動（R → Q → P，Prolog）</text>
+</g>
+</svg>
+<figcaption>↑ <strong>鏈結兩向</strong>：同一條 `P⇒Q⇒R` 定句鏈，<strong style="color:#1a7e38">前向</strong>從事實 `P` 資料驅動、一路觸發規則推到 `R`；<strong style="color:#b8860b">後向</strong>從目標 `R` 目標驅動、回推到需要 `P`，碰到事實即達成（這正是 Prolog／邏輯程式的執行模型）。兩向都線性。<span class="en">Two directions on the same definite-clause chain P⇒Q⇒R: **forward** is data-driven — from fact P, fire rules rightward to R; **backward** is goal-driven — from goal R, regress leftward to the needed P, satisfied at the fact (exactly Prolog's execution model). Both run in linear time. Author's worked example from R&N §7.6.</span></figcaption>
+</figure>
+
+::: en
+**One KB, five engines.** Shared setup (propositional, symbols P, Q, R): fact `P`; rules `P⇒Q`, `Q⇒R`; query `R` — does `KB ⊨ R`? CNF clauses: `{P} {¬P,Q} {¬Q,R}`, plus `{¬R}` to test entailment. **(1) TT-ENTAILS?** — of the 2³=8 models, only P=Q=R=T makes KB true, and there R=T → KB⊨R (clean, but O(2ⁿ)). **(2) DPLL** on `{P}{¬P,Q}{¬Q,R}{¬R}` — unit-propagate P=T ⟹ Q=T ⟹ R=T, but `{¬R}` forces R=F → conflict → UNSAT → KB⊨R (zero branching; DPLL degenerates to linear propagation on definite clauses). **(3) WalkSAT** — only *finds* satisfying assignments, never declares UNSAT; it can reach P=Q=R=T for a satisfiable KB, but proving entailment needs `KB∧¬R` *unsatisfiable*, which WalkSAT can only keep failing on (incomplete) — use DPLL/resolution instead. **(4) resolution** — `{P}+{¬P,Q}→{Q}`, `{Q}+{¬Q,R}→{R}`, `{R}+{¬R}→∅` (empty clause) → `KB∧¬R` unsatisfiable → KB⊨R ∎. **(5) chaining** (all definite here) — forward: from P fire P⇒Q→Q, Q⇒R→R → KB⊨R (data-driven); backward: goal R ← needs Q ← needs P ← fact ✓ → KB⊨R (goal-driven, Prolog); both linear on the same P→Q→R chain.
+:::
+
+::: src
+出處 Source：作者原創演練，以單一最小 KB（P；P⇒Q；Q⇒R；查詢 R）依 AIMA 3rd ed. §7.4–7.7 概念逐法推導；演算法性質（健全／完備／複雜度）為 R&N 結論。Author's own worked example on one minimal KB, derived step-by-step from R&N §7.4–7.7; algorithm properties are R&N's results.
+:::
+
 ## 為什麼重要 · Why it matters
 
 Ch7 是「搜尋線」轉進「知識／推理線」的門檻：Ch3–5 把狀態當原子黑箱、Ch6（CSP）把狀態拆成〈變數＋值域＋約束〉，Ch7 更進一步——用**邏輯句子**表示知識，推論變成一顆**領域無關**的引擎。它也是 Ch8（一階邏輯）、Ch9（一階推論）、知識表示的直接前奏。
