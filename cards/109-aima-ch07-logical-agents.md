@@ -673,6 +673,65 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 > **(5) α⊨β ⟺ (α∧¬β) unsatisfiable。** 由 (3)，α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable。而 ¬(α⇒β) ≡ ¬(¬α∨β) ≡ (α∧¬β)。故 α⊨β ⟺ (α∧¬β) 不可滿足。∎<br>
 > 教學點：**(5) 就是 resolution／DPLL 能證蘊涵的理論基礎**——要證 α⊨β，不必檢查「所有模型」，只要證明 (α∧¬β) 連**一個**滿足模型都沒有（反證法）。「證 β」被轉成「證 ¬β 會矛盾」。
 
+**白話版：一個「蘊涵」，三種問法（萌蝦家族版）· one entailment, three ways to ask**——同一個問題「α 能不能保證 β」，練習 7.6 告訴你可以**換成三種等價的問法**，而第三種最便宜。拿家規當例子：α＝「冰箱有菜」、β＝「今晚開得成飯」。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 312" width="100%" role="img" aria-label="蘊涵三種等價問法階梯：第一列 α⊨β 蘊涵本身,白話『凡有菜真的世界開飯都真』,代價是枚舉所有世界很貴。等價(3)往下。第二列 (α⇒β) valid 恆真,白話『把凡則承諾縮成一句話,它在每個世界都真』。等價(5)往下。第三列 (α∧¬β) unsatisfiable 不可滿足,白話『有菜卻開不成飯這種世界根本不存在』,用反證法最便宜,是 resolution 與 DPLL 的地基。左側 Manten 小龍蝦代言反證法。">
+<rect x="0" y="0" width="720" height="312" rx="16" fill="#0F1535"/>
+<defs><marker id="eq76" markerWidth="10" markerHeight="10" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<text x="392" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">同一個「α 保證 β」，三種等價問法——越往下越便宜</text>
+<image href="../assets/acro-manten.png" x="14" y="150" width="62" height="70"/>
+<text x="45" y="232" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">反證＝</text>
+<text x="45" y="245" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">Manten最愛</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="92" y="50" width="612" height="56" rx="11" fill="#F5F7FC"/>
+<rect x="100" y="58" width="150" height="40" rx="8" fill="#182046"/>
+<text x="175" y="76" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">α ⊨ β</text>
+<text x="175" y="93" text-anchor="middle" fill="#C8D0E8" font-size="10">蘊涵本身</text>
+<text x="262" y="83" fill="#1c2538" font-size="12.5">凡「有菜」真的世界，「開飯」都真</text>
+<rect x="566" y="62" width="130" height="32" rx="8" fill="#2A335E"/>
+<text x="631" y="82" text-anchor="middle" fill="#C8D0E8" font-size="11" font-weight="700">枚舉所有世界·貴</text>
+<rect x="92" y="128" width="612" height="56" rx="11" fill="#F5F7FC"/>
+<rect x="100" y="136" width="150" height="40" rx="8" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/>
+<text x="175" y="154" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">(α⇒β) valid</text>
+<text x="175" y="171" text-anchor="middle" fill="#1a7e38" font-size="10">(3) 恆真</text>
+<text x="262" y="161" fill="#1c2538" font-size="12.5">把「凡…則…」縮成一句話，它在每個世界都真</text>
+<rect x="566" y="140" width="130" height="32" rx="8" fill="#34C759"/>
+<text x="631" y="160" text-anchor="middle" fill="#0F2E18" font-size="11" font-weight="700">檢查是否恆真</text>
+<rect x="92" y="206" width="612" height="56" rx="11" fill="#F5F7FC"/>
+<rect x="100" y="214" width="150" height="40" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/>
+<text x="175" y="232" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">(α∧¬β) unsat</text>
+<text x="175" y="249" text-anchor="middle" fill="#F2C14E" font-size="10">(5) 反證</text>
+<text x="262" y="239" fill="#1c2538" font-size="12.5">「有菜卻開不成飯」的世界根本不存在</text>
+<rect x="566" y="218" width="130" height="32" rx="8" fill="#F2C14E"/>
+<text x="631" y="238" text-anchor="middle" fill="#182046" font-size="11" font-weight="700">反證·最便宜</text>
+<g stroke="#8892b0" stroke-width="2.5">
+<line x1="398" y1="107" x2="398" y2="127" marker-end="url(#eq76)"/>
+<line x1="398" y1="185" x2="398" y2="205" marker-end="url(#eq76)"/>
+</g>
+<text x="420" y="122" fill="#34C759" font-size="12" font-weight="700">⟺ (3)</text>
+<text x="420" y="200" fill="#F2C14E" font-size="12" font-weight="700">⟺ (5)</text>
+<rect x="92" y="276" width="612" height="26" rx="8" fill="#101838" stroke="#2A335E" stroke-width="1.5"/>
+<text x="106" y="293" fill="#8892b0" font-size="11">圖例 legend：<tspan fill="#2A335E" stroke="#8892b0">■</tspan> 枚舉=貴　｜　<tspan fill="#34C759">綠＝(3) 變恆真</tspan>　｜　<tspan fill="#F2C14E">黃＝(5) 變矛盾·resolution/DPLL 的地基</tspan></text>
+</g>
+</svg>
+<figcaption>↑ <strong>一個蘊涵，三種等價問法</strong>：要證「有菜就保證開得成飯」(α⊨β)，笨辦法是<strong>翻遍所有可能世界</strong>逐一檢查（貴）。練習 7.6 給你兩個等價轉換：<strong style="color:#1a7e38">(3)</strong> 把它變成「<strong>(α⇒β) 這句話恆真</strong>」；<strong style="color:#b8860b">(5)</strong> 再把它變成「<strong>(α∧¬β) 不可滿足</strong>」＝「『有菜卻開不成飯』這種世界連一個都湊不出來」。第三種最好用——這就是 <strong>Manten 的反證法</strong>：假設反例成立，推出矛盾，反例就被否決。<strong>resolution／DPLL 證蘊涵，用的正是第三種問法。</strong><span class="en">One entailment, three equivalent questions: to prove "ingredients guarantee dinner" (α⊨β), the naive way enumerates *every* possible world (expensive). Exercise 7.6 gives two equivalences: <strong>(3)</strong> turn it into "(α⇒β) is valid (true in every world)"; <strong>(5)</strong> turn that into "(α∧¬β) is unsatisfiable" = "a world where ingredients exist but dinner fails can't be built at all." The third is the workhorse — Manten's proof by contradiction: assume a counterexample, derive a contradiction, the counterexample is rejected. resolution / DPLL prove entailment using exactly this third framing. Author's mascot rendering of R&N Exercise 7.6.</span></figcaption>
+</figure>
+
+| 問法 | 符號 | 白話（家規版） | 怎麼查 · 代價 |
+|---|---|---|---|
+| 蘊涵本身 | `α ⊨ β` | 凡「有菜」真的世界，「開飯」都真 | 枚舉所有模型 · 貴 O(2ⁿ) |
+| (3) 變恆真 | `(α⇒β)` valid | 把「凡…則…」縮成一句恆真的話 | <span class="tag-pass">檢查是否恆真</span> |
+| (5) 變矛盾 | `(α∧¬β)` unsat | 「α 真但 β 假」的世界根本不存在 | <span class="tag-warn">反證法</span>：假設反例→推矛盾（resolution／DPLL 的地基） |
+
+::: en
+**Plain version: one entailment, three ways to ask (crayfish family).** The same question "does α guarantee β?" can be rephrased three equivalent ways, and the third is cheapest. House-rule example: α = "fridge has ingredients," β = "dinner happens tonight." **(3)** α⊨β ⟺ (α⇒β) is *valid* — fold "if α then β" into a single sentence that holds in every world. **(5)** α⊨β ⟺ (α∧¬β) is *unsatisfiable* — a world where "ingredients exist but dinner fails" simply cannot be built. The payoff: to prove β you don't enumerate all worlds, you show its negation contradicts (proof by contradiction) — the theoretical floor under resolution and DPLL.
+:::
+
+::: src
+出處 Source：證明依 AIMA Exercise 7.6（aimacode/aima-exercises, MIT）；白話家規例證、三問法階梯圖與 Manten 反證代言為作者原創教學改寫，概念依 R&N §7.4–7.5。Proof per aima-exercises 7.6 (MIT); the plain-language house-rule example, three-framing ladder figure and Manten reductio personification are the author's pedagogical rendering, concepts per R&N §7.4–7.5.
+:::
+
 **練習 7.12 — 判定下列句子是 valid／unsatisfiable／兩者皆非（Smoke, Fire, Heat, Big, Dumb）。**
 
 > 逐條（用「何時整句為假／為真」快速判，不必列滿真值表）：<br>
