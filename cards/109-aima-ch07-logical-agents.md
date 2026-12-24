@@ -137,6 +137,87 @@ links: []
 :::
 
 <figure class="lesson-hero" style="margin:16px 0">
+<svg viewBox="0 0 720 486" width="100%" role="img" aria-label="推論兩路全景圖：實作 ASK（要健全且完備）分兩大家族。① 模型檢查 model checking（枚舉真值世界）底下三個演算法：TT-ENTAILS 列 2ⁿ 模型逐一檢查（健全完備、O(2ⁿ)）、DPLL CNF 回溯加單元傳播純符號提早終止（健全完備、現代 SAT 骨架）、WalkSAT 隨機賦值貪婪翻轉（健全但不完備、大型可滿足極快）。② 定理證明 theorem proving（不枚舉直接推）底下兩個：resolution 把 KB∧¬β 轉 CNF 解消到空子句（反駁完備、反證法）、前向／後向鏈結限定句（健全完備、線性時間、後向即 Prolog）。">
+<rect x="0" y="0" width="720" height="486" rx="16" fill="#0F1535"/>
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">推論工具箱兩路全景 · two inference toolchains</text>
+<defs>
+<marker id="tc109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker>
+</defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="246" y="44" width="228" height="40" rx="10" fill="#F5F7FC"/>
+<text x="360" y="62" text-anchor="middle" fill="#182046" font-size="12" font-weight="700">實作 ASK · implement ASK</text>
+<text x="360" y="78" text-anchor="middle" fill="#1a7e38" font-size="11" font-weight="700">共同標準：要健全且完備</text>
+<line x1="360" y1="84" x2="360" y2="96" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="180" y1="96" x2="540" y2="96" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="180" y1="96" x2="180" y2="112" stroke="#8892b0" stroke-width="2.5" marker-end="url(#tc109)"/>
+<line x1="540" y1="96" x2="540" y2="112" stroke="#8892b0" stroke-width="2.5" marker-end="url(#tc109)"/>
+<rect x="24" y="114" width="312" height="44" rx="10" fill="#182046" stroke="#C8D0E8" stroke-width="2"/>
+<text x="180" y="134" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">① 模型檢查 model checking</text>
+<text x="180" y="150" text-anchor="middle" fill="#C8D0E8" font-size="11">枚舉真值世界 enumerate models</text>
+<rect x="384" y="114" width="312" height="44" rx="10" fill="#182046" stroke="#C8D0E8" stroke-width="2"/>
+<text x="540" y="134" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">② 定理證明 theorem proving</text>
+<text x="540" y="150" text-anchor="middle" fill="#C8D0E8" font-size="11">不枚舉，直接推 derive</text>
+<rect x="24" y="172" width="312" height="60" rx="9" fill="#F5F7FC"/>
+<rect x="24" y="172" width="8" height="60" rx="4" fill="#34C759"/>
+<text x="42" y="192" fill="#182046" font-size="13" font-weight="700">TT-ENTAILS?</text>
+<text x="42" y="210" fill="#1c2538" font-size="11">列所有 2ⁿ 模型逐一檢查</text>
+<text x="42" y="226" fill="#1a7e38" font-size="11" font-weight="700">健全✓ 完備✓ · O(2ⁿ)</text>
+<rect x="24" y="240" width="312" height="60" rx="9" fill="#F5F7FC"/>
+<rect x="24" y="240" width="8" height="60" rx="4" fill="#34C759"/>
+<text x="42" y="260" fill="#182046" font-size="13" font-weight="700">DPLL</text>
+<text x="42" y="278" fill="#1c2538" font-size="11">CNF 回溯＋單元傳播＋純符號＋提早終止</text>
+<text x="42" y="294" fill="#1a7e38" font-size="11" font-weight="700">健全✓ 完備✓ · 現代 SAT solver 骨架</text>
+<rect x="24" y="308" width="312" height="60" rx="9" fill="#F5F7FC"/>
+<rect x="24" y="308" width="8" height="60" rx="4" fill="#F2C14E"/>
+<text x="42" y="328" fill="#182046" font-size="13" font-weight="700">WalkSAT</text>
+<text x="42" y="346" fill="#1c2538" font-size="11">隨機賦值，每步翻一符號讓滿足子句變多</text>
+<text x="42" y="362" fill="#b8860b" font-size="11" font-weight="700">健全✓ 完備✗ · 大型可滿足極快</text>
+<rect x="384" y="172" width="312" height="92" rx="9" fill="#F5F7FC"/>
+<rect x="384" y="172" width="8" height="92" rx="4" fill="#182046"/>
+<text x="402" y="192" fill="#182046" font-size="13" font-weight="700">resolution 解消（§7.5）</text>
+<text x="402" y="212" fill="#1c2538" font-size="11">KB∧¬β → CNF</text>
+<text x="402" y="230" fill="#1c2538" font-size="11">對互補文字反覆解消 → 空子句 ∅</text>
+<text x="402" y="252" fill="#182046" font-size="11" font-weight="700">反駁完備 refutation-complete · 反證法</text>
+<rect x="384" y="272" width="312" height="92" rx="9" fill="#F5F7FC"/>
+<rect x="384" y="272" width="8" height="92" rx="4" fill="#34C759"/>
+<text x="402" y="292" fill="#182046" font-size="13" font-weight="700">前向／後向鏈結（§7.6）</text>
+<text x="402" y="312" fill="#1c2538" font-size="11">限定句；前向＝資料驅動</text>
+<text x="402" y="330" fill="#1c2538" font-size="11">後向＝目標驅動（Prolog）</text>
+<text x="402" y="352" fill="#1a7e38" font-size="11" font-weight="700">健全✓ 完備✓ · 線性時間</text>
+<rect x="24" y="384" width="672" height="82" rx="10" fill="#101838" stroke="#2A335E" stroke-width="1.5"/>
+<text x="42" y="406" fill="#C8D0E8" font-size="12" font-weight="700">圖例 legend</text>
+<rect x="150" y="396" width="14" height="14" rx="3" fill="#34C759"/>
+<text x="171" y="408" fill="#F5F7FC" font-size="11">健全＋完備（可靠）</text>
+<rect x="330" y="396" width="14" height="14" rx="3" fill="#F2C14E"/>
+<text x="351" y="408" fill="#F5F7FC" font-size="11">健全但不完備（會漏）</text>
+<rect x="528" y="396" width="14" height="14" rx="3" fill="#182046" stroke="#C8D0E8" stroke-width="1.5"/>
+<text x="549" y="408" fill="#F5F7FC" font-size="11">反駁完備（反證）</text>
+<text x="42" y="434" fill="#8892b0" font-size="11">左欄＝枚舉模型（看真值世界）　｜　右欄＝直接推導（搬符號）　｜　∅＝空子句（矛盾）＝證明完成</text>
+<text x="42" y="456" fill="#8892b0" font-size="11">複雜度：TT／DPLL／resolution 最壞指數　·　WalkSAT 快但不保證　·　Horn 鏈結線性</text>
+</g>
+</svg>
+<figcaption>↑ <strong>兩路全景</strong>：同一個「實作 ASK、要健全且完備」的標準，分兩大家族落地。<strong>① 模型檢查</strong>（枚舉真值世界）：<strong>TT-ENTAILS</strong>（列 2ⁿ 模型，健全完備但 O(2ⁿ)）、<strong>DPLL</strong>（CNF 回溯＋三加速器，現代 SAT 骨架）、<strong style="color:#b8860b">WalkSAT</strong>（區域搜尋，快但<strong>不完備</strong>）。<strong>② 定理證明</strong>（不枚舉、直接推）：<strong>resolution</strong>（KB∧¬β 解消到空子句 ∅，<strong>反駁完備</strong>的反證法）、<strong style="color:#1a7e38">前向／後向鏈結</strong>（限定句，<strong>線性</strong>、健全完備，後向即 Prolog）。<span class="en">Two-family overview: one standard ("implement ASK, be sound and complete") lands in two families. **(1) Model checking** (enumerate truth-worlds): TT-ENTAILS (list 2ⁿ models — sound+complete but O(2ⁿ)), DPLL (CNF backtracking + three accelerators, the modern SAT skeleton), WalkSAT (local search, fast but *incomplete*). **(2) Theorem proving** (derive, don't enumerate): resolution (resolve KB∧¬β to the empty clause ∅ — a *refutation-complete* proof by contradiction), forward/backward chaining (definite clauses only — *linear*, sound+complete; backward = Prolog). Author's overview of R&N §7.5–7.7.</span></figcaption>
+</figure>
+
+**五個推論演算法一表比 · five inference algorithms at a glance**
+
+| 演算法 algorithm | 路 family | 一句話做法 | 健全 | 完備 | 複雜度／特點 |
+|---|---|---|---|---|---|
+| **TT-ENTAILS?** | 模型檢查 | 列所有 2ⁿ 模型逐一檢查 | <span class="tag-pass">✓</span> | <span class="tag-pass">✓</span> | O(2ⁿ)，概念最乾淨 |
+| **DPLL** | 模型檢查 | CNF 回溯＋單元傳播＋純符號＋提早終止 | <span class="tag-pass">✓</span> | <span class="tag-pass">✓</span> | 最壞指數，現代 SAT solver 骨架 |
+| **WalkSAT** | 模型檢查 | 隨機賦值，每步翻一符號讓滿足子句變多 | <span class="tag-pass">✓</span> | <span class="tag-fail">✗</span> | 區域搜尋，大型可滿足極快（找不到 ≠ 不可滿足） |
+| **resolution 解消** | 定理證明 | KB∧¬β→CNF，對互補文字解消到空子句 ∅ | <span class="tag-pass">✓</span> | <span class="tag-warn">反駁完備</span> | 最壞指數，反證法（證 ¬β 矛盾） |
+| **前向／後向鏈結** | 定理證明 | 限定句；前向＝資料驅動／後向＝目標驅動(Prolog) | <span class="tag-pass">✓</span> | <span class="tag-pass">✓</span> | 線性時間（僅限 Horn／定句） |
+
+::: en
+**Five inference algorithms at a glance.** *Model checking* — **TT-ENTAILS?** (check all 2ⁿ models; sound+complete; O(2ⁿ), conceptually cleanest), **DPLL** (CNF backtracking + unit propagation + pure symbol + early termination; sound+complete; exponential worst case but the skeleton of modern SAT solvers), **WalkSAT** (random assignment, flip a symbol to satisfy more clauses; sound but **incomplete** — failure ≠ unsatisfiable; local search, very fast on large satisfiable instances). *Theorem proving* — **resolution** (KB∧¬β→CNF, resolve complementary literals to the empty clause ∅; **refutation-complete**; proof by contradiction), **forward/backward chaining** (definite clauses only; sound+complete; **linear time**; backward = Prolog's goal-driven model).
+:::
+
+::: src
+出處 Source：作者依 AIMA 3rd ed. §7.5–7.7 製作之全景圖與比較表（健全／完備／複雜度為 R&N 結論，整理與視覺化為作者）。Author's overview figure and comparison table built from R&N §7.5–7.7; soundness/completeness/complexity are R&N's results, the layout and visualisation are the author's.
+:::
+
+<figure class="lesson-hero" style="margin:16px 0">
 <svg viewBox="0 0 720 520" width="100%" role="img" aria-label="選推論法流程圖：先問『能寫成宣告式 KB 嗎』，否→先建模或回搜尋法(Ch3-6)，是→再問『KB 是什麼子句形狀』。三分支：全是定句 definite→前向／後向鏈結(線性、健全完備)；一般 CNF 且要保證完備→resolution 反證(反駁完備)；只需判斷有無滿足世界 SAT→DPLL(完備)或 WalkSAT(快但不完備)。">
 <rect x="0" y="0" width="720" height="520" rx="16" fill="#0F1535"/>
 <text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">選推論法：先問 KB 子句形狀 · pick the engine by KB shape</text>
