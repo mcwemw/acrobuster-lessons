@@ -54,6 +54,65 @@ links: []
 出處 Source：AIMA 3rd ed. §7.4（models, entailment）、§7.5（inference, soundness, completeness），作者改寫重述。「不說謊／不遺漏」與「把對齊當主軸」為作者論述。Paraphrased from R&N §7.4–7.5; the "never lies / never misses" gloss and alignment-as-thesis are the author's.
 :::
 
+<figure class="lesson-hero" style="margin:16px 0">
+<svg viewBox="0 0 720 400" width="100%" role="img" aria-label="核心橋示意圖：左邊語義世界 entailment KB⊨β（β 在所有讓 KB 為真的模型都真，與演算法無關），右邊語法世界 derivation KB⊢β（某程序純靠符號操作從 KB 寫出 β，與真值無關）。兩條箭頭把兩個世界對齊：完備 complete 由語義指向語法（真的一定推得出、不遺漏，⊨⟹⊢），健全 sound 由語法指向語義（推得出的一定真、不說謊，⊢⟹⊨）。兩性質都有時，⊢ 恰好等於 ⊨。">
+<rect x="0" y="0" width="720" height="400" rx="16" fill="#0F1535"/>
+<text x="360" y="32" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700">核心橋：蘊涵 ⟷ 推導 · the bridge</text>
+<text x="360" y="54" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12">健全＋完備同時成立時，⊢（推得出）恰好 = ⊨（非真不可）</text>
+<defs>
+<marker id="ah109g" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker>
+<marker id="ah109a" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker>
+</defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="36" y="92" width="250" height="196" rx="14" fill="#F5F7FC" stroke="#34C759" stroke-width="3"/>
+<text x="161" y="122" text-anchor="middle" fill="#182046" font-size="15" font-weight="700">語義世界 · semantic</text>
+<text x="161" y="160" text-anchor="middle" fill="#182046" font-size="24" font-weight="700">KB ⊨ β</text>
+<text x="161" y="188" text-anchor="middle" fill="#1c2538" font-size="12" font-weight="700">蘊涵 entailment</text>
+<text x="161" y="214" text-anchor="middle" fill="#1c2538" font-size="11">在每一個讓 KB 為真的模型裡，</text>
+<text x="161" y="231" text-anchor="middle" fill="#1c2538" font-size="11">β 也為真</text>
+<text x="161" y="262" text-anchor="middle" fill="#5566AA" font-size="11" font-weight="700">＝真值世界，與演算法無關</text>
+<rect x="434" y="92" width="250" height="196" rx="14" fill="#F5F7FC" stroke="#182046" stroke-width="3"/>
+<text x="559" y="122" text-anchor="middle" fill="#182046" font-size="15" font-weight="700">語法世界 · syntactic</text>
+<text x="559" y="160" text-anchor="middle" fill="#182046" font-size="24" font-weight="700">KB ⊢ᵢ β</text>
+<text x="559" y="188" text-anchor="middle" fill="#1c2538" font-size="12" font-weight="700">推導 derivation</text>
+<text x="559" y="214" text-anchor="middle" fill="#1c2538" font-size="11">某程序 i 純靠符號操作，</text>
+<text x="559" y="231" text-anchor="middle" fill="#1c2538" font-size="11">從 KB 寫出 β</text>
+<text x="559" y="262" text-anchor="middle" fill="#5566AA" font-size="11" font-weight="700">＝紙上搬字，與真值無關</text>
+<text x="360" y="118" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">完備 complete</text>
+<text x="360" y="136" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">⊨ ⟹ ⊢</text>
+<line x1="292" y1="152" x2="428" y2="152" stroke="#F2C14E" stroke-width="3" marker-end="url(#ah109a)"/>
+<text x="360" y="150" text-anchor="middle" fill="#8892b0" font-size="10">真的→推得出（不遺漏）</text>
+<line x1="428" y1="236" x2="292" y2="236" stroke="#34C759" stroke-width="3" marker-end="url(#ah109g)"/>
+<text x="360" y="234" text-anchor="middle" fill="#8892b0" font-size="10">推得出→真（不說謊）</text>
+<text x="360" y="258" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">健全 sound</text>
+<text x="360" y="276" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">⊢ ⟹ ⊨</text>
+<rect x="36" y="318" width="648" height="62" rx="10" fill="#101838" stroke="#2A335E" stroke-width="1.5"/>
+<text x="54" y="340" fill="#C8D0E8" font-size="12" font-weight="700">圖例 legend</text>
+<rect x="150" y="330" width="15" height="15" rx="3" fill="#34C759"/>
+<text x="172" y="342" fill="#F5F7FC" font-size="12">健全 sound＝不說謊（⊢⟹⊨）</text>
+<rect x="420" y="330" width="15" height="15" rx="3" fill="#F2C14E"/>
+<text x="442" y="342" fill="#F5F7FC" font-size="12">完備 complete＝不遺漏（⊨⟹⊢）</text>
+<text x="54" y="368" fill="#8892b0" font-size="11">⊨ 語義蘊涵（真值世界，看所有模型）　｜　⊢ᵢ 語法推導（引擎 i 的符號操作）　｜　∎ 證畢</text>
+</g>
+</svg>
+<figcaption>↑ <strong>全章樞紐一圖</strong>：左是<strong>語義</strong>的蘊涵（KB⊨β，看「所有讓 KB 真的模型」，與演算法無關），右是<strong>語法</strong>的推導（KB⊢β，某引擎純搬符號，與真值無關）。兩條箭頭把兩個世界縫起來——<strong style="color:#1a7e38">健全 sound</strong>：推得出的一定真（⊢⟹⊨，不說謊）；<strong style="color:#b8860b">完備 complete</strong>：真的一定推得出（⊨⟹⊢，不遺漏）。兩者兼具時，「語法上搬得出來」正好等於「語義上非真不可」。<span class="en">The chapter's hinge in one figure: left is semantic *entailment* (KB⊨β — look at *every* model making KB true, independent of any algorithm); right is syntactic *derivation* (KB⊢β — an engine shuffles symbols, independent of truth). Two arrows sew the worlds together — **soundness**: whatever is derived is true (⊢⟹⊨, never lies); **completeness**: whatever is true is derivable (⊨⟹⊢, never misses). With both, "derivable on paper" coincides exactly with "true in all models." Author's visualisation of R&N §7.4–7.5, not a figure in R&N.</span></figcaption>
+</figure>
+
+**健全 × 完備的四格判讀 · the sound × complete quadrant**——同一個問句「這顆引擎可不可信？」拆成兩條**獨立**的閘：會不會**說謊**（健全）、會不會**遺漏**（完備）。四種組合各有名字：
+
+| 健全 ↓ ＼ 完備 → | 完備 ✓（不遺漏） | 完備 ✗（會漏） |
+|---|---|---|
+| **健全 ✓（不說謊）** | <span class="tag-pass">理想引擎</span> ⊢ 恰好＝⊨：TT-ENTAILS／DPLL／resolution／Horn 鏈結 | <span class="tag-warn">安全但會漏</span> 推出的都對，但有些真的證不到：WalkSAT、短路 PL-TRUE? |
+| **健全 ✗（會說謊）** | <span class="tag-fail">完備卻無價值</span> 什麼都「推」得出（含假的），完備等於沒用 | <span class="tag-fail">最糟</span> 又漏又說謊，毫無保證 |
+
+::: en
+**The sound × complete quadrant.** The single question "can I trust this engine?" splits into two *independent* gates — does it *lie* (soundness) and does it *miss* (completeness). The four cells: **sound ✓ + complete ✓** = the ideal engine where ⊢ coincides exactly with ⊨ (TT-ENTAILS, DPLL, resolution, Horn chaining); **sound ✓ + complete ✗** = safe but lossy — everything derived is correct, but some true things can't be reached (WalkSAT, the short-circuit PL-TRUE?); **sound ✗ + complete ✓** = complete yet worthless — it can "derive" anything, including falsehoods, so completeness is meaningless; **sound ✗ + complete ✗** = the worst — it both misses and lies, no guarantee at all. The lesson: completeness only has value *on top of* soundness — first never lie, then try not to miss.
+:::
+
+::: src
+出處 Source：作者依 AIMA 3rd ed. §7.4–7.5（soundness／completeness 定義）製作之視覺化與四格判讀；分類到各演算法為作者整合，非 R&N 原文圖表。Author's visualisation and quadrant built from R&N §7.4–7.5; the mapping of algorithms into cells is the author's synthesis, not a figure in R&N.
+:::
+
 ---
 
 **推論工具箱兩路（§7.5–7.7）**——有了「要健全且完備」這個標準，剩下就是**怎麼實作** ASK。分兩大路：
@@ -76,6 +135,64 @@ links: []
 ::: src
 出處 Source：AIMA 3rd ed. §7.5（resolution, refutation-completeness）、§7.6（Horn/definite clauses, forward/backward chaining）、§7.7（DPLL, WalkSAT, local search for SAT），作者改寫重述。「先問 KB 形狀再選工具」為作者論述。Paraphrased from R&N §7.5–7.7; the "ask the KB's shape first" selection axis is the author's.
 :::
+
+<figure class="lesson-hero" style="margin:16px 0">
+<svg viewBox="0 0 720 520" width="100%" role="img" aria-label="選推論法流程圖：先問『能寫成宣告式 KB 嗎』，否→先建模或回搜尋法(Ch3-6)，是→再問『KB 是什麼子句形狀』。三分支：全是定句 definite→前向／後向鏈結(線性、健全完備)；一般 CNF 且要保證完備→resolution 反證(反駁完備)；只需判斷有無滿足世界 SAT→DPLL(完備)或 WalkSAT(快但不完備)。">
+<rect x="0" y="0" width="720" height="520" rx="16" fill="#0F1535"/>
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">選推論法：先問 KB 子句形狀 · pick the engine by KB shape</text>
+<defs>
+<marker id="fl109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker>
+</defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="275" y="46" width="170" height="40" rx="10" fill="#F5F7FC"/>
+<text x="360" y="71" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">拿到推理任務</text>
+<line x1="360" y1="86" x2="360" y2="106" stroke="#8892b0" stroke-width="2.5" marker-end="url(#fl109)"/>
+<polygon points="360,108 472,148 360,188 248,148" fill="#101838" stroke="#C8D0E8" stroke-width="2"/>
+<text x="360" y="144" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">能寫成宣告式</text>
+<text x="360" y="162" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">KB 嗎？</text>
+<line x1="472" y1="148" x2="548" y2="148" stroke="#8892b0" stroke-width="2.5" marker-end="url(#fl109)"/>
+<text x="500" y="139" text-anchor="middle" fill="#E74238" font-size="11" font-weight="700">否 No</text>
+<rect x="548" y="126" width="156" height="46" rx="10" fill="#2A1618" stroke="#E74238" stroke-width="2"/>
+<text x="626" y="146" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">先建模，或回搜尋法</text>
+<text x="626" y="162" text-anchor="middle" fill="#C8D0E8" font-size="11">（Ch3–6）</text>
+<line x1="360" y1="188" x2="360" y2="210" stroke="#8892b0" stroke-width="2.5" marker-end="url(#fl109)"/>
+<text x="378" y="205" fill="#34C759" font-size="11" font-weight="700">是 Yes</text>
+<polygon points="360,212 492,256 360,300 228,256" fill="#101838" stroke="#C8D0E8" stroke-width="2"/>
+<text x="360" y="252" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">KB 是什麼</text>
+<text x="360" y="270" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">子句形狀？</text>
+<line x1="360" y1="300" x2="360" y2="322" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="132" y1="322" x2="588" y2="322" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="132" y1="322" x2="132" y2="356" stroke="#8892b0" stroke-width="2.5" marker-end="url(#fl109)"/>
+<line x1="360" y1="322" x2="360" y2="356" stroke="#8892b0" stroke-width="2.5" marker-end="url(#fl109)"/>
+<line x1="588" y1="322" x2="588" y2="356" stroke="#8892b0" stroke-width="2.5" marker-end="url(#fl109)"/>
+<text x="132" y="316" text-anchor="middle" fill="#C8D0E8" font-size="11" font-weight="700">全是定句</text>
+<text x="360" y="316" text-anchor="middle" fill="#C8D0E8" font-size="11" font-weight="700">一般 CNF＋要完備</text>
+<text x="588" y="316" text-anchor="middle" fill="#C8D0E8" font-size="11" font-weight="700">只需判斷 SAT</text>
+<rect x="24" y="358" width="216" height="128" rx="12" fill="#F5F7FC"/>
+<rect x="24" y="358" width="216" height="30" rx="12" fill="#34C759"/>
+<text x="132" y="379" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">定句鏈結 chaining</text>
+<text x="132" y="408" text-anchor="middle" fill="#1c2538" font-size="11">定句＝恰一個正文字</text>
+<text x="132" y="427" text-anchor="middle" fill="#1c2538" font-size="11">前向＝資料驅動觸發規則</text>
+<text x="132" y="446" text-anchor="middle" fill="#1c2538" font-size="11">後向＝目標回推（Prolog）</text>
+<text x="132" y="472" text-anchor="middle" fill="#1a7e38" font-size="11" font-weight="700">線性時間 · 健全完備</text>
+<rect x="252" y="358" width="216" height="128" rx="12" fill="#F5F7FC"/>
+<rect x="252" y="358" width="216" height="30" rx="12" fill="#182046"/>
+<text x="360" y="379" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">resolution 反證</text>
+<text x="360" y="408" text-anchor="middle" fill="#1c2538" font-size="11">KB∧¬β → CNF</text>
+<text x="360" y="427" text-anchor="middle" fill="#1c2538" font-size="11">對互補文字反覆解消</text>
+<text x="360" y="446" text-anchor="middle" fill="#1c2538" font-size="11">推到空子句 ∅＝矛盾</text>
+<text x="360" y="472" text-anchor="middle" fill="#182046" font-size="11" font-weight="700">命題邏輯反駁完備</text>
+<rect x="480" y="358" width="216" height="128" rx="12" fill="#F5F7FC"/>
+<rect x="480" y="358" width="216" height="30" rx="12" fill="#F2C14E"/>
+<text x="588" y="379" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">SAT 求解</text>
+<text x="588" y="406" text-anchor="middle" fill="#1c2538" font-size="11">DPLL：單元傳播＋純符號</text>
+<text x="588" y="423" text-anchor="middle" fill="#1c2538" font-size="11">＋回溯（完備）</text>
+<text x="588" y="447" text-anchor="middle" fill="#1c2538" font-size="11">WalkSAT：區域搜尋</text>
+<text x="588" y="472" text-anchor="middle" fill="#b8860b" font-size="11" font-weight="700">WalkSAT 快但不完備</text>
+</g>
+</svg>
+<figcaption>↑ <strong>選推論法流程圖</strong>：把「用哪個演算法」換成「<strong>我的 KB 是什麼子句形狀</strong>」，工具就自己浮出來。先確認能寫成宣告式 KB（不能就先建模／回 Ch3–6 搜尋）；能，再看形狀：<strong style="color:#1a7e38">全是定句</strong>→前向／後向<strong>鏈結</strong>（線性、別動 resolution 大砲）；<strong>一般 CNF 且要保證完備</strong>→<strong>resolution 反證</strong>（證 ¬β 矛盾）；<strong style="color:#b8860b">只需判斷存不存在滿足世界</strong>→<strong>DPLL</strong>（要完備）或 <strong>WalkSAT</strong>（規模大、求快、容忍不完備）。<span class="en">Pick-the-engine flowchart: replace "which algorithm?" with "what clause shape is my KB?" First check it can be a declarative KB (if not, model it / fall back to Ch3–6 search); if yes, read the shape — **all definite clauses** → forward/backward **chaining** (linear; don't wheel out the resolution cannon); **general CNF needing guaranteed completeness** → **resolution refutation** (show ¬β contradicts); **just need whether a satisfying world exists** → **DPLL** (complete) or **WalkSAT** (large instances, fast, tolerates incompleteness). Author's decision-flow synthesis of R&N §7.5–7.7.</span></figcaption>
+</figure>
 
 ## 為什麼重要 · Why it matters
 
