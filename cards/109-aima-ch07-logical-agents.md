@@ -275,7 +275,113 @@ links: []
 <figcaption>↑ <strong>選推論法流程圖</strong>：把「用哪個演算法」換成「<strong>我的 KB 是什麼子句形狀</strong>」，工具就自己浮出來。先確認能寫成宣告式 KB（不能就先建模／回 Ch3–6 搜尋）；能，再看形狀：<strong style="color:#1a7e38">全是定句</strong>→前向／後向<strong>鏈結</strong>（線性、別動 resolution 大砲）；<strong>一般 CNF 且要保證完備</strong>→<strong>resolution 反證</strong>（證 ¬β 矛盾）；<strong style="color:#b8860b">只需判斷存不存在滿足世界</strong>→<strong>DPLL</strong>（要完備）或 <strong>WalkSAT</strong>（規模大、求快、容忍不完備）。<span class="en">Pick-the-engine flowchart: replace "which algorithm?" with "what clause shape is my KB?" First check it can be a declarative KB (if not, model it / fall back to Ch3–6 search); if yes, read the shape — **all definite clauses** → forward/backward **chaining** (linear; don't wheel out the resolution cannon); **general CNF needing guaranteed completeness** → **resolution refutation** (show ¬β contradicts); **just need whether a satisfying world exists** → **DPLL** (complete) or **WalkSAT** (large instances, fast, tolerates incompleteness). Author's decision-flow synthesis of R&N §7.5–7.7.</span></figcaption>
 </figure>
 
-**方法演練：同一個 KB 跑五條路 · one KB, five engines**——為了讓五個演算法可直接對照，全用**同一個最小 KB**：
+**白話版演練：萌蝦家族今晚開得成飯嗎？· the crayfish-family dinner**——先用生活例子把五個方法「怎麼想」講白，下一段再寫成符號 P／Q／R 正式跑一次。
+
+> **家規 KB（白話）**：冰箱**有菜**（事實）；**有菜 → 5A10 就開爐煮**；**開爐煮 → 全家開飯**。問：**今晚開得成飯嗎？**
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 330" width="100%" role="img" aria-label="萌蝦家族晚餐演練圖：家規鏈『冰箱有菜→5A10開爐煮→全家開飯』。IKARI 報告事實冰箱有菜，5A10 依家規開爐煮，Manten 宣布全家開飯。三隻萌蝦分別站在三個階段下方。">
+<rect x="0" y="0" width="720" height="330" rx="16" fill="#0F1535"/>
+<defs><marker id="fam109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">白話演練：萌蝦家族今晚開得成飯嗎？</text>
+<text x="360" y="52" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12">家規鏈：有菜 → 開爐 → 開飯</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="20" y="66" width="205" height="62" rx="12" fill="#F5F7FC"/>
+<polygon points="110,128 134,128 116,146" fill="#F5F7FC"/>
+<text x="122" y="94" text-anchor="middle" fill="#182046" font-size="15" font-weight="700">冰箱有菜！</text>
+<text x="122" y="116" text-anchor="middle" fill="#1a7e38" font-size="12" font-weight="700">事實 fact</text>
+<rect x="257" y="66" width="205" height="62" rx="12" fill="#F5F7FC"/>
+<polygon points="347,128 371,128 353,146" fill="#F5F7FC"/>
+<text x="359" y="94" text-anchor="middle" fill="#182046" font-size="15" font-weight="700">有菜 → 我開爐煮</text>
+<text x="359" y="116" text-anchor="middle" fill="#182046" font-size="12" font-weight="700">家規 P⇒Q</text>
+<rect x="494" y="66" width="206" height="62" rx="12" fill="#F5F7FC"/>
+<polygon points="584,128 608,128 590,146" fill="#F5F7FC"/>
+<text x="597" y="94" text-anchor="middle" fill="#182046" font-size="15" font-weight="700">煮好 → 全家開飯！</text>
+<text x="597" y="116" text-anchor="middle" fill="#E74238" font-size="12" font-weight="700">家規 Q⇒R → 結論 R</text>
+<line x1="228" y1="97" x2="254" y2="97" stroke="#34C759" stroke-width="3" marker-end="url(#fam109)"/>
+<line x1="465" y1="97" x2="491" y2="97" stroke="#34C759" stroke-width="3" marker-end="url(#fam109)"/>
+<image href="../assets/acro-ikari.png" x="62" y="156" width="120" height="132"/>
+<image href="../assets/acro-5a10.png" x="300" y="156" width="118" height="132"/>
+<image href="../assets/acro-manten.png" x="536" y="156" width="124" height="132"/>
+<g font-size="13" font-weight="700" text-anchor="middle" fill="#C8D0E8">
+<text x="122" y="308">IKARI：報事實</text>
+<text x="359" y="308">5A10：依規則開爐</text>
+<text x="597" y="308">Manten：宣布開飯</text>
+</g>
+</g>
+</svg>
+<figcaption>↑ <strong>萌蝦家族晚餐</strong>＝一條家規鏈：<strong>冰箱有菜</strong>（事實）→ <strong>5A10 開爐煮</strong>（家規 P⇒Q）→ <strong>全家開飯</strong>（家規 Q⇒R）。<strong>IKARI</strong> 報手上事實、<strong>5A10</strong> 依規則觸發、<strong>Manten</strong> 宣布結論——同一條鏈，下面五種方法只是「怎麼想它」的差別。<span class="en">The crayfish-family dinner is a chain of house rules: ingredients in the fridge (fact) → 5A10 fires up the stove (rule P⇒Q) → the family eats (rule Q⇒R). IKARI reports the fact, 5A10 fires the rule, Manten announces the conclusion — one chain; the five methods below differ only in *how they reason about it*. Author's original mascot analogy.</span></figcaption>
+</figure>
+
+五種「怎麼想這題」：
+
+- **全部排出來看（TT-ENTAILS）＝IKARI 穩紮穩打**：IKARI 不投機，把「有沒有菜／有沒有開爐／有沒有開飯」**8 種組合全列**，一一對家規，只有「有菜＋開爐＋開飯」說得通 → 今晚**鐵定開得成飯**。穩，但家規一多就得列 2ⁿ 種，列到天荒地老。
+- **順藤摸瓜（DPLL）＝5A10 的巧**：5A10 懶得全列，抓住「冰箱確實有菜」這條**板上釘釘**，順著家規一路推：有菜→必開爐→必開飯，中途**不用分岔亂猜**。
+- **亂試快手（WalkSAT）**：急性子作法——隨便先喊個安排（「有菜但不開爐」），哪裡違規改哪裡，幾下湊出可行解；對「湊得出」很快，但要它保證「**怎樣都湊不出**」它<span class="tag-warn">不敢</span>（不完備）。
+- **反證法（resolution）＝Manten 龜毛複審**：Manten 最愛反證——**假設「今晚開不成飯」**丟進家規，一路推必跟「冰箱有菜」<span class="tag-fail">撞車（矛盾）</span> → 可見「開不成」站不住 → 今晚**一定開得成**。
+- **兩種問法（前向 vs 後向鏈結）**：
+  - **前向（看手上有什麼）**：IKARI 報「有菜！」→ 5A10「那我開爐」→ Manten「那開飯！」（事實一路往下觸發）
+  - **後向（從目標回推，＝Prolog）**：Manten 問「要開飯缺什麼？」→「要先開爐」→「開爐要先有菜」→ 冰箱真有菜 <span class="tag-pass">✓</span> → 回填成立。
+
+::: en
+**The crayfish-family dinner (plain version).** House rules (KB): there *are ingredients* in the fridge (fact); *ingredients → 5A10 fires up the stove*; *stove on → the family eats*. Will we get dinner tonight? Five ways to think about it: **TT-ENTAILS = IKARI, brute force** — list all 8 combinations of (ingredients? / stove? / dinner?) and check each against the rules; only "ingredients+stove+dinner" is consistent → dinner is certain (but 2ⁿ as rules grow). **DPLL = 5A10, smart** — grab the nailed-down fact "there are ingredients" and propagate: ingredients→stove→dinner, no guessing. **WalkSAT** — impatient guessing: blurt out an arrangement, fix whatever breaks a rule, quickly land a feasible one; fast at *finding* a solution but can't promise "impossible" (incomplete). **resolution = Manten, the nitpicky checker** — assume "no dinner tonight," push it through the rules until it crashes into "there are ingredients" (contradiction) → "no dinner" can't stand → dinner is certain. **forward vs backward chaining** — forward (what do we have?): IKARI "ingredients!" → 5A10 "stove on" → Manten "dinner!"; backward (what does the goal need? = Prolog): Manten "dinner needs the stove on" → "stove needs ingredients" → the fridge has ingredients ✓ → filled in.
+:::
+
+::: src
+出處 Source：作者原創生活化比喻（萌蝦家族晚餐），把 AIMA §7.5–7.7 五個推論法映射到日常推理；角色僅為教學擬人，非 R&N 原文。Author's original everyday analogy (crayfish-family dinner) mapping R&N §7.5–7.7 inference methods to daily reasoning; mascots are pedagogical personification, not from R&N.
+:::
+
+**進階：有別的可以煮嗎？——當「不確定是哪個食材」· reasoning by cases**——把故事升級一格，就能看出「KB 子句形狀」怎麼逼你換工具：
+
+> **升級版 KB**：規則 `有麵 → 能煮`、`有飯 → 能煮`；事實 `有麵 ∨ 有飯`（冰箱**至少有一個，但不知道是哪個**）；查詢：**能煮嗎？**
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 352" width="100%" role="img" aria-label="分情況推理圖：事實『有麵或有飯，不知哪個』。情況A假設有麵，用規則有麵→能煮得能煮；情況B假設有飯，用規則有飯→能煮得能煮。兩種情況殊途同歸都得到能煮，所以不管是麵是飯都能煮。這是 resolution 的分情況推理，前向後向鏈結因事實非定句而卡住。">
+<rect x="0" y="0" width="720" height="352" rx="16" fill="#0F1535"/>
+<defs><marker id="cs109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">進階：不確定是哪個食材——分情況都能煮</text>
+<text x="360" y="50" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12">事實：有麵 ∨ 有飯（至少一個，不知哪個）</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="258" y="64" width="204" height="42" rx="11" fill="#F5F7FC"/>
+<text x="360" y="90" text-anchor="middle" fill="#182046" font-size="16" font-weight="700">有麵 ∨ 有飯</text>
+<line x1="320" y1="106" x2="200" y2="150" stroke="#8892b0" stroke-width="2.5" marker-end="url(#cs109)"/>
+<line x1="400" y1="106" x2="520" y2="150" stroke="#8892b0" stroke-width="2.5" marker-end="url(#cs109)"/>
+<text x="238" y="130" text-anchor="middle" fill="#C8D0E8" font-size="12" font-weight="700">情況 A</text>
+<text x="482" y="130" text-anchor="middle" fill="#C8D0E8" font-size="12" font-weight="700">情況 B</text>
+<rect x="60" y="152" width="236" height="56" rx="11" fill="#F5F7FC"/>
+<text x="178" y="176" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">假設有麵</text>
+<text x="178" y="196" text-anchor="middle" fill="#1c2538" font-size="12">規則：有麵 → 能煮</text>
+<rect x="424" y="152" width="236" height="56" rx="11" fill="#F5F7FC"/>
+<text x="542" y="176" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">假設有飯</text>
+<text x="542" y="196" text-anchor="middle" fill="#1c2538" font-size="12">規則：有飯 → 能煮</text>
+<line x1="178" y1="208" x2="178" y2="238" stroke="#8892b0" stroke-width="2.5" marker-end="url(#cs109)"/>
+<line x1="542" y1="208" x2="542" y2="238" stroke="#8892b0" stroke-width="2.5" marker-end="url(#cs109)"/>
+<rect x="103" y="240" width="150" height="40" rx="10" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/>
+<text x="178" y="265" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">能煮 ✓</text>
+<rect x="467" y="240" width="150" height="40" rx="10" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/>
+<text x="542" y="265" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">能煮 ✓</text>
+<line x1="178" y1="280" x2="320" y2="308" stroke="#34C759" stroke-width="2.5" marker-end="url(#cs109)"/>
+<line x1="542" y1="280" x2="400" y2="308" stroke="#34C759" stroke-width="2.5" marker-end="url(#cs109)"/>
+<rect x="283" y="306" width="154" height="40" rx="10" fill="#34C759"/>
+<text x="360" y="331" text-anchor="middle" fill="#0F2E18" font-size="15" font-weight="700">⇒ 能煮</text>
+</g>
+</svg>
+<figcaption>↑ <strong>分情況推理（proof by cases）</strong>：不知是麵是飯，就**兩種情況各推一次**——有麵能煮、有飯也能煮，<strong style="color:#1a7e38">殊途同歸</strong>都得到「能煮」，所以答案就是**能煮**。這正是 resolution 幫你做的事；而前向／後向鏈結因為「有麵∨有飯」不是單一確定事實（非定句）會<strong style="color:#c0392b">卡住</strong>。<span class="en">Proof by cases: not knowing whether it's noodles or rice, reason through *both* cases — noodles→cookable and rice→cookable both land on "cookable," so the answer is cookable. This is exactly what resolution does for you; forward/backward chaining stalls because "noodles∨rice" isn't a single definite fact (not a definite clause). Author's advanced extension of R&N §7.5–7.6.</span></figcaption>
+</figure>
+
+- 🔴 **前向／後向鏈結在這卡住**：`有麵∨有飯` **不是定句**（身上沒有單一確定事實能觸發規則），Horn 鏈結只會乾等、<span class="tag-fail">推不出來</span>。
+- ✅ **resolution 分情況救回**：`{麵,飯}`＋`{¬麵,能煮}` → `{飯,能煮}`；再＋`{¬飯,能煮}` → `{能煮}`；加否定查詢 `{¬能煮}` → **∅**。證得 <span class="tag-pass">能煮</span>。
+- **教學點**：KB 一出現「**不確定的或**」(disjunction) 就離開定句 → 線性鏈結失效，得退到 resolution（或 DPLL／TT）。這正是前面〈選推論法流程圖〉說的「**先看 KB 子句形狀，再選工具**」。
+
+::: en
+**Anything else to cook? — reasoning by cases.** Upgraded KB: rules `noodles → cookable`, `rice → cookable`; fact `noodles ∨ rice` (at least one, but we don't know which); query: cookable? **Forward/backward chaining stalls** — `noodles∨rice` is *not a definite clause* (no single fact to fire a rule), so Horn chaining just waits. **Resolution rescues it by cases**: `{noodles,rice}`+`{¬noodles,cookable}`→`{rice,cookable}`, +`{¬rice,cookable}`→`{cookable}`, +`{¬cookable}`→∅ ⇒ cookable. Lesson: the moment the KB contains an *uncertain OR* (disjunction) it leaves the definite-clause world — linear chaining fails and you fall back to resolution (or DPLL/TT). Exactly the "read the KB's clause shape first, then pick the tool" point from the pick-the-engine flowchart.
+:::
+
+::: src
+出處 Source：作者原創進階案例（延伸萌蝦家族晚餐），示範析取事實使 KB 離開定句、需 resolution 分情況推理；依 AIMA §7.5–7.6。Author's advanced extension (crayfish dinner); disjunctive facts leave the Horn/definite fragment and require resolution / reasoning by cases, per R&N §7.5–7.6.
+:::
+
+**符號版演練：同一個 KB 跑五條路 · one KB, five engines (formal)**——把上面的晚餐寫成符號（有菜＝P、開爐＝Q、開飯＝R），五個演算法用**同一個最小 KB**直接對照：
 
 > **共用設定 setup**（命題邏輯，三個符號 P、Q、R）<br>
 > 事實 fact：`P`　｜　規則 rules：`P⇒Q`、`Q⇒R`　｜　查詢 query β：`R`——問 **`KB ⊨ R`？**<br>
