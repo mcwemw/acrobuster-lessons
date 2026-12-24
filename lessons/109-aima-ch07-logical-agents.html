@@ -474,6 +474,75 @@
       <p>Ch7 是「搜尋線」轉進「知識／推理線」的門檻：Ch3–5 把狀態當原子黑箱、Ch6（CSP）把狀態拆成〈變數＋值域＋約束〉，Ch7 更進一步——用<strong>邏輯句子</strong>表示知識，推論變成一顆<strong>領域無關</strong>的引擎。它也是 Ch8（一階邏輯）、Ch9（一階推論）、知識表示的直接前奏。</p>
       <p><strong>選推論法（PREP 論述結構）</strong></p>
       <blockquote><strong>Point（論點）</strong>：拿到一個推理任務，先別急著寫演算法，先問「我的知識能不能寫成宣告式 KB？若能，它是什麼<strong>子句形狀</strong>？」——形狀決定工具。<br><br><strong>Reason（理由）</strong>：因為推論的代價幾乎只由 KB 的<strong>句法形狀</strong>決定：全是<strong>定句</strong>時，前向/後向鏈結是<strong>線性</strong>的；退到一般 CNF 就只能靠 <strong>resolution</strong>（指數最壞但反駁完備）或 <strong>DPLL/WalkSAT</strong>（把蘊涵問題轉成 SAT）。形狀對了，你用線性工具；形狀一般，你付指數代價。<br><br><strong>Example（例證）</strong>：診斷/專家系統規則（`A∧B⇒C` 全是定句）→ <strong>前向鏈結</strong>（資料驅動觸發）或 <strong>後向鏈結</strong>（像 Prolog 從目標回推）；電路/驗證/一般邏輯蘊涵且要<strong>保證完備</strong> → <strong>resolution 反證</strong>（證 ¬β 矛盾）；排程/著色/SAT 編碼、只要「存不存在一個滿足世界」→ <strong>DPLL</strong>（要完備）或 <strong>WalkSAT</strong>（規模大、容忍不完備、求快）。<br><br><strong>Point（結論）</strong>：把「用哪個推論演算法」換成「<strong>我的 KB 是什麼子句形狀</strong>」，工具就自己浮出來：定句→線性鏈結；一般 CNF→resolution／DPLL。</blockquote>
+      <p><strong>白話版：萌蝦家族怎麼選工具（PREP 一圖）· pick the tool, crayfish-style</strong>——PREP 的精神就一句：<strong>先問 KB 是什麼形狀，工具自己浮出來</strong>。三種日常任務對三隻蝦：</p>
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 346" width="100%" role="img" aria-label="萌蝦家族選工具流程圖：任務→KB子句形狀→選到的工具。IKARI 當醫生用診斷規則(發燒∧咳嗽⇒感冒)全是定句→前向後向鏈結(線性)。Manten 當稽核要檢查家規有無矛盾且要保證完備→一般CNF→resolution反證(指數但反駁完備)。5A10 當排班長排值日表是SAT編碼→CNF只問有無解→DPLL(完備)或WalkSAT(快但不完備)。">
+<rect x="0" y="0" width="720" height="346" rx="16" fill="#0F1535"/>
+<defs><marker id="pp109" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">萌蝦家族選工具：先問 KB 形狀，工具自己浮出來</text>
+<g font-family="Helvetica,Arial,sans-serif" font-weight="700" fill="#8892b0" font-size="12" text-anchor="middle">
+<text x="142" y="60">任務（誰做什麼）</text>
+<text x="356" y="60">KB 子句形狀</text>
+<text x="574" y="60">選到的工具</text>
+</g>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="16" y="90" width="252" height="56" rx="10" fill="#F5F7FC"/>
+<image href="../assets/acro-ikari.png" x="22" y="92" width="46" height="52"/>
+<text x="78" y="112" fill="#182046" font-size="12" font-weight="700">IKARI 當醫生</text>
+<text x="78" y="132" fill="#1c2538" font-size="11">規則「發燒∧咳嗽⇒感冒」</text>
+<rect x="288" y="95" width="136" height="46" rx="9" fill="#DDF4E3" stroke="#34C759" stroke-width="2"/>
+<text x="356" y="123" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">全是定句</text>
+<rect x="444" y="90" width="260" height="56" rx="10" fill="#F5F7FC"/>
+<rect x="444" y="90" width="260" height="24" rx="10" fill="#34C759"/>
+<text x="574" y="107" text-anchor="middle" fill="#0F2E18" font-size="12" font-weight="700">前向／後向鏈結</text>
+<text x="574" y="134" text-anchor="middle" fill="#1a7e38" font-size="12" font-weight="700">線性 ✓（最便宜）</text>
+<rect x="16" y="162" width="252" height="56" rx="10" fill="#F5F7FC"/>
+<image href="../assets/acro-manten.png" x="22" y="164" width="46" height="52"/>
+<text x="78" y="184" fill="#182046" font-size="12" font-weight="700">Manten 當稽核</text>
+<text x="78" y="204" fill="#1c2538" font-size="11">家規有無矛盾？要保證完備</text>
+<rect x="288" y="167" width="136" height="46" rx="9" fill="#F5F7FC" stroke="#182046" stroke-width="2"/>
+<text x="356" y="195" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">一般 CNF</text>
+<rect x="444" y="162" width="260" height="56" rx="10" fill="#F5F7FC"/>
+<rect x="444" y="162" width="260" height="24" rx="10" fill="#182046"/>
+<text x="574" y="179" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">resolution 反證</text>
+<text x="574" y="206" text-anchor="middle" fill="#182046" font-size="12" font-weight="700">指數最壞·反駁完備</text>
+<rect x="16" y="234" width="252" height="56" rx="10" fill="#F5F7FC"/>
+<image href="../assets/acro-5a10.png" x="22" y="236" width="46" height="52"/>
+<text x="78" y="256" fill="#182046" font-size="12" font-weight="700">5A10 當排班長</text>
+<text x="78" y="276" fill="#1c2538" font-size="11">排值日表／座位（SAT 編碼）</text>
+<rect x="288" y="239" width="136" height="46" rx="9" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/>
+<text x="356" y="261" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">CNF</text>
+<text x="356" y="277" text-anchor="middle" fill="#C8D0E8" font-size="10">只問有無解</text>
+<rect x="444" y="234" width="260" height="56" rx="10" fill="#F5F7FC"/>
+<rect x="444" y="234" width="260" height="24" rx="10" fill="#F2C14E"/>
+<text x="574" y="251" text-anchor="middle" fill="#182046" font-size="12" font-weight="700">DPLL／WalkSAT</text>
+<text x="574" y="278" text-anchor="middle" fill="#182046" font-size="11" font-weight="700">DPLL 完備·WalkSAT 快但不完備</text>
+<g stroke="#8892b0" stroke-width="2.5">
+<line x1="270" y1="118" x2="286" y2="118" marker-end="url(#pp109)"/>
+<line x1="426" y1="118" x2="442" y2="118" marker-end="url(#pp109)"/>
+<line x1="270" y1="190" x2="286" y2="190" marker-end="url(#pp109)"/>
+<line x1="426" y1="190" x2="442" y2="190" marker-end="url(#pp109)"/>
+<line x1="270" y1="262" x2="286" y2="262" marker-end="url(#pp109)"/>
+<line x1="426" y1="262" x2="442" y2="262" marker-end="url(#pp109)"/>
+</g>
+<rect x="16" y="302" width="688" height="34" rx="9" fill="#101838" stroke="#2A335E" stroke-width="1.5"/>
+<text x="30" y="323" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">圖例 legend：<tspan fill="#34C759">綠＝定句·線性（最便宜）</tspan>　｜　<tspan fill="#F5F7FC">navy＝一般 CNF·resolution</tspan>　｜　<tspan fill="#F2C14E">黃＝SAT·DPLL/WalkSAT（快但不完備）</tspan></text>
+</g>
+</svg>
+<figcaption>↑ <strong>PREP 一圖</strong>：同一條規則——<strong>先問「KB 是什麼子句形狀」，工具就自己浮出來</strong>。<strong>IKARI 診斷</strong>（規則全是定句）→ <strong style="color:#1a7e38">鏈結（線性）</strong>；<strong>Manten 稽核</strong>（一般 CNF、要保證完備）→ <strong>resolution 反證</strong>；<strong>5A10 排班</strong>（SAT、只問有無解）→ <strong style="color:#b8860b">DPLL／WalkSAT</strong>。形狀對了用便宜的線性工具，形狀一般就得付指數代價。<span class="en">PREP in one figure: ask "what clause shape is the KB?" and the tool surfaces. IKARI diagnosing (all definite clauses) → chaining (linear); Manten auditing (general CNF, needs guaranteed completeness) → resolution refutation; 5A10 scheduling (SAT, just "does a solution exist?") → DPLL / WalkSAT. Right shape → cheap linear tool; general shape → pay the exponential price. Author's mascot rendering of the PREP argument, R&N §7.5–7.7.</span></figcaption>
+</figure>
+          <table>
+          <thead>
+          <tr><th>任務類型（PREP 例證）</th><th>KB 子句形狀</th><th>選到的工具</th><th>代價</th></tr>
+          </thead>
+          <tbody>
+          <tr><td>診斷／專家系統（`發燒∧咳嗽⇒感冒`，全定句）</td><td>定句 Horn</td><td><span class="tag-pass">前向／後向鏈結</span></td><td>線性 ✓</td></tr>
+          <tr><td>電路／驗證／一般蘊涵且要<strong>保證完備</strong></td><td>一般 CNF</td><td>resolution 反證</td><td>指數最壞·反駁完備</td></tr>
+          <tr><td>排程／著色／SAT（只問有無滿足解）</td><td>CNF</td><td><span class="tag-warn">DPLL／WalkSAT</span></td><td>DPLL 完備·WalkSAT 快但不完備</td></tr>
+          </tbody>
+          </table>
+      <p class="en"><strong>Pick the tool, crayfish-style (PREP, plain version).</strong> One rule: ask <em>what clause shape is the KB</em>, and the tool surfaces. <strong>IKARI the doctor</strong> — diagnostic rules like `fever∧cough⇒flu` are all definite clauses → forward/backward <strong>chaining</strong> (linear). <strong>Manten the auditor</strong> — checking whether the house rules contradict, needing guaranteed completeness → general CNF → <strong>resolution</strong> refutation (exponential worst case but refutation-complete). <strong>5A10 the scheduler</strong> — a duty roster / seating is a SAT encoding, just "does a satisfying world exist?" → <strong>DPLL</strong> (complete) or <strong>WalkSAT</strong> (fast, tolerates incompleteness). Right shape → the cheap linear tool; general shape → pay the exponential price. Replace "which algorithm?" with "what clause shape is my KB?"</p>
+      <div class="src">出處 Source：作者將 AIMA §7.5–7.7 的 PREP 選型論述改寫為萌蝦家族生活化流程圖與對照表；角色為教學擬人，演算法性質（線性／指數／完備性）為 R&N 結論。Author's mascot rendering of the PREP selection argument from R&N §7.5–7.7; personification is pedagogical, the complexity/completeness facts are R&N's.</div>
       <blockquote><strong>一個我想特別接起來的橋：soundness 就是 faithfulness 的祖先。</strong> 知識型代理的鐵律是<strong>只回答 KB 蘊涵的結論（sound＝不說謊）</strong>；大型語言模型的預設卻是<strong>取樣出「看起來合理」的下一個 token</strong>——它沒有 soundness 這條閘。所以 RAG 的忠實度（faithfulness：答案必須被檢索到的證據所支持）本質上就是<strong>把 Ch7 的 soundness 要求，搬到生成式模型上</strong>：別讓模型「說出沒被 KB／證據蘊涵的話」。Ch7 用邏輯把這條閘做成<strong>可證明的</strong>（sound+complete）；RAG 時代我們退而用檢索＋驗證去近似它。這條「蘊涵 vs 取樣」「sound vs plausible」的對照，是我把經典 AI 接回自己 trustworthy 研究的主軸。</blockquote>
       <p class="en">Ch7 is the threshold from the <em>search</em> line into the <em>knowledge/reasoning</em> line: Ch3–5 treat a state as an atomic black box, Ch6 (CSP) factors it into ⟨variables, domains, constraints⟩, and Ch7 goes further — knowledge as <strong>logical sentences</strong>, reasoning as a <strong>domain-independent</strong> engine; it is the direct prelude to first-order logic (Ch8–9) and knowledge representation. <strong>P-R-E-P:</strong> <strong>Point</strong> — before writing an algorithm, ask "can my knowledge be a declarative KB, and what <em>clause shape</em> is it?"; shape picks the tool. <strong>Reason</strong> — inference cost is governed almost entirely by the KB's <em>syntactic shape</em>: all <strong>definite clauses</strong> → forward/backward chaining is <strong>linear</strong>; general CNF → resolution (exponential worst case but refutation-complete) or DPLL/WalkSAT (recast entailment as SAT). <strong>Example</strong> — diagnostic/expert-system rules (`A∧B⇒C`, all definite) → forward chaining (data-driven) or backward chaining (Prolog-style goal regression); circuit/verification/general entailment needing <strong>guaranteed completeness</strong> → resolution refutation (show ¬β contradicts); scheduling/colouring/SAT encodings needing just "does a satisfying world exist?" → DPLL (complete) or WalkSAT (large, incomplete, fast). <strong>Point</strong> — replace "which inference algorithm?" with "what clause shape is my KB?" and the tool surfaces. <strong>A bridge I want to draw: soundness is the ancestor of faithfulness.</strong> A logical agent's iron rule is to assert <em>only entailed</em> conclusions (sound = never lies); an LLM by default <em>samples a plausible next token</em> with no soundness gate. RAG faithfulness (answers must be supported by retrieved evidence) is essentially <strong>Ch7's soundness requirement transplanted onto generative models</strong>: don't let the model say what isn't entailed by the KB/evidence. Ch7 makes that gate <em>provable</em> (sound+complete) with logic; in the RAG era we approximate it with retrieval + verification. This "entailment vs sampling / sound vs plausible" contrast is my axis for wiring classical AI back into my own trustworthy-AI work.</p>
       <div class="src">出處 Source：AIMA 3rd ed. §7.5–7.7 及作者觀點整合（「KB 子句形狀」選型軸、「soundness＝faithfulness 祖先」的對照為作者原創論述，非 R&N 原文）。Author's synthesis based on R&N §7.5–7.7; the "soundness = ancestor of faithfulness" bridge is the author's original framing, not from R&N.</div>
