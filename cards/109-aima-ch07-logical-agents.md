@@ -805,15 +805,72 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 **練習 7.12 — 判定下列句子是 valid／unsatisfiable／兩者皆非（Smoke, Fire, Heat, Big, Dumb）。**
 
-> 逐條（用「何時整句為假／為真」快速判，不必列滿真值表）：<br>
-> 1. `Smoke ⇒ Smoke`：**valid**（α⇒α 恆真）。<br>
-> 2. `Smoke ⇒ Fire`：**兩者皆非**（Smoke=T,Fire=F 時假；Smoke=F 時真）。<br>
-> 3. `(Smoke⇒Fire) ⇒ (¬Smoke⇒¬Fire)`：**兩者皆非**。反例使其假：Smoke=F,Fire=T → 前件 (F⇒T)=T、後件 (¬F⇒¬T)=(T⇒F)=F → 整句 T⇒F ＝F（故非 valid）；Smoke=T,Fire=T 時整句為 T（故可滿足）。<br>
-> 4. `Smoke ∨ Fire ∨ ¬Fire`：**valid**（Fire∨¬Fire 恆真）。<br>
-> 5. `((Smoke∧Heat)⇒Fire) ⇔ ((Smoke⇒Fire)∨(Heat⇒Fire))`：**valid**。兩邊皆「僅在 Smoke=T∧Heat=T∧Fire=F 時為假」，其餘皆真 → 雙條件恆真。（直覺：前件要兩條件都成立才觸發，等價於「兩條規則至少一條成立」。）<br>
-> 6. `(Smoke⇒Fire) ⇒ ((Smoke∧Heat)⇒Fire)`：**valid**（加強前件 monotonic：若 Smoke 已足以推出 Fire，多加一個 Heat 當然仍推出 Fire）。<br>
-> 7. `Big ∨ Dumb ∨ (Big⇒Dumb)`：**valid**。Big=F → `Big⇒Dumb`=T；Big=T → 第一析取支 Big=T。恆真。<br>
-> 教學點：valid（恆真，否定不可滿足）與 unsatisfiable（恆假）是**對偶**；上面沒有一條是 unsatisfiable——它們要嘛恆真要嘛可真可假。
+🦞 **萌蝦偵探法：不列滿真值表，改「找反例」。**——判一句話屬哪一類，就當偵探問兩個問題：先找「能不能讓它為**假**」，再找「能不能讓它為**真**」。兩個答案就把它釘進三類之一。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 404" width="100%" role="img" aria-label="效度判定流程圖（找反例法）：拿到一句話，先問能否讓整句為假。若怎麼試都無法為假＝valid 恆真（綠）。若找得到讓它為假，再問能否讓它為真：也找得到為真＝兩者皆非 neither（黃，可真可假）；怎麼試都無法為真＝unsatisfiable 恆假（紅）。快判鐵律：A⇒B 只有前真後假 T⇒F 才為假。左側 IKARI 小龍蝦當偵探舉反例。">
+<rect x="0" y="0" width="720" height="404" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">效度判定＝找反例：問兩次就分完三類</text>
+<defs><marker id="v712" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="288" y="42" width="144" height="34" rx="9" fill="#F5F7FC"/>
+<text x="360" y="64" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">拿到一句話</text>
+<line x1="360" y1="76" x2="360" y2="98" stroke="#8892b0" stroke-width="2.5" marker-end="url(#v712)"/>
+<polygon points="360,100 436,135 360,170 284,135" fill="#101838" stroke="#C8D0E8" stroke-width="2"/>
+<text x="360" y="131" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">能讓整句</text>
+<text x="360" y="148" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">為假嗎？</text>
+<line x1="436" y1="135" x2="518" y2="135" stroke="#8892b0" stroke-width="2.5" marker-end="url(#v712)"/>
+<text x="478" y="127" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">否·怎樣都真</text>
+<rect x="520" y="113" width="176" height="44" rx="10" fill="#F5F7FC"/><rect x="520" y="113" width="8" height="44" rx="4" fill="#34C759"/>
+<text x="612" y="132" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">valid 恆真 🟢</text>
+<text x="612" y="149" text-anchor="middle" fill="#1a7e38" font-size="11">怎麼試都為真</text>
+<line x1="360" y1="170" x2="360" y2="212" stroke="#8892b0" stroke-width="2.5" marker-end="url(#v712)"/>
+<text x="378" y="194" fill="#E74238" font-size="11" font-weight="700">是·找得到反例</text>
+<polygon points="360,214 436,249 360,284 284,249" fill="#101838" stroke="#C8D0E8" stroke-width="2"/>
+<text x="360" y="245" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">能讓整句</text>
+<text x="360" y="262" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">為真嗎？</text>
+<line x1="436" y1="249" x2="518" y2="249" stroke="#8892b0" stroke-width="2.5" marker-end="url(#v712)"/>
+<text x="478" y="241" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">是</text>
+<rect x="520" y="227" width="176" height="44" rx="10" fill="#F5F7FC"/><rect x="520" y="227" width="8" height="44" rx="4" fill="#F2C14E"/>
+<text x="612" y="246" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">neither 兩者皆非 🟡</text>
+<text x="612" y="263" text-anchor="middle" fill="#b8860b" font-size="11">可真可假</text>
+<line x1="360" y1="284" x2="360" y2="320" stroke="#8892b0" stroke-width="2.5" marker-end="url(#v712)"/>
+<text x="392" y="306" fill="#E74238" font-size="11" font-weight="700">否·怎樣都假</text>
+<rect x="284" y="322" width="152" height="44" rx="10" fill="#F5F7FC"/><rect x="284" y="322" width="8" height="44" rx="4" fill="#E74238"/>
+<text x="364" y="341" text-anchor="middle" fill="#182046" font-size="12" font-weight="700">unsatisfiable 恆假 🔴</text>
+<text x="364" y="358" text-anchor="middle" fill="#c0392b" font-size="11">怎麼試都為假</text>
+<image href="../assets/acro-ikari.png" x="40" y="214" width="92" height="101"/>
+<text x="86" y="332" text-anchor="middle" fill="#C8D0E8" font-size="11" font-weight="700">IKARI 偵探</text>
+<text x="86" y="348" text-anchor="middle" fill="#8892b0" font-size="10">舉得出反例嗎？</text>
+<rect x="24" y="378" width="672" height="20" rx="6" fill="#101838" stroke="#2A335E" stroke-width="1"/>
+<text x="36" y="392" fill="#8892b0" font-size="11">快判鐵律：A⇒B 只有「前真後假 T⇒F」才假　｜　🟢valid＝否定不可滿足　🔴unsat＝否定恆真（兩者對偶）</text>
+</g>
+</svg>
+<figcaption>↑ <strong>效度判定＝找反例</strong>：問兩次就把一句話釘進三類。<strong style="color:#1a7e38">怎麼試都無法為假</strong>→<strong>valid 恆真</strong>；<strong>找得到為假、也找得到為真</strong>→<strong style="color:#b8860b">neither 可真可假</strong>；<strong style="color:#c0392b">怎麼試都無法為真</strong>→<strong>unsatisfiable 恆假</strong>。<span class="en">Validity by refutation: two questions sort any sentence into three classes — never falsifiable → valid; falsifiable *and* satisfiable → neither; never satisfiable → unsatisfiable. Key rule: A⇒B is false only when true⇒false. Author's original decision-flow figure.</span></figcaption>
+</figure>
+
+**快判鐵律**：`A⇒B` 只有 **前真後假（T⇒F）** 才假，其餘三種都真；`α⇒α`、`Fire∨¬Fire` 一定恆真。抓住這條，七題用眼睛就判得出來：
+
+| # | 句子 | 判定 | 快判（反例 / 恆真理由） |
+|---|---|---|---|
+| 1 | `Smoke ⇒ Smoke` | 🟢 valid | α⇒α 恆真 |
+| 2 | `Smoke ⇒ Fire` | 🟡 兩者皆非 | S=T,F=F→假；S=F→真 |
+| 3 | `(Smoke⇒Fire) ⇒ (¬Smoke⇒¬Fire)` | 🟡 兩者皆非 | 反例 S=F,F=T：`T⇒F`=假；S=T,F=T→真 |
+| 4 | `Smoke ∨ Fire ∨ ¬Fire` | 🟢 valid | `Fire∨¬Fire` 恆真 |
+| 5 | `((S∧H)⇒F) ⇔ ((S⇒F)∨(H⇒F))` | 🟢 valid | 兩邊都**僅在 S=H=T,F=F 為假**→恆等 |
+| 6 | `(S⇒F) ⇒ ((S∧H)⇒F)` | 🟢 valid | 加強前件 monotonic（S 已夠推 F，多個 H 仍推 F） |
+| 7 | `Big ∨ Dumb ∨ (Big⇒Dumb)` | 🟢 valid | Big=F→蘊涵真；Big=T→Big 真 |
+
+> **對偶教學點**：`α` valid（恆真）⟺ `¬α` unsatisfiable（恆假）——這就是流程圖兩端互為鏡像的原因。七題**沒有一條 unsatisfiable**：要嘛恆真（1,4,5,6,7）、要嘛可真可假（2,3）。<br>
+> 🦞 分工：**IKARI** 舉反例（找「為假」）、**5A10** 用鐵律鎖定只需試哪幾組、**Manten** 下最終判定。
+
+::: en
+**Ex. 7.12 — valid / unsatisfiable / neither, by refutation (crayfish detective method).** Instead of a full truth table, ask two questions: *can it be false?* then *can it be true?* Never-false → **valid**; false *and* true both reachable → **neither**; never-true → **unsatisfiable**. Key rule: `A⇒B` is false only at **true⇒false**; `α⇒α` and `Fire∨¬Fire` are tautologies. Results: (1) valid; (2) neither (S=T,F=F false; S=F true); (3) neither (counterexample S=F,F=T gives T⇒F=false; S=T,F=T true); (4) valid; (5) valid (both sides false only at S=H=T,F=F); (6) valid (monotonic antecedent strengthening); (7) valid. Dual: `α` valid ⟺ `¬α` unsatisfiable — none here is unsatisfiable. IKARI hunts counterexamples, 5A10 uses the rule to narrow which rows to test, Manten rules on the verdict.
+:::
+
+::: src
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch7 ex_12；判定為作者依 AIMA §7.4 推導，「找反例」流程圖與萌蝦偵探分工為作者原創教學。Question © aima-exercises (MIT); verdicts derived per R&N §7.4; the refutation decision-flow figure and mascot roles are the author's original pedagogy.
+:::
 
 **練習 7.3 — 寫一個線性時間的遞迴 `PL-TRUE?(s, m)`；並讓它能從「部分模型」判真。**
 
