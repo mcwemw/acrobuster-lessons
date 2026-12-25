@@ -152,15 +152,17 @@ class DeadLinkError(Exception):
     """note 連結解不到真頁 → 發佈前就該修根(補卡/補 alias),不靜默降級。"""
 
 
-def resolve_note_links(html, out):
+def resolve_note_links(html, out, note_slugs=None):
     """note 的 [[slug]] 會變 root 相對 <a href="slug.html">。但課卡頁在 lessons/NN-slug.html。
     依序把 note 連結解析成有效連結:
       1. ALIAS 明確對照 → lessons/<對照>.html
       2. 自動:lessons/*-<slug>.html 存在 → 指過去
-      3. out/ 下同名 root 頁(index/notes)存在 → 保留
+      3. 另一篇 note 的 slug → 同頁錨點 #note-<slug>(note↔note 引經據典)
+      4. out/ 下同名 root 頁(index/notes)存在 → 保留
     解不到 → 收集後 raise DeadLinkError 中止 build。
     原則:遇到問題不是降級。死連要大聲報、逼人補真頁,絕不偷偷變純文字把 404 藏掉。
     """
+    note_slugs = note_slugs or set()
     les_dir = os.path.join(out, "lessons")
     lesson_files = os.listdir(les_dir) if os.path.isdir(les_dir) else []
     dead = []
@@ -172,6 +174,8 @@ def resolve_note_links(html, out):
                     or f.endswith(f"-{slug}.html")), None)
         if hit:
             return f'<a href="lessons/{hit}">{txt}</a>'
+        if slug in note_slugs:
+            return f'<a href="#note-{slug}">{txt}</a>'
         if os.path.exists(os.path.join(out, f"{slug}.html")):
             return m.group(0)
         dead.append(slug)
@@ -187,7 +191,7 @@ def resolve_note_links(html, out):
     return html
 
 
-def render_note(meta, body):
+def render_note(meta, body, slug=""):
     tag = meta.get("tag", "未分類")
     sections = build.render_body(body)
     raw = (meta.get("date", "") + " " + meta.get("title", "") + " " +
@@ -225,8 +229,18 @@ def render_note(meta, body):
                       f'{caphtml}</figure>')
         extra = (f'    <details><summary>完整版大圖 Full taxonomy</summary>'
                  f'<div style="margin-top:8px">{inner}</div></details>\n')
+    # 引經據典 · See also:frontmatter see_also 為空白分隔的 [[slug|文字]],
+    # 連回課卡(lessons/)或另一篇 note(#note-slug)。經 resolve_note_links 解析,死連 fail-loud。
+    see = meta.get("see_also", "")
+    seealso = ""
+    if see:
+        seealso = ('      <section class="card see-also">\n'
+                   '        <h2>引經據典 <span class="en">· See also</span></h2>\n'
+                   f'        <p>{build.inline(see)}</p>\n'
+                   '      </section>\n')
+    aid = f' id="note-{slug}"' if slug else ""
     return (
-        f'    <article class="note" data-tag="{tag}" data-search="{search}">\n'
+        f'    <article{aid} class="note" data-tag="{tag}" data-search="{search}">\n'
         f'      <div class="id">{meta.get("date","")}</div>\n'
         f'      <h2 style="margin:4px 0 2px">{build.inline(meta.get("title",""))}'
         f'<span class="en">{build.inline(meta.get("title_en",""))}</span></h2>\n'
@@ -235,6 +249,7 @@ def render_note(meta, body):
         f'{mindfig}'
         f'{fig}'
         f'{extra}'
+        f'{seealso}'
         f'      <span class="note-tag" data-tag="{tag}">{tag}</span>\n'
         f'    </article>\n'
     )
@@ -245,13 +260,22 @@ def main(argv):
     out = argv[1] if len(argv) > 1 else os.path.join(ROOT, "out")
     os.makedirs(os.path.join(out, "content"), exist_ok=True)
     notes = []
+    slug_src = {}  # slug → 檔名,偵測碰撞
     for fn in os.listdir(nd):
         if fn.endswith(".md"):
             meta, body = build.parse_frontmatter(open(os.path.join(nd, fn), encoding="utf-8").read())
+            # note slug = 檔名去掉日期前綴與 .md(供 #note-<slug> 錨點與 note↔note 引用)
+            slug = re.sub(r"^\d{4}-\d{2}-\d{2}[_-]", "", fn[:-3])
+            if slug in slug_src:
+                raise ValueError(f"note slug 碰撞:'{slug}' 同時來自 {slug_src[slug]} 與 {fn}。"
+                                 "請改檔名或加前綴(fail-loud,不自動改)。")
+            slug_src[slug] = fn
+            meta["_slug"] = slug
             notes.append((meta, body))
     notes.sort(key=lambda mb: mb[0].get("date", ""), reverse=True)  # newest first
-    html = PAGE_HEAD + "".join(render_note(m, b) for m, b in notes) + PAGE_TAIL
-    html = resolve_note_links(html, out)
+    note_slugs = set(slug_src)
+    html = PAGE_HEAD + "".join(render_note(m, b, m.get("_slug", "")) for m, b in notes) + PAGE_TAIL
+    html = resolve_note_links(html, out, note_slugs)
     open(os.path.join(out, "notes.html"), "w", encoding="utf-8").write(html)
     idx = [{k: m.get(k, "") for k in ("date", "title", "title_en", "source", "img", "tag")}
            for m, _ in notes]

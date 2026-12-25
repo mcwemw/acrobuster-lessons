@@ -1,1 +1,4 @@
 corpus.db
+build/.crossref_vecs.json
+build/__pycache__/
+__pycache__/

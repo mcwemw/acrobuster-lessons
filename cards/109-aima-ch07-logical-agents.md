@@ -874,11 +874,83 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 **練習 7.3 — 寫一個線性時間的遞迴 `PL-TRUE?(s, m)`；並讓它能從「部分模型」判真。**
 
-> **(1) 完整模型下的線性遞迴：** 按語法結構遞迴——`PL-TRUE?(s,m)`：若 s 是符號→回 `m[s]`；`¬α`→`not PL-TRUE?(α,m)`；`α∧β`、`α∨β`、`α⇒β`、`α⇔β`→遞迴兩子式再套該連接詞真值表。每個節點做 O(1) 工作、各走一次 → **O(句子大小)**＝線性。<br>
-> **(4) 部分模型的短路（short-circuit）版：** 讓遞迴回傳 `{True, False, Unknown}`：`α∨β` 只要**有一支為 True** 就回 True（不管另一支 Unknown）；`α∧β` 只要**有一支 False** 就回 False；`α⇒β` 前件 False 或後件 True → True。仍是結構遞迴、線性。<br>
-> **能判的例**（部分模型 m 只給 `A=True`）：① `A∨B`＝True（不需 B）；② `A∨¬A`＝True（恆真）；③ `A∧(B∨¬B)` 中 `B∨¬B`＝True，整句＝`A`＝True。<br>
-> **判不出的例**（短路也救不了）：① `A∨B`（m 全未知）：無任一支確定；② `(A∨B)∧(¬A∨B)`（語義上 ≡ B，但逐節點短路看不穿跨子式的化簡）→ 回 Unknown；③ `A⇔A`（恆真，但 A 未知時短路不展開等值化簡）→ Unknown。<br>
-> 教學點：短路版**健全但不完備**——它判出的 True/False 一定對（不說謊），但有些「語義上其實已定」的句子它判不出來（會漏，回 Unknown）。這正是前面「sound vs complete」在一個小演算法上的縮影。
+🦞 **一句話**：`PL-TRUE?` 就是**照句子的「語法樹」由葉往根算真假**——每個節點只做 O(1)、整棵樹走一遍，所以**線性**（O(句子大小)）。碰到「部分模型」（有些符號還沒賦值）時，改回傳三值 `{True, False, Unknown}` 並**短路**：能提早定案就不往下問。
+
+**🦞 生活化：家族查「今晚能不能揪團」**　規則＝`(天氣好 ∨ 有室內場) ∧ 有人有空`。目前只查到「天氣好＝True」：
+- `天氣好 ∨ 有室內場`：天氣好＝True → **∨ 一支 True 就短路 True**（省下打電話問室內場 ✅）。
+- 但 `有人有空` 還沒問＝Unknown → 整句 `∧(True, Unknown)`＝**Unknown** → 還不能下結論，得再去問。
+> 短路幫你**少做事**（跳過室內場），但只要還有未知的「必要條件」卡著，答案就停在 Unknown。
+
+**三值短路規則**（Kleene 強三值；`¬` 把 True/False 對調、Unknown 不變）：
+
+| 連接詞 | 回 **True** 當 | 回 **False** 當 | 否則 |
+|---|---|---|---|
+| `α∨β` | 任一支 True | 兩支皆 False | Unknown |
+| `α∧β` | 兩支皆 True | 任一支 False | Unknown |
+| `α⇒β` | 前件 False 或後件 True | 前真後假（T⇒F） | Unknown |
+
+**判定演練**（部分模型 `m` 只給 `A=True`，B/其餘未知）：
+
+| 句子 | 短路結果 | 判得出? | 為什麼 |
+|---|---|---|---|
+| `A∨B` | **True** | ✅ | `A=True` → 左支短路，不必看 B |
+| `A∨¬A` | **True** | ✅ | 因 `A=True` **已知**才短路；**不是**因為它恆真（A 若未知則為 Unknown） |
+| `A∧(B∨¬B)` | **Unknown** | ❌ | `B`=?、`¬B`=? → `B∨¬B` 兩支皆非 True → Unknown；再 `A∧Unknown`=Unknown。**逐節點短路看不穿 `B∨¬B` 恆真** |
+| `A∨B`（m 全未知） | Unknown | ❌ | 無任一支確定 |
+| `(A∨B)∧(¬A∨B)`（語義 ≡ B） | Unknown | ❌ | 跨子式化簡，短路看不穿 |
+| `A⇔A`（恆真） | Unknown | ❌ | A 未知時不展開等值化簡 |
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 372" width="100%" role="img" aria-label="語法樹遞迴求值圖：句子 A∧(B∨¬B) 在部分模型 m={A=True} 下用三值短路由下往上算。葉 A=True（綠）；B=Unknown、¬B=Unknown（琥珀）；B∨¬B 兩支皆非 True 故回 Unknown（看不穿 B∨¬B 恆真）；根 A∧Unknown＝Unknown。結論：短路版健全（不確定就回 Unknown、不說謊）但不完備（漏掉語義上已定的恆真句）。">
+<rect x="0" y="0" width="720" height="372" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">語法樹由下往上·三值短路：A ∧ (B ∨ ¬B)，m={A=True}</text>
+<defs><marker id="t73" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- root AND -->
+<rect x="330" y="52" width="60" height="38" rx="9" fill="#F5F7FC"/><rect x="330" y="52" width="8" height="38" rx="4" fill="#F2C14E"/>
+<text x="364" y="77" text-anchor="middle" fill="#182046" font-size="18" font-weight="700">∧</text>
+<text x="470" y="68" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">Unknown</text>
+<text x="470" y="84" text-anchor="middle" fill="#8892b0" font-size="10">True ∧ Unknown：無一支 False</text>
+<!-- edges root -> A, root -> OR -->
+<line x1="348" y1="90" x2="232" y2="150" stroke="#8892b0" stroke-width="2.5" marker-end="url(#t73)"/>
+<line x1="372" y1="90" x2="508" y2="150" stroke="#8892b0" stroke-width="2.5" marker-end="url(#t73)"/>
+<!-- A leaf -->
+<rect x="188" y="152" width="60" height="38" rx="9" fill="#F5F7FC"/><rect x="188" y="152" width="8" height="38" rx="4" fill="#34C759"/>
+<text x="222" y="177" text-anchor="middle" fill="#182046" font-size="16" font-weight="700">A</text>
+<text x="218" y="206" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">True（m 給定）</text>
+<!-- OR node -->
+<rect x="486" y="152" width="60" height="38" rx="9" fill="#F5F7FC"/><rect x="486" y="152" width="8" height="38" rx="4" fill="#F2C14E"/>
+<text x="520" y="177" text-anchor="middle" fill="#182046" font-size="18" font-weight="700">∨</text>
+<text x="520" y="206" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">Unknown</text>
+<text x="520" y="222" text-anchor="middle" fill="#E74238" font-size="10" font-weight="700">兩支皆非 True → 看不穿恆真</text>
+<!-- edges OR -> B, OR -> NOT -->
+<line x1="504" y1="190" x2="444" y2="248" stroke="#8892b0" stroke-width="2.5" marker-end="url(#t73)"/>
+<line x1="536" y1="190" x2="600" y2="248" stroke="#8892b0" stroke-width="2.5" marker-end="url(#t73)"/>
+<!-- B leaf -->
+<rect x="410" y="250" width="56" height="36" rx="9" fill="#101838" stroke="#C8D0E8" stroke-width="1.5"/>
+<text x="438" y="273" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">B</text>
+<text x="438" y="302" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">Unknown</text>
+<!-- NOT node -->
+<rect x="574" y="250" width="56" height="36" rx="9" fill="#F5F7FC"/><rect x="574" y="250" width="8" height="36" rx="4" fill="#F2C14E"/>
+<text x="604" y="273" text-anchor="middle" fill="#182046" font-size="16" font-weight="700">¬</text>
+<text x="604" y="302" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">Unknown</text>
+<!-- NOT -> B leaf -->
+<line x1="602" y1="286" x2="602" y2="312" stroke="#8892b0" stroke-width="2.5" marker-end="url(#t73)"/>
+<rect x="574" y="314" width="56" height="30" rx="8" fill="#101838" stroke="#C8D0E8" stroke-width="1.5"/>
+<text x="602" y="334" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">B =?</text>
+<!-- mascot -->
+<image href="../assets/acro-5a10.png" x="44" y="236" width="92" height="101"/>
+<text x="90" y="352" text-anchor="middle" fill="#8892b0" font-size="10">5A10 爬樹遞迴</text>
+<!-- bottom bar -->
+<rect x="150" y="352" width="546" height="18" rx="6" fill="#101838" stroke="#2A335E" stroke-width="1"/>
+<text x="162" y="365" fill="#8892b0" font-size="10.5">健全✓ 不確定就回 Unknown、不說謊　｜　不完備✗ 漏掉「語義上已定」的恆真句（B∨¬B）</text>
+</g>
+</svg>
+<figcaption>↑ <strong>語法樹遞迴＋三值短路</strong>：句子 <code>A∧(B∨¬B)</code> 在 <code>m={A=True}</code> 下由葉往根算。<code>B</code>、<code>¬B</code> 都 Unknown → <code>B∨¬B</code> 無一支 True 故 <strong style="color:#b8860b">Unknown</strong>（<strong style="color:#c0392b">逐節點短路看不穿「B∨¬B 恆真」</strong>）→ 根 <code>True∧Unknown</code>＝<strong style="color:#b8860b">Unknown</strong>。所以這句其實<strong>判不出</strong>。<span class="en">Syntax-tree recursion with 3-valued short-circuit: evaluating <code>A∧(B∨¬B)</code> under m={A=True} bottom-up. B and ¬B are both Unknown, so <code>B∨¬B</code> has no True disjunct and returns Unknown (node-local short-circuit can't see that B∨¬B is a tautology) → root <code>True∧Unknown</code>=Unknown. The sentence is <em>not</em> decided — sound (never lies, returns Unknown when unsure) but incomplete (misses semantically-determined tautologies). Author's original figure, concepts per R&N Exercise 7.3 / Kleene strong 3-valued logic.</span></figcaption>
+</figure>
+
+> **教學點**：短路版 `PL-TRUE?` **健全但不完備**——它回的 `True`/`False` 一定對（不確定就老實回 `Unknown`、**絕不亂猜**），但「語義上其實已定」的恆真句（`A∨¬A` 在 A 未知時、`B∨¬B`、`A⇔A`、`≡B` 的那題）它**看不穿、會漏**。這正是全章 **sound vs complete** 在一個小遞迴上的縮影：**先求不說謊（健全），完備是奢侈品**——呼應象限表「健全✓ 完備✗」那格與 WalkSAT。<br>
+> 🦞 分工：**5A10** 照語法樹遞迴（挑下一個子式往下算）、**IKARI** 守三值短路規則（不確定一律回 Unknown，不替句子腦補化簡）、**Manten** 讀根節點的值下最終判定。
 
 **練習 7.28 — 踩地雷（Minesweeper）：把「k 顆地雷在 n 個鄰格」寫成 CNF，並說明如何用 DPLL 判某格是否安全。**
 
@@ -894,7 +966,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 > 教學點：踩地雷把 Ch7 全套都用上了——命題編碼、CNF 基數約束、DPLL 反證、以及「展開 vs 專用傳播」的工程取捨（呼應 Ch6 CSP 的 inference-in-search）。
 
 ::: en
-Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers are the author's own derivations from AIMA §7.4–7.7. **7.6 — (3) α⊨β ⟺ (α⇒β) valid; (5) α⊨β ⟺ (α∧¬β) unsatisfiable.** (3,⟹) if α⊨β, any model either makes α false (so α⇒β true vacuously) or makes α true hence β true (so α⇒β true) — valid; (⟸) if α⇒β is valid, any α-true model has β true, so α⊨β. (5) by (3), α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable, and ¬(α⇒β) ≡ (α∧¬β). Lesson: (5) is the theoretical basis of resolution/DPLL — to prove α⊨β, show (α∧¬β) has *no* satisfying model (proof by refutation). **7.12 — valid / unsatisfiable / neither.** (1) Smoke⇒Smoke: valid; (2) Smoke⇒Fire: neither; (3) (Smoke⇒Fire)⇒(¬Smoke⇒¬Fire): neither (false at Smoke=F,Fire=T; true at Smoke=T,Fire=T); (4) Smoke∨Fire∨¬Fire: valid; (5) ((Smoke∧Heat)⇒Fire)⇔((Smoke⇒Fire)∨(Heat⇒Fire)): valid (both sides false only at Smoke=Heat=T,Fire=F); (6) (Smoke⇒Fire)⇒((Smoke∧Heat)⇒Fire): valid (monotonic antecedent strengthening); (7) Big∨Dumb∨(Big⇒Dumb): valid. None is unsatisfiable; valid and unsatisfiable are duals. **7.3 — linear PL-TRUE?(s,m) + partial models.** (1) Structural recursion: symbol→m[s]; ¬α→not PL-TRUE?(α,m); binary connectives→recurse both subexpressions and apply the truth table — O(1) per node, each visited once → O(sentence size). (4) Short-circuit version returning {True,False,Unknown}: α∨β returns True if either side is True; α∧β returns False if either is False; α⇒β True if antecedent False or consequent True — still linear. Detectable (m={A=True}): A∨B=True, A∨¬A=True, A∧(B∨¬B)=True. Not detected: A∨B (all unknown), (A∨B)∧(¬A∨B) (semantically ≡ B but node-local short-circuit can't see cross-subexpression simplification), A⇔A. Lesson: the short-circuit version is **sound but incomplete** — whatever it decides is correct, but it misses some semantically-determined sentences — a miniature of sound-vs-complete. **7.28 — Minesweeper.** Let Xᵢⱼ ⟺ a mine at [i,j]. (1) "exactly 2 of the 8 neighbours" = at-least-2 ∧ at-most-2. (2) "exactly k of n neighbours" in CNF: *at least k* = for every (n−k+1)-subset, a positive-literal clause (≥1 mine) → C(n,n−k+1) clauses; *at most k* = for every (k+1)-subset, an all-negative clause (not all mined) → C(n,k+1) clauses; exactly-k is their conjunction. (3) To prove [i,j] safe, test whether KB∧Xᵢⱼ is unsatisfiable (DPLL false) ⇒ no mine; for a mine, test KB∧¬Xᵢⱼ unsatisfiable — i.e. the refutation of 7.6(5). (4) Expanding the global "exactly M mines" as C(n,·) clauses blows up combinatorially in N,M; instead don't materialise the cardinality constraint — give DPLL a counting/cardinality propagator (track mines placed vs squares left; force assignments when lower=upper), handling the global constraint implicitly. (6) On an N×1 board a probed number propagates along the whole chain, so a far square's contents become fully determined — a long-range dependency. Lesson: minesweeper uses all of Ch7 — propositional encoding, CNF cardinality constraints, DPLL refutation, and the "expand vs special-purpose propagation" engineering trade-off (echoing Ch6's inference-in-search).
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers are the author's own derivations from AIMA §7.4–7.7. **7.6 — (3) α⊨β ⟺ (α⇒β) valid; (5) α⊨β ⟺ (α∧¬β) unsatisfiable.** (3,⟹) if α⊨β, any model either makes α false (so α⇒β true vacuously) or makes α true hence β true (so α⇒β true) — valid; (⟸) if α⇒β is valid, any α-true model has β true, so α⊨β. (5) by (3), α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable, and ¬(α⇒β) ≡ (α∧¬β). Lesson: (5) is the theoretical basis of resolution/DPLL — to prove α⊨β, show (α∧¬β) has *no* satisfying model (proof by refutation). **7.12 — valid / unsatisfiable / neither.** (1) Smoke⇒Smoke: valid; (2) Smoke⇒Fire: neither; (3) (Smoke⇒Fire)⇒(¬Smoke⇒¬Fire): neither (false at Smoke=F,Fire=T; true at Smoke=T,Fire=T); (4) Smoke∨Fire∨¬Fire: valid; (5) ((Smoke∧Heat)⇒Fire)⇔((Smoke⇒Fire)∨(Heat⇒Fire)): valid (both sides false only at Smoke=Heat=T,Fire=F); (6) (Smoke⇒Fire)⇒((Smoke∧Heat)⇒Fire): valid (monotonic antecedent strengthening); (7) Big∨Dumb∨(Big⇒Dumb): valid. None is unsatisfiable; valid and unsatisfiable are duals. **7.3 — linear PL-TRUE?(s,m) + partial models.** (1) Structural recursion: symbol→m[s]; ¬α→not PL-TRUE?(α,m); binary connectives→recurse both subexpressions and apply the truth table — O(1) per node, each visited once → O(sentence size). (4) Short-circuit version returning {True,False,Unknown}: α∨β returns True if either side is True; α∧β returns False if either is False; α⇒β True if antecedent False or consequent True — still linear. Detectable (m={A=True}): A∨B=True (A short-circuits the ∨), A∨¬A=True (because A is *known* True, not by recognising the tautology — if A were unknown this is Unknown under Kleene). Not detected (return Unknown): A∧(B∨¬B) (B and ¬B both Unknown, so B∨¬B=Unknown — node-local short-circuit can't see the tautology), A∨B with all unknown, (A∨B)∧(¬A∨B) (semantically ≡ B but short-circuit can't see cross-subexpression simplification), A⇔A. Lesson: the short-circuit version is **sound but incomplete** — whatever it decides is correct, but it misses some semantically-determined sentences — a miniature of sound-vs-complete. **7.28 — Minesweeper.** Let Xᵢⱼ ⟺ a mine at [i,j]. (1) "exactly 2 of the 8 neighbours" = at-least-2 ∧ at-most-2. (2) "exactly k of n neighbours" in CNF: *at least k* = for every (n−k+1)-subset, a positive-literal clause (≥1 mine) → C(n,n−k+1) clauses; *at most k* = for every (k+1)-subset, an all-negative clause (not all mined) → C(n,k+1) clauses; exactly-k is their conjunction. (3) To prove [i,j] safe, test whether KB∧Xᵢⱼ is unsatisfiable (DPLL false) ⇒ no mine; for a mine, test KB∧¬Xᵢⱼ unsatisfiable — i.e. the refutation of 7.6(5). (4) Expanding the global "exactly M mines" as C(n,·) clauses blows up combinatorially in N,M; instead don't materialise the cardinality constraint — give DPLL a counting/cardinality propagator (track mines placed vs squares left; force assignments when lower=upper), handling the global constraint implicitly. (6) On an N×1 board a probed number propagates along the whole chain, so a far square's contents become fully determined — a long-range dependency. Lesson: minesweeper uses all of Ch7 — propositional encoding, CNF cardinality constraints, DPLL refutation, and the "expand vs special-purpose propagation" engineering trade-off (echoing Ch6's inference-in-search).
 :::
 
 ::: src
