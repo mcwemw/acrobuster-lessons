@@ -732,6 +732,77 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 出處 Source：證明依 AIMA Exercise 7.6（aimacode/aima-exercises, MIT）；白話家規例證、三問法階梯圖與 Manten 反證代言為作者原創教學改寫，概念依 R&N §7.4–7.5。Proof per aima-exercises 7.6 (MIT); the plain-language house-rule example, three-framing ladder figure and Manten reductio personification are the author's pedagogical rendering, concepts per R&N §7.4–7.5.
 :::
 
+**為什麼 (P⇒Q)∧(Q⇒R) ⇒ (P⇒R) 恆真？· the hypothetical syllogism, proved by trying to break it**——這正是上面 AIMA-viz「Truth Table」面板在判的恆真式，也就是晚餐鏈 P⇒Q、Q⇒R 的骨幹。不必列滿 8 列真值表，用「**整句何時為假**」反推一次就看穿：
+
+> **鐵律**：`A⇒B` 只有一種情況為假——**前真後假**（T⇒F＝F）；其餘三種（T⇒T／F⇒T／F⇒F）全為真。前件一旦為假，承諾自動成立（空真 vacuously true）。這條要常常回去套。
+>
+> **反證（想讓整句＝F，看辦不辦得到）**：<br>
+> 1. 整句最外層是「**前提 ⇒ 結論**」，前提＝`(P⇒Q)∧(Q⇒R)`、結論＝`P⇒R`。要它為假，唯一路徑＝**前提全真 ∧ 結論假**。<br>
+> 2. 先逼**結論** `P⇒R＝F`：套鐵律 → 只能 **P＝T、R＝F**（這兩個值被釘死）。<br>
+> 3. P、R 已定，只剩 Q。代回**前提**兩條：<br>
+> &nbsp;&nbsp;• Q＝F → `P⇒Q＝T⇒F＝F` → 前提是 AND，一條假則整個前提垮。<br>
+> &nbsp;&nbsp;• Q＝T → `Q⇒R＝T⇒F＝F`（R 已釘成 F）→ 前提一樣垮。<br>
+> 4. 兩種 Q 都讓**前提（＝最外層 ⇒ 的前件）＝F**；再套鐵律 `F⇒任何＝T` → 整句被逼回 **T**。<br>
+> **結論**：怎麼試都做不出「整句為假」——逼出的結論假反過來一定害前提自己垮。**找不到任何 (P,Q,R) 使其為假 → 它恆真（tautology）→ 這個推論有效**。這條就是**假言三段論／蘊涵的遞移性**，也解釋了晚餐鏈為何能「有菜一路傳到開飯」：兩個承諾 P⇒Q、Q⇒R 一旦都成立，就不可能出現「P 成立卻 R 不成立」的破口——那個破口正好會戳破其中一個承諾。
+
+<figure class="lesson-hero" style="margin:16px 0">
+<svg viewBox="0 0 720 500" width="100%" role="img" aria-label="真值推演圖：證 (P⇒Q)∧(Q⇒R)⇒(P⇒R) 恆真的反證過程。鐵律：A⇒B 只有前真後假 T⇒F 才為假，前件為假則整句真（空真）。步驟1：要整句（前提⇒結論）為假，需前提全真且結論假。步驟2：逼結論 P⇒R 為假，只能 P=T、R=F。步驟3 兩分支：Q=F 使 P⇒Q=T⇒F=F，Q=T 使 Q⇒R=T⇒F=F，兩者都讓前提（AND）垮。步驟4：前提即前件為假，F⇒任何=T，整句被逼回真。結論：找不到任何賦值使其為假，故恆真、推論有效，即假言三段論／蘊涵遞移。">
+<rect x="0" y="0" width="720" height="500" rx="16" fill="#0F1535"/>
+<defs><marker id="ts109" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-size="17" font-weight="700">真值推演：為什麼 (P⇒Q)∧(Q⇒R) ⇒ (P⇒R) 恆真？</text>
+<text x="360" y="51" text-anchor="middle" fill="#8892b0" font-size="12">反證法——想讓整句為假卻處處撞牆（＝假言三段論／蘊涵的遞移）</text>
+<rect x="24" y="66" width="672" height="36" rx="9" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="83" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">鐵律　A⇒B 只有「前真後假」T⇒F＝F 才為假</text>
+<text x="360" y="97" text-anchor="middle" fill="#C8D0E8" font-size="11">其餘 T⇒T／F⇒T／F⇒F 全真；前件一旦為假，整句自動真（空真）</text>
+<rect x="24" y="114" width="672" height="46" rx="10" fill="#F5F7FC"/>
+<text x="42" y="135" fill="#182046" font-size="13" font-weight="700">① 要整句為假</text>
+<text x="360" y="135" text-anchor="middle" fill="#1c2538" font-size="12">整句＝（前提）⇒（結論）；要它假 → 唯一路徑</text>
+<text x="360" y="153" text-anchor="middle" fill="#E74238" font-size="12" font-weight="700">前提全真　∧　結論假</text>
+<line x1="360" y1="160" x2="360" y2="172" stroke="#8892b0" stroke-width="2.5" marker-end="url(#ts109)"/>
+<rect x="24" y="174" width="672" height="46" rx="10" fill="#F5F7FC"/>
+<text x="42" y="195" fill="#182046" font-size="13" font-weight="700">② 逼結論假</text>
+<text x="360" y="195" text-anchor="middle" fill="#1c2538" font-size="12">P⇒R＝F，套鐵律只有一種解</text>
+<text x="360" y="213" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">釘死 P＝T、R＝F</text>
+<line x1="360" y1="220" x2="360" y2="232" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="186" y1="232" x2="534" y2="232" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="186" y1="232" x2="186" y2="244" stroke="#8892b0" stroke-width="2.5" marker-end="url(#ts109)"/>
+<line x1="534" y1="232" x2="534" y2="244" stroke="#8892b0" stroke-width="2.5" marker-end="url(#ts109)"/>
+<text x="360" y="229" text-anchor="middle" fill="#C8D0E8" font-size="11" font-weight="700">③ P、R 已定，剩 Q 兩種代回前提</text>
+<rect x="24" y="246" width="324" height="70" rx="10" fill="#F5F7FC"/>
+<text x="186" y="267" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">分支 Q＝F</text>
+<text x="186" y="287" text-anchor="middle" fill="#1c2538" font-size="12">P⇒Q ＝ T⇒F ＝ F</text>
+<text x="186" y="307" text-anchor="middle" fill="#E74238" font-size="12" font-weight="700">AND 一條假 → 前提垮</text>
+<rect x="372" y="246" width="324" height="70" rx="10" fill="#F5F7FC"/>
+<text x="534" y="267" text-anchor="middle" fill="#182046" font-size="13" font-weight="700">分支 Q＝T</text>
+<text x="534" y="287" text-anchor="middle" fill="#1c2538" font-size="12">Q⇒R ＝ T⇒F ＝ F</text>
+<text x="534" y="307" text-anchor="middle" fill="#E74238" font-size="12" font-weight="700">AND 一條假 → 前提垮</text>
+<line x1="186" y1="316" x2="186" y2="332" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="534" y1="316" x2="534" y2="332" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="186" y1="332" x2="534" y2="332" stroke="#8892b0" stroke-width="2.5"/>
+<line x1="360" y1="332" x2="360" y2="344" stroke="#8892b0" stroke-width="2.5" marker-end="url(#ts109)"/>
+<rect x="24" y="346" width="672" height="46" rx="10" fill="#F5F7FC"/>
+<text x="42" y="367" fill="#182046" font-size="13" font-weight="700">④ 前提垮了</text>
+<text x="360" y="367" text-anchor="middle" fill="#1c2538" font-size="12">前提＝最外層 ⇒ 的前件，現在是 F</text>
+<text x="360" y="385" text-anchor="middle" fill="#1a7e38" font-size="13" font-weight="700">F⇒任何＝T → 整句被逼回 T</text>
+<line x1="360" y1="392" x2="360" y2="404" stroke="#8892b0" stroke-width="2.5" marker-end="url(#ts109)"/>
+<rect x="24" y="406" width="672" height="52" rx="10" fill="#0F2E18" stroke="#34C759" stroke-width="2.5"/>
+<text x="360" y="428" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">找不到任何 (P,Q,R) 讓整句為假</text>
+<text x="360" y="448" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">∴ 恆真（tautology）→ 推論有效 ∎</text>
+<text x="360" y="478" text-anchor="middle" fill="#8892b0" font-size="11">逼出的「結論假」反過來一定害前提自己垮——這就是蘊涵能接力傳遞的原因</text>
+</g>
+</svg>
+<figcaption>↑ <strong>真值推演：恆真式的反證</strong>。想把 <code>(P⇒Q)∧(Q⇒R)⇒(P⇒R)</code> 弄成假，唯一路線（<strong style="color:#c0392b">前提全真＋結論假</strong>）會逼出 P＝T、R＝F，但這反過來讓 <strong>Q 的兩種取值都害前提自己垮</strong>（T⇒F＝F），於是 <strong style="color:#1a7e38">F⇒任何＝T</strong>，整句被彈回真。無一組賦值能使其假 → <strong>恆真、推論有效</strong>，即<strong>假言三段論</strong>。<span class="en">Truth-inference by refutation: the only route to make <code>(P⇒Q)∧(Q⇒R)⇒(P⇒R)</code> false (premises all true + conclusion false) forces P=T, R=F — which in turn makes <em>both</em> values of Q collapse a premise (T⇒F=F), so F⇒anything=T bounces the whole sentence back to true. No assignment falsifies it → valid (the hypothetical syllogism). Author's worked visualisation of the R&N §7.4 / aima-viz Truth-Table tautology.</span></figcaption>
+</figure>
+
+::: en
+**Why (P⇒Q)∧(Q⇒R) ⇒ (P⇒R) is valid — proved by trying to break it.** This is exactly the tautology the AIMA-viz "Truth Table" panel decides, and the backbone of the dinner chain P⇒Q, Q⇒R. No need for the full 8-row table — reason once from "when is the whole sentence false?" **Rule:** `A⇒B` is false only when **true⇒false** (T⇒F=F); the other three cases are all true, and a false antecedent makes the whole implication vacuously true. **Refutation:** (1) the sentence is (premises)⇒(conclusion); to falsify it you need *premises all true ∧ conclusion false*. (2) Forcing the conclusion `P⇒R=F` leaves only **P=T, R=F**. (3) With P, R fixed, the two cases of Q both break a premise: Q=F ⇒ `P⇒Q=T⇒F=F`; Q=T ⇒ `Q⇒R=T⇒F=F` — either way the AND-premise collapses. (4) A false premise is a false antecedent, so `F⇒anything=T` bounces the whole sentence back to **true**. Conclusion: no (P,Q,R) can falsify it → it is **valid (a tautology)** — the **hypothetical syllogism / transitivity of implication**. That is why the dinner chain carries "ingredients" all the way to "dinner": once both promises P⇒Q and Q⇒R hold, the gap "P holds but R fails" is impossible — it would itself break one of the promises.
+:::
+
+::: src
+出處 Source：恆真式即 AIMA §7.4 / aima-exercises Ch7（MIT）「Truth Table」示例；以「整句何時為假」反證的逐步推演與真值推演圖為作者原創教學改寫，概念依 R&N §7.4。The tautology is the "Truth Table" example (R&N §7.4 / aima-exercises, MIT); the falsify-attempt walkthrough and the truth-inference figure are the author's pedagogical rendering, concept per R&N §7.4.
+:::
+
 **練習 7.12 — 判定下列句子是 valid／unsatisfiable／兩者皆非（Smoke, Fire, Heat, Big, Dumb）。**
 
 > 逐條（用「何時整句為假／為真」快速判，不必列滿真值表）：<br>
