@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-23T12:48:52Z",
+"generated_at": "2026-12-25T10:54:53Z",
 "pages": {
 "/acrobuster-lessons/lessons/01-rag-faithfulness.html": 0,
 "/acrobuster-lessons/lessons/02-context-engineering.html": 0,
@@ -8,7 +8,7 @@
 "/acrobuster-lessons/lessons/05-how-llms-work.html": 0,
 "/acrobuster-lessons/lessons/06-ai-loop-discipline.html": 0,
 "/acrobuster-lessons/lessons/07-prompt-techniques-pitfalls.html": 0,
-"/acrobuster-lessons/lessons/08-rlhf-preference-reward.html": 1,
+"/acrobuster-lessons/lessons/08-rlhf-preference-reward.html": 2,
 "/acrobuster-lessons/lessons/09-llm-control-surface.html": 0,
 "/acrobuster-lessons/lessons/10-norms-before-building.html": 0,
 "/acrobuster-lessons/lessons/100-define-the-attacker-first.html": 0,
@@ -20,7 +20,7 @@
 "/acrobuster-lessons/lessons/106-accepted-is-not-robust.html": 0,
 "/acrobuster-lessons/lessons/107-frame-the-question-yourself.html": 0,
 "/acrobuster-lessons/lessons/108-semi-is-where-the-human-lives.html": 0,
-"/acrobuster-lessons/lessons/109-aima-ch07-logical-agents.html": 0,
+"/acrobuster-lessons/lessons/109-aima-ch07-logical-agents.html": 6,
 "/acrobuster-lessons/lessons/11-ai-is-an-amplifier.html": 0,
 "/acrobuster-lessons/lessons/110-aima-ch08-first-order-logic.html": 0,
 "/acrobuster-lessons/lessons/111-aima-ch09-inference-fol.html": 0,
