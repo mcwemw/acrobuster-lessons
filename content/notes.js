@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-26",
+    "title": "SLED — LLM 判官穩定 ≠ 跨評估一致，法律 QA 實測",
+    "title_en": "SLED — judge stability does not guarantee cross-evaluator agreement",
+    "source": "Abduljalil et al. 2026 · preprint · non-CC",
+    "img": "2026-12-26_sled-llm-judge-legal-qa.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-25",
     "title": "Does RAG Know When Retrieval Is Wrong? — CDD 診斷 Context Compliance",
     "title_en": "Diagnosing Context Compliance under Knowledge Conflict with Context-Driven Decomposition",

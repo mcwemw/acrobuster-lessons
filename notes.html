@@ -56,6 +56,57 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-sled-llm-judge-legal-qa" class="note" data-tag="RAG" data-search="2026-12-26 sled — llm 判官穩定 ≠ 跨評估一致，法律 qa 實測 sled — judge stability does not guarantee cross-evaluator agreement abduljalil et al. 2026 · preprint · non-cc rag 核心問題 · question llm 當判官，自評穩定（icc=0.92）就代表可靠嗎？sled 在阿拉伯法律 qa 給出反面答案——跨判官一致性竟只有 icc=0.42。 🔴 背景與痛點 · red abduljalil, alfurih, alhoshan (2026-11-30)，preprint 痛點：低資源非英語法律 qa 缺乏系統評估框架；專家驗證昂貴 llm 判官可靠性、自偏（self-preference bias）待釐清 公開評測集有訓練資料污染風險：選法律書籍＋司法裁定最小化 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow sled（systematic llm evaluation and dual-assessment）：同時評測答題品質＋判官一致性 資料集：125 阿拉伯語 kuwait labour law qa — 16 訂閱司法裁定＋109 紙本法律書 答題管線：bm25 rag (k=8) + irac 提示 → gpt-4o / qwen / llama-3 / deepseek 四模型 評分：每判官對全四模型各評 3 次（正確性/完整性/流暢度 1-5，取中位數穩定） 分析工具：4×4 自偏矩陣 · icc · weighted kappa · spearman ρ · wilcoxon 符號秩 核心發現：排除自評後跨模型分數與專家判斷大致吻合 擷取失敗使正確性下降 1.5 分（p=0.009） 🔵 原文依據 · blue (quotes) &quot;llm judges achieve high within-judge stability (mean icc=0.92) but low cross-judge correctness agreement (icc=0.42)&quot;&quot;cross-model scores excluding self-evaluation align broadly with expert judgment&quot;&quot;retrieval failures reduce correctness by 1.5 points (p=0.009)&quot;&quot;sled shows that judge stability does not guarantee cross-evaluator agreement&quot;&quot;llama-3 trails across metrics and shows the largest self-scoring tendency with weak expert alignment&quot; 🟠 我的想法 · takeaway 核心教訓：穩定性 ≠ 一致性——judge-pilot 若只看單一判官 icc 會高估可信度 研究意涵：跨判官一致性（cross-judge agreement）才是可靠評測的核心指標 自偏排除法：4×4 矩陣剔除對角線後的跨模型分數與人類專家更貼近 實作建議：rag pipeline 中判官設計應多模型交叉評分 ＋ 移除自評結果">
+      <div class="id">2026-12-26</div>
+      <h2 style="margin:4px 0 2px">SLED — LLM 判官穩定 ≠ 跨評估一致，法律 QA 實測<span class="en">SLED — judge stability does not guarantee cross-evaluator agreement</span></h2>
+      <div class="src">出處 Source：Abduljalil et al. 2026 · preprint · non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>LLM 當判官，自評穩定（ICC=0.92）就代表可靠嗎？SLED 在阿拉伯法律 QA 給出反面答案——跨判官一致性竟只有 ICC=0.42。</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Abduljalil, Alfurih, Alhoshan (2026-11-30)，preprint</li>
+        <li>痛點：低資源非英語法律 QA 缺乏系統評估框架；專家驗證昂貴</li>
+        <li>LLM 判官可靠性、自偏（self-preference bias）待釐清</li>
+        <li>公開評測集有訓練資料污染風險：選法律書籍＋司法裁定最小化</li>
+        <li>授權：preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>SLED（Systematic LLM Evaluation and Dual-assessment）：同時評測答題品質＋判官一致性</li>
+        <li>資料集：125 阿拉伯語 Kuwait Labour Law QA — 16 訂閱司法裁定＋109 紙本法律書</li>
+        <li>答題管線：BM25 RAG (K=8) + IRAC 提示 → GPT-4o / Qwen / LLaMA-3 / DeepSeek 四模型</li>
+        <li>評分：每判官對全四模型各評 3 次（正確性/完整性/流暢度 1-5，取中位數穩定）</li>
+        <li>分析工具：4×4 自偏矩陣 · ICC · weighted kappa · Spearman ρ · Wilcoxon 符號秩</li>
+        <li>核心發現：排除自評後跨模型分數與專家判斷大致吻合</li>
+        <li>擷取失敗使正確性下降 1.5 分（p=0.009）</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"LLM judges achieve high within-judge stability (mean ICC=0.92) but low cross-judge correctness agreement (ICC=0.42)"<br>"Cross-model scores excluding self-evaluation align broadly with expert judgment"<br>"retrieval failures reduce correctness by 1.5 points (p=0.009)"<br>"SLED shows that judge stability does not guarantee cross-evaluator agreement"<br>"LLaMA-3 trails across metrics and shows the largest self-scoring tendency with weak expert alignment"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心教訓：穩定性 ≠ 一致性——judge-pilot 若只看單一判官 ICC 會高估可信度</li>
+        <li>研究意涵：跨判官一致性（cross-judge agreement）才是可靠評測的核心指標</li>
+        <li>自偏排除法：4×4 矩陣剔除對角線後的跨模型分數與人類專家更貼近</li>
+        <li>實作建議：RAG pipeline 中判官設計應多模型交叉評分 ＋ 移除自評結果</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-26_sled-llm-judge-legal-qa_mindmap.png" alt="筆記心智圖 SLED — LLM 判官穩定 ≠ 跨評估一致，法律 QA 實測" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-26_sled-llm-judge-legal-qa.png" alt="SLED — LLM 判官穩定 ≠ 跨評估一致，法律 QA 實測" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-rag-context-compliance" class="note" data-tag="RAG" data-search="2026-12-25 does rag know when retrieval is wrong? — cdd 診斷 context compliance diagnosing context compliance under knowledge conflict with context-driven decomposition chen et al. 2026 · arxiv:2605.14473 · arxiv preprint · non-cc rag 核心問題 · question rag 給出正確答案，但它真的「讀了」retrieved context 嗎？答對 ≠ 依據 context，怎麼測？ 🔴 背景與痛點 · red chen, yihang; qian, pin; wang, su; zhang, sipeng; xu, huan; lin, shuhuai; wei, xinpeng (2026-05-14)，arxiv:2605.14473 痛點：rag 評估只看最終答案正確與否，無法區分「讀了 context」vs「依賴先備知識」vs「事後合理化引用」三種行為 知識衝突下 standard rag：truthfulqa 最惡劣探測正確率僅 15.0% 授權：arxiv preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow context compliance：retrieved context 控制答案的程度（即使與先備知識衝突） cdd（context-driven decomposition）：推斷時的診斷干預工具 cdd 四步：引出 contextual/prior 答案 → 隔離衝突前提 → 記錄 resolution trace → 擾動測試可觀測行為 壓力測試：epi-scale · truthfulqa misconception injection · entity swap · logical contradiction entity swap 表現：88.0% vs 79.3%（cdd vs conflict-aware 指令基線） → judge-pilot 中 warn 類別：模型用先備知識但答對 = compliance 低點，非真 hallucination 🔵 原文依據 · blue (quotes) &quot;did the model follow retrieved evidence, rely on its parametric prior, or produce a post-hoc rationale?&quot;&quot;we study this as context compliance, the regime in which retrieved context controls the answer even when it conflicts with the model's prior knowledge.&quot;&quot;standard rag reaches only 15.0%&quot; (worst-case misconception injection)&quot;explicit decomposition improves controlled-conflict robustness over a conflict-aware instruction baseline&quot;&quot;we frame rag conflict handling as an observability problem.&quot; 🟠 我的想法 · takeaway 核心教訓：「正確答案」≠「讀了 context」—— compliance 才是 faithfulness 的真實測量軸 judge-pilot 意涵：warn（正確但靠先備知識）vs hallucination（錯誤）= compliance 分層，cdd 可提供診斷依據 研究機會：cdd 作診斷工具可擴充三層分類框架（hallucination/warn/faithful）的可解釋性，讓 faithfulness 評估從「答案對不對」進化到「機制對不對」">
       <div class="id">2026-12-25</div>
       <h2 style="margin:4px 0 2px">Does RAG Know When Retrieval Is Wrong? — CDD 診斷 Context Compliance<span class="en">Diagnosing Context Compliance under Knowledge Conflict with Context-Driven Decomposition</span></h2>
