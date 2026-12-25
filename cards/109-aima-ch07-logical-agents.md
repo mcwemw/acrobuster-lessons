@@ -954,16 +954,74 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 **練習 7.28 — 踩地雷（Minesweeper）：把「k 顆地雷在 n 個鄰格」寫成 CNF，並說明如何用 DPLL 判某格是否安全。**
 
-> 設 `Xᵢⱼ` 為真 ⟺ 格 [i,j] 有雷。<br>
-> **(1) 「恰好 2 顆雷鄰接 [1,1]」**（鄰居設為 `{N₁…N₈}`）＝「至少 2」∧「至多 2」。直接寫法：所有「恰 2 個為真」的組合之**析取**（C(8,2)=28 個合取項），或拆成下式的 CNF 形式。<br>
-> **(2) 「n 個鄰居中恰 k 顆雷」的 CNF 構造（通法）：**<br>
-> &nbsp;&nbsp;• **至少 k**：任意「n−k+1 個鄰居的子集，至少一個有雷」→ 對每個大小 (n−k+1) 的子集寫一條**正文字析取**子句，共 **C(n, n−k+1)** 條。<br>
-> &nbsp;&nbsp;• **至多 k**：任意「k+1 個鄰居，不能全有雷」→ 對每個大小 (k+1) 的子集寫一條**全負文字析取**（¬ 的 or）子句，共 **C(n, k+1)** 條。<br>
-> &nbsp;&nbsp;• 「恰 k」＝兩者合取。<br>
-> **(3) 用 DPLL 判某格：** 要證 [i,j] **安全**（無雷），檢查 `KB ∧ Xᵢⱼ` 是否**不可滿足**（DPLL 回 false）→ 是則 [i,j] 必無雷；要證**有雷**，檢查 `KB ∧ ¬Xᵢⱼ` 不可滿足。（＝練習 7.6(5) 的反證法：證蘊涵＝證其否定不可滿足。）<br>
-> **(4) 子句數與全域約束：** 若把「全盤恰 M 顆雷」也用 (2) 的 C(n,·) 展開，子句數隨 N、M 組合爆炸（對全盤 N 格取 M 的 cardinality 約束 → 指數級）。**改法：別把基數約束展成 CNF**，而是讓 DPLL 內建一顆**計數傳播器**（counting/cardinality propagation）——維護「已定雷數」與「剩餘可放格」，當下界＝上界時直接強制賦值，等同隱式處理全域約束而不物化成子句。<br>
-> **(6) 長程依賴（N×1 一維盤）：** 在 1×N 長條上，一端探到的數字可**沿整條鏈傳播**，使最遠端某格的雷況被完全決定——典型的「遠距一格的內容透露另一端一格的內容」。<br>
-> 教學點：踩地雷把 Ch7 全套都用上了——命題編碼、CNF 基數約束、DPLL 反證、以及「展開 vs 專用傳播」的工程取捨（呼應 Ch6 CSP 的 inference-in-search）。
+🦞 **一句話**：踩地雷每格數字就是一條**基數約束**（「我周圍恰好 k 顆雷」）。把每格設命題 `Xᵢⱼ`（有雷=真），整盤規則＝一個命題 KB；問「這格安不安全」＝問 **KB 蘊不蘊涵 `¬Xᵢⱼ`**（＝練習 7.6(5) 反證法，用 DPLL 判不可滿足）。它把 Ch7 全套都用上了，是本章最漂亮的收尾。
+
+**🦞 生活化：IKARI 在 1×5 長條上推理（part 6 長程依賴）**　只探到兩端與中間的數字，就能把看不見的格子全推出來：
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 262" width="100%" role="img" aria-label="一維 1×5 踩地雷推理圖：五格由左到右為 數字1、推得地雷、數字1、推得安全、數字0。左端『1』只有一個鄰居故逼出它是雷；中間『1』的鄰居已有一顆雷故另一鄰安全；右端『0』代表鄰格無雷，雙重確認該格安全。說明一端探到的數字沿整條鏈傳播、決定最遠端格子的雷況。">
+<rect x="0" y="0" width="720" height="262" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">1×5 一維盤：探到的數字沿鏈傳播，決定看不見的格</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13">
+<!-- c1 number 1 -->
+<rect x="150" y="60" width="84" height="72" rx="10" fill="#F5F7FC"/>
+<text x="192" y="106" text-anchor="middle" fill="#182046" font-size="30" font-weight="700">1</text>
+<text x="192" y="150" text-anchor="middle" fill="#8892b0" font-size="11">探得（鄰：僅 c2）</text>
+<!-- c2 mine -->
+<rect x="246" y="60" width="84" height="72" rx="10" fill="#2a1416" stroke="#E74238" stroke-width="2"/>
+<circle cx="288" cy="92" r="16" fill="#E74238"/>
+<text x="288" y="150" text-anchor="middle" fill="#E74238" font-size="11" font-weight="700">推得：雷 💣</text>
+<!-- c3 number 1 -->
+<rect x="342" y="60" width="84" height="72" rx="10" fill="#F5F7FC"/>
+<text x="384" y="106" text-anchor="middle" fill="#182046" font-size="30" font-weight="700">1</text>
+<text x="384" y="150" text-anchor="middle" fill="#8892b0" font-size="11">探得（鄰：c2,c4）</text>
+<!-- c4 safe -->
+<rect x="438" y="60" width="84" height="72" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="480" y="104" text-anchor="middle" fill="#34C759" font-size="30" font-weight="700">✓</text>
+<text x="480" y="150" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">推得：安全</text>
+<!-- c5 number 0 -->
+<rect x="534" y="60" width="84" height="72" rx="10" fill="#F5F7FC"/>
+<text x="576" y="106" text-anchor="middle" fill="#182046" font-size="30" font-weight="700">0</text>
+<text x="576" y="150" text-anchor="middle" fill="#8892b0" font-size="11">探得（鄰：僅 c4）</text>
+<!-- propagation arrow -->
+<defs><marker id="m728" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<line x1="150" y1="178" x2="612" y2="178" stroke="#F2C14E" stroke-width="2" marker-end="url(#m728)"/>
+<text x="360" y="198" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">① c1=1 僅一鄰 → c2 必雷　② c3=1 鄰已一雷 → c4 安全　③ c5=0 → c4 安全（雙重確認）</text>
+<image href="../assets/acro-ikari.png" x="44" y="56" width="84" height="92"/>
+<rect x="24" y="222" width="672" height="22" rx="6" fill="#101838" stroke="#2A335E" stroke-width="1"/>
+<text x="36" y="237" fill="#8892b0" font-size="11">長程依賴：一端的數字能決定遠在另一端、從沒被直接點開的格 — 命題 KB 的蘊涵把資訊沿鏈推過去</text>
+</g>
+</svg>
+<figcaption>↑ <strong>一維踩地雷的鏈式推理</strong>：左端 <code>1</code> 只有一個鄰居 → 逼出它是雷；中間 <code>1</code> 的鄰已有一顆雷 → 另一鄰<strong style="color:#1a7e38">安全</strong>；右端 <code>0</code> 雙重確認。<strong>探到的數字沿整條鏈傳播</strong>，連最遠、沒點開的格都被決定（練習 7.28 的 part 6）。<span class="en">1-D minesweeper chain reasoning: the left <code>1</code> has only one neighbour → forces it to be a mine; the middle <code>1</code> already has one mine among its neighbours → the other neighbour is <strong>safe</strong>; the right <code>0</code> confirms it. A probed number propagates along the whole chain, determining even the farthest un-clicked square (Exercise 7.28 part 6). Author's original figure.</span></figcaption>
+</figure>
+
+**(1)(2) 把「恰 k 顆雷」寫成 CNF**——拆成「至少 k」∧「至多 k」兩組子集子句：
+
+| 約束 | 白話 | 子句型態 | 條數 |
+|---|---|---|---|
+| **至少 k** | 任取 `n−k+1` 個鄰，至少一顆雷 | 正文字析取 `(Xₐ∨X_b∨…)` | `C(n, n−k+1)` |
+| **至多 k** | 任取 `k+1` 個鄰，不可全是雷 | 全負文字析取 `(¬Xₐ∨¬X_b∨…)` | `C(n, k+1)` |
+| **恰 k** | 兩者合取 | 上面兩組一起 | 兩者相加 |
+
+> 範例 `[1,1]` 周圍 8 鄰、恰 2 雷：直接列「恰 2 個為真」的擺法＝ **C(8,2)=28** 種；拆 CNF 則＝「至少2」C(8,7)=**8** 條（各 7 正文字）∧「至多2」C(8,3)=**56** 條（各 3 負文字）。
+
+**(3) DPLL 判某格安不安全（反證法）**：
+
+```mermaid
+flowchart TD
+  Q["想知道 [i,j] 安不安全?"] --> S["測 KB ∧ X&#40;i,j&#41; 可滿足?"]
+  S -->|UNSAT 不可滿足| SAFE["必無雷：安全 ✅"]
+  S -->|SAT| M["測 KB ∧ ¬X&#40;i,j&#41; 可滿足?"]
+  M -->|UNSAT 不可滿足| MINE["必有雷：地雷 💣"]
+  M -->|SAT| UNK["兩者皆可 → 資訊不足、未定 ❓"]
+```
+
+> 「安全」＝ KB 蘊涵 `¬Xᵢⱼ` ＝ `KB∧Xᵢⱼ` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬Xᵢⱼ`。這正是練習 7.6(5)：**證蘊涵 ＝ 證其否定不可滿足**。
+
+**(4) 全域「全盤恰 M 雷」別硬展 CNF**：用 (2) 的 `C(n,·)` 對整盤展開 → 子句數隨 N、M **組合爆炸**。改法：讓 DPLL 掛一顆**計數傳播器**（cardinality propagation）——維護「已定雷數」與「剩餘可放格」，當**下界＝上界**時直接強制賦值，隱式處理全域約束、不物化成子句。
+
+> 📌 **教學點**：踩地雷把 Ch7 全套都用上了——命題編碼、CNF 基數約束、DPLL 反證、以及「**展開 vs 專用傳播**」的工程取捨（正是 Ch6 CSP 的 inference-in-search 在邏輯裡的回聲）。<br>
+> 🦞 分工：**5A10** 把盤面數字編成 CNF（挑要測哪格）、**IKARI** 跑 DPLL 反證（放雷會不會矛盾）、**Manten** 把計數傳播器接進求解器處理全盤雷數上限。
 
 ::: en
 Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers are the author's own derivations from AIMA §7.4–7.7. **7.6 — (3) α⊨β ⟺ (α⇒β) valid; (5) α⊨β ⟺ (α∧¬β) unsatisfiable.** (3,⟹) if α⊨β, any model either makes α false (so α⇒β true vacuously) or makes α true hence β true (so α⇒β true) — valid; (⟸) if α⇒β is valid, any α-true model has β true, so α⊨β. (5) by (3), α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable, and ¬(α⇒β) ≡ (α∧¬β). Lesson: (5) is the theoretical basis of resolution/DPLL — to prove α⊨β, show (α∧¬β) has *no* satisfying model (proof by refutation). **7.12 — valid / unsatisfiable / neither.** (1) Smoke⇒Smoke: valid; (2) Smoke⇒Fire: neither; (3) (Smoke⇒Fire)⇒(¬Smoke⇒¬Fire): neither (false at Smoke=F,Fire=T; true at Smoke=T,Fire=T); (4) Smoke∨Fire∨¬Fire: valid; (5) ((Smoke∧Heat)⇒Fire)⇔((Smoke⇒Fire)∨(Heat⇒Fire)): valid (both sides false only at Smoke=Heat=T,Fire=F); (6) (Smoke⇒Fire)⇒((Smoke∧Heat)⇒Fire): valid (monotonic antecedent strengthening); (7) Big∨Dumb∨(Big⇒Dumb): valid. None is unsatisfiable; valid and unsatisfiable are duals. **7.3 — linear PL-TRUE?(s,m) + partial models.** (1) Structural recursion: symbol→m[s]; ¬α→not PL-TRUE?(α,m); binary connectives→recurse both subexpressions and apply the truth table — O(1) per node, each visited once → O(sentence size). (4) Short-circuit version returning {True,False,Unknown}: α∨β returns True if either side is True; α∧β returns False if either is False; α⇒β True if antecedent False or consequent True — still linear. Detectable (m={A=True}): A∨B=True (A short-circuits the ∨), A∨¬A=True (because A is *known* True, not by recognising the tautology — if A were unknown this is Unknown under Kleene). Not detected (return Unknown): A∧(B∨¬B) (B and ¬B both Unknown, so B∨¬B=Unknown — node-local short-circuit can't see the tautology), A∨B with all unknown, (A∨B)∧(¬A∨B) (semantically ≡ B but short-circuit can't see cross-subexpression simplification), A⇔A. Lesson: the short-circuit version is **sound but incomplete** — whatever it decides is correct, but it misses some semantically-determined sentences — a miniature of sound-vs-complete. **7.28 — Minesweeper.** Let Xᵢⱼ ⟺ a mine at [i,j]. (1) "exactly 2 of the 8 neighbours" = at-least-2 ∧ at-most-2. (2) "exactly k of n neighbours" in CNF: *at least k* = for every (n−k+1)-subset, a positive-literal clause (≥1 mine) → C(n,n−k+1) clauses; *at most k* = for every (k+1)-subset, an all-negative clause (not all mined) → C(n,k+1) clauses; exactly-k is their conjunction. (3) To prove [i,j] safe, test whether KB∧Xᵢⱼ is unsatisfiable (DPLL false) ⇒ no mine; for a mine, test KB∧¬Xᵢⱼ unsatisfiable — i.e. the refutation of 7.6(5). (4) Expanding the global "exactly M mines" as C(n,·) clauses blows up combinatorially in N,M; instead don't materialise the cardinality constraint — give DPLL a counting/cardinality propagator (track mines placed vs squares left; force assignments when lower=upper), handling the global constraint implicitly. (6) On an N×1 board a probed number propagates along the whole chain, so a far square's contents become fully determined — a long-range dependency. Lesson: minesweeper uses all of Ch7 — propositional encoding, CNF cardinality constraints, DPLL refutation, and the "expand vs special-purpose propagation" engineering trade-off (echoing Ch6's inference-in-search).
