@@ -100,6 +100,45 @@ links: []
 出處 Source：AIMA 4th ed. §12.3（inference using full joint distributions）；蛀牙/牙痛數值為課本經典示例，作者重繪為決定性小表。Figure redrawn by the author from R&N 4e §12.3's canonical dentistry example.
 :::
 
+**為什麼 full joint 會「爆炸」· the 2ⁿ blow-up**——萬能的代價是**大小**：n 個布林變數的 full joint 要 `2ⁿ` 格。看著小，長得快——
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 230" width="100%" role="img" aria-label="full joint 格數隨變數數目指數成長:1 個變數 2 格、2 個 4 格、3 個 8 格、10 個 1024 格、20 個 約 100 萬格、30 個 約 10 億格。長條以對數高度呈現,說明 full joint 理論萬能但實務存不下、也估不準。">
+<rect x="0" y="0" width="720" height="230" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">full joint 格數 ＝ 2ⁿ：變數一多就存不下</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect x="70" y="150" width="60" height="30" rx="4" fill="#34C759"/><text x="100" y="170" text-anchor="middle" fill="#0F1535" font-weight="700">2</text><text x="100" y="198" text-anchor="middle" fill="#8892b0">n=1</text>
+<rect x="170" y="134" width="60" height="46" rx="4" fill="#34C759"/><text x="200" y="162" text-anchor="middle" fill="#0F1535" font-weight="700">4</text><text x="200" y="198" text-anchor="middle" fill="#8892b0">n=2</text>
+<rect x="270" y="116" width="60" height="64" rx="4" fill="#6fcf97"/><text x="300" y="150" text-anchor="middle" fill="#0F1535" font-weight="700">8</text><text x="300" y="198" text-anchor="middle" fill="#8892b0">n=3</text>
+<rect x="370" y="92" width="60" height="88" rx="4" fill="#F2C14E"/><text x="400" y="118" text-anchor="middle" fill="#0F1535" font-weight="700">1024</text><text x="400" y="198" text-anchor="middle" fill="#8892b0">n=10</text>
+<rect x="470" y="70" width="60" height="110" rx="4" fill="#e0943a"/><text x="500" y="92" text-anchor="middle" fill="#0F1535" font-weight="700">約100萬</text><text x="500" y="198" text-anchor="middle" fill="#8892b0">n=20</text>
+<rect x="570" y="52" width="60" height="128" rx="4" fill="#E74238"/><text x="600" y="74" text-anchor="middle" fill="#F5F7FC" font-weight="700">約10億</text><text x="600" y="198" text-anchor="middle" fill="#8892b0">n=30</text>
+<text x="360" y="222" text-anchor="middle" fill="#8892b0" font-size="10">（長條高度為示意對數尺；格數隨 n 指數成長）</text>
+</g>
+</svg>
+<figcaption>↑ 才 30 個布林變數，full joint 就要 <strong style="color:#E74238">約 10 億格</strong>——存不下、也沒有那麼多資料把每格估準。這就是為何「萬能的定義」救不了實務，必須靠下一段的兩把剪刀。<span class="en">Just 30 Boolean variables already need ~1 billion cells — unstorable, and you'll never have enough data to estimate each one. That's why the "omnipotent definition" fails in practice and we need the two scissors next. Author's figure.</span></figcaption>
+</figure>
+
+**🦞 白話版演練：萌蝦家族今晚誰值夜班？· marginalize & normalize, crayfish-style**——把 §12.3 的兩個動作用一桌生活資料跑一次。家裡記錄了「**當晚是否下雨 Rain**」與「**IKARI 是否值夜班 Duty**」兩件事長期一起出現的頻率，湊成一張 2×2 full joint：
+
+| | Duty＝值班 | Duty＝沒值 | 列加（邊際） |
+|---|---|---|---|
+| **Rain＝下雨** | 0.20 | 0.10 | **P(下雨)=0.30** |
+| **Rain＝沒雨** | 0.30 | 0.40 | **P(沒雨)=0.70** |
+| **欄加（邊際）** | **P(值班)=0.50** | P(沒值)=0.50 | 合計 1.00 |
+
+- **5A10 問邊際化**：「不管下不下雨，IKARI 今晚值班的機率？」→ 把 Rain 兩列**加掉**：`P(值班)=0.20+0.30=0.50`。
+- **Manten 問正規化**：「**已知今晚在下雨**，IKARI 值班的機率？」→ 取該格除以證據（下雨）那列合計：`P(值班|下雨)=0.20 / 0.30 ≈ 0.67`。
+- **一句話**：邊際化＝「把不關心的變數加掉」；正規化＝「把焦點縮到證據成立的那一塊、再把機率調到加總為 1」。**所有機率查詢都是這兩招的組合**——full joint 只要存在，答案就在裡面。
+
+::: en
+**Why the full joint blows up.** The price of omnipotence is *size*: n Boolean variables need `2ⁿ` cells — 30 variables already ≈ 1 billion. **🦞 Plain-language run: who's on night duty tonight?** From a 2×2 joint over Rain and IKARI's night Duty: *marginalize* "P(duty) ignoring rain" = sum out Rain = 0.20+0.30 = 0.50; *normalize* "P(duty | raining)" = the cell over the evidence row = 0.20/0.30 ≈ 0.67. Marginalization sums out what you don't care about; normalization restricts to the evidence slice and rescales to sum to 1 — every probabilistic query is a combination of these two, and the answer is already inside the full joint if it exists.
+:::
+
+::: src
+出處 Source：2ⁿ 成長圖與萌蝦家族「下雨×值班」小表為作者原創教學示例，示範 §12.3 邊際化/正規化；數值為教學虛構。Author's original figure and mascot example of R&N 4e §12.3 (illustrative numbers).
+:::
+
 ---
 
 **獨立性＋貝氏規則＝兩把剪刀（§12.4–12.5）**——**獨立性**：若 X、Y 獨立，`P(X,Y)=P(X)P(Y)`，大聯合就拆成小因子相乘，格數從相乘變相加。**貝氏規則**：`P(因|果) = P(果|因)·P(因) / P(果)`——讓你用「**容易量的方向**」（看了病因，症狀多常出現＝因果知識）算出「**想要的方向**」（看到症狀，多可能是這個病＝診斷）。多個條件獨立的證據可**一條條乘進來**＝**naive Bayes**：`P(因|證據_1,…,證據_n) ∝ P(因)·∏ P(證據_i|因)`。
@@ -143,6 +182,47 @@ links: []
 出處 Source：AIMA 4th ed. §12.4（independence）／§12.5（Bayes' rule, combining evidence, naive Bayes），作者改寫重述。「貝氏＝用證據更新信念＝RAG 證據聚合祖先」為作者原創論述。Paraphrased from R&N 4e §12.4–12.5; the "Bayes = updating belief with evidence = ancestor of RAG evidence aggregation" bridge is the author's.
 :::
 
+**🦞 naive Bayes 特寫：Manten 幫家族信箱擋垃圾信 · multiply evidence in, crayfish-style**——naive Bayes 最經典的應用就是垃圾信過濾。把「這封信是不是垃圾」當 cause，信裡出現的每個字當一條條**條件獨立**的證據，乘進去就好：
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="naive Bayes 垃圾信過濾示意:先驗 P(垃圾)=0.4。信裡出現三個字 中獎、免費、連結,各自在垃圾信/正常信的出現率當概似,一條條乘進先驗。後驗正比先驗乘上三個概似連乘,再對垃圾與正常兩類正規化,得到這封信約 95 趴是垃圾。重點是條件獨立假設讓證據可分開相乘。">
+<rect x="0" y="0" width="720" height="250" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">naive Bayes：先驗 × 一字一條概似，乘進來</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect x="36" y="56" width="120" height="70" rx="10" fill="#1b2550" stroke="#2A335E"/>
+<text x="96" y="80" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">先驗</text>
+<text x="96" y="100" text-anchor="middle" fill="#9fd9b0" font-size="12">P(垃圾)=0.4</text>
+<text x="96" y="118" text-anchor="middle" fill="#8892b0" font-size="10">還沒看內容的猜</text>
+<text x="168" y="95" text-anchor="middle" fill="#F2C14E" font-size="18" font-weight="700">×</text>
+<rect x="186" y="50" width="150" height="82" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="261" y="70" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">概似（每字出現率）</text>
+<text x="261" y="90" text-anchor="middle" fill="#9fd9b0" font-size="10">「中獎」 垃圾0.6／正常0.02</text>
+<text x="261" y="106" text-anchor="middle" fill="#9fd9b0" font-size="10">「免費」 垃圾0.5／正常0.05</text>
+<text x="261" y="122" text-anchor="middle" fill="#9fd9b0" font-size="10">「連結」 垃圾0.4／正常0.1</text>
+<text x="348" y="95" text-anchor="middle" fill="#F2C14E" font-size="18" font-weight="700">→</text>
+<rect x="366" y="50" width="150" height="82" rx="10" fill="#3a2f10" stroke="#F2C14E"/>
+<text x="441" y="74" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">連乘（未正規化）</text>
+<text x="441" y="96" text-anchor="middle" fill="#e6cf92" font-size="10">垃圾：0.4·0.6·0.5·0.4</text>
+<text x="441" y="110" text-anchor="middle" fill="#e6cf92" font-size="10">正常：0.6·0.02·0.05·0.1</text>
+<text x="441" y="126" text-anchor="middle" fill="#e6cf92" font-size="10">=0.048 vs 0.0000006</text>
+<text x="528" y="95" text-anchor="middle" fill="#34C759" font-size="18" font-weight="700">→</text>
+<rect x="546" y="56" width="140" height="70" rx="10" fill="#13351f" stroke="#34C759"/>
+<text x="616" y="80" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">後驗（正規化）</text>
+<text x="616" y="102" text-anchor="middle" fill="#9fd9b0" font-size="13" font-weight="700">P(垃圾|三字)≈0.99</text>
+<text x="616" y="120" text-anchor="middle" fill="#8892b0" font-size="10">擋下</text>
+<rect x="36" y="150" width="650" height="78" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="360" y="172" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">naive ＝「天真地」假設：給定類別後，每個字彼此條件獨立</text>
+<text x="360" y="194" text-anchor="middle" fill="#8892b0" font-size="10">所以能把每個字的概似「分開相乘」，不必存「字與字一起出現」的巨大聯合表</text>
+<text x="360" y="214" text-anchor="middle" fill="#9fd9b0" font-size="10">假設常不完全真，但便宜又夠好——這正是 full joint 存不下時的務實妥協</text>
+</g>
+</svg>
+<figcaption>↑ 一封信出現「中獎／免費／連結」三字。把<strong>先驗 P(垃圾)</strong>乘上每個字的<strong>概似</strong>（該字在垃圾信 vs 正常信的出現率），兩類各連乘再<strong>正規化</strong>，後驗 `P(垃圾|三字)≈0.99`。<strong>naive（天真）</strong>＝假設給定類別後字與字條件獨立，才能「一字一條、分開相乘」。假設常不全真，但便宜又夠好。<span class="en">An email contains "prize/free/link". Multiply the prior P(spam) by each word's likelihood (its rate in spam vs ham), take the product per class and normalize: P(spam|words) ≈ 0.99. "Naive" = assuming words are conditionally independent given the class, which is what lets you multiply them in one at a time. Often not fully true, but cheap and good enough. Author's figure of R&N 4e §12.6.</span></figcaption>
+</figure>
+
+::: src
+出處 Source：naive Bayes 垃圾信特寫為作者原創教學示例（萌蝦家族），示範 §12.5–12.6 條件獨立與證據連乘；數值為教學虛構。Author's original mascot spam-filter example of R&N 4e §12.5–12.6 (illustrative numbers).
+:::
+
 ## 為什麼重要 · Why it matters
 
 Ch12 是全書從「邏輯」跨到「機率」的門檻，直接鋪路給 Ch13 貝氏網路、Ch14 時序推理、Ch16–17 決策。它延續表示法階梯：命題（Ch7）→ 物件關係（Ch8）→ **帶信念度的命題（Ch12）**——每一階都在換「能表示什麼」。**P-R-E-P**：**Point**——拿到問題先問「我是真的確定，還是只是又懶又無知？」若是後者，別硬寫邏輯規則，改用機率記信念度、用 MEU 做決定。**Reason**——邏輯的雙條件要窮舉例外（資格問題），機率用一個數字包住所有例外；而 full joint 雖萬能卻 2ⁿ 爆炸，所以真正的工程是**獨立性假設**與**貝氏換方向**。**Example**——醫療診斷、垃圾信過濾（naive Bayes）、感測器融合都靠它；而「每個命題非真即假、且資訊完整」的場合才留給純邏輯（Ch7）。**Point**——把「要不要用機率」換成「我的不確定是不是人為的 laziness/ignorance」，答案就浮出來。
@@ -157,6 +237,44 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 出處 Source：AIMA 4th ed. §12（quantifying uncertainty）整章綜述，作者改寫重述與統整。P-R-E-P 結構與「機率＝校準信心祖先、貝氏＝證據更新信念祖先」為作者論述。Synthesised from R&N 4e Ch12; the P-R-E-P framing and the calibration/belief-update bridges are the author's.
 :::
 
+**🦞 白話版：萌蝦家族怎麼選「邏輯 or 機率」· pick the ruler, crayfish-style**——PREP 的精神就一句：**先問「我的不確定是哪一種」，工具自己浮出來**——
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 270" width="100%" role="img" aria-label="選工具決策圖:問一句 這件事我是真的確定嗎。若命題非真即假且資訊完整,走純邏輯 Ch7(IKARI 查門鎖開沒開,TELL/ASK)。若又懶又無知、資訊不全,走機率 Ch12:證據單一且想換方向用貝氏(5A10 煙霧偵測器),多條證據且可假設條件獨立用 naive Bayes(Manten 擋垃圾信)。底線:別硬寫窮舉不完的邏輯例外,改用一個機率數字包住。">
+<rect x="0" y="0" width="720" height="270" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">選尺：先問「我的不確定是哪一種？」</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="250" y="44" width="220" height="40" rx="10" fill="#3a2f10" stroke="#F2C14E"/>
+<text x="360" y="62" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">這件事我「真的確定」嗎？</text>
+<text x="360" y="78" text-anchor="middle" fill="#e6cf92" font-size="10">非真即假 ＆ 資訊完整？</text>
+<path d="M300,84 L150,112" fill="none" stroke="#34C759" stroke-width="2"/><text x="205" y="100" fill="#34C759" font-size="10" font-weight="700">是→純邏輯</text>
+<path d="M420,84 L560,112" fill="none" stroke="#E74238" stroke-width="2"/><text x="505" y="100" fill="#e39a95" font-size="10" font-weight="700">否→機率</text>
+<rect x="40" y="114" width="230" height="64" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="155" y="136" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">純邏輯 Ch7（IKARI）</text>
+<text x="155" y="156" text-anchor="middle" fill="#8892b0" font-size="10">門鎖開沒開、規則清楚可窮舉</text>
+<text x="155" y="171" text-anchor="middle" fill="#8892b0" font-size="10">TELL/ASK，答案非真即假</text>
+<rect x="300" y="114" width="380" height="36" rx="10" fill="#1b2550" stroke="#2A335E"/>
+<text x="490" y="137" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">機率 Ch12：又懶又無知、資訊不全 → 用信念度＋MEU</text>
+<rect x="300" y="158" width="185" height="78" rx="10" fill="#13351f" stroke="#34C759"/>
+<text x="392" y="180" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">單一證據・想換方向</text>
+<text x="392" y="200" text-anchor="middle" fill="#9fd9b0" font-size="10">貝氏規則（5A10）</text>
+<text x="392" y="216" text-anchor="middle" fill="#8892b0" font-size="10">煙霧偵測器響→算真失火</text>
+<text x="392" y="230" text-anchor="middle" fill="#8892b0" font-size="10">後驗 正比 先驗 × 概似</text>
+<rect x="495" y="158" width="185" height="78" rx="10" fill="#13351f" stroke="#34C759"/>
+<text x="587" y="180" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">多證據・可假設獨立</text>
+<text x="587" y="200" text-anchor="middle" fill="#9fd9b0" font-size="10">naive Bayes（Manten）</text>
+<text x="587" y="216" text-anchor="middle" fill="#8892b0" font-size="10">信裡多個字→擋垃圾信</text>
+<text x="587" y="230" text-anchor="middle" fill="#8892b0" font-size="10">一字一條概似連乘</text>
+<text x="360" y="258" text-anchor="middle" fill="#8892b0" font-size="10">底線：別硬寫窮舉不完的邏輯例外（資格問題），改用一個機率數字把例外包住。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>先問不確定的種類，再選尺</strong>：命題非真即假且資訊完整 → <strong>純邏輯</strong>（Ch7，IKARI 查門鎖）；又懶又無知 → <strong>機率</strong>（Ch12）——單一證據想換方向用<strong style="color:#34C759">貝氏</strong>（5A10 煙霧偵測器），多條可假設獨立的證據用<strong style="color:#34C759">naive Bayes</strong>（Manten 擋垃圾信）。<span class="en">Ask what kind of uncertainty first: crisp true/false with complete info → pure logic (Ch7); lazy & ignorant → probability (Ch12) — one piece of evidence to flip direction → Bayes (5A10's alarm), many conditionally-independent pieces → naive Bayes (Manten's spam filter). Author's figure.</span></figcaption>
+</figure>
+
+::: src
+出處 Source：選工具決策圖為作者原創教學統整（萌蝦家族），對照 Ch7 純邏輯與 Ch12 機率的適用時機。Author's original decision figure contrasting Ch7 logic with Ch12 probability.
+:::
+
 ## 互動視覺化導覽 · Interactive Visualisation Guide
 
 **🦞 真實演練：IKARI 的煙霧偵測器響了——家裡失火了嗎？（貝氏一次更新）**　把 §12.5 跑成一個生活場景，看「用證據更新信念」實際怎麼算——
@@ -168,15 +286,39 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 - **Manten 正規化**：`P(火|響) = 0.00099 ÷ (0.00099+0.04995) ≈ 0.019`。**響了，但真失火仍只有約 2%**——因為先驗太低、誤報太多。
 - **教學點**：這就是有名的 **base-rate 忽略**——別被「偵測器準不準（概似）」騙了，**先驗（base rate）** 一樣決定後驗。要更確定？**再加一個條件獨立證據**（例如 5A10 的溫度感測器也報高溫），用 naive Bayes 把第二條概似乘進去，後驗就會被推高——這正是「多證據聚合」。
 
-> 📌 本章 jsurrea 官方互動模組（`chapter-12-uncertainty`，MIT）上游已存在但本站尚未 vendor（需 npm build，列為後續）；上面為本站作者原創的決定性小例與圖，先補齊視覺化與演練。
-
 ::: en
-**🦞 Worked example: IKARI's smoke alarm goes off — is the house on fire? (one Bayes update).** *Prior*: a real fire right now is rare, `P(fire)=0.001`. *Likelihood*: the alarm is imperfect — `P(beep|fire)=0.99`, but cooking fumes also trip it `P(beep|no-fire)=0.05`. *Evidence*: IKARI hears the alarm *beep*; find `P(fire|beep)`. 5A10 applies Bayes: `P(fire|beep) ∝ 0.99×0.001 = 0.00099`; `P(no-fire|beep) ∝ 0.05×0.999 = 0.04995`. Manten normalizes: `P(fire|beep) ≈ 0.00099/(0.00099+0.04995) ≈ 0.019`. It beeped, yet a real fire is still only ~2% — because the prior is tiny and false alarms are common. The lesson is the classic *base-rate neglect*: don't be fooled by how accurate the detector is (the likelihood); the base rate governs the posterior too. Want more certainty? Multiply in a second conditionally-independent piece of evidence (say 5A10's heat sensor also reads high) via naive Bayes, and the posterior climbs — this is multi-evidence aggregation. (jsurrea's official interactive module `chapter-12-uncertainty` (MIT) exists upstream but isn't vendored here yet — it needs an npm build, tracked as a follow-up; the figures and example above are the author's own deterministic originals.)
+**🦞 Worked example: IKARI's smoke alarm goes off — is the house on fire? (one Bayes update).** *Prior*: a real fire right now is rare, `P(fire)=0.001`. *Likelihood*: the alarm is imperfect — `P(beep|fire)=0.99`, but cooking fumes also trip it `P(beep|no-fire)=0.05`. *Evidence*: IKARI hears the alarm *beep*; find `P(fire|beep)`. 5A10 applies Bayes: `P(fire|beep) ∝ 0.99×0.001 = 0.00099`; `P(no-fire|beep) ∝ 0.05×0.999 = 0.04995`. Manten normalizes: `P(fire|beep) ≈ 0.00099/(0.00099+0.04995) ≈ 0.019`. It beeped, yet a real fire is still only ~2% — because the prior is tiny and false alarms are common. The lesson is the classic *base-rate neglect*: don't be fooled by how accurate the detector is (the likelihood); the base rate governs the posterior too. Want more certainty? Multiply in a second conditionally-independent piece of evidence (say 5A10's heat sensor also reads high) via naive Bayes, and the posterior climbs — this is multi-evidence aggregation.
 :::
 
 ::: src
-出處 Source：作者原創生活化比喻（萌蝦家族煙霧偵測器），示範 §12.5 貝氏單次更新與 base-rate 忽略；數值為教學虛構。jsurrea/aima-visualizations（MIT）為互動視覺化設計參考，`chapter-12-uncertainty` 模組上游存在、尚未內嵌。Author's original mascot analogy of R&N 4e §12.5 (illustrative numbers). jsurrea (MIT) is the interactive-design reference; its Ch12 module is upstream but not yet embedded.
+出處 Source：作者原創生活化比喻（萌蝦家族煙霧偵測器），示範 §12.5 貝氏單次更新與 base-rate 忽略；數值為教學虛構。Author's original mascot analogy of R&N 4e §12.5 (illustrative numbers).
 :::
+
+**jsurrea AIMA Visualizations — Quantifying Uncertainty**（MIT）用六個互動模組覆蓋 §12.1–12.7，正好把上面「機率公理 → full joint → 獨立性 → 貝氏 → naive Bayes」的論述走一遍：
+
+| § | 模組 | 核心互動 | 學習點 |
+|---|---|---|---|
+| 12.1–2 | **Probability Axiom Explorer** | 拉 P(A)、P(B)、P(A∩B) 滑桿，看柯氏三公理與排容原理即時成立/違反 | 機率是 0–1 的度量，公理約束它 |
+| 12.3 | **Joint Distribution Table** | 點 2×2×2（蛀牙×牙痛×探針）聯合表的格子下條件，看邊際化/正規化 | 任何查詢都從 full joint 算出 |
+| 12.4 | **Independence Explorer** | 調「相依偏移」，比較「獨立聯合 P(A)P(B)」與「實際聯合」 | 獨立 ⟺ 聯合可拆成因子相乘 |
+| 12.5 | **Bayes' Rule Demo** | 逐步跑腦膜炎例：先驗→概似→證據→後驗，五步動畫 | 後驗 ∝ 先驗 × 概似，用證據更新信念 |
+| 12.6 | **Naive Bayes Classifier** | 勾選特徵詞（選舉/股票/降雨…），看四類別後驗長條即時更新 | 條件獨立證據一條條乘進來 |
+| 12.7 | **Wumpus World Uncertainty** | 標微風/安全格，看各格 P(陷阱) 用邊界列舉更新 | 機率版知識庫推論在測試床運作 |
+
+::: en
+The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six panels that walk the whole arc above (probability axioms → full joint → independence → Bayes → naive Bayes): **Probability Axiom Explorer** (drag P(A), P(B), P(A∩B) and watch the Kolmogorov axioms and inclusion–exclusion hold or break), **Joint Distribution Table** (click cells of the 2×2×2 Cavity×Toothache×Catch joint to condition, and see marginalization/normalization), **Independence Explorer** (tune a dependency offset and compare the independent joint P(A)P(B) against the actual joint), **Bayes' Rule Demo** (step through the meningitis example: prior→likelihood→evidence→posterior), **Naive Bayes Classifier** (toggle feature words and watch the four class posteriors update — conditionally independent evidence multiplied in), and **Wumpus World Uncertainty** (mark breeze/safe cells and watch each cell's P(pit) update by frontier enumeration — probabilistic KB inference on the classic testbed).
+:::
+
+::: src
+出處 Source：jsurrea, *AIMA Visualizations*, `chapter-12-uncertainty`，開源 MIT，`github.com/jsurrea/aima-visualizations`（2026-12-26 閱覽），作者觀點重述。jsurrea 以 4th ed. 編號為第 12 章（Quantifying Uncertainty），與本站第 12 章同內容。Open-source MIT; author's paraphrase. Ch12 numbering matches across the site.
+:::
+
+**動畫互動 · Live Interactive**——下面直接嵌入 Ch12 互動頁，可當場操作（§12.1–12.7）；右上角「中」鈕可切換中英：
+
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-12/" title="AIMA Ch12 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：拉機率公理滑桿、點 full joint 格子做邊際化/正規化、調獨立性偏移、逐步跑貝氏腦膜炎五步、勾特徵詞看 naive Bayes 分類、在 Wumpus 世界看 P(陷阱) 更新。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-12/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-12-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站；中文介面為本站以 runtime overlay（`aima-viz/i18n.js` 就地替換文字節點、不動 React 原始碼與 KaTeX 公式）呈現，非本站作者原創演算法。<span class="en">Interact live: drag the probability-axiom sliders, click full-joint cells to marginalize/normalize, tune the independence offset, step through the five-stage Bayes meningitis demo, toggle feature words for naive Bayes classification, and watch P(pit) update in the Wumpus world. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-12/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-12-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a runtime overlay (`aima-viz/i18n.js` swaps text nodes in place, leaving the React source and KaTeX math untouched). Not this author's original algorithm work.</span></figcaption>
+</figure>
 
 ## 練習題與解答 · Exercises & Answers
 
@@ -193,6 +335,30 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 🦞 **解**：公平分法＝**按「若賽局繼續，各自最終獲勝的機率」分**。E 還差 `r=3` 分、O 還差 `s=5` 分，每回合各 1/2。最多再打 `r+s−1 = 7` 回合必分勝負；**E 獲勝 ⟺ 這 7 回合中 E 至少拿 3 分**（拿到 3 分就先攻頂）。故
 `P(E 贏) = Σ_{k=3}^{7} C(7,k)(1/2)⁷ = (35+35+21+7+1)/128 = 99/128`。
 → 鍋子按 **E : O ＝ 99 : 29** 分。**通式**：E 差 r、O 差 s 時，`P(E 贏)=Σ_{k=r}^{r+s−1} C(r+s−1, k)(1/2)^{r+s−1}`。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 230" width="100%" role="img" aria-label="分賭本計算示意:最多再打 7 回合必分勝負,每種結果機率相同共 128 種。E 只要 7 回合中拿到 3 分以上就先攻頂獲勝。拿正好 3 分的組合數 C(7,3)=35、4 分 35、5 分 21、6 分 7、7 分 1,合計 99 種。E 獲勝 99 種、O 獲勝 29 種,故按 99 比 29 分。">
+<rect x="0" y="0" width="720" height="230" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">公平分 ＝ 按「若打完，各自獲勝機率」：數組合</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11">
+<text x="360" y="52" text-anchor="middle" fill="#8892b0" font-size="11">最多再打 7 回合必分勝負 → 共 2⁷ = 128 種等機率結果；E 只要拿 ≥ 3 分就先攻頂</text>
+<rect x="60" y="72" width="104" height="54" rx="6" fill="#13351f" stroke="#34C759"/><text x="112" y="94" text-anchor="middle" fill="#34C759" font-weight="700">E 拿 3 分</text><text x="112" y="114" text-anchor="middle" fill="#9fd9b0">C(7,3)=35</text>
+<rect x="174" y="72" width="104" height="54" rx="6" fill="#13351f" stroke="#34C759"/><text x="226" y="94" text-anchor="middle" fill="#34C759" font-weight="700">E 拿 4 分</text><text x="226" y="114" text-anchor="middle" fill="#9fd9b0">C(7,4)=35</text>
+<rect x="288" y="72" width="104" height="54" rx="6" fill="#13351f" stroke="#34C759"/><text x="340" y="94" text-anchor="middle" fill="#34C759" font-weight="700">E 拿 5 分</text><text x="340" y="114" text-anchor="middle" fill="#9fd9b0">C(7,5)=21</text>
+<rect x="402" y="72" width="104" height="54" rx="6" fill="#13351f" stroke="#34C759"/><text x="454" y="94" text-anchor="middle" fill="#34C759" font-weight="700">E 拿 6 分</text><text x="454" y="114" text-anchor="middle" fill="#9fd9b0">C(7,6)=7</text>
+<rect x="516" y="72" width="104" height="54" rx="6" fill="#13351f" stroke="#34C759"/><text x="568" y="94" text-anchor="middle" fill="#34C759" font-weight="700">E 拿 7 分</text><text x="568" y="114" text-anchor="middle" fill="#9fd9b0">C(7,7)=1</text>
+<text x="640" y="104" text-anchor="middle" fill="#F2C14E" font-size="13" font-weight="700">= 99</text>
+<rect x="150" y="146" width="200" height="50" rx="10" fill="#13351f" stroke="#34C759"/>
+<text x="250" y="168" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">E 獲勝 99 / 128</text>
+<text x="250" y="186" text-anchor="middle" fill="#9fd9b0" font-size="10">拿到 3 分以上先攻頂</text>
+<rect x="370" y="146" width="200" height="50" rx="10" fill="#3a1513" stroke="#E74238"/>
+<text x="470" y="168" text-anchor="middle" fill="#e39a95" font-size="12" font-weight="700">O 獲勝 29 / 128</text>
+<text x="470" y="186" text-anchor="middle" fill="#e39a95" font-size="10">128 − 99 = 29</text>
+<text x="360" y="218" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">→ 公平分 E : O ＝ 99 : 29</text>
+</g>
+</svg>
+<figcaption>↑ 不是按「目前 4:2」分，而是按<strong>「若繼續打，各自最終獲勝的機率」</strong>分。最多再 7 回合、共 128 種等機率結果；E 只要拿 ≥3 分就贏，組合數 35+35+21+7+1＝<strong style="color:#34C759">99</strong>，O 得 <strong style="color:#E74238">29</strong>。這就是 Pascal 與 Fermat 1654 年開創機率論的那道題。<span class="en">Split not by the current 4:2 but by each player's probability of *eventually* winning. Within 7 more rounds (128 equally-likely outcomes), E wins by scoring ≥3: 35+35+21+7+1 = 99, leaving O with 29 — the very problem that launched probability theory (Pascal & Fermat, 1654). Author's figure.</span></figcaption>
+</figure>
 
 **練習 12.13（3rd ed）— 傳 n 位元訊息，每位元獨立以 ε 機率被翻錯；加 1 個同位元後，若「整條訊息（含同位元）至多 1 位元錯」即可糾正。要讓正確收到的機率 ≥ 1−δ，n 的最大可行值？代入 ε=0.001、δ=0.01。**
 
