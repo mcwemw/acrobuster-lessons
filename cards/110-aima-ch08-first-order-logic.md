@@ -59,6 +59,95 @@ links: []
 
 > 我的統整：**第 3 步「決定詞彙」就是今天 context／schema engineering 的祖先。** 在任何代理能「忠實地」推理或檢索之前，得先有人決定本體——實體、關係、謂詞叫什麼。選錯詞彙，後面公理再漂亮也白搭。這和 RAG 系統「先設計檢索 schema／知識庫結構，才決定系統到底能說什麼」是同一回事。Ch8 用邏輯把這個流程**顯式化、可檢查**；今天我們做 context engineering，其實是在重走這六步，只是常常沒把它寫下來。
 
+**白話**：知識工程六步＝**先想清楚要回答什麼、再決定用什麼詞彙、最後才寫規則填事實**。順序不能顛倒——詞彙（第 3 步）沒定好，後面公理寫得再漂亮也接不起來。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 500" width="100%" role="img" aria-label="知識工程六步流程圖（§8.4）：1 界定任務（KB 要回答哪類問題）→ 2 彙整相關知識（蒐集領域事實與規律、問專家）→ 3 決定詞彙【關鍵步】（謂詞/函數/常數要叫什麼，等於本體論承諾）→ 4 編碼一般知識（把規律寫成通則公理）→ 5 編碼特定實例（填入具體 ground 事實）→ 6 提查詢並除錯（問 KB、回頭修詞彙與公理）。第 3 步以綠框標示，等於今天的 context 與 schema engineering 的祖先：選錯詞彙全盤白搭。5A10 負責決定詞彙。">
+<rect x="0" y="0" width="720" height="500" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">知識工程六步：先定詞彙，再推理（§8.4）</text>
+<defs><marker id="keArr" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker>
+<marker id="keGrn" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="16" y="166" width="94" height="104"/>
+<text x="63" y="284" text-anchor="middle" fill="#8892b0" font-size="10">5A10 定詞彙</text>
+<!-- step 1 -->
+<rect x="120" y="44" width="380" height="56" rx="11" fill="#F5F7FC"/>
+<circle cx="150" cy="72" r="15" fill="#182046"/><text x="150" y="77" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">1</text>
+<text x="315" y="68" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">界定任務</text>
+<text x="315" y="87" text-anchor="middle" fill="#5a6687" font-size="11">KB 要回答哪類問題？</text>
+<line x1="310" y1="100" x2="310" y2="114" stroke="#8892b0" stroke-width="2" marker-end="url(#keArr)"/>
+<!-- step 2 -->
+<rect x="120" y="114" width="380" height="56" rx="11" fill="#F5F7FC"/>
+<circle cx="150" cy="142" r="15" fill="#182046"/><text x="150" y="147" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">2</text>
+<text x="315" y="138" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">彙整相關知識</text>
+<text x="315" y="157" text-anchor="middle" fill="#5a6687" font-size="11">蒐集領域事實與規律（問專家）</text>
+<line x1="310" y1="170" x2="310" y2="184" stroke="#8892b0" stroke-width="2" marker-end="url(#keArr)"/>
+<!-- step 3 KEY -->
+<rect x="120" y="184" width="380" height="56" rx="11" fill="#F5F7FC" stroke="#34C759" stroke-width="3"/>
+<circle cx="150" cy="212" r="15" fill="#34C759"/><text x="150" y="217" text-anchor="middle" fill="#0F1535" font-size="15" font-weight="700">3</text>
+<text x="315" y="208" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">決定詞彙　【關鍵步】</text>
+<text x="315" y="227" text-anchor="middle" fill="#1a7e38" font-size="11">謂詞／函數／常數叫什麼 = 本體論承諾</text>
+<line x1="500" y1="212" x2="518" y2="212" stroke="#34C759" stroke-width="2" marker-end="url(#keGrn)"/>
+<rect x="520" y="180" width="188" height="64" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="614" y="202" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">= 今天的</text>
+<text x="614" y="219" text-anchor="middle" fill="#9fd9b0" font-size="11">context／schema eng. 祖先</text>
+<text x="614" y="235" text-anchor="middle" fill="#e39a95" font-size="10">選錯詞彙 → 全盤白搭</text>
+<line x1="310" y1="240" x2="310" y2="254" stroke="#8892b0" stroke-width="2" marker-end="url(#keArr)"/>
+<!-- step 4 -->
+<rect x="120" y="254" width="380" height="56" rx="11" fill="#F5F7FC"/>
+<circle cx="150" cy="282" r="15" fill="#182046"/><text x="150" y="287" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">4</text>
+<text x="315" y="278" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">編碼一般知識</text>
+<text x="315" y="297" text-anchor="middle" fill="#5a6687" font-size="11">把規律寫成通則公理（一條蓋所有實例）</text>
+<line x1="310" y1="310" x2="310" y2="324" stroke="#8892b0" stroke-width="2" marker-end="url(#keArr)"/>
+<!-- step 5 -->
+<rect x="120" y="324" width="380" height="56" rx="11" fill="#F5F7FC"/>
+<circle cx="150" cy="352" r="15" fill="#182046"/><text x="150" y="357" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">5</text>
+<text x="315" y="348" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">編碼特定實例</text>
+<text x="315" y="367" text-anchor="middle" fill="#5a6687" font-size="11">填入具體事實（ground facts）</text>
+<line x1="310" y1="380" x2="310" y2="394" stroke="#8892b0" stroke-width="2" marker-end="url(#keArr)"/>
+<!-- step 6 -->
+<rect x="120" y="394" width="380" height="56" rx="11" fill="#F5F7FC"/>
+<circle cx="150" cy="422" r="15" fill="#182046"/><text x="150" y="427" text-anchor="middle" fill="#F5F7FC" font-size="15" font-weight="700">6</text>
+<text x="315" y="418" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">提查詢 + 除錯</text>
+<text x="315" y="437" text-anchor="middle" fill="#5a6687" font-size="11">問 KB、回頭修詞彙／公理</text>
+<!-- loopback hint 6 -> 3 -->
+<path d="M520,422 H560 V212 H502" fill="none" stroke="#F2C14E" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#keArr)"/>
+<text x="566" y="330" fill="#F2C14E" font-size="10" transform="rotate(90 566 330)">除錯常要回去改詞彙</text>
+<!-- legend -->
+<rect x="24" y="464" width="672" height="26" rx="6" fill="#101838" stroke="#2A335E" stroke-width="1"/>
+<rect x="38" y="470" width="16" height="14" rx="3" fill="#F5F7FC" stroke="#34C759" stroke-width="2"/>
+<text x="62" y="481" fill="#9fd9b0" font-size="11">綠框＝決定「系統能說什麼」的那一步（詞彙／schema）</text>
+<line x1="470" y1="477" x2="492" y2="477" stroke="#F2C14E" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="500" y="481" fill="#e6cf92" font-size="11">黃虛線＝除錯回修詞彙／公理</text>
+</g>
+</svg>
+<figcaption>↑ <strong>知識工程六步</strong>：一條把領域「寫成 KB」的流水線。1 界定任務 → 2 彙整知識 → <strong style="color:#34C759">3 決定詞彙（關鍵步）</strong> → 4 編碼通則公理 → 5 填具體事實 → 6 查詢並除錯（<strong style="color:#F2C14E">常要回去改第 3 步</strong>）。<strong>第 3 步定生死</strong>：詞彙＝本體論承諾，決定系統到底「能說什麼」——這正是今天 <strong>context／schema engineering</strong> 的祖先，選錯了後面公理再漂亮也白搭。<span class="en">The six knowledge-engineering steps as a pipeline from domain to KB: 1 identify the task → 2 assemble knowledge → <strong>3 decide the vocabulary (the key step)</strong> → 4 encode general axioms → 5 encode ground facts → 6 pose queries & debug (debugging often loops back to step 3). Step 3 is decisive: the vocabulary is the ontological commitment that fixes what the system <em>can even say</em> — the ancestor of today's context/schema engineering; pick it wrong and no elegant axiom saves you. Author's original figure of R&N §8.4.</span></figcaption>
+</figure>
+
+**六步對照表：經典 KB ↔ 今天的 context／schema engineering**
+
+| 步 | 做什麼 | 產出 | 今天的對應 |
+|---|---|---|---|
+| 1 界定任務 | KB 要回答哪類問題 | 任務邊界 | 定義 agent 要解的查詢範圍 |
+| 2 彙整知識 | 蒐集領域事實與規律 | 原始素材 | 收集語料／文件／專家訪談 |
+| **3 決定詞彙** ★ | 定謂詞／函數／常數 | <span class="tag-pass">本體論承諾</span> | 檢索 schema／欄位／工具參數 |
+| 4 編碼通則 | 把規律寫成公理 | 一般公理 | 系統規則／prompt 契約 |
+| 5 編碼實例 | 填 ground 事實 | 具體事實 | 知識庫內容／索引 |
+| 6 查詢＋除錯 | 問 KB、修錯 | 可用的 KB | eval＋迭代修 schema |
+
+> ★ 第 3 步是唯一「決定系統能說什麼」的一步；其餘五步都在它定下的詞彙上運作。這就是為什麼 context engineering 做不好，往往不是模型爛，而是**詞彙／schema 一開始就選錯**。
+
+**🦞 真實演練：替萌蝦家族寫一套「誰跟誰是手足」KB**　照六步走一遍——
+
+- **① 界定任務（Manten）**：想讓 KB 回答「哪兩隻蝦是手足」。
+- **② 彙整知識（IKARI）**：手上事實——IKARI、5A10、Manten 同屬 ACROBUSTER 家族；手足＝同家族、且不是自己。
+- **③ 決定詞彙（5A10）★**：定 `Family(x)`（x 屬本家族）、`Sibling(x,y)`、常數 `IKARI／5A10／Manten`。**這步定生死**——若把「同住」和「手足」混成一個謂詞，後面全崩。
+- **④ 編碼通則公理**：`∀x,y ( Family(x) ∧ Family(y) ∧ x≠y ) ⇒ Sibling(x,y)`。**一條**量化公理蓋住所有配對，不必逐對列。
+- **⑤ 編碼實例（ground）**：`Family(IKARI)`、`Family(5A10)`、`Family(Manten)`。
+- **⑥ 提查詢＋除錯**：問 `Sibling(IKARI, Manten)?` → **真 ✓**。若④漏了 `x≠y`，會推出 `Sibling(IKARI, IKARI)`（自己是自己的手足）→ 回**第 3／4 步**補上「不是自己」。這就是圖上那條黃虛線的回修。
+
+> 📌 **教學點**：整條線的成敗壓在**第 3 步選詞彙**——`Sibling` 的「不是自己」要不要進詞彙、`Family` 要不要分「本家族 vs 其他家族」，都在這步定。詞彙選對，公理一條就夠；選錯，公理再多也補不回。這正是 context／schema engineering 的本質。
+
 ::: en
 **Knowledge engineering, six steps (§8.4):** (1) identify the task → (2) assemble relevant knowledge → (3) *decide the vocabulary* (predicates/functions/constants = the ontological commitment) → (4) encode general knowledge (axioms) → (5) encode specific instances (ground facts) → (6) pose queries and debug. My point: **step 3 is the ancestor of today's context/schema engineering.** Before any agent can reason or retrieve *faithfully*, someone must fix the ontology — what the entities, relations and predicates are called. Pick the wrong vocabulary and no amount of elegant axioms saves you. This is the same act as designing a RAG system's retrieval schema / KB structure, which governs what the system can even say. Ch8 makes the process *explicit and checkable* with logic; today's context engineering is re-walking these six steps, often without writing them down.
 :::
