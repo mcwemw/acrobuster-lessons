@@ -9,6 +9,59 @@ summary: 我的統整觀點：Ch7 把知識寫成宣告式句子，但那些句�
 summary_en: "My unifying view: Ch7 made knowledge declarative sentences, but those sentences only flip truth over a fixed set of propositions; Ch8's real breakthrough is a change of ontological commitment — admit that the world is made of objects, relations, and functions, so you can quantify (∀/∃). Once you can quantify, one axiom ∀x,y Sibling(x,y)⇔… replaces exponentially many propositional ground facts. Four things: (1) the representation ladder (propositional ⊂ first-order ⊂ higher-order; FOL is just enough without being too costly); (2) syntax & semantics (terms/atoms/quantifiers, free vs bound variables); (3) unification (finding the most general unifier, MGU — the ancestor of variable binding); (4) the six-step knowledge-engineering process (§8.4 — decide vocabulary before you reason; the ancestor of today's context/schema engineering). The price: first-order entailment is only semi-decidable. In one line: commit to objects and relations and you buy quantification — the lever that replaces the exponential."
 links: []
 ---
+## 🦞 5A10 縱貫導覽 · 5A10's Through-Line
+
+**🦞 嗨，我是 5A10。** 開始這一章前，先給你一條**縱貫線**——看 Ch8 在整套 AIMA 的哪裡、從哪來、往哪去。這套講義是一條連續的故事，不是零散章節：
+
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 240" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:全書是一條表示法階梯。左段是邏輯的起點 第 7 章 邏輯代理,把知識寫成宣告式句子,但只能在一組固定命題上開關真假。中間經過一個轉折 換本體論承諾、承認世界由物件關係函數組成,來到你現在這一章 第 8 章 一階邏輯,於是可以量化。右段往一階推論第 9 章、知識表示第 10 章、自動規劃第 11 章延伸,再跨進機率 第 12 章。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="240" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：全書是一條「表示法階梯」</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="18" y="92" width="74" height="80"/>
+<text x="55" y="186" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<!-- spine -->
+<line x1="104" y1="118" x2="700" y2="118" stroke="#2A335E" stroke-width="3"/>
+<!-- left: Ch7 propositional start -->
+<rect x="110" y="80" width="200" height="76" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="210" y="102" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">Ch7 邏輯代理</text>
+<text x="210" y="122" text-anchor="middle" fill="#8892b0" font-size="10">知識＝宣告式句子</text>
+<text x="210" y="138" text-anchor="middle" fill="#8892b0" font-size="10">固定命題開關真假</text>
+<text x="210" y="152" text-anchor="middle" fill="#e39a95" font-size="10">只能談事實真假</text>
+<!-- transition arrow -->
+<path d="M312,118 H346" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl8)"/>
+<defs><marker id="tl8" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="358" y="70" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">換本體論承諾</text>
+<text x="358" y="172" text-anchor="middle" fill="#e6cf92" font-size="9">承認物件×關係</text>
+<!-- center: Ch8 YOU ARE HERE -->
+<rect x="350" y="82" width="158" height="72" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="429" y="104" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch8 一階邏輯</text>
+<text x="429" y="122" text-anchor="middle" fill="#9fd9b0" font-size="10">能量化（∀／∃）</text>
+<text x="429" y="142" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">【你在這】</text>
+<path d="M510,118 H540" fill="none" stroke="#6b76a8" stroke-width="2.5" marker-end="url(#tr8)"/>
+<defs><marker id="tr8" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<!-- right: Ch9-11 then prob -->
+<rect x="544" y="80" width="160" height="76" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="624" y="102" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">Ch9→11</text>
+<text x="624" y="122" text-anchor="middle" fill="#8892b0" font-size="10">FOL推論→知識表示</text>
+<text x="624" y="138" text-anchor="middle" fill="#8892b0" font-size="10">→自動規劃</text>
+<text x="624" y="152" text-anchor="middle" fill="#9fd9b0" font-size="10">→ Ch12 跨進機率</text>
+<text x="360" y="212" text-anchor="middle" fill="#8892b0" font-size="10">同一條主線：每一章都在升級「能表示什麼」——從真假、到物件關係、到帶信念度、再到帶因果結構的信念網路。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>縱貫線</strong>：AIMA 是一條連續的<strong>表示法階梯</strong>。<strong>從哪來</strong>→ <a href="/acrobuster-lessons/lessons/109-aima-ch07-logical-agents.html">Ch7 邏輯代理</a>（知識＝宣告式句子，但只能在固定命題上開關真假）；<strong style="color:#34C759">你在這</strong>→ Ch8 換本體論承諾，承認世界由**物件×關係×函數**組成，於是能量化（∀／∃），一條公理替代指數多命題；<strong>往哪去</strong>→ <a href="/acrobuster-lessons/lessons/111-aima-ch09-inference-fol.html">Ch9 一階推論</a>（把合一變成推論引擎）→ Ch10 知識表示 → Ch11 自動規劃 → Ch12 跨進機率。<span class="en">The through-line: AIMA is one continuous representation ladder. From: <a href="/acrobuster-lessons/lessons/109-aima-ch07-logical-agents.html">Ch7 logical agents</a> (knowledge as declarative sentences over a fixed set of propositions). You are here: Ch8 changes the ontological commitment to objects × relations × functions, so you can quantify. To: <a href="/acrobuster-lessons/lessons/111-aima-ch09-inference-fol.html">Ch9 FOL inference</a> → knowledge representation → planning → then Ch12 crosses into probability.</span></figcaption>
+</figure>
+
+**🦞 5A10 的三句話導覽** — **① 從哪來**：Ch7 的邏輯代理把知識寫成**宣告式句子**，但那些句子只能在**一組固定命題**上開關真假——想說「所有手足都共有父母」，得把每一對人的 ground 事實一條條寫出來。**② 你在這**：Ch8 的突破不是「又一種邏輯」，而是**換了本體論承諾**——承認世界由**物件、關係、函數**組成，於是能用 ∀／∃ **量化**；一旦能量化，**一條**量化公理就替代了**指數多條**命題（代價：蘊涵只半可判定）。**③ 往哪去**：Ch9 把**合一**升級成完整的一階推論引擎；Ch10 談知識表示、Ch11 談規劃；再往後（Ch12）世界不再非真即假，改用**機率**記信念。**一句話**：全書是一條**表示法階梯**，每一章都在升級「能表示什麼」，而 Ch8 是從「談事實」跨進「談物件與關係」的那一階。
+
+::: en
+**🦞 Hi, I'm 5A10.** Before we start, here's the *through-line* — where Ch8 sits in the whole AIMA arc. This course is one continuous story, not scattered chapters. **① From:** the logical agents of Ch7 make knowledge *declarative sentences*, but only over a *fixed set of propositions* — to say "all siblings share a parent" you'd spell out ground facts for every pair. **② You are here:** Ch8's breakthrough isn't "another logic" but a *change of ontological commitment* — admit objects, relations, functions, and you can *quantify* (∀/∃); one axiom then replaces exponentially many propositions (at the price that entailment is only semi-decidable). **③ To:** Ch9 upgrades unification into a full FOL inference engine; Ch10 covers knowledge representation and Ch11 planning; later (Ch12) the world stops being true/false and switches to *probability* for belief. In one line: the whole book is a *representation ladder*, each chapter upgrading *what you can represent*, and Ch8 is the step that crosses from talking about facts to talking about objects and relations.
+:::
+
+::: src
+出處 Source：縱貫導覽為本站作者原創的全書脈絡統整（5A10 敘事），對應 AIMA 4th ed. 各章定位；表示法階梯觀點為作者論述。Author's original through-line overview (5A10 narration) of the AIMA 4e arc; the representation-ladder framing is the author's.
+:::
+
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
