@@ -250,18 +250,21 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 <path d="M300,84 L150,112" fill="none" stroke="#34C759" stroke-width="2"/><text x="205" y="100" fill="#34C759" font-size="10" font-weight="700">是→純邏輯</text>
 <path d="M420,84 L560,112" fill="none" stroke="#E74238" stroke-width="2"/><text x="505" y="100" fill="#e39a95" font-size="10" font-weight="700">否→機率</text>
 <rect x="40" y="114" width="230" height="64" rx="10" fill="#101838" stroke="#2A335E"/>
-<text x="155" y="136" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">純邏輯 Ch7（IKARI）</text>
+<image href="../assets/acro-ikari.png" x="226" y="120" width="38" height="45"/>
+<text x="150" y="136" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">純邏輯 Ch7（IKARI）</text>
 <text x="155" y="156" text-anchor="middle" fill="#8892b0" font-size="10">門鎖開沒開、規則清楚可窮舉</text>
 <text x="155" y="171" text-anchor="middle" fill="#8892b0" font-size="10">TELL/ASK，答案非真即假</text>
 <rect x="300" y="114" width="380" height="36" rx="10" fill="#1b2550" stroke="#2A335E"/>
 <text x="490" y="137" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">機率 Ch12：又懶又無知、資訊不全 → 用信念度＋MEU</text>
 <rect x="300" y="158" width="185" height="78" rx="10" fill="#13351f" stroke="#34C759"/>
-<text x="392" y="180" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">單一證據・想換方向</text>
+<image href="../assets/acro-5a10.png" x="446" y="190" width="34" height="41"/>
+<text x="382" y="180" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">單一證據・想換方向</text>
 <text x="392" y="200" text-anchor="middle" fill="#9fd9b0" font-size="10">貝氏規則（5A10）</text>
 <text x="392" y="216" text-anchor="middle" fill="#8892b0" font-size="10">煙霧偵測器響→算真失火</text>
 <text x="392" y="230" text-anchor="middle" fill="#8892b0" font-size="10">後驗 正比 先驗 × 概似</text>
 <rect x="495" y="158" width="185" height="78" rx="10" fill="#13351f" stroke="#34C759"/>
-<text x="587" y="180" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">多證據・可假設獨立</text>
+<image href="../assets/acro-manten.png" x="642" y="190" width="34" height="41"/>
+<text x="577" y="180" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">多證據・可假設獨立</text>
 <text x="587" y="200" text-anchor="middle" fill="#9fd9b0" font-size="10">naive Bayes（Manten）</text>
 <text x="587" y="216" text-anchor="middle" fill="#8892b0" font-size="10">信裡多個字→擋垃圾信</text>
 <text x="587" y="230" text-anchor="middle" fill="#8892b0" font-size="10">一字一條概似連乘</text>
@@ -278,6 +281,42 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 ## 互動視覺化導覽 · Interactive Visualisation Guide
 
 **🦞 真實演練：IKARI 的煙霧偵測器響了——家裡失火了嗎？（貝氏一次更新）**　把 §12.5 跑成一個生活場景，看「用證據更新信念」實際怎麼算——
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 340" width="100%" role="img" aria-label="萌蝦家族跑一次貝氏更新:IKARI 聽到煙霧偵測器響了,這是證據,但偵測器不完美,煮菜油煙也會誤響。5A10 套貝氏規則:先驗 P(火)等於 0.001,乘上概似 P(響給定火)等於 0.99,並對照沒失火的誤響率 0.05。Manten 做正規化,得到後驗 P(火給定響)約 0.019,也就是響了但真失火仍只有約百分之二。底部教訓是 base-rate 忽略:先驗太低時就算偵測器很準,後驗仍很低,要更確定就再乘一條獨立證據。">
+<rect x="0" y="0" width="720" height="340" rx="16" fill="#0F1535"/>
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">萌蝦家族跑一次貝氏：偵測器響了，真失火嗎？</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- IKARI: evidence -->
+<rect x="24" y="52" width="208" height="236" rx="12" fill="#101838" stroke="#2A335E"/>
+<image href="../assets/acro-ikari.png" x="84" y="64" width="88" height="104"/>
+<text x="128" y="192" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">IKARI：拿到證據</text>
+<text x="128" y="214" text-anchor="middle" fill="#9fd9b0" font-size="11">聽到偵測器「響了」</text>
+<text x="128" y="236" text-anchor="middle" fill="#8892b0" font-size="10">但偵測器不完美——</text>
+<text x="128" y="252" text-anchor="middle" fill="#8892b0" font-size="10">煮菜油煙也會誤響</text>
+<text x="246" y="172" text-anchor="middle" fill="#F2C14E" font-size="22" font-weight="700">→</text>
+<!-- 5A10: apply Bayes -->
+<rect x="258" y="52" width="208" height="236" rx="12" fill="#101838" stroke="#2A335E"/>
+<image href="../assets/acro-5a10.png" x="313" y="64" width="98" height="104"/>
+<text x="362" y="192" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">5A10：套貝氏</text>
+<text x="362" y="214" text-anchor="middle" fill="#9fd9b0" font-size="11">先驗 P(火)=0.001</text>
+<text x="362" y="234" text-anchor="middle" fill="#9fd9b0" font-size="11">概似 P(響|火)=0.99</text>
+<text x="362" y="254" text-anchor="middle" fill="#8892b0" font-size="10">誤響 P(響|沒火)=0.05</text>
+<text x="480" y="172" text-anchor="middle" fill="#34C759" font-size="22" font-weight="700">→</text>
+<!-- Manten: normalize -->
+<rect x="492" y="52" width="204" height="236" rx="12" fill="#13351f" stroke="#34C759"/>
+<image href="../assets/acro-manten.png" x="540" y="64" width="108" height="104"/>
+<text x="594" y="192" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">Manten：正規化</text>
+<text x="594" y="214" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">後驗 P(火|響)≈0.019</text>
+<text x="594" y="236" text-anchor="middle" fill="#F5F7FC" font-size="11">響了，真失火仍只約 2%</text>
+<text x="594" y="256" text-anchor="middle" fill="#8892b0" font-size="10">先驗太低、誤報太多</text>
+<rect x="24" y="300" width="672" height="30" rx="8" fill="#3a2f10" stroke="#F2C14E"/>
+<text x="360" y="320" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">教訓 base-rate 忽略：先驗太低時，就算偵測器很準，後驗仍很低。要更確定？再乘一條獨立證據（naive Bayes）。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>萌蝦家族一次貝氏更新</strong>：<strong>IKARI</strong> 拿到證據（偵測器響了，但它會誤報）→ <strong>5A10</strong> 套貝氏（先驗 P(火) × 概似 P(響|火)，對照誤響率）→ <strong>Manten</strong> 正規化得後驗 <strong style="color:#34C759">P(火|響)≈0.019</strong>。響了卻只有 ~2%，因為<strong>先驗（base rate）太低</strong>——這就是 base-rate 忽略。<span class="en">One Bayes update by the crayfish family: IKARI brings the evidence (the alarm beeped, but it false-alarms) → 5A10 applies Bayes (prior × likelihood, against the false-alarm rate) → Manten normalizes to the posterior P(fire|beep) ≈ 0.019. It beeped yet is only ~2%, because the base rate is tiny — the classic base-rate neglect. Author's original mascot figure of R&N 4e §12.5.</span></figcaption>
+</figure>
+
 
 - **先驗（prior）**：家裡此刻真失火很罕見，`P(火)=0.001`。
 - **概似（likelihood）**：偵測器不完美——真失火時它響 `P(響|火)=0.99`；沒失火但煮菜油煙也會誤響 `P(響|沒火)=0.05`。
