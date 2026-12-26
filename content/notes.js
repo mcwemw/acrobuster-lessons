@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-27",
+    "title": "Faithfulness-QA — 反事實替換製造知識衝突，訓練 RAG 優先用 context",
+    "title_en": "Faithfulness-QA — counterfactual entity substitution dataset for context-faithful RAG",
+    "source": "Ju, Wang, Zhang 2026 · preprint · non-CC · arXiv (2026-04-28)",
+    "img": "2026-12-27_faithfulness-qa.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-26",
     "title": "SLED — LLM 判官穩定 ≠ 跨評估一致，法律 QA 實測",
     "title_en": "SLED — judge stability does not guarantee cross-evaluator agreement",

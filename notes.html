@@ -56,6 +56,56 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-faithfulness-qa" class="note" data-tag="RAG" data-search="2026-12-27 faithfulness-qa — 反事實替換製造知識衝突，訓練 rag 優先用 context faithfulness-qa — counterfactual entity substitution dataset for context-faithful rag ju, wang, zhang 2026 · preprint · non-cc · arxiv (2026-04-28) rag 核心問題 · question rag 模型常以參數記憶取代檢索上下文作答——如何大規模製造「知識衝突」訓練資料，逼模型學會優先用 context？ 🔴 背景與痛點 · red ju, li; wang, junzhe; zhang, qi (2026-04-28) · preprint · zotero rag evaluation (h8r6rmjs) 痛點：rag 模型答題常依賴參數記憶而非檢索上下文，違背 rag 核心承諾 根本障礙：缺乏訓練資料明確要求模型優先採用 context 而非內部知識 知識衝突(knowledge conflict)是忠實度壓力測試的核心場景 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow counterfactual entity substitution：反事實實體替換，製造 controlled knowledge conflict 起點：squad + triviaqa extractive qa benchmarks，自動識別 answer-bearing named entities 76,953 實體庫，涵蓋 8 類命名實體，以 type-consistent 替代實體替換原始答案實體 四層自動品質篩選 — 200 樣本隨機審計通過率 100% 雙用途設計：訓練資源(attention-based faithfulness objectives) + 評測基準 → 與 warn 類別接點：事實正確但脫離上下文 = parametric memory wins 的典型表現 🔵 原文依據 · blue (quotes) &quot;rag models frequently produce answers grounded in parametric memory rather than the retrieved context&quot;&quot;manufacture controlled knowledge conflicts between context and parametric memory&quot;&quot;99,094 samples constructed through counterfactual entity substitution&quot;&quot;type-consistent alternatives drawn from a curated bank of 76,953 entities&quot;&quot;100% pass rates across four automated checks on random 200-sample audits&quot; 🟠 我的想法 · takeaway 反事實替換 = 低成本大規模製造忠實度壓力測試資料的高效策略 warn 類別(事實正確但脫離上下文)正是「parametric memory wins」的表現——faithfulness-qa 直攻這個痛點 judge-pilot 評測集設計可借 counterfactual substitution 強化知識衝突覆蓋，補 ragtruth 的不足 faithfulness-qa 可作 ragtruth 之外的第二套 faithfulness 評測基準，驗證跨資料集泛化">
+      <div class="id">2026-12-27</div>
+      <h2 style="margin:4px 0 2px">Faithfulness-QA — 反事實替換製造知識衝突，訓練 RAG 優先用 context<span class="en">Faithfulness-QA — counterfactual entity substitution dataset for context-faithful RAG</span></h2>
+      <div class="src">出處 Source：Ju, Wang, Zhang 2026 · preprint · non-CC · arXiv (2026-04-28)</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 模型常以參數記憶取代檢索上下文作答——如何大規模製造「知識衝突」訓練資料，逼模型學會優先用 context？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Ju, Li; Wang, Junzhe; Zhang, Qi (2026-04-28) · preprint · Zotero RAG Evaluation (H8R6RMJS)</li>
+        <li>痛點：RAG 模型答題常依賴參數記憶而非檢索上下文，違背 RAG 核心承諾</li>
+        <li>根本障礙：缺乏訓練資料明確要求模型優先採用 context 而非內部知識</li>
+        <li>知識衝突(knowledge conflict)是忠實度壓力測試的核心場景</li>
+        <li>授權：preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>counterfactual entity substitution：反事實實體替換，製造 controlled knowledge conflict</li>
+        <li>起點：SQuAD + TriviaQA extractive QA benchmarks，自動識別 answer-bearing named entities</li>
+        <li>76,953 實體庫，涵蓋 8 類命名實體，以 type-consistent 替代實體替換原始答案實體</li>
+        <li>四層自動品質篩選 — 200 樣本隨機審計通過率 100%</li>
+        <li>雙用途設計：訓練資源(attention-based faithfulness objectives) + 評測基準</li>
+        <li>→ 與 WARN 類別接點：事實正確但脫離上下文 = parametric memory wins 的典型表現</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"RAG models frequently produce answers grounded in parametric memory rather than the retrieved context"<br>"manufacture controlled knowledge conflicts between context and parametric memory"<br>"99,094 samples constructed through counterfactual entity substitution"<br>"type-consistent alternatives drawn from a curated bank of 76,953 entities"<br>"100% pass rates across four automated checks on random 200-sample audits"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>反事實替換 = 低成本大規模製造忠實度壓力測試資料的高效策略</li>
+        <li>WARN 類別(事實正確但脫離上下文)正是「parametric memory wins」的表現——Faithfulness-QA 直攻這個痛點</li>
+        <li>judge-pilot 評測集設計可借 counterfactual substitution 強化知識衝突覆蓋，補 RAGTruth 的不足</li>
+        <li>Faithfulness-QA 可作 RAGTruth 之外的第二套 faithfulness 評測基準，驗證跨資料集泛化</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-27_faithfulness-qa_mindmap.png" alt="筆記心智圖 Faithfulness-QA — 反事實替換製造知識衝突，訓練 RAG 優先用 context" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-27_faithfulness-qa.png" alt="Faithfulness-QA — 反事實替換製造知識衝突，訓練 RAG 優先用 context" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-sled-llm-judge-legal-qa" class="note" data-tag="RAG" data-search="2026-12-26 sled — llm 判官穩定 ≠ 跨評估一致，法律 qa 實測 sled — judge stability does not guarantee cross-evaluator agreement abduljalil et al. 2026 · preprint · non-cc rag 核心問題 · question llm 當判官，自評穩定（icc=0.92）就代表可靠嗎？sled 在阿拉伯法律 qa 給出反面答案——跨判官一致性竟只有 icc=0.42。 🔴 背景與痛點 · red abduljalil, alfurih, alhoshan (2026-11-30)，preprint 痛點：低資源非英語法律 qa 缺乏系統評估框架；專家驗證昂貴 llm 判官可靠性、自偏（self-preference bias）待釐清 公開評測集有訓練資料污染風險：選法律書籍＋司法裁定最小化 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow sled（systematic llm evaluation and dual-assessment）：同時評測答題品質＋判官一致性 資料集：125 阿拉伯語 kuwait labour law qa — 16 訂閱司法裁定＋109 紙本法律書 答題管線：bm25 rag (k=8) + irac 提示 → gpt-4o / qwen / llama-3 / deepseek 四模型 評分：每判官對全四模型各評 3 次（正確性/完整性/流暢度 1-5，取中位數穩定） 分析工具：4×4 自偏矩陣 · icc · weighted kappa · spearman ρ · wilcoxon 符號秩 核心發現：排除自評後跨模型分數與專家判斷大致吻合 擷取失敗使正確性下降 1.5 分（p=0.009） 🔵 原文依據 · blue (quotes) &quot;llm judges achieve high within-judge stability (mean icc=0.92) but low cross-judge correctness agreement (icc=0.42)&quot;&quot;cross-model scores excluding self-evaluation align broadly with expert judgment&quot;&quot;retrieval failures reduce correctness by 1.5 points (p=0.009)&quot;&quot;sled shows that judge stability does not guarantee cross-evaluator agreement&quot;&quot;llama-3 trails across metrics and shows the largest self-scoring tendency with weak expert alignment&quot; 🟠 我的想法 · takeaway 核心教訓：穩定性 ≠ 一致性——judge-pilot 若只看單一判官 icc 會高估可信度 研究意涵：跨判官一致性（cross-judge agreement）才是可靠評測的核心指標 自偏排除法：4×4 矩陣剔除對角線後的跨模型分數與人類專家更貼近 實作建議：rag pipeline 中判官設計應多模型交叉評分 ＋ 移除自評結果">
       <div class="id">2026-12-26</div>
       <h2 style="margin:4px 0 2px">SLED — LLM 判官穩定 ≠ 跨評估一致，法律 QA 實測<span class="en">SLED — judge stability does not guarantee cross-evaluator agreement</span></h2>
