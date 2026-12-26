@@ -39,15 +39,15 @@ links: []
 **核心橋：蘊涵 ⟷ 推導（§7.4–7.5）**——這是全章的樞紐，也是我認為最該記住的一件事。
 
 - **蘊涵（entailment, KB ⊨ β）＝語義的**：在**每一個**讓 KB 為真的模型裡，β 也為真。它談的是「真值世界」，與任何演算法無關。
-- **推導（derivation, KB ⊢ᵢ β）＝語法的**：某個推論程序 `i` 能**純靠符號操作**從 KB 寫出 β。它談的是「紙上搬字」，與真值無關。
+- **推導（derivation, KB ⊢_i β）＝語法的**：某個推論程序 `i` 能**純靠符號操作**從 KB 寫出 β。它談的是「紙上搬字」，與真值無關。
 - **兩者如何對齊？** 靠一顆引擎的兩個性質：
-  - **健全（sound／truth-preserving）**：`KB ⊢ᵢ β ⟹ KB ⊨ β`——**推得出來的，一定是真的**。不健全的引擎會「說謊」（推出不被蘊涵的結論）。
-  - **完備（complete）**：`KB ⊨ β ⟹ KB ⊢ᵢ β`——**真的，一定推得出來**。不完備的引擎會「漏」（有些該證的證不到）。
+  - **健全（sound／truth-preserving）**：`KB ⊢_i β ⟹ KB ⊨ β`——**推得出來的，一定是真的**。不健全的引擎會「說謊」（推出不被蘊涵的結論）。
+  - **完備（complete）**：`KB ⊨ β ⟹ KB ⊢_i β`——**真的，一定推得出來**。不完備的引擎會「漏」（有些該證的證不到）。
 
 > 我的統整：初學最容易把「β 是真的」和「我證出了 β」混為一談。Ch7 的整個重量就在**把這兩件事分開命名，再用 soundness＋completeness 把它們縫回去**。健全＝不說謊，完備＝不遺漏。一顆既健全又完備的引擎，才讓「語法上搬得出來」正好等於「語義上非真不可」。**記住這個對齊，後面每個演算法都只是它的實作差異。**
 
 ::: en
-**The core bridge: entailment ⟷ derivation (§7.4–7.5).** *Entailment* (KB ⊨ β) is **semantic**: β is true in *every* model where KB is true — about truth, independent of any algorithm. *Derivation* (KB ⊢ᵢ β) is **syntactic**: a procedure `i` writes β from KB by pure symbol-shuffling — about paper, independent of truth. They align via two properties of the engine: **soundness/truth-preservation** (`⊢ᵢ ⟹ ⊨`: whatever is derived is true — an unsound engine *lies*) and **completeness** (`⊨ ⟹ ⊢ᵢ`: whatever is true is derivable — an incomplete engine *misses*). My point: beginners conflate "β is true" with "I derived β"; the whole weight of Ch7 is to *name these apart* and then *sew them back* with soundness + completeness. Sound = never lies; complete = never misses. Remember this alignment and every algorithm below is just an implementation of it.
+**The core bridge: entailment ⟷ derivation (§7.4–7.5).** *Entailment* (KB ⊨ β) is **semantic**: β is true in *every* model where KB is true — about truth, independent of any algorithm. *Derivation* (KB ⊢_i β) is **syntactic**: a procedure `i` writes β from KB by pure symbol-shuffling — about paper, independent of truth. They align via two properties of the engine: **soundness/truth-preservation** (`⊢_i ⟹ ⊨`: whatever is derived is true — an unsound engine *lies*) and **completeness** (`⊨ ⟹ ⊢_i`: whatever is true is derivable — an incomplete engine *misses*). My point: beginners conflate "β is true" with "I derived β"; the whole weight of Ch7 is to *name these apart* and then *sew them back* with soundness + completeness. Sound = never lies; complete = never misses. Remember this alignment and every algorithm below is just an implementation of it.
 :::
 
 ::: src
@@ -73,7 +73,7 @@ links: []
 <text x="161" y="262" text-anchor="middle" fill="#5566AA" font-size="11" font-weight="700">＝真值世界，與演算法無關</text>
 <rect x="434" y="92" width="250" height="196" rx="14" fill="#F5F7FC" stroke="#182046" stroke-width="3"/>
 <text x="559" y="122" text-anchor="middle" fill="#182046" font-size="15" font-weight="700">語法世界 · syntactic</text>
-<text x="559" y="160" text-anchor="middle" fill="#182046" font-size="24" font-weight="700">KB ⊢ᵢ β</text>
+<text x="559" y="160" text-anchor="middle" fill="#182046" font-size="24" font-weight="700">KB ⊢_i β</text>
 <text x="559" y="188" text-anchor="middle" fill="#1c2538" font-size="12" font-weight="700">推導 derivation</text>
 <text x="559" y="214" text-anchor="middle" fill="#1c2538" font-size="11">某程序 i 純靠符號操作，</text>
 <text x="559" y="231" text-anchor="middle" fill="#1c2538" font-size="11">從 KB 寫出 β</text>
@@ -92,7 +92,7 @@ links: []
 <text x="172" y="342" fill="#F5F7FC" font-size="12">健全 sound＝不說謊（⊢⟹⊨）</text>
 <rect x="420" y="330" width="15" height="15" rx="3" fill="#F2C14E"/>
 <text x="442" y="342" fill="#F5F7FC" font-size="12">完備 complete＝不遺漏（⊨⟹⊢）</text>
-<text x="54" y="368" fill="#8892b0" font-size="11">⊨ 語義蘊涵（真值世界，看所有模型）　｜　⊢ᵢ 語法推導（引擎 i 的符號操作）　｜　∎ 證畢</text>
+<text x="54" y="368" fill="#8892b0" font-size="11">⊨ 語義蘊涵（真值世界，看所有模型）　｜　⊢_i 語法推導（引擎 i 的符號操作）　｜　∎ 證畢</text>
 </g>
 </svg>
 <figcaption>↑ <strong>全章樞紐一圖</strong>：左是<strong>語義</strong>的蘊涵（KB⊨β，看「所有讓 KB 真的模型」，與演算法無關），右是<strong>語法</strong>的推導（KB⊢β，某引擎純搬符號，與真值無關）。兩條箭頭把兩個世界縫起來——<strong style="color:#1a7e38">健全 sound</strong>：推得出的一定真（⊢⟹⊨，不說謊）；<strong style="color:#b8860b">完備 complete</strong>：真的一定推得出（⊨⟹⊢，不遺漏）。兩者兼具時，「語法上搬得出來」正好等於「語義上非真不可」。<span class="en">The chapter's hinge in one figure: left is semantic *entailment* (KB⊨β — look at *every* model making KB true, independent of any algorithm); right is syntactic *derivation* (KB⊢β — an engine shuffles symbols, independent of truth). Two arrows sew the worlds together — **soundness**: whatever is derived is true (⊢⟹⊨, never lies); **completeness**: whatever is true is derivable (⊨⟹⊢, never misses). With both, "derivable on paper" coincides exactly with "true in all models." Author's visualisation of R&N §7.4–7.5, not a figure in R&N.</span></figcaption>
@@ -954,7 +954,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 **練習 7.28 — 踩地雷（Minesweeper）：把「k 顆地雷在 n 個鄰格」寫成 CNF，並說明如何用 DPLL 判某格是否安全。**
 
-🦞 **一句話**：踩地雷每格數字就是一條**基數約束**（「我周圍恰好 k 顆雷」）。把每格設命題 `Xᵢⱼ`（有雷=真），整盤規則＝一個命題 KB；問「這格安不安全」＝問 **KB 蘊不蘊涵 `¬Xᵢⱼ`**（＝練習 7.6(5) 反證法，用 DPLL 判不可滿足）。它把 Ch7 全套都用上了，是本章最漂亮的收尾。
+🦞 **一句話**：踩地雷每格數字就是一條**基數約束**（「我周圍恰好 k 顆雷」）。把每格設命題 `X[i,j]`（有雷=真），整盤規則＝一個命題 KB；問「這格安不安全」＝問 **KB 蘊不蘊涵 `¬X[i,j]`**（＝練習 7.6(5) 反證法，用 DPLL 判不可滿足）。它把 Ch7 全套都用上了，是本章最漂亮的收尾。
 
 **🦞 生活化：IKARI 在 1×5 長條上推理（part 6 長程依賴）**　只探到兩端與中間的數字，就能把看不見的格子全推出來：
 
@@ -999,8 +999,8 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 | 約束 | 白話 | 子句型態 | 條數 |
 |---|---|---|---|
-| **至少 k** | 任取 `n−k+1` 個鄰，至少一顆雷 | 正文字析取 `(Xₐ∨X_b∨…)` | `C(n, n−k+1)` |
-| **至多 k** | 任取 `k+1` 個鄰，不可全是雷 | 全負文字析取 `(¬Xₐ∨¬X_b∨…)` | `C(n, k+1)` |
+| **至少 k** | 任取 `n−k+1` 個鄰，至少一顆雷 | 正文字析取 `(X_a∨X_b∨…)` | `C(n, n−k+1)` |
+| **至多 k** | 任取 `k+1` 個鄰，不可全是雷 | 全負文字析取 `(¬X_a∨¬X_b∨…)` | `C(n, k+1)` |
 | **恰 k** | 兩者合取 | 上面兩組一起 | 兩者相加 |
 
 > 範例 `[1,1]` 周圍 8 鄰、恰 2 雷：直接列「恰 2 個為真」的擺法＝ **C(8,2)=28** 種；拆 CNF 則＝「至少2」C(8,7)=**8** 條（各 7 正文字）∧「至多2」C(8,3)=**56** 條（各 3 負文字）。
@@ -1008,7 +1008,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 **(3) DPLL 判某格安不安全（反證法）**——白話：**不要去「算」這格，而是「假設它放雷、看會不會跟盤面矛盾」。** 矛盾（UNSAT）＝這格放雷說不通＝一定安全；反過來假設「不放雷」也矛盾＝它一定是雷。最多問兩次 DPLL：
 
 <figure class="lesson-hero" style="margin:12px 0">
-<svg viewBox="0 0 720 416" width="100%" role="img" aria-label="DPLL 反證法判某格安不安全流程圖：從『想知道 [i,j] 安不安全？』出發。第①測：把這格當放雷丟進 KB，測 KB∧Xᵢⱼ 可滿足嗎？若 UNSAT（放雷就矛盾）→ 必無雷、安全，等於 KB 蘊涵 ¬Xᵢⱼ。若 SAT 則做第②測：改把這格當不放雷，測 KB∧¬Xᵢⱼ 可滿足嗎？若 UNSAT（不放雷就矛盾）→ 必有雷、地雷，等於 KB 蘊涵 Xᵢⱼ。若仍 SAT → 兩種世界都存在、資訊不足、未定，需要再探一格。IKARI 負責跑 DPLL 測試。">
+<svg viewBox="0 0 720 416" width="100%" role="img" aria-label="DPLL 反證法判某格安不安全流程圖：從『想知道 [i,j] 安不安全？』出發。第①測：把這格當放雷丟進 KB，測 KB∧X[i,j] 可滿足嗎？若 UNSAT（放雷就矛盾）→ 必無雷、安全，等於 KB 蘊涵 ¬X[i,j]。若 SAT 則做第②測：改把這格當不放雷，測 KB∧¬X[i,j] 可滿足嗎？若 UNSAT（不放雷就矛盾）→ 必有雷、地雷，等於 KB 蘊涵 X[i,j]。若仍 SAT → 兩種世界都存在、資訊不足、未定，需要再探一格。IKARI 負責跑 DPLL 測試。">
 <rect x="0" y="0" width="720" height="416" rx="16" fill="#0F1535"/>
 <text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">反證法判格：最多問兩次 DPLL</text>
 <g font-family="Helvetica,Arial,sans-serif">
@@ -1019,7 +1019,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 <defs><marker id="dpArr" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
 <!-- Test 1 -->
 <rect x="150" y="122" width="300" height="58" rx="12" fill="#F5F7FC"/>
-<text x="300" y="148" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">① 測 KB ∧ Xᵢⱼ 可滿足？</text>
+<text x="300" y="148" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">① 假設 [i,j] 放雷，KB 還成立？</text>
 <text x="300" y="168" text-anchor="middle" fill="#5a6687" font-size="11">把這格當「放雷」丟進盤面規則</text>
 <!-- Test1 -> SAFE -->
 <line x1="450" y1="151" x2="500" y2="151" stroke="#34C759" stroke-width="2" marker-end="url(#dpGrn)"/>
@@ -1027,13 +1027,13 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 <text x="475" y="143" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">UNSAT</text>
 <rect x="502" y="126" width="200" height="50" rx="12" fill="#13351f" stroke="#34C759" stroke-width="2"/>
 <text x="602" y="148" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">必無雷 → 安全 ✓</text>
-<text x="602" y="166" text-anchor="middle" fill="#9fd9b0" font-size="10">KB ⊨ ¬Xᵢⱼ（放雷矛盾）</text>
+<text x="602" y="166" text-anchor="middle" fill="#9fd9b0" font-size="10">放雷 → 矛盾 = 安全</text>
 <!-- Test1 -> Test2 -->
 <line x1="300" y1="180" x2="300" y2="212" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
 <text x="318" y="200" fill="#8892b0" font-size="10" font-weight="700">SAT（放雷不矛盾）</text>
 <!-- Test 2 -->
 <rect x="150" y="214" width="300" height="58" rx="12" fill="#F5F7FC"/>
-<text x="300" y="240" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">② 測 KB ∧ ¬Xᵢⱼ 可滿足？</text>
+<text x="300" y="240" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">② 假設 [i,j] 不放雷，還成立？</text>
 <text x="300" y="260" text-anchor="middle" fill="#5a6687" font-size="11">改當「不放雷」再丟一次</text>
 <!-- Test2 -> MINE -->
 <line x1="450" y1="243" x2="500" y2="243" stroke="#E74238" stroke-width="2" marker-end="url(#dpRed)"/>
@@ -1041,7 +1041,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 <text x="475" y="235" text-anchor="middle" fill="#E74238" font-size="10" font-weight="700">UNSAT</text>
 <rect x="502" y="218" width="200" height="50" rx="12" fill="#2a1416" stroke="#E74238" stroke-width="2"/>
 <text x="602" y="240" text-anchor="middle" fill="#E74238" font-size="13" font-weight="700">必有雷 💣</text>
-<text x="602" y="258" text-anchor="middle" fill="#e39a95" font-size="10">KB ⊨ Xᵢⱼ（不放雷矛盾）</text>
+<text x="602" y="258" text-anchor="middle" fill="#e39a95" font-size="10">不放雷 → 矛盾 = 有雷</text>
 <!-- Test2 -> UNK -->
 <line x1="300" y1="272" x2="300" y2="304" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
 <text x="318" y="292" fill="#8892b0" font-size="10" font-weight="700">SAT（不放雷也不矛盾）</text>
@@ -1058,15 +1058,15 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 <text x="560" y="392" fill="#8892b0" font-size="11">UNSAT = DPLL 回報「無解」</text>
 </g>
 </svg>
-<figcaption>↑ <strong>反證法判格流程</strong>：不直接「算」這格，而是<strong>假設它放雷</strong>（第①測 <code>KB∧Xᵢⱼ</code>）——若 DPLL 回 <strong style="color:#34C759">UNSAT（矛盾）</strong>，表示「放雷」在這盤規則下根本說不通 → 這格<strong style="color:#34C759">必安全</strong>（＝ KB 蘊涵 <code>¬Xᵢⱼ</code>）。若放雷不矛盾（SAT），對稱地<strong>假設它不放雷</strong>（第②測 <code>KB∧¬Xᵢⱼ</code>）——矛盾則<strong style="color:#E74238">必有雷 💣</strong>。兩測都 SAT ＝ 兩種世界都存在，<strong style="color:#F2C14E">資訊不足、未定</strong>，得再探一格。<span class="en">Prove-the-cell by refutation: don't *compute* the cell, *assume it's a mine* (test ① <code>KB∧Xᵢⱼ</code>) — if DPLL returns <strong>UNSAT</strong>, a mine here is impossible under the board rules → the cell is <strong>safe</strong> (KB ⊨ ¬Xᵢⱼ). If a mine is consistent (SAT), symmetrically assume *no mine* (test ② <code>KB∧¬Xᵢⱼ</code>) — contradiction ⇒ it <strong>is a mine</strong>. Both SAT ⇒ undetermined, probe elsewhere. At most two DPLL calls. Author's original figure of R&N Exercise 7.28(3).</span></figcaption>
+<figcaption>↑ <strong>反證法判格流程</strong>：不直接「算」這格，而是<strong>假設它放雷</strong>（第①測 <code>KB∧X[i,j]</code>）——若 DPLL 回 <strong style="color:#34C759">UNSAT（矛盾）</strong>，表示「放雷」在這盤規則下根本說不通 → 這格<strong style="color:#34C759">必安全</strong>（＝ KB 蘊涵 <code>¬X[i,j]</code>）。若放雷不矛盾（SAT），對稱地<strong>假設它不放雷</strong>（第②測 <code>KB∧¬X[i,j]</code>）——矛盾則<strong style="color:#E74238">必有雷 💣</strong>。兩測都 SAT ＝ 兩種世界都存在，<strong style="color:#F2C14E">資訊不足、未定</strong>，得再探一格。<span class="en">Prove-the-cell by refutation: don't *compute* the cell, *assume it's a mine* (test ① <code>KB∧X[i,j]</code>) — if DPLL returns <strong>UNSAT</strong>, a mine here is impossible under the board rules → the cell is <strong>safe</strong> (KB ⊨ ¬X[i,j]). If a mine is consistent (SAT), symmetrically assume *no mine* (test ② <code>KB∧¬X[i,j]</code>) — contradiction ⇒ it <strong>is a mine</strong>. Both SAT ⇒ undetermined, probe elsewhere. At most two DPLL calls. Author's original figure of R&N Exercise 7.28(3).</span></figcaption>
 </figure>
 
 **三種結局一眼看懂**（圖例同上）：
 
-| 第①測 `KB∧Xᵢⱼ`（假設放雷） | 第②測 `KB∧¬Xᵢⱼ`（假設不放雷） | 判定 | 意思 |
+| 第①測 `KB∧X[i,j]`（假設放雷） | 第②測 `KB∧¬X[i,j]`（假設不放雷） | 判定 | 意思 |
 |---|---|---|---|
-| **UNSAT** 放雷就矛盾 | 不用測 | <span class="tag-pass">安全 ✓</span> | KB 蘊涵 `¬Xᵢⱼ` |
-| SAT | **UNSAT** 不放雷就矛盾 | <span class="tag-fail">有雷 💣</span> | KB 蘊涵 `Xᵢⱼ` |
+| **UNSAT** 放雷就矛盾 | 不用測 | <span class="tag-pass">安全 ✓</span> | KB 蘊涵 `¬X[i,j]` |
+| SAT | **UNSAT** 不放雷就矛盾 | <span class="tag-fail">有雷 💣</span> | KB 蘊涵 `X[i,j]` |
 | SAT | SAT | <span class="tag-warn">未定 ❓</span> | 兩種世界都存在，要再探 |
 
 **🦞 真實演練：c4 到底安不安全？（接上面那條 1×5 盤）**　萌蝦家族實際跑一次兩段反證——
@@ -1075,7 +1075,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 - **IKARI 跑第①測 `KB∧c4`（假設 c4 放雷）**：KB 已知 `c2` 為真 → 子句 `(¬c2∨¬c4)` 逼出 `¬c4`；但假設又塞進 `c4` → `c4 ∧ ¬c4` <span class="tag-fail">撞車（UNSAT）</span>。
 - **Manten 宣判**：第①測就矛盾，連第②測都不用做 → **c4 必無雷：安全 ✓**（＝ KB 蘊涵 `¬c4`）。這正是圖上最左那條綠箭頭，也對得上前面 1×5 圖裡「c4 安全」的結論。
 
-> 「安全」＝ KB 蘊涵 `¬Xᵢⱼ` ＝ `KB∧Xᵢⱼ` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬Xᵢⱼ`。這正是練習 7.6(5)：**證蘊涵 ＝ 證其否定不可滿足**——跟 Manten 的反證法、resolution 證空子句是同一招。
+> 「安全」＝ KB 蘊涵 `¬X[i,j]` ＝ `KB∧X[i,j]` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬X[i,j]`。這正是練習 7.6(5)：**證蘊涵 ＝ 證其否定不可滿足**——跟 Manten 的反證法、resolution 證空子句是同一招。
 
 **(4) 全域「全盤恰 M 雷」別硬展 CNF**：用 (2) 的 `C(n,·)` 對整盤展開 → 子句數隨 N、M **組合爆炸**。改法：讓 DPLL 掛一顆**計數傳播器**（cardinality propagation）——維護「已定雷數」與「剩餘可放格」，當**下界＝上界**時直接強制賦值，隱式處理全域約束、不物化成子句。
 
@@ -1083,7 +1083,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 > 🦞 分工：**5A10** 把盤面數字編成 CNF（挑要測哪格）、**IKARI** 跑 DPLL 反證（放雷會不會矛盾）、**Manten** 把計數傳播器接進求解器處理全盤雷數上限。
 
 ::: en
-Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers are the author's own derivations from AIMA §7.4–7.7. **7.6 — (3) α⊨β ⟺ (α⇒β) valid; (5) α⊨β ⟺ (α∧¬β) unsatisfiable.** (3,⟹) if α⊨β, any model either makes α false (so α⇒β true vacuously) or makes α true hence β true (so α⇒β true) — valid; (⟸) if α⇒β is valid, any α-true model has β true, so α⊨β. (5) by (3), α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable, and ¬(α⇒β) ≡ (α∧¬β). Lesson: (5) is the theoretical basis of resolution/DPLL — to prove α⊨β, show (α∧¬β) has *no* satisfying model (proof by refutation). **7.12 — valid / unsatisfiable / neither.** (1) Smoke⇒Smoke: valid; (2) Smoke⇒Fire: neither; (3) (Smoke⇒Fire)⇒(¬Smoke⇒¬Fire): neither (false at Smoke=F,Fire=T; true at Smoke=T,Fire=T); (4) Smoke∨Fire∨¬Fire: valid; (5) ((Smoke∧Heat)⇒Fire)⇔((Smoke⇒Fire)∨(Heat⇒Fire)): valid (both sides false only at Smoke=Heat=T,Fire=F); (6) (Smoke⇒Fire)⇒((Smoke∧Heat)⇒Fire): valid (monotonic antecedent strengthening); (7) Big∨Dumb∨(Big⇒Dumb): valid. None is unsatisfiable; valid and unsatisfiable are duals. **7.3 — linear PL-TRUE?(s,m) + partial models.** (1) Structural recursion: symbol→m[s]; ¬α→not PL-TRUE?(α,m); binary connectives→recurse both subexpressions and apply the truth table — O(1) per node, each visited once → O(sentence size). (4) Short-circuit version returning {True,False,Unknown}: α∨β returns True if either side is True; α∧β returns False if either is False; α⇒β True if antecedent False or consequent True — still linear. Detectable (m={A=True}): A∨B=True (A short-circuits the ∨), A∨¬A=True (because A is *known* True, not by recognising the tautology — if A were unknown this is Unknown under Kleene). Not detected (return Unknown): A∧(B∨¬B) (B and ¬B both Unknown, so B∨¬B=Unknown — node-local short-circuit can't see the tautology), A∨B with all unknown, (A∨B)∧(¬A∨B) (semantically ≡ B but short-circuit can't see cross-subexpression simplification), A⇔A. Lesson: the short-circuit version is **sound but incomplete** — whatever it decides is correct, but it misses some semantically-determined sentences — a miniature of sound-vs-complete. **7.28 — Minesweeper.** Let Xᵢⱼ ⟺ a mine at [i,j]. (1) "exactly 2 of the 8 neighbours" = at-least-2 ∧ at-most-2. (2) "exactly k of n neighbours" in CNF: *at least k* = for every (n−k+1)-subset, a positive-literal clause (≥1 mine) → C(n,n−k+1) clauses; *at most k* = for every (k+1)-subset, an all-negative clause (not all mined) → C(n,k+1) clauses; exactly-k is their conjunction. (3) To prove [i,j] safe, test whether KB∧Xᵢⱼ is unsatisfiable (DPLL false) ⇒ no mine; for a mine, test KB∧¬Xᵢⱼ unsatisfiable — i.e. the refutation of 7.6(5). (4) Expanding the global "exactly M mines" as C(n,·) clauses blows up combinatorially in N,M; instead don't materialise the cardinality constraint — give DPLL a counting/cardinality propagator (track mines placed vs squares left; force assignments when lower=upper), handling the global constraint implicitly. (6) On an N×1 board a probed number propagates along the whole chain, so a far square's contents become fully determined — a long-range dependency. Lesson: minesweeper uses all of Ch7 — propositional encoding, CNF cardinality constraints, DPLL refutation, and the "expand vs special-purpose propagation" engineering trade-off (echoing Ch6's inference-in-search).
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers are the author's own derivations from AIMA §7.4–7.7. **7.6 — (3) α⊨β ⟺ (α⇒β) valid; (5) α⊨β ⟺ (α∧¬β) unsatisfiable.** (3,⟹) if α⊨β, any model either makes α false (so α⇒β true vacuously) or makes α true hence β true (so α⇒β true) — valid; (⟸) if α⇒β is valid, any α-true model has β true, so α⊨β. (5) by (3), α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable, and ¬(α⇒β) ≡ (α∧¬β). Lesson: (5) is the theoretical basis of resolution/DPLL — to prove α⊨β, show (α∧¬β) has *no* satisfying model (proof by refutation). **7.12 — valid / unsatisfiable / neither.** (1) Smoke⇒Smoke: valid; (2) Smoke⇒Fire: neither; (3) (Smoke⇒Fire)⇒(¬Smoke⇒¬Fire): neither (false at Smoke=F,Fire=T; true at Smoke=T,Fire=T); (4) Smoke∨Fire∨¬Fire: valid; (5) ((Smoke∧Heat)⇒Fire)⇔((Smoke⇒Fire)∨(Heat⇒Fire)): valid (both sides false only at Smoke=Heat=T,Fire=F); (6) (Smoke⇒Fire)⇒((Smoke∧Heat)⇒Fire): valid (monotonic antecedent strengthening); (7) Big∨Dumb∨(Big⇒Dumb): valid. None is unsatisfiable; valid and unsatisfiable are duals. **7.3 — linear PL-TRUE?(s,m) + partial models.** (1) Structural recursion: symbol→m[s]; ¬α→not PL-TRUE?(α,m); binary connectives→recurse both subexpressions and apply the truth table — O(1) per node, each visited once → O(sentence size). (4) Short-circuit version returning {True,False,Unknown}: α∨β returns True if either side is True; α∧β returns False if either is False; α⇒β True if antecedent False or consequent True — still linear. Detectable (m={A=True}): A∨B=True (A short-circuits the ∨), A∨¬A=True (because A is *known* True, not by recognising the tautology — if A were unknown this is Unknown under Kleene). Not detected (return Unknown): A∧(B∨¬B) (B and ¬B both Unknown, so B∨¬B=Unknown — node-local short-circuit can't see the tautology), A∨B with all unknown, (A∨B)∧(¬A∨B) (semantically ≡ B but short-circuit can't see cross-subexpression simplification), A⇔A. Lesson: the short-circuit version is **sound but incomplete** — whatever it decides is correct, but it misses some semantically-determined sentences — a miniature of sound-vs-complete. **7.28 — Minesweeper.** Let X[i,j] ⟺ a mine at [i,j]. (1) "exactly 2 of the 8 neighbours" = at-least-2 ∧ at-most-2. (2) "exactly k of n neighbours" in CNF: *at least k* = for every (n−k+1)-subset, a positive-literal clause (≥1 mine) → C(n,n−k+1) clauses; *at most k* = for every (k+1)-subset, an all-negative clause (not all mined) → C(n,k+1) clauses; exactly-k is their conjunction. (3) To prove [i,j] safe, test whether KB∧X[i,j] is unsatisfiable (DPLL false) ⇒ no mine; for a mine, test KB∧¬X[i,j] unsatisfiable — i.e. the refutation of 7.6(5). (4) Expanding the global "exactly M mines" as C(n,·) clauses blows up combinatorially in N,M; instead don't materialise the cardinality constraint — give DPLL a counting/cardinality propagator (track mines placed vs squares left; force assignments when lower=upper), handling the global constraint implicitly. (6) On an N×1 board a probed number propagates along the whole chain, so a far square's contents become fully determined — a long-range dependency. Lesson: minesweeper uses all of Ch7 — propositional encoding, CNF cardinality constraints, DPLL refutation, and the "expand vs special-purpose propagation" engineering trade-off (echoing Ch6's inference-in-search).
 :::
 
 ::: src
