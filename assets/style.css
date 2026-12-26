@@ -71,3 +71,24 @@ figure.lesson-hero figcaption .en{display:block;font-size:12.5px;color:#8a93b2;m
 /* 串場對白泡 */
 blockquote{margin:12px 0;padding:10px 16px;background:var(--cream);
   border-left:3px solid var(--navy);border-radius:8px;font-size:15px;color:#3a4566;line-height:1.75}
+/* 表格:可讀樣式 + RWD 橫向可捲、不撐破頁面 */
+article table,section.card table{display:block;width:100%;max-width:100%;overflow-x:auto;
+  -webkit-overflow-scrolling:touch;border-collapse:collapse;margin:14px 0;font-size:14px}
+article th,article td,section.card th,section.card td{border:1px solid var(--line);
+  padding:7px 10px;text-align:left;vertical-align:top;line-height:1.55}
+article th,section.card th{background:var(--cream);color:var(--navy);font-weight:700}
+article tbody tr:nth-child(even){background:#fafbfe}
+/* SVG / 長字串安全:不得撐破欄寬 */
+article svg,section.card svg,figure svg{max-width:100%;height:auto}
+code{overflow-wrap:anywhere}
+article,section.card,blockquote{overflow-wrap:break-word}
+/* 行動裝置 */
+@media (max-width:640px){
+  main{padding:20px 14px 48px}
+  header.site{padding:20px 14px}
+  header.site h1{font-size:22px}
+  article h1{font-size:24px}
+  article .summary{font-size:15px}
+  section.card{padding:14px 15px}
+  figure.lesson-hero figcaption{font-size:12.5px}
+}
