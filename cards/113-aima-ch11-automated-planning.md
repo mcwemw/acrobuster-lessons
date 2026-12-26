@@ -12,7 +12,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/113-aima-ch11-automated-planning.png?v=1" alt="ACROBUSTER AIMA Ch11 圖卡：自動規劃。規劃=搜尋，但贏在把狀態因子化(PDDL 流變量集合)+動作寫成 precond/add/delete schema。一次買到三樣：①鬆弛 schema→自動導出領域無關啟發式(忽略前提 h₁、忽略刪除 h₂)；②反向 regression 從目標回推；③偵測子問題互動(Sussman 異常)。四條線：①古典規劃與 PDDL；②前向/後向搜尋+鬆弛換免費啟發式；③HTN 階層分解(HLA→精煉)=plan-and-execute agent 祖先；④信念狀態規劃+CPM 排程。" />
+<img src="../assets/113-aima-ch11-automated-planning.png?v=2" alt="ACROBUSTER AIMA Ch11 圖卡：自動規劃。規劃=搜尋，但贏在把狀態因子化(PDDL 流變量集合)+動作寫成 precond/add/delete schema。一次買到三樣：①鬆弛 schema→自動導出領域無關啟發式(忽略前提 h₁、忽略刪除 h₂)；②反向 regression 從目標回推；③偵測子問題互動(Sussman 異常)。四條線：①古典規劃與 PDDL；②前向/後向搜尋+鬆弛換免費啟發式；③HTN 階層分解(HLA→精煉)=plan-and-execute agent 祖先；④信念狀態規劃+CPM 排程。" />
 <figcaption>規劃不是「又一種搜尋」，而是搜尋＋把狀態因子化：暴露結構後，啟發式可由鬆弛自動導出、目標可反向回推、子問題互動看得見。最該記住：HTN 的高階動作→精煉＝LLM agent 任務分解的祖先。<span class="en">Planning isn't "another search" — it's search plus factoring the state: expose structure and heuristics come free by relaxation, goals support backward regression, and subgoal interaction becomes visible. Keep this: HTN's high-level-action → refinement is the ancestor of LLM-agent task decomposition.</span></figcaption>
 </figure>
 
