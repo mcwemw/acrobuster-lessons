@@ -12,6 +12,10 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
+<img src="../assets/116-aima-ch13-probabilistic-reasoning.png?v=1" alt="ACROBUSTER AIMA Ch13 圖卡：貝氏網路＝用圖的結構壓掉 full joint 的指數爆炸。四格重點：DAG 箭頭＝直接影響、連乘定理用局部小表還原整張聯合分布（P(x1..xn)=∏P(xi|父母)，警報器 31 個數字壓成 10 個）、d-分離光看圖讀出獨立、推論分精確（列舉／變數消去）與近似（拒絕／概似加權／MCMC）。一句話：貝氏網路＝用結構換算力也換信任，explaining away＝證據互相解釋，是 PGM／因果 AI 祖先。" />
+</figure>
+
+<figure class="lesson-hero">
 <svg viewBox="0 0 720 250" width="100%" role="img" aria-label="貝氏網路概觀圖:Ch12 的 full joint 對 5 個布林變數要 31 個自由數字、會指數爆炸。貝氏網路把它換成一張有向無環圖加每個節點的條件機率表 CPT,只要 10 個數字就還原整張聯合分布。核心公式:聯合分布等於每個節點給定父母的 CPT 連乘。圖還能直接讀出獨立性(d-分離、馬可夫毯),算查詢分精確推論與近似抽樣兩路。">
 <rect x="0" y="0" width="720" height="250" rx="16" fill="#0F1535"/>
 <text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">貝氏網路：用「圖的結構」壓掉 full joint 的指數爆炸</text>
