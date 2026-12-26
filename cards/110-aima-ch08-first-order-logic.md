@@ -368,12 +368,88 @@ The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels th
 
 **練習 8.16 — 踩地雷/wumpus：「方格通風 ⇔ 有相鄰坑」的雙條件。(1) 寫診斷規則並證其合取等價於雙條件；(2) 寫因果規則、說明為何不完整、補上缺的公理。**
 
-> 設 `Breezy(s)`＝方格 s 通風、`Pit(r)`＝r 有坑、`Adj(r,s)`＝相鄰。標準雙條件：`∀s Breezy(s) ⇔ ∃r (Adj(r,s) ∧ Pit(r))`。<br>
-> **(1) 診斷規則（由觀察效果→隱藏原因）**：<br>
-> &nbsp;&nbsp;• 通風 ⇒ 有相鄰坑：`∀s Breezy(s) ⇒ ∃r (Adj(r,s) ∧ Pit(r))`。<br>
-> &nbsp;&nbsp;• 不通風 ⇒ 無相鄰坑：`∀s ¬Breezy(s) ⇒ ¬∃r (Adj(r,s) ∧ Pit(r))`。<br>
-> &nbsp;&nbsp;**證等價**：第一條就是雙條件的「⇒」向；第二條的**逆否（contrapositive）**＝「∃相鄰坑 ⇒ Breezy」＝雙條件的「⇐」向。兩向合取 ＝ `Breezy(s) ⇔ ∃r (Adj(r,s)∧Pit(r))`。∎<br>
-> **(2) 因果規則（由原因→效果）**：`∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))`（坑讓所有相鄰格通風）。<br>
+**白話**：wumpus 洞窟裡，**坑（Pit）會讓它四周相鄰的格吹風（Breezy）**。探險者**看不到坑**，只感覺得到風。這題在問：同一條世界規律，你可以從**兩個方向**寫——**因果**（我知道坑在哪 → 推出哪些格會通風，正推）或**診斷**（我感覺到風 → 反推旁邊一定有坑，逆推）。雙條件 `⇔` 厲害在**一次把兩個方向都打包**；若只寫單向，就得小心補上「效果何時**不**出現」那一塊，否則邏輯會漏。
+
+設 `Breezy(s)`＝方格 s 通風、`Pit(r)`＝r 有坑、`Adj(r,s)`＝相鄰。標準雙條件：`∀s Breezy(s) ⇔ ∃r (Adj(r,s) ∧ Pit(r))`。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 430" width="100%" role="img" aria-label="練習 8.16 真實演練:wumpus 洞窟 3 乘 3 網格。正中央 (2,2) 有一個坑。坑正上下左右四個相鄰格 (2,3) (1,2) (3,2) (2,1) 都會通風、有風的圖示。四個角落格不相鄰、不通風。5A10 站在通風格 (2,1),用診斷規則:我感覺到風,所以旁邊一定有坑,這是效果到原因的逆推。右邊兩個方向對照:因果方向是坑到風、原因到效果、正推,綠色;診斷方向是風到坑、效果到原因、逆推,藍色。雙條件把兩個方向一次打包。下方提醒:只寫因果規則不完整,因為它沒禁止沒有相鄰坑的格也通風,要補一條封閉公理 無相鄰坑則不通風。">
+<rect x="0" y="0" width="720" height="430" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">🦞 真實演練：坑讓相鄰格吹風 — 從兩個方向讀同一條規律</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- ===== LEFT: 3x3 grid ===== -->
+<text x="150" y="56" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">wumpus 洞窟（3×3）</text>
+<!-- corner cells (not breezy) -->
+<rect x="44" y="66" width="70" height="70" rx="8" fill="#141c3c" stroke="#2A335E"/>
+<rect x="188" y="66" width="70" height="70" rx="8" fill="#141c3c" stroke="#2A335E"/>
+<rect x="44" y="210" width="70" height="70" rx="8" fill="#141c3c" stroke="#2A335E"/>
+<rect x="188" y="210" width="70" height="70" rx="8" fill="#141c3c" stroke="#2A335E"/>
+<text x="79" y="106" text-anchor="middle" fill="#55608f" font-size="11">安全</text>
+<text x="223" y="106" text-anchor="middle" fill="#55608f" font-size="11">安全</text>
+<text x="223" y="250" text-anchor="middle" fill="#55608f" font-size="11">安全</text>
+<!-- breezy cells (adjacent to pit) -->
+<rect x="116" y="66" width="70" height="70" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<rect x="44" y="138" width="70" height="70" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<rect x="188" y="138" width="70" height="70" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<rect x="116" y="210" width="70" height="70" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="151" y="98" text-anchor="middle" fill="#9fd9b0" font-size="18">💨</text><text x="151" y="118" text-anchor="middle" fill="#9fd9b0" font-size="10">通風</text>
+<text x="79" y="170" text-anchor="middle" fill="#9fd9b0" font-size="18">💨</text><text x="79" y="190" text-anchor="middle" fill="#9fd9b0" font-size="10">通風</text>
+<text x="223" y="170" text-anchor="middle" fill="#9fd9b0" font-size="18">💨</text><text x="223" y="190" text-anchor="middle" fill="#9fd9b0" font-size="10">通風</text>
+<!-- pit cell center -->
+<rect x="116" y="138" width="70" height="70" rx="8" fill="#3a1620" stroke="#E74238" stroke-width="2.5"/>
+<text x="151" y="172" text-anchor="middle" fill="#efb0ab" font-size="20">🕳</text><text x="151" y="192" text-anchor="middle" fill="#efb0ab" font-size="11" font-weight="700">坑 Pit</text>
+<!-- 5A10 on breezy cell (2,1) -->
+<image href="../assets/acro-5a10.png" x="122" y="214" width="58" height="60" preserveAspectRatio="xMidYMid meet"/>
+<text x="151" y="300" text-anchor="middle" fill="#c9d2f0" font-size="10">5A10 感覺到風</text>
+<!-- Manten on a safe corner -->
+<image href="../assets/acro-manten.png" x="52" y="214" width="54" height="56" preserveAspectRatio="xMidYMid meet"/>
+<text x="79" y="300" text-anchor="middle" fill="#8892b0" font-size="9">Manten 在安全格</text>
+<!-- ===== RIGHT: two directions ===== -->
+<defs>
+<marker id="ag" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker>
+<marker id="ab" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#3B6EF2"/></marker>
+</defs>
+<!-- causal -->
+<rect x="296" y="66" width="400" height="74" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="312" y="88" fill="#34C759" font-size="13" font-weight="700">因果方向（原因 → 效果，正推）</text>
+<rect x="312" y="98" width="68" height="30" rx="6" fill="#3a1620" stroke="#E74238"/><text x="346" y="118" text-anchor="middle" fill="#efb0ab" font-size="12" font-weight="700">坑</text>
+<line x1="384" y1="113" x2="470" y2="113" stroke="#34C759" stroke-width="2.5" marker-end="url(#ag)"/>
+<text x="427" y="106" text-anchor="middle" fill="#9fd9b0" font-size="10">讓相鄰格</text>
+<rect x="476" y="98" width="88" height="30" rx="6" fill="#13351f" stroke="#34C759"/><text x="520" y="118" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">相鄰格通風</text>
+<text x="580" y="118" fill="#8892b0" font-size="10">「我知道坑→推風」</text>
+<!-- diagnostic -->
+<rect x="296" y="150" width="400" height="74" rx="10" fill="#13203f" stroke="#3B6EF2" stroke-width="2"/>
+<text x="312" y="172" fill="#9cc0ff" font-size="13" font-weight="700">診斷方向（效果 → 原因，逆推）</text>
+<rect x="312" y="182" width="88" height="30" rx="6" fill="#13203f" stroke="#3B6EF2"/><text x="356" y="202" text-anchor="middle" fill="#9cc0ff" font-size="12" font-weight="700">感覺到風</text>
+<line x1="404" y1="197" x2="490" y2="197" stroke="#3B6EF2" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="447" y="190" text-anchor="middle" fill="#9cc0ff" font-size="10">旁邊一定有</text>
+<rect x="496" y="182" width="68" height="30" rx="6" fill="#3a1620" stroke="#E74238"/><text x="530" y="202" text-anchor="middle" fill="#efb0ab" font-size="12" font-weight="700">相鄰坑</text>
+<text x="580" y="202" fill="#8892b0" font-size="10">「我感覺風→推坑」</text>
+<!-- biconditional packs both -->
+<rect x="296" y="234" width="400" height="40" rx="10" fill="#2a2140" stroke="#F2C14E"/>
+<text x="496" y="259" text-anchor="middle" fill="#f0d88a" font-size="13" font-weight="700">雙條件 ⇔ ＝ 一次把「因果＋診斷」兩個方向打包</text>
+<!-- bottom: causal incomplete + closure -->
+<rect x="44" y="330" width="652" height="76" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="60" y="352" fill="#efb0ab" font-size="12" font-weight="700">⚠ 只寫因果規則「坑 → 相鄰格通風」不完整：</text>
+<text x="60" y="372" fill="#c9d2f0" font-size="11">它保證「有相鄰坑的格會通風」，卻沒禁止「沒有相鄰坑的格也通風」——少了「效果何時不出現」那半邊。</text>
+<text x="60" y="394" fill="#9fd9b0" font-size="11" font-weight="700">✓ 補一條封閉公理：無相鄰坑 → 不通風。兩條合起來才＝雙條件。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>真實演練（萌蝦家族）</strong>：洞窟正中 <strong style="color:#efb0ab">(2,2) 有坑</strong>，它上下左右四個<strong style="color:#34C759">相鄰格都通風 💨</strong>，四個角落不相鄰所以安全。<strong>5A10 站在通風格</strong>，走<strong style="color:#9cc0ff">診斷方向</strong>（效果→原因）：「我感覺到風 → 旁邊一定有坑」。右上<strong style="color:#34C759">因果方向</strong>（原因→效果）：「坑 → 讓相鄰格通風」。<strong style="color:#f0d88a">雙條件 ⇔ 一次打包兩個方向</strong>；若只寫因果規則，還得補一條<strong>封閉公理</strong>（無相鄰坑→不通風）把「效果何時不出現」釘住，否則邏輯會漏。<span class="en">Worked example: a pit at center (2,2) makes its four orthogonal neighbors breezy; corners aren't adjacent, so they're safe. 5A10 stands on a breezy cell and reasons diagnostically (effect→cause): "I feel a breeze → there must be an adjacent pit." Top-right is the causal direction (cause→effect): "a pit makes adjacent cells breezy." The biconditional ⇔ packs both directions at once; a causal rule alone needs a closure axiom (no adjacent pit → not breezy) to pin down when the effect is <em>absent</em>.</span></figcaption>
+</figure>
+
+**三條規則一張表（同一條世界規律，不同寫法）**
+
+| 規則 | 方向 | 一階邏輯 | 管到什麼 |
+|---|---|---|---|
+| **診斷規則①** | 效果→原因 | `∀s Breezy(s) ⇒ ∃r (Adj(r,s)∧Pit(r))` | 通風 ⇒ 有相鄰坑（⇔ 的「⇒」向） |
+| **診斷規則②** | 效果→原因 | `∀s ¬Breezy(s) ⇒ ¬∃r (Adj(r,s)∧Pit(r))` | 不通風 ⇒ 無相鄰坑（逆否＝⇔ 的「⇐」向） |
+| **因果規則** | 原因→效果 | `∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))` | 坑 ⇒ 相鄰格通風（**只有一半**） |
+| **封閉公理** | 補因果缺口 | `∀s (¬∃r (Adj(r,s)∧Pit(r))) ⇒ ¬Breezy(s)` | 無相鄰坑 ⇒ 不通風（補上另一半） |
+
+> **(1) 診斷規則（由觀察效果→隱藏原因）**：規則①＋②。<br>
+> &nbsp;&nbsp;**證等價**：規則①就是雙條件的「⇒」向；規則②的**逆否（contrapositive）**＝「∃相鄰坑 ⇒ Breezy」＝雙條件的「⇐」向。兩向合取 ＝ `Breezy(s) ⇔ ∃r (Adj(r,s)∧Pit(r))`。∎<br>
+> **(2) 因果規則**：`∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))`。<br>
 > &nbsp;&nbsp;**為何不完整**：它只保證「有相鄰坑的格會通風」，卻**沒禁止**「沒有相鄰坑的格也通風」——少了「無坑則不通風」這個方向。<br>
 > &nbsp;&nbsp;**補上的公理（封閉/逆向）**：`∀s (¬∃r (Adj(r,s) ∧ Pit(r))) ⇒ ¬Breezy(s)`。<br>
 > 教學點：**因果規則給你「原因→效果」，但要再補一條封閉公理去釘住「效果何時不出現」**；雙條件（⇔）之所以好用，正因為它**一次打包兩個方向**。這也呼應 Ch7：把世界的規律寫成可檢查的邏輯，是知識工程的核心手藝。
