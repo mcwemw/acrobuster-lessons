@@ -9,6 +9,59 @@ summary: 我的統整觀點：Ch12 給了機率這把尺，也留下一個痛點
 summary_en: "My unifying view: Ch12 gave us probability as a ruler but left a pain point — the full joint explodes exponentially (n Booleans need 2ⁿ cells). Ch13's answer is to draw independence as a graph: a Bayesian network = a directed acyclic graph (DAG; arrows = direct influence) + one conditional probability table (CPT) per node over its parents. The key theorem: the whole full joint = the product of the CPTs, `P(x_1..x_n)=∏ P(x_i|parents(x_i))` — so storing local tables recovers the global joint; the classic 5-variable alarm network compresses 31 free numbers into 10. The graph also reads off independence directly: d-separation / the Markov blanket tell you who, once observed, blocks whom — the most counter-intuitive being explaining away (seeing the alarm and also hearing of an earthquake lowers the suspicion of burglary). Queries have two routes: exact inference (enumeration, variable elimination — compute shared factors once); when variables grow, switch to approximate inference (rejection sampling, likelihood weighting, Gibbs/MCMC). In one line: a Bayesian network trades structure for compute — write an expert's causal knowledge as a graph and the exponential problem collapses into a string of local tables — the shared ancestor of today's probabilistic graphical models, causal inference, and explainable AI."
 links: []
 ---
+## 🦞 5A10 縱貫導覽 · 5A10's Through-Line
+
+**🦞 嗨，我是 5A10。** 開始這一章前，先給你一條**縱貫線**——看 Ch13 在整套 AIMA 的哪裡、從哪來、往哪去。這套講義是一條連續的故事，不是零散章節：
+
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 240" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:全書是一條表示法階梯。左段是上一章 第 12 章 量化不確定性,用機率當尺把我有多相信變成數字,但 full joint 大表隨變數指數爆炸。中間經過一個轉折 把獨立性畫成圖,來到你現在這一章 第 13 章 貝氏網路,用有向無環圖加每節點一張條件機率表,連乘還原整張聯合分布、壓掉指數。右段往時序推理第 14 章(隱馬可夫、卡爾曼濾波)、決策第 15 到 17 章延伸。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="240" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：全書是一條「表示法階梯」</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="18" y="92" width="74" height="80"/>
+<text x="55" y="186" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<!-- spine -->
+<line x1="104" y1="118" x2="700" y2="118" stroke="#2A335E" stroke-width="3"/>
+<!-- left: Ch12 -->
+<rect x="110" y="80" width="202" height="76" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="211" y="102" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">Ch12 量化不確定性</text>
+<text x="211" y="122" text-anchor="middle" fill="#8892b0" font-size="10">機率當尺記信念</text>
+<text x="211" y="138" text-anchor="middle" fill="#8892b0" font-size="10">full joint 是地基</text>
+<text x="211" y="152" text-anchor="middle" fill="#e39a95" font-size="10">但 2ⁿ 指數爆炸</text>
+<!-- transition arrow -->
+<path d="M314,118 H346" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl13)"/>
+<defs><marker id="tl13" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="358" y="70" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">把獨立性畫成圖</text>
+<text x="358" y="172" text-anchor="middle" fill="#e6cf92" font-size="9">用結構壓指數</text>
+<!-- center: Ch13 YOU ARE HERE -->
+<rect x="350" y="82" width="160" height="72" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="430" y="104" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch13 貝氏網路</text>
+<text x="430" y="122" text-anchor="middle" fill="#9fd9b0" font-size="10">DAG＋CPT 連乘</text>
+<text x="430" y="142" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">【你在這】</text>
+<path d="M512,118 H540" fill="none" stroke="#6b76a8" stroke-width="2.5" marker-end="url(#tr13)"/>
+<defs><marker id="tr13" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<!-- right: Ch14-17 -->
+<rect x="544" y="80" width="160" height="76" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="624" y="102" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">Ch14→17</text>
+<text x="624" y="122" text-anchor="middle" fill="#8892b0" font-size="10">時序推理（HMM／</text>
+<text x="624" y="138" text-anchor="middle" fill="#8892b0" font-size="10">卡爾曼）→決策</text>
+<text x="624" y="152" text-anchor="middle" fill="#9fd9b0" font-size="10">讓信念隨時間走</text>
+<text x="360" y="212" text-anchor="middle" fill="#8892b0" font-size="10">同一條主線：每一章都在升級「能表示什麼」——從真假、到物件關係、到帶信念度、再到帶因果結構的信念網路。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>縱貫線</strong>：AIMA 是一條連續的<strong>表示法階梯</strong>。<strong>從哪來</strong>→ <a href="/acrobuster-lessons/lessons/115-aima-ch12-quantifying-uncertainty.html">Ch12 量化不確定性</a>（用機率當尺，但 full joint 隨變數 2ⁿ 指數爆炸）；<strong style="color:#34C759">你在這</strong>→ Ch13 把「獨立性」畫成一張圖（DAG＋每節點一張 CPT），連乘就還原整張聯合分布，指數爆炸被壓成一串局部小表；<strong>往哪去</strong>→ Ch14 時序推理（隱馬可夫 HMM／卡爾曼濾波，讓信念隨時間走）→ Ch15–17 決策。<span class="en">The through-line: AIMA is one continuous representation ladder. From: <a href="/acrobuster-lessons/lessons/115-aima-ch12-quantifying-uncertainty.html">Ch12 quantifying uncertainty</a> (probability as a ruler, but the full joint blows up as 2ⁿ). You are here: Ch13 draws independence as a graph (DAG + one CPT per node) so the product recovers the whole joint, collapsing the exponential into local tables. To: Ch14 temporal reasoning (HMM / Kalman filter — belief over time) → Ch15–17 decisions.</span></figcaption>
+</figure>
+
+**🦞 5A10 的三句話導覽** — **① 從哪來**：Ch12 給了機率這把尺，把「我有多相信」變成 0–1 的數字；地基是 full joint 大表，理論上萬能，但格數隨變數**指數爆炸**（n 個布林變數要 2ⁿ 格），根本存不下。**② 你在這**：Ch13 的答案是把「**獨立性**」畫成一張**圖**——貝氏網路＝有向無環圖（DAG，箭頭＝直接影響）＋每個節點一張「給定父母」的條件機率表（CPT）；關鍵定理是**整張 full joint ＝ 把每節點 CPT 連乘**，所以只存局部小表就還原全域聯合分布（警報器 31 個數字壓成 10 個）。圖還直接讀出獨立性（d-分離／馬可夫毯），最反直覺的是 **explaining away**。**③ 往哪去**：Ch14 讓信念**隨時間**走（HMM／卡爾曼濾波），再接 Ch15–17 的決策。**一句話**：全書是一條**表示法階梯**，Ch13 是「用結構換算力」把機率算得動的那一階。
+
+::: en
+**🦞 Hi, I'm 5A10.** Before we start, here's the *through-line* — where Ch13 sits in the whole AIMA arc. This course is one continuous story, not scattered chapters. **① From:** Ch12 gave probability as a ruler (belief as a 0–1 number); the foundation is the full joint table — omnipotent in theory but *exponentially* large (n Booleans need 2ⁿ cells), so it can't be stored. **② You are here:** Ch13's answer is to draw *independence* as a *graph* — a Bayesian network = a DAG (arrows = direct influence) + one conditional probability table (CPT) per node over its parents; the key theorem is that the *whole full joint = the product of the CPTs*, so local tables recover the global joint (the alarm network compresses 31 numbers into 10). The graph also reads off independence (d-separation / Markov blanket), the most counter-intuitive being *explaining away*. **③ To:** Ch14 makes belief move *over time* (HMM / Kalman filter), then Ch15–17 decisions. In one line: the whole book is a *representation ladder*, and Ch13 is the step that trades structure for compute to make probability tractable.
+:::
+
+::: src
+出處 Source：縱貫導覽為本站作者原創的全書脈絡統整（5A10 敘事），對應 AIMA 4th ed. 各章定位；表示法階梯觀點為作者論述。Author's original through-line overview (5A10 narration) of the AIMA 4e arc; the representation-ladder framing is the author's.
+:::
+
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
