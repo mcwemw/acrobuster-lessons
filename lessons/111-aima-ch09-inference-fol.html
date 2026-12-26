@@ -29,8 +29,8 @@
           <tr><th>路線</th><th>做法</th><th>問題</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>命題化 Propositionalization</strong></td><td>用<strong>全稱實例化（UI）</strong>把 `∀x P(x)` 攤成每個 ground 項的 `P(a)、P(b)…`；用<strong>存在實例化（EI）</strong>把 `∃x P(x)` 換成<strong>一個新 Skolem 常數</strong> `P(k)`，再丟給命題求解器</td><td>有函數符號時 <strong>Herbrand 宇宙無窮大</strong>（`Father(Father(John))…`），攤不完</td></tr>
-          <tr><td><strong>提升 Lifting</strong></td><td><strong>保留變數</strong>，用<strong>合一</strong>在推論時只綁「證明需要的那一步」；<strong>廣義 Modus Ponens（GMP）</strong> 就是提升版規則</td><td>需要正確的合一與 occurs-check，但<strong>不展開無窮集合</strong></td></tr>
+          <tr><td data-label="路線"><strong>命題化 Propositionalization</strong></td><td data-label="做法">用<strong>全稱實例化（UI）</strong>把 `∀x P(x)` 攤成每個 ground 項的 `P(a)、P(b)…`；用<strong>存在實例化（EI）</strong>把 `∃x P(x)` 換成<strong>一個新 Skolem 常數</strong> `P(k)`，再丟給命題求解器</td><td data-label="問題">有函數符號時 <strong>Herbrand 宇宙無窮大</strong>（`Father(Father(John))…`），攤不完</td></tr>
+          <tr><td data-label="路線"><strong>提升 Lifting</strong></td><td data-label="做法"><strong>保留變數</strong>，用<strong>合一</strong>在推論時只綁「證明需要的那一步」；<strong>廣義 Modus Ponens（GMP）</strong> 就是提升版規則</td><td data-label="問題">需要正確的合一與 occurs-check，但<strong>不展開無窮集合</strong></td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：Ch8 用「換本體論承諾」買到量化——但<strong>帳單在 Ch9 來</strong>。量化很強，可是一旦要<strong>真的推論</strong>，你得面對「`∀x` 其實代表無窮多個實例」這件事。命題化是最直覺的笨辦法：把 ∀ 全攤開變回命題邏輯（Ch7 已會解）。問題是 <strong>Herbrand 定理只保證「若蘊涵則有限步可證」，不保證你攤到第幾步會停</strong>——有函數符號時實例集合無窮。<strong>提升（lifting）</strong> 是全章的鑰匙：<strong>別把整個 KB ground 出來，用合一只綁你需要的那一步。</strong> UI／EI 是「展開」，合一是「即時綁定」；前者爆炸，後者精省。這條「展開 vs 綁定」的分野，之後會一路貫穿前向、後向、解消三台引擎。</blockquote>
@@ -76,11 +76,11 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>9.1</td><td><strong>命題 vs 一階（Prop. vs FOL）</strong></td><td>點一個替換，看 `∀x` 經全稱實例化變成命題句子；示範有函數符號時實例集合無窮</td><td>命題化為何在有函數時攤不完</td></tr>
-          <tr><td>9.2</td><td><strong>合一（Unification）</strong></td><td>逐步播放 Robinson 演算法，看 θ 綁定累積、剩餘配對變化；切成功例與失敗例</td><td>MGU＝提升的引擎；occurs-check</td></tr>
-          <tr><td>9.3</td><td><strong>前向鏈結（Forward Chaining）</strong></td><td>看已知事實沿 Horn 子句往前傳播、規則被觸發、新事實加入，直到不動點</td><td>資料驅動；推到不再有新事實</td></tr>
-          <tr><td>9.4</td><td><strong>後向鏈結（Backward Chaining）</strong></td><td>從查詢（如 `Criminal(West)`）往回長證明樹，看作用中綁定與每步經由哪條規則</td><td>目標驅動；Prolog 的執行模型</td></tr>
-          <tr><td>9.5</td><td><strong>解消反駁（Resolution Refutation）</strong></td><td>看 KB∪¬目標 化成子句、逐步解消互補字面、新子句加入，直到推出空子句 ⊥</td><td>否定目標 → 找 ⊥；反駁完備</td></tr>
+          <tr><td data-label="§">9.1</td><td data-label="模組"><strong>命題 vs 一階（Prop. vs FOL）</strong></td><td data-label="核心互動">點一個替換，看 `∀x` 經全稱實例化變成命題句子；示範有函數符號時實例集合無窮</td><td data-label="學習點">命題化為何在有函數時攤不完</td></tr>
+          <tr><td data-label="§">9.2</td><td data-label="模組"><strong>合一（Unification）</strong></td><td data-label="核心互動">逐步播放 Robinson 演算法，看 θ 綁定累積、剩餘配對變化；切成功例與失敗例</td><td data-label="學習點">MGU＝提升的引擎；occurs-check</td></tr>
+          <tr><td data-label="§">9.3</td><td data-label="模組"><strong>前向鏈結（Forward Chaining）</strong></td><td data-label="核心互動">看已知事實沿 Horn 子句往前傳播、規則被觸發、新事實加入，直到不動點</td><td data-label="學習點">資料驅動；推到不再有新事實</td></tr>
+          <tr><td data-label="§">9.4</td><td data-label="模組"><strong>後向鏈結（Backward Chaining）</strong></td><td data-label="核心互動">從查詢（如 `Criminal(West)`）往回長證明樹，看作用中綁定與每步經由哪條規則</td><td data-label="學習點">目標驅動；Prolog 的執行模型</td></tr>
+          <tr><td data-label="§">9.5</td><td data-label="模組"><strong>解消反駁（Resolution Refutation）</strong></td><td data-label="核心互動">看 KB∪¬目標 化成子句、逐步解消互補字面、新子句加入，直到推出空子句 ⊥</td><td data-label="學習點">否定目標 → 找 ⊥；反駁完備</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Inference-in-FOL module (MIT) covers §9.1–9.5 with five panels that walk the arc above (propositionalize vs lift → unify → forward/backward/resolution): <strong>Prop. vs FOL</strong> (click a substitution to watch `∀x` become a propositional sentence via Universal Instantiation; see the instance set go infinite with function symbols — why propositionalization can't finish), <strong>Unification</strong> (step Robinson's algorithm watching θ bindings accumulate and remaining pairs shrink; toggle a success vs a failure case — MGU = lifting's engine, occurs-check), <strong>Forward Chaining</strong> (watch known facts propagate through Horn clauses, rules fire, new facts added, up to the fixed point — data-driven), <strong>Backward Chaining</strong> (grow a proof tree back from a query like `Criminal(West)`, seeing active bindings and which rule each step came via — goal-driven, the Prolog model), and <strong>Resolution Refutation</strong> (watch KB∪¬goal turn into clauses, complementary literals resolve step by step, new clauses added until the empty clause ⊥ appears — negate the goal, find ⊥, refutation-complete).</p>

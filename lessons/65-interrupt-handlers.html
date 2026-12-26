@@ -59,10 +59,10 @@ static irqreturn_t my_irq_handler(int irq, void *dev_id) {
           <tr><th></th><th>Mutex</th><th>Spinlock</th></tr>
           </thead>
           <tbody>
-          <tr><td>可睡眠</td><td>✅ 是</td><td>❌ 否</td></tr>
-          <tr><td>適用情境</td><td>Process context（syscall、kthread）</td><td>Interrupt context、spinloop</td></tr>
-          <tr><td>等待方式</td><td>行程掛起，讓出 CPU</td><td>忙轉直到鎖釋放</td></tr>
-          <tr><td>`kfetch` 適合</td><td>✅</td><td>❌（`open` 在 syscall 路徑）</td></tr>
+          <tr><td data-label="">可睡眠</td><td data-label="Mutex">✅ 是</td><td data-label="Spinlock">❌ 否</td></tr>
+          <tr><td data-label="">適用情境</td><td data-label="Mutex">Process context（syscall、kthread）</td><td data-label="Spinlock">Interrupt context、spinloop</td></tr>
+          <tr><td data-label="">等待方式</td><td data-label="Mutex">行程掛起，讓出 CPU</td><td data-label="Spinlock">忙轉直到鎖釋放</td></tr>
+          <tr><td data-label="">`kfetch` 適合</td><td data-label="Mutex">✅</td><td data-label="Spinlock">❌（`open` 在 syscall 路徑）</td></tr>
           </tbody>
           </table>
       <p>Mutex 只能在<strong>可排班（schedulable）</strong>的情境用；`kfetch_open` 是 syscall 路徑，可以，所以用 mutex。</p>

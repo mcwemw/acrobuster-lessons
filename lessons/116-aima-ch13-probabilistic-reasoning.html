@@ -284,11 +284,11 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>13.2</td><td><strong>Bayesian Networks</strong></td><td>切警報器／灑水器網路，點節點看它的 CPT、看馬可夫毯高亮</td><td>DAG＋CPT 如何定義整張聯合分布</td></tr>
-          <tr><td>13.2</td><td><strong>Joint Probability</strong></td><td>把每個變數點成 真/假/未設，即時算該完整情境的連乘機率</td><td>連乘定理：五格相乘還原 full joint</td></tr>
-          <tr><td>13.3</td><td><strong>Path Explorer</strong></td><td>點兩個節點，看它們在圖上是否路徑相連（d-分離）</td><td>光看圖判獨立、理解 explaining away</td></tr>
-          <tr><td>13.4</td><td><strong>Exact Inference</strong></td><td>設證據跑精確推論，對照列舉與變數消去</td><td>變數消去把共用因子只算一次</td></tr>
-          <tr><td>13.5</td><td><strong>Approximate Sampling / Gibbs</strong></td><td>調樣本數，看抽樣估計如何收斂到真後驗</td><td>大網路用 MCMC 近似</td></tr>
+          <tr><td data-label="§">13.2</td><td data-label="模組"><strong>Bayesian Networks</strong></td><td data-label="核心互動">切警報器／灑水器網路，點節點看它的 CPT、看馬可夫毯高亮</td><td data-label="學習點">DAG＋CPT 如何定義整張聯合分布</td></tr>
+          <tr><td data-label="§">13.2</td><td data-label="模組"><strong>Joint Probability</strong></td><td data-label="核心互動">把每個變數點成 真/假/未設，即時算該完整情境的連乘機率</td><td data-label="學習點">連乘定理：五格相乘還原 full joint</td></tr>
+          <tr><td data-label="§">13.3</td><td data-label="模組"><strong>Path Explorer</strong></td><td data-label="核心互動">點兩個節點，看它們在圖上是否路徑相連（d-分離）</td><td data-label="學習點">光看圖判獨立、理解 explaining away</td></tr>
+          <tr><td data-label="§">13.4</td><td data-label="模組"><strong>Exact Inference</strong></td><td data-label="核心互動">設證據跑精確推論，對照列舉與變數消去</td><td data-label="學習點">變數消去把共用因子只算一次</td></tr>
+          <tr><td data-label="§">13.5</td><td data-label="模組"><strong>Approximate Sampling / Gibbs</strong></td><td data-label="核心互動">調樣本數，看抽樣估計如何收斂到真後驗</td><td data-label="學習點">大網路用 MCMC 近似</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Probabilistic Reasoning module (MIT) covers §13.1–13.5 with panels that walk the whole arc above (DAG+CPT → chain rule → reading independence → exact/approximate inference): <strong>Bayesian Networks</strong> (switch the alarm/sprinkler nets, click a node for its CPT and Markov-blanket highlight), <strong>Joint Probability</strong> (toggle each variable T/F/unset and compute that scenario's product probability — the chain rule), <strong>Path Explorer</strong> (click two nodes to see if they are path-connected — d-separation and explaining away), <strong>Exact Inference</strong> (set evidence and run exact inference, contrasting enumeration with variable elimination), and <strong>Approximate Sampling / Gibbs</strong> (tune the sample count and watch the estimate converge to the true posterior — MCMC for large nets).</p>

@@ -114,10 +114,10 @@
           <tr><th>任務</th><th>問什麼</th><th>公式</th><th>演算法</th><th>生活話</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>Filtering 濾波</strong></td><td><strong>現在</strong>的狀態</td><td>P(X_t \</td><td>e₁:ₜ)</td><td>forward 遞迴</td><td>「根據目前所有觀察，現在最可能怎樣？」</td></tr>
-          <tr><td><strong>Prediction 預測</strong></td><td><strong>未來</strong>的狀態</td><td>P(X_{t+k} \</td><td>e₁:ₜ), k>0</td><td>forward 再往前推</td><td>「再過 k 步會怎樣？」</td></tr>
-          <tr><td><strong>Smoothing 平滑</strong></td><td><strong>過去</strong>某步（回頭修）</td><td>P(X_k \</td><td>e₁:ₜ), k<t</td><td>forward-backward</td><td>「用後來的證據，回頭看當時其實怎樣？」</td></tr>
-          <tr><td><strong>Most-likely explanation</strong></td><td>最可能的<strong>整段路徑</strong></td><td>argmax P(X₁:ₜ \</td><td>e₁:ₜ)</td><td><strong>Viterbi</strong></td><td>「這一整串觀察，最可能是哪條路走出來的？」</td></tr>
+          <tr><td data-label="任務"><strong>Filtering 濾波</strong></td><td data-label="問什麼"><strong>現在</strong>的狀態</td><td data-label="公式">P(X_t \</td><td data-label="演算法">e₁:ₜ)</td><td data-label="生活話">forward 遞迴</td><td>「根據目前所有觀察，現在最可能怎樣？」</td></tr>
+          <tr><td data-label="任務"><strong>Prediction 預測</strong></td><td data-label="問什麼"><strong>未來</strong>的狀態</td><td data-label="公式">P(X_{t+k} \</td><td data-label="演算法">e₁:ₜ), k>0</td><td data-label="生活話">forward 再往前推</td><td>「再過 k 步會怎樣？」</td></tr>
+          <tr><td data-label="任務"><strong>Smoothing 平滑</strong></td><td data-label="問什麼"><strong>過去</strong>某步（回頭修）</td><td data-label="公式">P(X_k \</td><td data-label="演算法">e₁:ₜ), k<t</td><td data-label="生活話">forward-backward</td><td>「用後來的證據，回頭看當時其實怎樣？」</td></tr>
+          <tr><td data-label="任務"><strong>Most-likely explanation</strong></td><td data-label="問什麼">最可能的<strong>整段路徑</strong></td><td data-label="公式">argmax P(X₁:ₜ \</td><td data-label="演算法">e₁:ₜ)</td><td data-label="生活話"><strong>Viterbi</strong></td><td>「這一整串觀察，最可能是哪條路走出來的？」</td></tr>
           </tbody>
           </table>
       <p><strong>白話</strong>：四個任務都吃同一組（先驗/轉移/感測），差別只在<strong>問的是哪個時間點</strong>——現在（filtering）、未來（prediction）、過去（smoothing）、還是整條路徑（Viterbi）。</p>
@@ -170,9 +170,9 @@
           <tr><th>模型</th><th>狀態長怎樣</th><th>數學</th><th>典型用途</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>HMM</strong></td><td>單一<strong>離散</strong>變數</td><td>轉移矩陣 T、感測矩陣 O；forward/backward/Viterbi 都成矩陣運算</td><td>語音、詞性標註、定位</td></tr>
-          <tr><td><strong>Kalman filter</strong></td><td><strong>連續</strong>向量（線性＋高斯）</td><td>預測＋更新，<strong>後驗永遠是高斯</strong>（只需追平均與共變異）</td><td>雷達/GPS/感測融合追蹤</td></tr>
-          <tr><td><strong>DBN ＋ 粒子濾波</strong></td><td><strong>因子化</strong>（多變數/時步）</td><td>精確推論指數爆炸 → 用一群「粒子」近似：傳播→加權→重取樣</td><td>複雜機器人、多變數系統</td></tr>
+          <tr><td data-label="模型"><strong>HMM</strong></td><td data-label="狀態長怎樣">單一<strong>離散</strong>變數</td><td data-label="數學">轉移矩陣 T、感測矩陣 O；forward/backward/Viterbi 都成矩陣運算</td><td data-label="典型用途">語音、詞性標註、定位</td></tr>
+          <tr><td data-label="模型"><strong>Kalman filter</strong></td><td data-label="狀態長怎樣"><strong>連續</strong>向量（線性＋高斯）</td><td data-label="數學">預測＋更新，<strong>後驗永遠是高斯</strong>（只需追平均與共變異）</td><td data-label="典型用途">雷達/GPS/感測融合追蹤</td></tr>
+          <tr><td data-label="模型"><strong>DBN ＋ 粒子濾波</strong></td><td data-label="狀態長怎樣"><strong>因子化</strong>（多變數/時步）</td><td data-label="數學">精確推論指數爆炸 → 用一群「粒子」近似：傳播→加權→重取樣</td><td data-label="典型用途">複雜機器人、多變數系統</td></tr>
           </tbody>
           </table>
       <p><strong>白話</strong>：HMM 是「狀態只有幾種、用表格算」；Kalman 是「狀態是連續數值、假設線性高斯就能閉式更新」；DBN＋粒子濾波是「狀態太複雜、算不動就用一堆樣本去逼近」。骨架都一樣——<strong>預測（靠轉移）＋更新（靠證據）</strong>，只是狀態的表示法與算法不同。</p>
@@ -242,10 +242,10 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>15.1–15.2</td><td><strong>時序模型與推論（Temporal Model）</strong></td><td>拉時間、擺證據，看 filtering/prediction/smoothing 的信念怎麼變</td><td>四個推論任務的差別</td></tr>
-          <tr><td>15.3</td><td><strong>隱馬可夫模型（HMM）</strong></td><td>用轉移/感測矩陣跑 forward 與 Viterbi，看最可能路徑</td><td>離散狀態的矩陣式推論</td></tr>
-          <tr><td>15.4</td><td><strong>卡爾曼濾波（Kalman Filter）</strong></td><td>拖動雜訊觀測，看高斯信念橢圓怎麼預測＋收斂</td><td>連續線性高斯的閉式更新</td></tr>
-          <tr><td>15.5</td><td><strong>粒子濾波與 DBN（Particle Filter）</strong></td><td>看一群粒子傳播→加權→重取樣逼近後驗</td><td>近似推論：用樣本代替公式</td></tr>
+          <tr><td data-label="§">15.1–15.2</td><td data-label="模組"><strong>時序模型與推論（Temporal Model）</strong></td><td data-label="核心互動">拉時間、擺證據，看 filtering/prediction/smoothing 的信念怎麼變</td><td data-label="學習點">四個推論任務的差別</td></tr>
+          <tr><td data-label="§">15.3</td><td data-label="模組"><strong>隱馬可夫模型（HMM）</strong></td><td data-label="核心互動">用轉移/感測矩陣跑 forward 與 Viterbi，看最可能路徑</td><td data-label="學習點">離散狀態的矩陣式推論</td></tr>
+          <tr><td data-label="§">15.4</td><td data-label="模組"><strong>卡爾曼濾波（Kalman Filter）</strong></td><td data-label="核心互動">拖動雜訊觀測，看高斯信念橢圓怎麼預測＋收斂</td><td data-label="學習點">連續線性高斯的閉式更新</td></tr>
+          <tr><td data-label="§">15.5</td><td data-label="模組"><strong>粒子濾波與 DBN（Particle Filter）</strong></td><td data-label="核心互動">看一群粒子傳播→加權→重取樣逼近後驗</td><td data-label="學習點">近似推論：用樣本代替公式</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Probabilistic-Reasoning-over-Time module (MIT) covers §15.1–15.5 with four panels that walk the arc above: <strong>Temporal Model</strong> (drag time, place evidence, watch filtering/prediction/smoothing — the four inference tasks), <strong>HMM</strong> (run forward and Viterbi over transition/sensor matrices, see the most likely path — matrix inference over discrete states), <strong>Kalman Filter</strong> (drag noisy observations, watch the Gaussian belief ellipse predict and converge — closed-form linear-Gaussian updates), and <strong>Particle Filter & DBN</strong> (watch particles propagate → weight → resample to approximate the posterior — approximate inference by samples not formulas).</p>

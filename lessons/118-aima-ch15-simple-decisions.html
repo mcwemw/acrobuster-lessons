@@ -102,12 +102,12 @@
           <tr><th>公理</th><th>白話</th><th>違反會怎樣</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>可排序</strong> Orderability</td><td>任兩個選項，你要嘛偏好其一、要嘛無差異</td><td>無法比較＝無法選</td></tr>
-          <tr><td><strong>可遞移</strong> Transitivity</td><td>A≻B 且 B≻C ⇒ A≻C</td><td>可被「抽水幫浦」循環騙錢（A→B→C→A 每步付費）</td></tr>
-          <tr><td><strong>連續</strong> Continuity</td><td>介於最好最壞之間，存在某機率讓你無差異</td><td>效用值定不出來</td></tr>
-          <tr><td><strong>可替換</strong> Substitutability</td><td>無差異的選項，放進任何賭局可互換</td><td>偏好不一致</td></tr>
-          <tr><td><strong>單調</strong> Monotonicity</td><td>獎品一樣時，中大獎機率越高越好</td><td>偏好與機率脫鉤</td></tr>
-          <tr><td><strong>可分解</strong> Decomposability</td><td>「複合賭局」可攤平成「單層賭局」</td><td>在乎賭的形式而非結果</td></tr>
+          <tr><td data-label="公理"><strong>可排序</strong> Orderability</td><td data-label="白話">任兩個選項，你要嘛偏好其一、要嘛無差異</td><td data-label="違反會怎樣">無法比較＝無法選</td></tr>
+          <tr><td data-label="公理"><strong>可遞移</strong> Transitivity</td><td data-label="白話">A≻B 且 B≻C ⇒ A≻C</td><td data-label="違反會怎樣">可被「抽水幫浦」循環騙錢（A→B→C→A 每步付費）</td></tr>
+          <tr><td data-label="公理"><strong>連續</strong> Continuity</td><td data-label="白話">介於最好最壞之間，存在某機率讓你無差異</td><td data-label="違反會怎樣">效用值定不出來</td></tr>
+          <tr><td data-label="公理"><strong>可替換</strong> Substitutability</td><td data-label="白話">無差異的選項，放進任何賭局可互換</td><td data-label="違反會怎樣">偏好不一致</td></tr>
+          <tr><td data-label="公理"><strong>單調</strong> Monotonicity</td><td data-label="白話">獎品一樣時，中大獎機率越高越好</td><td data-label="違反會怎樣">偏好與機率脫鉤</td></tr>
+          <tr><td data-label="公理"><strong>可分解</strong> Decomposability</td><td data-label="白話">「複合賭局」可攤平成「單層賭局」</td><td data-label="違反會怎樣">在乎賭的形式而非結果</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：這組公理的精神是「<strong>理性不是要你有特定偏好，而是要你的偏好別自相矛盾</strong>」。遞移性最關鍵——違反它（A≻B≻C≻A）就會被 money pump 無限抽錢。一旦自洽，一個實數效用就<strong>數學上必然存在</strong>。這跟我在 trustworthy AI 的立場同構：我們不規定模型「該相信什麼」，但要求它的判斷<strong>內部一致、可被檢查</strong>。</blockquote>
@@ -266,13 +266,13 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>16.1</td><td><strong>最大期望效用（MEU）</strong></td><td>調結果機率與效用，看哪個行動勝出</td><td>理性＝期望效用最大</td></tr>
-          <tr><td>16.2</td><td><strong>效用公理與悖論</strong></td><td>玩 Allais／Ellsberg 悖論，看人類偏好如何違反公理</td><td>公理為何必要</td></tr>
-          <tr><td>16.3</td><td><strong>效用函數</strong></td><td>拖動曲線凹凸，看風險趨避／追求</td><td>凹＝怕風險</td></tr>
-          <tr><td>16.3</td><td><strong>多屬性效用</strong></td><td>權衡多個目標（如價格 vs 品質）</td><td>多目標如何合成一個效用</td></tr>
-          <tr><td>16.5</td><td><strong>決策網路評估器</strong></td><td>擺機率／決策／效用節點，自動算 MEU</td><td>決策問題的圖形化</td></tr>
-          <tr><td>16.6</td><td><strong>情報價值（VOI）</strong></td><td>看「先查情報」能否翻轉決策、值多少</td><td>何時該蒐證</td></tr>
-          <tr><td>16.7</td><td><strong>未知偏好與關機問題</strong></td><td>代理不確定人類效用時的安全行為</td><td>AI 安全／對齊入門</td></tr>
+          <tr><td data-label="§">16.1</td><td data-label="模組"><strong>最大期望效用（MEU）</strong></td><td data-label="核心互動">調結果機率與效用，看哪個行動勝出</td><td data-label="學習點">理性＝期望效用最大</td></tr>
+          <tr><td data-label="§">16.2</td><td data-label="模組"><strong>效用公理與悖論</strong></td><td data-label="核心互動">玩 Allais／Ellsberg 悖論，看人類偏好如何違反公理</td><td data-label="學習點">公理為何必要</td></tr>
+          <tr><td data-label="§">16.3</td><td data-label="模組"><strong>效用函數</strong></td><td data-label="核心互動">拖動曲線凹凸，看風險趨避／追求</td><td data-label="學習點">凹＝怕風險</td></tr>
+          <tr><td data-label="§">16.3</td><td data-label="模組"><strong>多屬性效用</strong></td><td data-label="核心互動">權衡多個目標（如價格 vs 品質）</td><td data-label="學習點">多目標如何合成一個效用</td></tr>
+          <tr><td data-label="§">16.5</td><td data-label="模組"><strong>決策網路評估器</strong></td><td data-label="核心互動">擺機率／決策／效用節點，自動算 MEU</td><td data-label="學習點">決策問題的圖形化</td></tr>
+          <tr><td data-label="§">16.6</td><td data-label="模組"><strong>情報價值（VOI）</strong></td><td data-label="核心互動">看「先查情報」能否翻轉決策、值多少</td><td data-label="學習點">何時該蒐證</td></tr>
+          <tr><td data-label="§">16.7</td><td data-label="模組"><strong>未知偏好與關機問題</strong></td><td data-label="核心互動">代理不確定人類效用時的安全行為</td><td data-label="學習點">AI 安全／對齊入門</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Making-Simple-Decisions module (MIT) covers §16.1–16.6 with seven panels walking the arc above: <strong>MEU</strong> (tune outcome probabilities and utilities, see which action wins — rationality = max expected utility), <strong>Utility Axioms & Paradoxes</strong> (play the Allais/Ellsberg paradoxes, see how human preferences violate the axioms — why the axioms are needed), <strong>Utility Functions</strong> (drag the curve's concavity, see risk aversion vs seeking — concave = risk-averse), <strong>Multiattribute Utility</strong> (trade off several goals like price vs quality — combining objectives into one utility), <strong>Decision Network Evaluator</strong> (place chance/decision/utility nodes, auto-compute MEU), <strong>Value of Information</strong> (see whether gathering info flips the decision and by how much — when to collect evidence), and <strong>Unknown Preferences & Off-Switch</strong> (safe behavior when the agent is unsure of human utility — an intro to AI safety/alignment).</p>

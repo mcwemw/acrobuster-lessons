@@ -91,4 +91,18 @@ article,section.card,blockquote{overflow-wrap:break-word}
   article .summary{font-size:15px}
   section.card{padding:14px 15px}
   figure.lesson-hero figcaption{font-size:12.5px}
+  /* 窄螢幕:多欄表格改「堆疊卡片」——每列變一張小卡,每格上方標欄名,徹底消除橫向超框 */
+  article table,section.card table{display:block;width:100%;overflow-x:visible;border:0}
+  article thead,section.card thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  article tbody,section.card tbody{display:block}
+  article tbody tr,section.card tbody tr{display:block;margin:0 0 12px;border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;background:#fff}
+  article tbody tr:nth-child(even),section.card tbody tr:nth-child(even){background:#fff}
+  article td,section.card td{display:block;width:auto;border:0;border-bottom:1px solid var(--line);
+    padding:9px 13px;text-align:left}
+  article tr td:last-child,section.card tr td:last-child{border-bottom:0}
+  article td[data-label]::before,section.card td[data-label]::before{content:attr(data-label);
+    display:block;font-weight:700;color:var(--navy);font-size:11.5px;letter-spacing:.02em;
+    margin-bottom:3px;opacity:.7}
+  article td:empty,section.card td:empty{display:none}
 }

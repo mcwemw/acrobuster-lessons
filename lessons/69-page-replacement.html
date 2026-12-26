@@ -26,11 +26,11 @@
           <tr><th>演算法</th><th>策略</th><th>實作複雜度</th><th>Page Fault 率</th></tr>
           </thead>
           <tbody>
-          <tr><td>OPT (Belady)</td><td>踢掉「最遠的未來才用」</td><td>不可實作（需未來知識）</td><td>最低（理論下界）</td></tr>
-          <tr><td><strong>LRU</strong></td><td>踢掉「最久沒用」</td><td>中（需完整時間戳）</td><td>接近 OPT</td></tr>
-          <tr><td><strong>LFU</strong></td><td>踢掉「用最少次」</td><td>中（需計數器）</td><td>與 LRU 互有優劣</td></tr>
-          <tr><td><strong>Clock</strong></td><td>循環掃，reference bit=0 才踢</td><td>低（指針+1 bit）</td><td>比 LRU 稍差，實務常用</td></tr>
-          <tr><td>FIFO</td><td>踢掉「最早進來」</td><td>最低</td><td>差，有 Belady's Anomaly</td></tr>
+          <tr><td data-label="演算法">OPT (Belady)</td><td data-label="策略">踢掉「最遠的未來才用」</td><td data-label="實作複雜度">不可實作（需未來知識）</td><td data-label="Page Fault 率">最低（理論下界）</td></tr>
+          <tr><td data-label="演算法"><strong>LRU</strong></td><td data-label="策略">踢掉「最久沒用」</td><td data-label="實作複雜度">中（需完整時間戳）</td><td data-label="Page Fault 率">接近 OPT</td></tr>
+          <tr><td data-label="演算法"><strong>LFU</strong></td><td data-label="策略">踢掉「用最少次」</td><td data-label="實作複雜度">中（需計數器）</td><td data-label="Page Fault 率">與 LRU 互有優劣</td></tr>
+          <tr><td data-label="演算法"><strong>Clock</strong></td><td data-label="策略">循環掃，reference bit=0 才踢</td><td data-label="實作複雜度">低（指針+1 bit）</td><td data-label="Page Fault 率">比 LRU 稍差，實務常用</td></tr>
+          <tr><td data-label="演算法">FIFO</td><td data-label="策略">踢掉「最早進來」</td><td data-label="實作複雜度">最低</td><td data-label="Page Fault 率">差，有 Belady's Anomaly</td></tr>
           </tbody>
           </table>
       <p><strong>LRU 的 O(1) 實作</strong>（經典面試題）：</p>

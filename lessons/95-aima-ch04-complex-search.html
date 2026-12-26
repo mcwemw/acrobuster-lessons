@@ -36,10 +36,10 @@
           <tr><th>演算法</th><th>怎麼動</th><th>隨機量旋鈕</th><th>平行數旋鈕</th></tr>
           </thead>
           <tbody>
-          <tr><td>爬山 Hill-Climbing</td><td>永遠移到最好的鄰居</td><td>無（全貪婪）</td><td>1</td></tr>
-          <tr><td>模擬退火 Simulated Annealing</td><td>以機率 e^(ΔE/T) 接受「變差」的一步</td><td>由溫度 T 控制，T 隨排程下降</td><td>1</td></tr>
-          <tr><td>局部束 Local Beam Search</td><td>同時維持 k 個狀態，取所有後繼的 top-k</td><td>可加隨機（stochastic beam）</td><td>k</td></tr>
-          <tr><td>基因演算法 GA</td><td>族群 ＋ 選擇 ＋ 交配 ＋ 突變</td><td>突變率</td><td>族群大小 N</td></tr>
+          <tr><td data-label="演算法">爬山 Hill-Climbing</td><td data-label="怎麼動">永遠移到最好的鄰居</td><td data-label="隨機量旋鈕">無（全貪婪）</td><td data-label="平行數旋鈕">1</td></tr>
+          <tr><td data-label="演算法">模擬退火 Simulated Annealing</td><td data-label="怎麼動">以機率 e^(ΔE/T) 接受「變差」的一步</td><td data-label="隨機量旋鈕">由溫度 T 控制，T 隨排程下降</td><td data-label="平行數旋鈕">1</td></tr>
+          <tr><td data-label="演算法">局部束 Local Beam Search</td><td data-label="怎麼動">同時維持 k 個狀態，取所有後繼的 top-k</td><td data-label="隨機量旋鈕">可加隨機（stochastic beam）</td><td data-label="平行數旋鈕">k</td></tr>
+          <tr><td data-label="演算法">基因演算法 GA</td><td data-label="怎麼動">族群 ＋ 選擇 ＋ 交配 ＋ 突變</td><td data-label="隨機量旋鈕">突變率</td><td data-label="平行數旋鈕">族群大小 N</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：<strong>這四個不是四個演算法，是同一套範本「評估鄰居 → 移動 → 控制隨機性」轉兩個旋鈕的結果</strong>——隨機量（0＝純爬山、∞＝隨機漫步）× 平行狀態數（1 → k → 整個族群）。爬山是「隨機＝0、平行＝1」的角落；GA 是「有突變、平行＝族群」的另一角。局部搜尋換來 O(1)～O(k) 記憶體，代價是<strong>放棄完備性與最優性保證</strong>（會卡在局部最佳、高原、山脊）。連續空間則把「挑鄰居」換成<strong>梯度下降</strong>（沿 −∇f 走，步長 α）。</blockquote>
@@ -51,9 +51,9 @@
           <tr><th>地形</th><th>是什麼</th><th>為什麼爬山會卡</th><th>怎麼脫困</th></tr>
           </thead>
           <tbody>
-          <tr><td>局部最佳 Local optimum</td><td>比所有鄰居高、但低於全域最高峰的小山頭</td><td>所有鄰居都更差 → 貪婪不肯下坡，停在「假山頂」誤以為到頂</td><td>random-restart 換起點重爬；SA 以機率接受下坡翻過山谷</td></tr>
-          <tr><td>高原 Plateau</td><td>一整片分數相等的平地（可能是「平的局部最佳」四周無出口，也可能是還能再上的「肩部 shoulder」）</td><td>沒有「更好」只有「一樣」→ 無坡度可循；不准平移就當場停住，准平移又可能在平地上亂走迷路</td><td>允許<strong>有限次</strong> sideways move 走過肩部，設次數上限防原地繞圈</td></tr>
-          <tr><td>山脊 Ridge</td><td>一道向上延伸但狹窄的斜脊（像一排並列的小山峰連成的稜線）</td><td>脊是<strong>斜著</strong>往上，但鄰居只能沿座標軸走單步 → 從脊上任一點，每個單步鄰居都往下或持平，只能左右鋸齒、到不了脊頂</td><td>SA／隨機接受非改善步斜切而上；或改用能「斜走」的 operator</td></tr>
+          <tr><td data-label="地形">局部最佳 Local optimum</td><td data-label="是什麼">比所有鄰居高、但低於全域最高峰的小山頭</td><td data-label="為什麼爬山會卡">所有鄰居都更差 → 貪婪不肯下坡，停在「假山頂」誤以為到頂</td><td data-label="怎麼脫困">random-restart 換起點重爬；SA 以機率接受下坡翻過山谷</td></tr>
+          <tr><td data-label="地形">高原 Plateau</td><td data-label="是什麼">一整片分數相等的平地（可能是「平的局部最佳」四周無出口，也可能是還能再上的「肩部 shoulder」）</td><td data-label="為什麼爬山會卡">沒有「更好」只有「一樣」→ 無坡度可循；不准平移就當場停住，准平移又可能在平地上亂走迷路</td><td data-label="怎麼脫困">允許<strong>有限次</strong> sideways move 走過肩部，設次數上限防原地繞圈</td></tr>
+          <tr><td data-label="地形">山脊 Ridge</td><td data-label="是什麼">一道向上延伸但狹窄的斜脊（像一排並列的小山峰連成的稜線）</td><td data-label="為什麼爬山會卡">脊是<strong>斜著</strong>往上，但鄰居只能沿座標軸走單步 → 從脊上任一點，每個單步鄰居都往下或持平，只能左右鋸齒、到不了脊頂</td><td data-label="怎麼脫困">SA／隨機接受非改善步斜切而上；或改用能「斜走」的 operator</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：三者其實是<strong>同一個病</strong>——貪婪只認「單步嚴格更好」。局部最佳是「沒有更好的鄰居」、高原是「沒有更好、只有一樣」、山脊是「有更好、但你一步走不到」。把隨機旋鈕從 0 轉大（random-restart／SA／sideways move），本質都是<strong>買回「暫時變差、以換到更高處」的能力</strong>——這正是下方〈為什麼要故意走壞步〉的根據。</blockquote>
@@ -89,15 +89,15 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>4.1</td><td><strong>Hill Climbing</strong></td><td>在離散地景上看當前點、鄰居、局部最佳偵測</td><td>為什麼純爬山會停在局部最佳</td></tr>
-          <tr><td>4.1</td><td><strong>Simulated Annealing</strong></td><td>溫度排程 ＋ 以 e^(ΔE/T) 接受壞步</td><td>「隨機量旋鈕」如何翻過山脊</td></tr>
-          <tr><td>4.1</td><td><strong>Genetic Algorithm</strong></td><td>選擇／單點交配／位元突變逐代演化</td><td>平行數旋鈕拉到「族群」的樣子</td></tr>
-          <tr><td>4.1.3</td><td><strong>Local Beam Search</strong></td><td>同時追 k=3 條束，每輪留 top-k</td><td>束搜尋 ≠ k 條獨立爬山（資訊共享）</td></tr>
-          <tr><td>4.2</td><td><strong>Gradient Descent</strong></td><td>最小化 f(x)=(x−3)²+2·sin(5x)，拖 α 滑桿</td><td>連續空間：步長太大會震盪/發散</td></tr>
-          <tr><td>4.3</td><td><strong>AND-OR Search（erratic vacuum）</strong></td><td>8 狀態不確定世界的 AND-OR 樹（OR＝選擇、AND＝環境）</td><td>解為什麼從序列長成樹</td></tr>
-          <tr><td>4.4</td><td><strong>Sensorless Belief State</strong></td><td>belief state 上的 BFS：{1..8}→{7,8}</td><td>[Left,Suck,Right,Suck] 怎麼收縮信念集合</td></tr>
-          <tr><td>4.5</td><td><strong>Online DFS Agent</strong></td><td>未知 3×3 迷宮邊走邊建圖、回溯</td><td>線上搜尋為何要物理回溯</td></tr>
-          <tr><td>4.5</td><td><strong>LRTA\</strong>*</td><td>同迷宮上更新 H 值、繞開局部極小</td><td>把「踩雷」學進啟發式估計</td></tr>
+          <tr><td data-label="§">4.1</td><td data-label="模組"><strong>Hill Climbing</strong></td><td data-label="核心互動">在離散地景上看當前點、鄰居、局部最佳偵測</td><td data-label="學習點">為什麼純爬山會停在局部最佳</td></tr>
+          <tr><td data-label="§">4.1</td><td data-label="模組"><strong>Simulated Annealing</strong></td><td data-label="核心互動">溫度排程 ＋ 以 e^(ΔE/T) 接受壞步</td><td data-label="學習點">「隨機量旋鈕」如何翻過山脊</td></tr>
+          <tr><td data-label="§">4.1</td><td data-label="模組"><strong>Genetic Algorithm</strong></td><td data-label="核心互動">選擇／單點交配／位元突變逐代演化</td><td data-label="學習點">平行數旋鈕拉到「族群」的樣子</td></tr>
+          <tr><td data-label="§">4.1.3</td><td data-label="模組"><strong>Local Beam Search</strong></td><td data-label="核心互動">同時追 k=3 條束，每輪留 top-k</td><td data-label="學習點">束搜尋 ≠ k 條獨立爬山（資訊共享）</td></tr>
+          <tr><td data-label="§">4.2</td><td data-label="模組"><strong>Gradient Descent</strong></td><td data-label="核心互動">最小化 f(x)=(x−3)²+2·sin(5x)，拖 α 滑桿</td><td data-label="學習點">連續空間：步長太大會震盪/發散</td></tr>
+          <tr><td data-label="§">4.3</td><td data-label="模組"><strong>AND-OR Search（erratic vacuum）</strong></td><td data-label="核心互動">8 狀態不確定世界的 AND-OR 樹（OR＝選擇、AND＝環境）</td><td data-label="學習點">解為什麼從序列長成樹</td></tr>
+          <tr><td data-label="§">4.4</td><td data-label="模組"><strong>Sensorless Belief State</strong></td><td data-label="核心互動">belief state 上的 BFS：{1..8}→{7,8}</td><td data-label="學習點">[Left,Suck,Right,Suck] 怎麼收縮信念集合</td></tr>
+          <tr><td data-label="§">4.5</td><td data-label="模組"><strong>Online DFS Agent</strong></td><td data-label="核心互動">未知 3×3 迷宮邊走邊建圖、回溯</td><td data-label="學習點">線上搜尋為何要物理回溯</td></tr>
+          <tr><td data-label="§">4.5</td><td data-label="模組"><strong>LRTA\</strong>*</td><td data-label="核心互動">同迷宮上更新 H 值、繞開局部極小</td><td data-label="學習點">把「踩雷」學進啟發式估計</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea AIMA Visualizations site (chapter-04, MIT) covers §4.1–4.5 with nine modules matching the two lines above: Hill Climbing (local-optimum detection), Simulated Annealing (temperature schedule, e^(ΔE/T) acceptance), Genetic Algorithm (selection/crossover/mutation over generations), Local Beam Search (k=3 beams sharing information), Gradient Descent (minimising f(x)=(x−3)²+2·sin(5x) with an interactive step-size α), AND-OR Search on the erratic vacuum world (OR = agent choice, AND = environment outcome), Sensorless Belief-State search ({1..8}→{7,8} via [Left,Suck,Right,Suck]), Online DFS on an unknown 3×3 maze, and LRTA\* updating H-values to escape local minima.</p>

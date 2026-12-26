@@ -29,11 +29,11 @@
           <tr><th>元件</th><th>說明</th><th>Romania 範例</th></tr>
           </thead>
           <tbody>
-          <tr><td>初始狀態 initial state</td><td>代理人起點</td><td>In(Arad)</td></tr>
-          <tr><td>行動 actions</td><td>每個狀態可用的動作</td><td>Go(Sibiu), Go(Timisoara)…</td></tr>
-          <tr><td>轉移模型 transition model</td><td>做某動作到哪個狀態</td><td>Result(In(Arad), Go(Sibiu)) = In(Sibiu)</td></tr>
-          <tr><td>目標測試 goal test</td><td>判定是否達標</td><td>Is it In(Bucharest)?</td></tr>
-          <tr><td>路徑成本 path cost</td><td>一條路徑的代價（步成本加總）</td><td>公里數加總</td></tr>
+          <tr><td data-label="元件">初始狀態 initial state</td><td data-label="說明">代理人起點</td><td data-label="Romania 範例">In(Arad)</td></tr>
+          <tr><td data-label="元件">行動 actions</td><td data-label="說明">每個狀態可用的動作</td><td data-label="Romania 範例">Go(Sibiu), Go(Timisoara)…</td></tr>
+          <tr><td data-label="元件">轉移模型 transition model</td><td data-label="說明">做某動作到哪個狀態</td><td data-label="Romania 範例">Result(In(Arad), Go(Sibiu)) = In(Sibiu)</td></tr>
+          <tr><td data-label="元件">目標測試 goal test</td><td data-label="說明">判定是否達標</td><td data-label="Romania 範例">Is it In(Bucharest)?</td></tr>
+          <tr><td data-label="元件">路徑成本 path cost</td><td data-label="說明">一條路徑的代價（步成本加總）</td><td data-label="Romania 範例">公里數加總</td></tr>
           </tbody>
           </table>
       <blockquote>關鍵：<strong>goal formulation 先於 problem formulation</strong>。先決定「什麼算達標」，才知道世界要抽象到多細、哪些動作相關。</blockquote>
@@ -56,11 +56,11 @@
           <tr><th>演算法</th><th>frontier 排序</th><th>完備</th><th>最優</th><th>時間</th><th>空間</th></tr>
           </thead>
           <tbody>
-          <tr><td>BFS</td><td>FIFO（淺的先）</td><td>是</td><td>等步長才是</td><td>O(bᵈ)</td><td>O(bᵈ)</td></tr>
-          <tr><td>UCS</td><td>g(n) 最小先</td><td>是</td><td>是</td><td>O(b^(1+⌊C\*/ε⌋))</td><td>同左</td></tr>
-          <tr><td>DFS</td><td>LIFO（深的先）</td><td>否（無限/有環時）</td><td>否</td><td>O(bᵐ)</td><td>O(bm)</td></tr>
-          <tr><td>深度限制 DLS</td><td>LIFO ＋ 深度上限 ℓ</td><td>否（ℓ<d 時）</td><td>否</td><td>O(bˡ)</td><td>O(bℓ)</td></tr>
-          <tr><td>迭代加深 IDS</td><td>DLS 逐層加深</td><td>是</td><td>等步長才是</td><td>O(bᵈ)</td><td>O(bd)</td></tr>
+          <tr><td data-label="演算法">BFS</td><td data-label="frontier 排序">FIFO（淺的先）</td><td data-label="完備">是</td><td data-label="最優">等步長才是</td><td data-label="時間">O(bᵈ)</td><td data-label="空間">O(bᵈ)</td></tr>
+          <tr><td data-label="演算法">UCS</td><td data-label="frontier 排序">g(n) 最小先</td><td data-label="完備">是</td><td data-label="最優">是</td><td data-label="時間">O(b^(1+⌊C\*/ε⌋))</td><td data-label="空間">同左</td></tr>
+          <tr><td data-label="演算法">DFS</td><td data-label="frontier 排序">LIFO（深的先）</td><td data-label="完備">否（無限/有環時）</td><td data-label="最優">否</td><td data-label="時間">O(bᵐ)</td><td data-label="空間">O(bm)</td></tr>
+          <tr><td data-label="演算法">深度限制 DLS</td><td data-label="frontier 排序">LIFO ＋ 深度上限 ℓ</td><td data-label="完備">否（ℓ<d 時）</td><td data-label="最優">否</td><td data-label="時間">O(bˡ)</td><td data-label="空間">O(bℓ)</td></tr>
+          <tr><td data-label="演算法">迭代加深 IDS</td><td data-label="frontier 排序">DLS 逐層加深</td><td data-label="完備">是</td><td data-label="最優">等步長才是</td><td data-label="時間">O(bᵈ)</td><td data-label="空間">O(bd)</td></tr>
           </tbody>
           </table>
       <blockquote><strong>IDS 是甜蜜點</strong>：拿 BFS 的 O(bᵈ) 時間，付 DFS 的 O(bd) 空間。b＝分支因子、d＝最淺解深度、m＝最大深度。</blockquote>
@@ -84,13 +84,13 @@
           <tr><th>演算法</th><th>一句話例子</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>BFS</strong>（先來先展開，一層一層）</td><td>社群「幾度人脈」找最短關係鏈：每多一層就是多一跳，一層層往外擴，第一次碰到對方就是最少跳數。</td></tr>
-          <tr><td><strong>UCS</strong>（挑已走 g 最小，＝Dijkstra）</td><td>開車找<strong>最少里程</strong>，而每條路段公里數不同：永遠先展開「目前累積里程最短」的那條。</td></tr>
-          <tr><td><strong>DFS</strong>（挑最深的、一路走到底）</td><td>走迷宮一條路走到撞牆，再退回上一個岔路換下一條；或檔案總管往資料夾深處一層層鑽進去找檔。</td></tr>
-          <tr><td><strong>DLS 深度限制</strong>（DFS ＋ 只准走 ℓ 層）</td><td>西洋棋「只往下想 4 步」就停；或網路爬蟲「只爬到第 3 層連結」不再深入。</td></tr>
-          <tr><td><strong>IDS 迭代加深</strong>（DLS 把 ℓ 從 1 逐層加大）</td><td>不知道迷宮出口多深、記憶體又有限：先找「1 步內有沒有」、再「2 步內」、再「3 步內」…逐層放寬。</td></tr>
-          <tr><td><strong>Greedy</strong>（只挑估計 h 最小）</td><td>即時遊戲 NPC 只顧「朝玩家的方向直線衝」，不管前面會不會撞牆繞遠——快，但常不是最短。</td></tr>
-          <tr><td><strong>A\</strong>*（挑 f＝g＋h 最小）</td><td>GPS 導航算最短路：把<strong>已開的里程 g</strong> ＋ <strong>到終點的直線距離 h</strong> 加起來排序；8-puzzle 解法也靠它。</td></tr>
+          <tr><td data-label="演算法"><strong>BFS</strong>（先來先展開，一層一層）</td><td data-label="一句話例子">社群「幾度人脈」找最短關係鏈：每多一層就是多一跳，一層層往外擴，第一次碰到對方就是最少跳數。</td></tr>
+          <tr><td data-label="演算法"><strong>UCS</strong>（挑已走 g 最小，＝Dijkstra）</td><td data-label="一句話例子">開車找<strong>最少里程</strong>，而每條路段公里數不同：永遠先展開「目前累積里程最短」的那條。</td></tr>
+          <tr><td data-label="演算法"><strong>DFS</strong>（挑最深的、一路走到底）</td><td data-label="一句話例子">走迷宮一條路走到撞牆，再退回上一個岔路換下一條；或檔案總管往資料夾深處一層層鑽進去找檔。</td></tr>
+          <tr><td data-label="演算法"><strong>DLS 深度限制</strong>（DFS ＋ 只准走 ℓ 層）</td><td data-label="一句話例子">西洋棋「只往下想 4 步」就停；或網路爬蟲「只爬到第 3 層連結」不再深入。</td></tr>
+          <tr><td data-label="演算法"><strong>IDS 迭代加深</strong>（DLS 把 ℓ 從 1 逐層加大）</td><td data-label="一句話例子">不知道迷宮出口多深、記憶體又有限：先找「1 步內有沒有」、再「2 步內」、再「3 步內」…逐層放寬。</td></tr>
+          <tr><td data-label="演算法"><strong>Greedy</strong>（只挑估計 h 最小）</td><td data-label="一句話例子">即時遊戲 NPC 只顧「朝玩家的方向直線衝」，不管前面會不會撞牆繞遠——快，但常不是最短。</td></tr>
+          <tr><td data-label="演算法"><strong>A\</strong>*（挑 f＝g＋h 最小）</td><td data-label="一句話例子">GPS 導航算最短路：把<strong>已開的里程 g</strong> ＋ <strong>到終點的直線距離 h</strong> 加起來排序；8-puzzle 解法也靠它。</td></tr>
           </tbody>
           </table>
       <p class="en"><strong>One example per algorithm</strong> — each of the seven tied to a scene you can picture:
@@ -133,10 +133,10 @@
           <tr><th>路段</th><th>公里</th></tr>
           </thead>
           <tbody>
-          <tr><td>A→B</td><td>1</td></tr>
-          <tr><td>A→C</td><td>1</td></tr>
-          <tr><td>B→G</td><td>5</td></tr>
-          <tr><td>C→G</td><td>2</td></tr>
+          <tr><td data-label="路段">A→B</td><td data-label="公里">1</td></tr>
+          <tr><td data-label="路段">A→C</td><td data-label="公里">1</td></tr>
+          <tr><td data-label="路段">B→G</td><td data-label="公里">5</td></tr>
+          <tr><td data-label="路段">C→G</td><td data-label="公里">2</td></tr>
           </tbody>
           </table>
       <ul>
@@ -175,12 +175,12 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>3.1</td><td><strong>Problem Formulation Builder</strong></td><td>切換 Romania／8-puzzle／Vacuum，渲染六元件 ⟨S, s₀, A, T, G, c⟩</td><td>同一套形式化框架套不同領域；換 goal 看 G(s) 怎麼變</td></tr>
-          <tr><td>3.2</td><td><strong>Interactive 8-Puzzle</strong></td><td>手動滑格／打亂／BFS 解／逐步播放</td><td>181,440 個可達狀態的狀態空間具象化</td></tr>
-          <tr><td>3.3</td><td><strong>Generic Search Tree Visualizer</strong></td><td>狀態圖 ∥ 搜尋樹動態長出 ∥ 節點結構；切圖搜尋/樹搜尋</td><td>explored set 擋重複；樹搜尋可能繞圈</td></tr>
-          <tr><td>3.4</td><td><strong>Algorithm Comparison ＋ Romania Visualizer</strong></td><td>BFS/DFS/UCS/IDDFS 複雜度表（KaTeX）＋地圖逐步</td><td>IDDFS＝BFS 時間 × DFS 空間</td></tr>
-          <tr><td>3.5</td><td><strong>Heuristic Algorithm Visualizer</strong></td><td>Greedy(h) vs A\*(f=g+h) 並排跑 SLD-to-Bucharest</td><td>同一張地圖看「只看 h」與「g+h」差在哪</td></tr>
-          <tr><td>3.6</td><td><strong>Heuristic Lab</strong></td><td>8×8 格：SLD／曼哈頓／不可採納(×1.5)；移動目標即時更新 h</td><td>可採納性、主控、展開節點數長條圖（BFS vs A\*）</td></tr>
+          <tr><td data-label="§">3.1</td><td data-label="模組"><strong>Problem Formulation Builder</strong></td><td data-label="核心互動">切換 Romania／8-puzzle／Vacuum，渲染六元件 ⟨S, s₀, A, T, G, c⟩</td><td data-label="學習點">同一套形式化框架套不同領域；換 goal 看 G(s) 怎麼變</td></tr>
+          <tr><td data-label="§">3.2</td><td data-label="模組"><strong>Interactive 8-Puzzle</strong></td><td data-label="核心互動">手動滑格／打亂／BFS 解／逐步播放</td><td data-label="學習點">181,440 個可達狀態的狀態空間具象化</td></tr>
+          <tr><td data-label="§">3.3</td><td data-label="模組"><strong>Generic Search Tree Visualizer</strong></td><td data-label="核心互動">狀態圖 ∥ 搜尋樹動態長出 ∥ 節點結構；切圖搜尋/樹搜尋</td><td data-label="學習點">explored set 擋重複；樹搜尋可能繞圈</td></tr>
+          <tr><td data-label="§">3.4</td><td data-label="模組"><strong>Algorithm Comparison ＋ Romania Visualizer</strong></td><td data-label="核心互動">BFS/DFS/UCS/IDDFS 複雜度表（KaTeX）＋地圖逐步</td><td data-label="學習點">IDDFS＝BFS 時間 × DFS 空間</td></tr>
+          <tr><td data-label="§">3.5</td><td data-label="模組"><strong>Heuristic Algorithm Visualizer</strong></td><td data-label="核心互動">Greedy(h) vs A\*(f=g+h) 並排跑 SLD-to-Bucharest</td><td data-label="學習點">同一張地圖看「只看 h」與「g+h」差在哪</td></tr>
+          <tr><td data-label="§">3.6</td><td data-label="模組"><strong>Heuristic Lab</strong></td><td data-label="核心互動">8×8 格：SLD／曼哈頓／不可採納(×1.5)；移動目標即時更新 h</td><td data-label="學習點">可採納性、主控、展開節點數長條圖（BFS vs A\*）</td></tr>
           </tbody>
           </table>
       <p><strong>設計特點</strong>：純函式演算法（`src/algorithms`，宣稱 100% 測試覆蓋）＋ KaTeX 公式 ＋ 逐步動畫 ＋ 把 h(n) 與 h\*(n) 並列讓「admissible」看得見。</p>

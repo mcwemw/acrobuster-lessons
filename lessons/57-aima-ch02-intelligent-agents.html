@@ -31,10 +31,10 @@
           <tr><th>要素</th><th>說明</th><th>自駕計程車範例</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>P</strong>erformance</td><td>績效量度：怎樣算成功</td><td>安全、合法、快速、乘客舒適、利潤</td></tr>
-          <tr><td><strong>E</strong>nvironment</td><td>環境：代理人所在世界</td><td>道路、其他車輛/行人、天氣、號誌</td></tr>
-          <tr><td><strong>A</strong>ctuators</td><td>致動器：可執行的動作</td><td>方向盤、油門、煞車、喇叭、顯示器</td></tr>
-          <tr><td><strong>S</strong>ensors</td><td>感測器：接收環境資訊的管道</td><td>相機、光達、GPS、速度計、里程計</td></tr>
+          <tr><td data-label="要素"><strong>P</strong>erformance</td><td data-label="說明">績效量度：怎樣算成功</td><td data-label="自駕計程車範例">安全、合法、快速、乘客舒適、利潤</td></tr>
+          <tr><td data-label="要素"><strong>E</strong>nvironment</td><td data-label="說明">環境：代理人所在世界</td><td data-label="自駕計程車範例">道路、其他車輛/行人、天氣、號誌</td></tr>
+          <tr><td data-label="要素"><strong>A</strong>ctuators</td><td data-label="說明">致動器：可執行的動作</td><td data-label="自駕計程車範例">方向盤、油門、煞車、喇叭、顯示器</td></tr>
+          <tr><td data-label="要素"><strong>S</strong>ensors</td><td data-label="說明">感測器：接收環境資訊的管道</td><td data-label="自駕計程車範例">相機、光達、GPS、速度計、里程計</td></tr>
           </tbody>
           </table>
       <p class="en"><strong>PEAS</strong> (§2.3): before designing an agent, specify <strong>P</strong>erformance measure, <strong>E</strong>nvironment, <strong>A</strong>ctuators, and <strong>S</strong>ensors. Example — self-driving taxi: P = safety/legality/speed/comfort/profit; E = roads/vehicles/pedestrians/traffic; A = steering/throttle/brakes/horn; S = cameras/lidar/GPS/speedometer.</p>
@@ -46,13 +46,13 @@
           <tr><th>維度</th><th>選項</th><th>越難的方向</th></tr>
           </thead>
           <tbody>
-          <tr><td>可觀察性</td><td>完全 / 部分</td><td>部分 → 需內部狀態</td></tr>
-          <tr><td>代理人數</td><td>單一 / 多</td><td>多 → 需博弈推理</td></tr>
-          <tr><td>確定性</td><td>確定 / 隨機（/ 策略性）</td><td>隨機 → 需機率推論</td></tr>
-          <tr><td>情節性</td><td>情節 / 序列</td><td>序列 → 需規劃</td></tr>
-          <tr><td>動態性</td><td>靜態 / 動態（/ 半動態）</td><td>動態 → 決策時環境在變</td></tr>
-          <tr><td>離散性</td><td>離散 / 連續</td><td>連續 → 需連續狀態方法</td></tr>
-          <tr><td>知識</td><td>已知 / 未知</td><td>未知 → 需探索/學習</td></tr>
+          <tr><td data-label="維度">可觀察性</td><td data-label="選項">完全 / 部分</td><td data-label="越難的方向">部分 → 需內部狀態</td></tr>
+          <tr><td data-label="維度">代理人數</td><td data-label="選項">單一 / 多</td><td data-label="越難的方向">多 → 需博弈推理</td></tr>
+          <tr><td data-label="維度">確定性</td><td data-label="選項">確定 / 隨機（/ 策略性）</td><td data-label="越難的方向">隨機 → 需機率推論</td></tr>
+          <tr><td data-label="維度">情節性</td><td data-label="選項">情節 / 序列</td><td data-label="越難的方向">序列 → 需規劃</td></tr>
+          <tr><td data-label="維度">動態性</td><td data-label="選項">靜態 / 動態（/ 半動態）</td><td data-label="越難的方向">動態 → 決策時環境在變</td></tr>
+          <tr><td data-label="維度">離散性</td><td data-label="選項">離散 / 連續</td><td data-label="越難的方向">連續 → 需連續狀態方法</td></tr>
+          <tr><td data-label="維度">知識</td><td data-label="選項">已知 / 未知</td><td data-label="越難的方向">未知 → 需探索/學習</td></tr>
           </tbody>
           </table>
       <p>自駕車 = 部分可觀察、多代理、隨機、序列、動態、連續、未知 → <strong>最難象限</strong>，需機率推論 + 規劃 + 強化學習。</p>
@@ -65,11 +65,11 @@
           <tr><th>架構</th><th>核心</th><th>適用環境</th></tr>
           </thead>
           <tbody>
-          <tr><td>簡單反射（Simple Reflex）</td><td>condition-action 規則，只看當前感知</td><td>完全可觀察 + 無記憶需求</td></tr>
-          <tr><td>基於模型反射（Model-based Reflex）</td><td>維護<strong>內部世界模型</strong>補部分可觀察</td><td>部分可觀察</td></tr>
-          <tr><td>基於目標（Goal-based）</td><td>目標 + 搜尋/規劃決定行動序列</td><td>需達成明確目標</td></tr>
-          <tr><td>基於效用（Utility-based）</td><td>效用函數取捨多目標/不確定性</td><td>多目標衝突或隨機結果</td></tr>
-          <tr><td>學習型（Learning）</td><td>以上任一架構 + <strong>學習元件</strong>，從經驗改進</td><td>未知/非穩態環境</td></tr>
+          <tr><td data-label="架構">簡單反射（Simple Reflex）</td><td data-label="核心">condition-action 規則，只看當前感知</td><td data-label="適用環境">完全可觀察 + 無記憶需求</td></tr>
+          <tr><td data-label="架構">基於模型反射（Model-based Reflex）</td><td data-label="核心">維護<strong>內部世界模型</strong>補部分可觀察</td><td data-label="適用環境">部分可觀察</td></tr>
+          <tr><td data-label="架構">基於目標（Goal-based）</td><td data-label="核心">目標 + 搜尋/規劃決定行動序列</td><td data-label="適用環境">需達成明確目標</td></tr>
+          <tr><td data-label="架構">基於效用（Utility-based）</td><td data-label="核心">效用函數取捨多目標/不確定性</td><td data-label="適用環境">多目標衝突或隨機結果</td></tr>
+          <tr><td data-label="架構">學習型（Learning）</td><td data-label="核心">以上任一架構 + <strong>學習元件</strong>，從經驗改進</td><td data-label="適用環境">未知/非穩態環境</td></tr>
           </tbody>
           </table>
       <blockquote>學習型不是獨立類別，而是<strong>任何架構 + 學習元件</strong>的疊加。</blockquote>
@@ -109,12 +109,12 @@
           <tr><th>#</th><th>模組</th><th>核心互動</th><th>關鍵學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>1</td><td><strong>Rationality & Performance Measures</strong></td><td>切換三種評分規則 × 四種初始狀態</td><td>①「+1/clean room」→正確；②「+10/Suck」→ King Midas 誘因扭曲；③「−1/action」→代理選 NoOp 躺平。理性≠好績效，<strong>績效定義決定一切</strong></td></tr>
-          <tr><td>2</td><td><strong>PEAS Framework Builder</strong></td><td>點選 5 種代理（Taxi/醫療/影像/購物/西洋棋）→即時渲染 4 欄表格</td><td>練習「先填 PEAS 再設計」的工程直覺；看各欄如何因任務而異</td></tr>
-          <tr><td>3</td><td><strong>Environment Properties</strong></td><td>①書中範例 + 難度條；②🔧自訂七維度 → 自動推薦架構</td><td>七維度難易如何映射到架構選型；`n/7 hard` 視覺化讓「越難越往上爬」直觀呈現</td></tr>
-          <tr><td>4</td><td><strong>Agent Type Explorer</strong></td><td>點選五級架構查組件與範例</td><td>每級「多了什麼」（+model / +goals / +utility / +learning）逐層累積</td></tr>
-          <tr><td>5</td><td><strong>Vacuum World — Simple Reflex</strong></td><td>play/pause/step；調初始狀態看不同路徑</td><td>Condition-action 規則的極限：完全可觀察才有效；若遮蔽一格即失敗</td></tr>
-          <tr><td>6</td><td><strong>Vacuum World — Model-Based</strong></td><td>與模組 5 並排對比</td><td>內部模型如何彌補部分可觀察缺口；兩者行為差異清楚說明「模型」的價值</td></tr>
+          <tr><td data-label="#">1</td><td data-label="模組"><strong>Rationality & Performance Measures</strong></td><td data-label="核心互動">切換三種評分規則 × 四種初始狀態</td><td data-label="關鍵學習點">①「+1/clean room」→正確；②「+10/Suck」→ King Midas 誘因扭曲；③「−1/action」→代理選 NoOp 躺平。理性≠好績效，<strong>績效定義決定一切</strong></td></tr>
+          <tr><td data-label="#">2</td><td data-label="模組"><strong>PEAS Framework Builder</strong></td><td data-label="核心互動">點選 5 種代理（Taxi/醫療/影像/購物/西洋棋）→即時渲染 4 欄表格</td><td data-label="關鍵學習點">練習「先填 PEAS 再設計」的工程直覺；看各欄如何因任務而異</td></tr>
+          <tr><td data-label="#">3</td><td data-label="模組"><strong>Environment Properties</strong></td><td data-label="核心互動">①書中範例 + 難度條；②🔧自訂七維度 → 自動推薦架構</td><td data-label="關鍵學習點">七維度難易如何映射到架構選型；`n/7 hard` 視覺化讓「越難越往上爬」直觀呈現</td></tr>
+          <tr><td data-label="#">4</td><td data-label="模組"><strong>Agent Type Explorer</strong></td><td data-label="核心互動">點選五級架構查組件與範例</td><td data-label="關鍵學習點">每級「多了什麼」（+model / +goals / +utility / +learning）逐層累積</td></tr>
+          <tr><td data-label="#">5</td><td data-label="模組"><strong>Vacuum World — Simple Reflex</strong></td><td data-label="核心互動">play/pause/step；調初始狀態看不同路徑</td><td data-label="關鍵學習點">Condition-action 規則的極限：完全可觀察才有效；若遮蔽一格即失敗</td></tr>
+          <tr><td data-label="#">6</td><td data-label="模組"><strong>Vacuum World — Model-Based</strong></td><td data-label="核心互動">與模組 5 並排對比</td><td data-label="關鍵學習點">內部模型如何彌補部分可觀察缺口；兩者行為差異清楚說明「模型」的價值</td></tr>
           </tbody>
           </table>
       <p><strong>設計特點</strong>：每組件均含教學說明文字 + 可逐步播放的動畫 + 鍵盤導航；評分動畫特別適合解釋「理性代理不是最優解，是期望最優解」。</p>

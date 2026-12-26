@@ -41,11 +41,11 @@
           <tr><th>HRoT 原則</th><th>映到 Agent</th><th>成立 / 斷點</th></tr>
           </thead>
           <tbody>
-          <tr><td><a href="root-of-trust-needs-a-root\.html">信任要有根</a></td><td>agent 需要不可偽造的身分與授權錨</td><td><strong>斷點</strong>：硬體根是物理硬不可偽造；agent 的身分錨目前是<strong>軟的</strong>（token/設定），可被竊用</td></tr>
-          <tr><td><a href="weakest-link-decides-the-ceiling\.html">最弱環節</a></td><td>agent 最弱的一環常是它<strong>讀進來的 untrusted input</strong></td><td>成立：間接注入＝那條沒防的路</td></tr>
-          <tr><td><a href="trust-must-extend-level-by-level\.html">驗證者也要被驗證</a></td><td>agent 的 guardrail / LLM-judge 本身可被 prompt 繞過</td><td>成立：驗證步驟本身是攻擊面</td></tr>
-          <tr><td><a href="define-the-attacker-first\.html">先定義攻擊者</a></td><td>給工具前先用 MAESTRO 威脅建模</td><td>成立：先問威脅，再決定給多少 agency</td></tr>
-          <tr><td><a href="no-single-best-architecture\.html">沒有最佳解</a></td><td>最小權限、縮小 agency，從需求給最小工具集</td><td>成立：對應 LLM06 的根治——限制到剛好夠</td></tr>
+          <tr><td data-label="HRoT 原則"><a href="root-of-trust-needs-a-root\.html">信任要有根</a></td><td data-label="映到 Agent">agent 需要不可偽造的身分與授權錨</td><td data-label="成立 / 斷點"><strong>斷點</strong>：硬體根是物理硬不可偽造；agent 的身分錨目前是<strong>軟的</strong>（token/設定），可被竊用</td></tr>
+          <tr><td data-label="HRoT 原則"><a href="weakest-link-decides-the-ceiling\.html">最弱環節</a></td><td data-label="映到 Agent">agent 最弱的一環常是它<strong>讀進來的 untrusted input</strong></td><td data-label="成立 / 斷點">成立：間接注入＝那條沒防的路</td></tr>
+          <tr><td data-label="HRoT 原則"><a href="trust-must-extend-level-by-level\.html">驗證者也要被驗證</a></td><td data-label="映到 Agent">agent 的 guardrail / LLM-judge 本身可被 prompt 繞過</td><td data-label="成立 / 斷點">成立：驗證步驟本身是攻擊面</td></tr>
+          <tr><td data-label="HRoT 原則"><a href="define-the-attacker-first\.html">先定義攻擊者</a></td><td data-label="映到 Agent">給工具前先用 MAESTRO 威脅建模</td><td data-label="成立 / 斷點">成立：先問威脅，再決定給多少 agency</td></tr>
+          <tr><td data-label="HRoT 原則"><a href="no-single-best-architecture\.html">沒有最佳解</a></td><td data-label="映到 Agent">最小權限、縮小 agency，從需求給最小工具集</td><td data-label="成立 / 斷點">成立：對應 LLM06 的根治——限制到剛好夠</td></tr>
           </tbody>
           </table>
       <p>核心缺口一句話：<strong>硬體有物理上偽造不了的 root of trust；AI agent 還沒有等價的硬錨。</strong> 它的「信任」目前靠程序性的沙箱、權限隔離、可稽核日誌、不可自評的驗證閘門撐著——這正是 trustworthy AI 的研究空間，也是我在做的事。</p>

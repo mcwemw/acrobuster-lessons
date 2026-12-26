@@ -55,9 +55,9 @@ static int kfetch_release(struct inode *inode, struct file *filp) {
           <tr><th>情境</th><th>不加 mutex</th><th>加 mutex (trylock)</th></tr>
           </thead>
           <tbody>
-          <tr><td>兩個程式同時 open</td><td>兩者都進 read</td><td>第二個收到 EBUSY</td></tr>
-          <tr><td>並發 build_kfetch_buf</td><td>競態，輸出亂掉</td><td>序列化，輸出正確</td></tr>
-          <tr><td>其中一個 panic</td><td>kernel crash</td><td>仍可能 crash，但不會是競態</td></tr>
+          <tr><td data-label="情境">兩個程式同時 open</td><td data-label="不加 mutex">兩者都進 read</td><td data-label="加 mutex (trylock)">第二個收到 EBUSY</td></tr>
+          <tr><td data-label="情境">並發 build_kfetch_buf</td><td data-label="不加 mutex">競態，輸出亂掉</td><td data-label="加 mutex (trylock)">序列化，輸出正確</td></tr>
+          <tr><td data-label="情境">其中一個 panic</td><td data-label="不加 mutex">kernel crash</td><td data-label="加 mutex (trylock)">仍可能 crash，但不會是競態</td></tr>
           </tbody>
           </table>
       <p>Kernel mutex 與 user-space `pthread_mutex_t` 最大的差異：<strong>kernel mutex 不能在中斷處理器（interrupt handler）裡使用</strong>（中斷不能睡眠）。中斷場景改用 `spinlock`。這個 `kfetch` 裝置在一般系統呼叫路徑，可以安全用 mutex。</p>

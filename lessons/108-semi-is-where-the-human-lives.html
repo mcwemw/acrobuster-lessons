@@ -30,10 +30,10 @@
           <tr><th>工程思維</th><th>在這種系統裡長什麼樣</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>Prompt</strong></td><td>提示不是咒語,是<strong>任務規格</strong>——交代目標、可用資料、不可違反的條件、成功判準;而且<strong>由領域專家寫</strong>,不是隨便誰</td></tr>
-          <tr><td><strong>Context</strong></td><td>不是一個全能大腦,而是<strong>分工</strong>:檢索、深度回顧、資料分析各由專門角色負責,各自備齊它那段需要的脈絡</td></tr>
-          <tr><td><strong>Harness</strong></td><td>把分析放進<strong>容器固定環境</strong>,換台機器也跑得出同結果——可重現不是口號,是基礎設施</td></tr>
-          <tr><td><strong>Loop</strong></td><td>模型有隨機性,同資料同提示每次走的路不完全一樣 → <strong>一次跑多條獨立路徑,再取彼此一致的結論</strong>,用重複取樣對沖隨機</td></tr>
+          <tr><td data-label="工程思維"><strong>Prompt</strong></td><td data-label="在這種系統裡長什麼樣">提示不是咒語,是<strong>任務規格</strong>——交代目標、可用資料、不可違反的條件、成功判準;而且<strong>由領域專家寫</strong>,不是隨便誰</td></tr>
+          <tr><td data-label="工程思維"><strong>Context</strong></td><td data-label="在這種系統裡長什麼樣">不是一個全能大腦,而是<strong>分工</strong>:檢索、深度回顧、資料分析各由專門角色負責,各自備齊它那段需要的脈絡</td></tr>
+          <tr><td data-label="工程思維"><strong>Harness</strong></td><td data-label="在這種系統裡長什麼樣">把分析放進<strong>容器固定環境</strong>,換台機器也跑得出同結果——可重現不是口號,是基礎設施</td></tr>
+          <tr><td data-label="工程思維"><strong>Loop</strong></td><td data-label="在這種系統裡長什麼樣">模型有隨機性,同資料同提示每次走的路不完全一樣 → <strong>一次跑多條獨立路徑,再取彼此一致的結論</strong>,用重複取樣對沖隨機</td></tr>
           </tbody>
           </table>
       <p><strong>最關鍵的一個反證</strong>:有人想「那我乾脆直接用最強的通用模型不就好了?」——把系統裡專門做檢索的元件換成一個更強的通用模型,它<strong>照樣跑得出</strong>完整的實驗方案;但人工逐筆核對發現,其中 <strong>44.5% 的引用文獻是虛構的</strong>。能力(跑得出東西)提升了,<strong>可靠的流程</strong>沒有。這兩件事是分開的。</p>

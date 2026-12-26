@@ -29,9 +29,9 @@
           <tr><th>攻擊者</th><th>能力</th><th>典型手法</th><th>對應防護</th></tr>
           </thead>
           <tbody>
-          <tr><td>Remote SW</td><td>只能透過網路/軟體接觸</td><td>Exploit、Malware、Rollback</td><td>Isolation、Secure Boot、Anti-Rollback</td></tr>
-          <tr><td>Local / Board</td><td>拿得到板子、碰得到接腳</td><td>JTAG/UART、Bus sniffing、Glitch</td><td>Debug Lock、Bus 加密、Anti-FI</td></tr>
-          <tr><td>Lab / Invasive</td><td>有設備、時間與多顆樣品</td><td>De-cap、FIB、Probing、DPA</td><td>Shielding、Masking、Invisible OTP</td></tr>
+          <tr><td data-label="攻擊者">Remote SW</td><td data-label="能力">只能透過網路/軟體接觸</td><td data-label="典型手法">Exploit、Malware、Rollback</td><td data-label="對應防護">Isolation、Secure Boot、Anti-Rollback</td></tr>
+          <tr><td data-label="攻擊者">Local / Board</td><td data-label="能力">拿得到板子、碰得到接腳</td><td data-label="典型手法">JTAG/UART、Bus sniffing、Glitch</td><td data-label="對應防護">Debug Lock、Bus 加密、Anti-FI</td></tr>
+          <tr><td data-label="攻擊者">Lab / Invasive</td><td data-label="能力">有設備、時間與多顆樣品</td><td data-label="典型手法">De-cap、FIB、Probing、DPA</td><td data-label="對應防護">Shielding、Masking、Invisible OTP</td></tr>
           </tbody>
           </table>
       <p>防到哪一級，靠 <strong>Attack Potential</strong> 量化：ISO/IEC 18045 用五個因素估一次攻擊的難度——Elapsed Time、Expertise、Knowledge of TOE、Window of Opportunity、Equipment（Common Criteria 的 AVA_VAN 據此評等）。設計目標只有一句：<strong>讓攻擊成本 > 資產價值。</strong> 不是做到無法攻破（不存在），而是讓攻破不划算。</p>

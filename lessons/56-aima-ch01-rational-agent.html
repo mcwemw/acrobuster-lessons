@@ -25,8 +25,8 @@
           <tr><th></th><th>像人類（Human-like）</th><th>理性（Rational）</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>思考</strong></td><td>Thinking Humanly（認知科學）</td><td>Thinking Rationally（邏輯推理）</td></tr>
-          <tr><td><strong>行動</strong></td><td>Acting Humanly（Turing Test）</td><td><strong>Acting Rationally ← R&N 選這個</strong></td></tr>
+          <tr><td data-label=""><strong>思考</strong></td><td data-label="像人類（Human-like）">Thinking Humanly（認知科學）</td><td data-label="理性（Rational）">Thinking Rationally（邏輯推理）</td></tr>
+          <tr><td data-label=""><strong>行動</strong></td><td data-label="像人類（Human-like）">Acting Humanly（Turing Test）</td><td data-label="理性（Rational）"><strong>Acting Rationally ← R&N 選這個</strong></td></tr>
           </tbody>
           </table>
       <ul>
@@ -46,10 +46,10 @@
           <tr><th>要素</th><th>說明</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>P</strong>erformance measure</td><td>績效測量：成功的標準（例：掃地機器人清潔面積）</td></tr>
-          <tr><td><strong>E</strong>nvironment</td><td>環境：代理人所在的世界（例：有地毯的房間）</td></tr>
-          <tr><td><strong>A</strong>ctuators</td><td>執行器：代理人可做的動作（例：前進/轉向/吸塵）</td></tr>
-          <tr><td><strong>S</strong>ensors</td><td>感知器：代理人接收環境訊號的管道（例：攝影機/碰撞感測）</td></tr>
+          <tr><td data-label="要素"><strong>P</strong>erformance measure</td><td data-label="說明">績效測量：成功的標準（例：掃地機器人清潔面積）</td></tr>
+          <tr><td data-label="要素"><strong>E</strong>nvironment</td><td data-label="說明">環境：代理人所在的世界（例：有地毯的房間）</td></tr>
+          <tr><td data-label="要素"><strong>A</strong>ctuators</td><td data-label="說明">執行器：代理人可做的動作（例：前進/轉向/吸塵）</td></tr>
+          <tr><td data-label="要素"><strong>S</strong>ensors</td><td data-label="說明">感知器：代理人接收環境訊號的管道（例：攝影機/碰撞感測）</td></tr>
           </tbody>
           </table>
       <blockquote>理性 ≠ 全知（Omniscient）。理性是在<em>現有資訊</em>下做最好的預期決策；若嘗試收集更多資訊能提升績效，理性代理人應這樣做（= 學習）。</blockquote>
@@ -62,13 +62,13 @@
           <tr><th>維度</th><th>選項</th><th>說明</th></tr>
           </thead>
           <tbody>
-          <tr><td>可觀察性</td><td>完全 / 部分</td><td>感測器能否看到環境完整狀態</td></tr>
-          <tr><td>代理人數</td><td>單一 / 多</td><td>是否有其他代理人影響結果</td></tr>
-          <tr><td>確定性</td><td>確定 / 隨機（/ 策略性）</td><td>下一狀態是否完全由當前狀態+行動決定</td></tr>
-          <tr><td>情節性</td><td>情節 / 序列</td><td>行動是否影響未來情節</td></tr>
-          <tr><td>動態性</td><td>靜態 / 動態（/ 半動態）</td><td>環境是否在代理人決策時自行改變</td></tr>
-          <tr><td>離散性</td><td>離散 / 連續</td><td>狀態/時間/感知/行動是否有限可數</td></tr>
-          <tr><td>知識</td><td>已知 / 未知</td><td>環境規則是否事先已知</td></tr>
+          <tr><td data-label="維度">可觀察性</td><td data-label="選項">完全 / 部分</td><td data-label="說明">感測器能否看到環境完整狀態</td></tr>
+          <tr><td data-label="維度">代理人數</td><td data-label="選項">單一 / 多</td><td data-label="說明">是否有其他代理人影響結果</td></tr>
+          <tr><td data-label="維度">確定性</td><td data-label="選項">確定 / 隨機（/ 策略性）</td><td data-label="說明">下一狀態是否完全由當前狀態+行動決定</td></tr>
+          <tr><td data-label="維度">情節性</td><td data-label="選項">情節 / 序列</td><td data-label="說明">行動是否影響未來情節</td></tr>
+          <tr><td data-label="維度">動態性</td><td data-label="選項">靜態 / 動態（/ 半動態）</td><td data-label="說明">環境是否在代理人決策時自行改變</td></tr>
+          <tr><td data-label="維度">離散性</td><td data-label="選項">離散 / 連續</td><td data-label="說明">狀態/時間/感知/行動是否有限可數</td></tr>
+          <tr><td data-label="維度">知識</td><td data-label="選項">已知 / 未知</td><td data-label="說明">環境規則是否事先已知</td></tr>
           </tbody>
           </table>
       <p>例：西洋棋 = 完全可觀察、雙代理人、確定、序列、靜態、離散、已知。</p>

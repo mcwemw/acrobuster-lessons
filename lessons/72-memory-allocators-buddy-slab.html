@@ -67,10 +67,10 @@ kfree(p);</code></pre>
           <tr><th></th><th>Buddy System</th><th>Slab/SLUB</th><th>`vmalloc`</th></tr>
           </thead>
           <tbody>
-          <tr><td>物理連續</td><td>✅ 是</td><td>✅ 是（在 slab 內）</td><td>❌ 否（page table 映射）</td></tr>
-          <tr><td>最小粒度</td><td>1 page (4KB)</td><td>object size</td><td>1 page</td></tr>
-          <tr><td>速度</td><td>中</td><td>快（per-CPU cache hot）</td><td>慢（需修改 page table）</td></tr>
-          <tr><td>適合</td><td>DMA（需連續）</td><td>struct 小物件</td><td>大型不需連續的 buffer</td></tr>
+          <tr><td data-label="">物理連續</td><td data-label="Buddy System">✅ 是</td><td data-label="Slab/SLUB">✅ 是（在 slab 內）</td><td data-label="`vmalloc`">❌ 否（page table 映射）</td></tr>
+          <tr><td data-label="">最小粒度</td><td data-label="Buddy System">1 page (4KB)</td><td data-label="Slab/SLUB">object size</td><td data-label="`vmalloc`">1 page</td></tr>
+          <tr><td data-label="">速度</td><td data-label="Buddy System">中</td><td data-label="Slab/SLUB">快（per-CPU cache hot）</td><td data-label="`vmalloc`">慢（需修改 page table）</td></tr>
+          <tr><td data-label="">適合</td><td data-label="Buddy System">DMA（需連續）</td><td data-label="Slab/SLUB">struct 小物件</td><td data-label="`vmalloc`">大型不需連續的 buffer</td></tr>
           </tbody>
           </table>
       <p><strong>GFP flags 選型</strong>：</p>

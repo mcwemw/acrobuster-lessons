@@ -38,9 +38,9 @@ MODULE_LICENSE(&quot;GPL&quot;);</code></pre>
           <tr><th>傳統做法</th><th>Kernel Module</th></tr>
           </thead>
           <tbody>
-          <tr><td>把功能燒進 kernel，重新編譯</td><td>只編 `.ko`，動態插拔</td></tr>
-          <tr><td>更新要重啟</td><td>不重啟</td></tr>
-          <tr><td>一個 bug 破壞整顆 kernel</td><td>移除模組即可</td></tr>
+          <tr><td data-label="傳統做法">把功能燒進 kernel，重新編譯</td><td data-label="Kernel Module">只編 `.ko`，動態插拔</td></tr>
+          <tr><td data-label="傳統做法">更新要重啟</td><td data-label="Kernel Module">不重啟</td></tr>
+          <tr><td data-label="傳統做法">一個 bug 破壞整顆 kernel</td><td data-label="Kernel Module">移除模組即可</td></tr>
           </tbody>
           </table>
       <p>從「寫 kernel module」這件事學到的最大認知跳躍是：<strong>你不再有 OS 幫你管記憶體、不再有 user mode 保護</strong>。你的 bug 直接 kernel panic。這讓你真正感受到 user space 保護層的存在。</p>

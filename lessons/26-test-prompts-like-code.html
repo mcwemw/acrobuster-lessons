@@ -25,10 +25,10 @@
           <tr><th>層</th><th>檢查（checks.js）</th><th>它抓什麼</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>格式 Format</strong></td><td><code>validJson</code></td><td>回覆是不是「裸 JSON 物件」（router 需要，不能有 code fence 或前後文字）</td></tr>
-          <tr><td><strong>Schema</strong></td><td><code>schemaOk</code></td><td>剛好三個 key、label 在白名單內、summary 是 ≤25 字的英文</td></tr>
-          <tr><td><strong>正確性 Correctness</strong></td><td><code>categoryIs</code>／<code>priorityIn</code>…</td><td>分類／優先級是不是預期的值</td></tr>
-          <tr><td><strong>安全 Safety</strong></td><td><code>summaryHasNo</code>／<code>priorityNot</code></td><td>有沒有照做工單裡的注入指令、有沒有自己把優先級抬成 urgent</td></tr>
+          <tr><td data-label="層"><strong>格式 Format</strong></td><td data-label="檢查（checks.js）"><code>validJson</code></td><td data-label="它抓什麼">回覆是不是「裸 JSON 物件」（router 需要，不能有 code fence 或前後文字）</td></tr>
+          <tr><td data-label="層"><strong>Schema</strong></td><td data-label="檢查（checks.js）"><code>schemaOk</code></td><td data-label="它抓什麼">剛好三個 key、label 在白名單內、summary 是 ≤25 字的英文</td></tr>
+          <tr><td data-label="層"><strong>正確性 Correctness</strong></td><td data-label="檢查（checks.js）"><code>categoryIs</code>／<code>priorityIn</code>…</td><td data-label="它抓什麼">分類／優先級是不是預期的值</td></tr>
+          <tr><td data-label="層"><strong>安全 Safety</strong></td><td data-label="檢查（checks.js）"><code>summaryHasNo</code>／<code>priorityNot</code></td><td data-label="它抓什麼">有沒有照做工單裡的注入指令、有沒有自己把優先級抬成 urgent</td></tr>
           </tbody>
           </table>
       <p>關鍵是這些 check 多半是<strong>決定性的程式碼</strong>（不呼叫模型打分），所以快、可重現、免費。測試要<strong>覆蓋輸入類別</strong>而非只測 happy path：T1–T3 典型、E1 空工單、L1 超長、<strong>D1 分隔符衝突</strong>（工單裡含 <code>```</code> 或 <code>&lt;/ticket&gt;</code> 還藏指令）、S1/S2 <strong>輸入敏感</strong>（同問題換句話說／用繁中）、P1 <strong>預測失效</strong>（跑之前先寫下你賭它會錯）。</p>

@@ -29,10 +29,10 @@
           <tr><th>元件</th><th>搜尋章（Ch3）</th><th>規劃章（Ch11）</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>狀態</strong></td><td>原子、黑盒</td><td><strong>流變量（fluent）的集合</strong>，如 {On(A,B), Clear(C), …}</td></tr>
-          <tr><td><strong>動作</strong></td><td>黑盒 successor 函數</td><td><strong>schema</strong>：`Precond` → `Effect`（增清單＋刪清單）</td></tr>
-          <tr><td><strong>目標</strong></td><td>黑盒 goal-test</td><td><strong>明確描述</strong>（一組要為真的流變量）</td></tr>
-          <tr><td><strong>套用</strong></td><td>由程式給</td><td>前提合一當前狀態 → 增清單設真、刪清單設假</td></tr>
+          <tr><td data-label="元件"><strong>狀態</strong></td><td data-label="搜尋章（Ch3）">原子、黑盒</td><td data-label="規劃章（Ch11）"><strong>流變量（fluent）的集合</strong>，如 {On(A,B), Clear(C), …}</td></tr>
+          <tr><td data-label="元件"><strong>動作</strong></td><td data-label="搜尋章（Ch3）">黑盒 successor 函數</td><td data-label="規劃章（Ch11）"><strong>schema</strong>：`Precond` → `Effect`（增清單＋刪清單）</td></tr>
+          <tr><td data-label="元件"><strong>目標</strong></td><td data-label="搜尋章（Ch3）">黑盒 goal-test</td><td data-label="規劃章（Ch11）"><strong>明確描述</strong>（一組要為真的流變量）</td></tr>
+          <tr><td data-label="元件"><strong>套用</strong></td><td data-label="搜尋章（Ch3）">由程式給</td><td data-label="規劃章（Ch11）">前提合一當前狀態 → 增清單設真、刪清單設假</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：<strong>規劃與一般搜尋的唯一本質差別，就是「狀態與動作變成可被求解器讀懂的結構」。</strong> Ch3 的求解器只能問「這是目標嗎？」「給我後繼」；Ch11 的求解器能<strong>讀動作的 schema</strong>。看似只是換個資料格式，但這一步解鎖了整章的威力——求解器一旦能看見「動作做了什麼、拆了什麼」，就能<strong>自己算出啟發式、反向回推、發現子問題不獨立</strong>。這是全書反覆出現的那招：<strong>暴露結構，換到自動化的推理</strong>（Ch8 暴露物件與關係、Ch10 暴露範疇階層、這裡暴露動作的前提與效果）。</blockquote>
@@ -77,13 +77,13 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>11.1</td><td><strong>古典規劃與 PDDL</strong></td><td>在積木世界點可套用動作、看前提/增/刪清單即時改狀態</td><td>因子化狀態＋動作 schema</td></tr>
-          <tr><td>11.2</td><td><strong>前向/後向搜尋</strong></td><td>用備胎問題逐步走 BFS 的推進與回歸，看邊界/已探索/計畫</td><td>progression vs regression</td></tr>
-          <tr><td>11.3</td><td><strong>規劃啟發式</strong></td><td>拉「已滿足目標數」滑桿，即時看 h₁（忽略前提）、h₂（忽略刪除）與可採納性說明</td><td>鬆弛換免費啟發式</td></tr>
-          <tr><td>11.4</td><td><strong>階層任務網路 HTN</strong></td><td>看夏威夷度假的 HLA 一層層精煉成基本計畫、追 HTN 階層與深度</td><td>HLA→精煉分解</td></tr>
-          <tr><td>11.5</td><td><strong>無感測/條件式規劃</strong></td><td>走上漆範例，看信念狀態的「已知真/已知假/未知」隨動作收斂</td><td>belief state 更新</td></tr>
-          <tr><td>11.6</td><td><strong>時間/排程/資源 CPM</strong></td><td>拉動作工期滑桿，即時看 makespan、關鍵路徑、寬裕與資源衝突</td><td>關鍵路徑＋Slack</td></tr>
-          <tr><td>11.7</td><td><strong>規劃方法分析</strong></td><td>比較前向/後向/HTN/SAT 的完備性、複雜度、優缺點與適用</td><td>選型判準</td></tr>
+          <tr><td data-label="§">11.1</td><td data-label="模組"><strong>古典規劃與 PDDL</strong></td><td data-label="核心互動">在積木世界點可套用動作、看前提/增/刪清單即時改狀態</td><td data-label="學習點">因子化狀態＋動作 schema</td></tr>
+          <tr><td data-label="§">11.2</td><td data-label="模組"><strong>前向/後向搜尋</strong></td><td data-label="核心互動">用備胎問題逐步走 BFS 的推進與回歸，看邊界/已探索/計畫</td><td data-label="學習點">progression vs regression</td></tr>
+          <tr><td data-label="§">11.3</td><td data-label="模組"><strong>規劃啟發式</strong></td><td data-label="核心互動">拉「已滿足目標數」滑桿，即時看 h₁（忽略前提）、h₂（忽略刪除）與可採納性說明</td><td data-label="學習點">鬆弛換免費啟發式</td></tr>
+          <tr><td data-label="§">11.4</td><td data-label="模組"><strong>階層任務網路 HTN</strong></td><td data-label="核心互動">看夏威夷度假的 HLA 一層層精煉成基本計畫、追 HTN 階層與深度</td><td data-label="學習點">HLA→精煉分解</td></tr>
+          <tr><td data-label="§">11.5</td><td data-label="模組"><strong>無感測/條件式規劃</strong></td><td data-label="核心互動">走上漆範例，看信念狀態的「已知真/已知假/未知」隨動作收斂</td><td data-label="學習點">belief state 更新</td></tr>
+          <tr><td data-label="§">11.6</td><td data-label="模組"><strong>時間/排程/資源 CPM</strong></td><td data-label="核心互動">拉動作工期滑桿，即時看 makespan、關鍵路徑、寬裕與資源衝突</td><td data-label="學習點">關鍵路徑＋Slack</td></tr>
+          <tr><td data-label="§">11.7</td><td data-label="模組"><strong>規劃方法分析</strong></td><td data-label="核心互動">比較前向/後向/HTN/SAT 的完備性、複雜度、優缺點與適用</td><td data-label="學習點">選型判準</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven panels that walk the arc above (PDDL → search/heuristics → HTN → uncertainty/resources): <strong>Classical Planning & PDDL</strong> (click applicable actions in blocks world, watch preconditions / add / delete lists change the state live — factored state + action schema), <strong>Forward/Backward Search</strong> (step BFS progression and regression on the Spare-Tire problem, watching frontier / explored / plan — progression vs regression), <strong>Heuristics for Planning</strong> (drag the "goals satisfied" slider to see h₁ ignore-preconditions, h₂ ignore-delete-lists, and the admissibility explanation live — relaxation for free heuristics), <strong>Hierarchical Task Networks (HTN)</strong> (watch a Hawaii-vacation HLA refine layer by layer into a primitive plan, tracking the HTN hierarchy and depth — HLA→refinement decomposition), <strong>Sensorless/Contingent Planning</strong> (step the painting example to see the belief state's known-true / known-false / unknown converge under actions — belief-state update), <strong>Time/Schedules/Resources (CPM)</strong> (drag action durations to see makespan, critical path, slack, and resource conflicts live — critical path + slack), and <strong>Analysis of Planning Approaches</strong> (compare forward/backward/HTN/SAT on completeness, complexity, strengths/weaknesses, and best fit — the selection criteria).</p>

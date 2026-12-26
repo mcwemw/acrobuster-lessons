@@ -54,10 +54,10 @@ shmctl(shmid, IPC_RMID, NULL);</code></pre>
           <tr><th>機制</th><th>吞吐量</th><th>需複製</th><th>適用場景</th></tr>
           </thead>
           <tbody>
-          <tr><td>Shared Memory</td><td>★★★★★</td><td>否</td><td>大量資料、同機器</td></tr>
-          <tr><td>Pipe / FIFO</td><td>★★★</td><td>是（kernel buffer）</td><td>串流、parent↔child</td></tr>
-          <tr><td>Socket</td><td>★★</td><td>是（2次）</td><td>跨機器、跨語言</td></tr>
-          <tr><td>Message Queue</td><td>★★★</td><td>是</td><td>訊息型、有邊界</td></tr>
+          <tr><td data-label="機制">Shared Memory</td><td data-label="吞吐量">★★★★★</td><td data-label="需複製">否</td><td data-label="適用場景">大量資料、同機器</td></tr>
+          <tr><td data-label="機制">Pipe / FIFO</td><td data-label="吞吐量">★★★</td><td data-label="需複製">是（kernel buffer）</td><td data-label="適用場景">串流、parent↔child</td></tr>
+          <tr><td data-label="機制">Socket</td><td data-label="吞吐量">★★</td><td data-label="需複製">是（2次）</td><td data-label="適用場景">跨機器、跨語言</td></tr>
+          <tr><td data-label="機制">Message Queue</td><td data-label="吞吐量">★★★</td><td data-label="需複製">是</td><td data-label="適用場景">訊息型、有邊界</td></tr>
           </tbody>
           </table>
       <p class="en">POSIX shared memory (`shm_open` + `mmap`) maps the same physical pages into two or more processes' virtual address spaces. No data is copied — a write in process A is immediately visible in process B. That's also the danger: without synchronization, concurrent writes corrupt the data. Use a POSIX semaphore (`sem_open`) or a `pthread_mutex` with `PTHREAD_PROCESS_SHARED` as the guard.</p>

@@ -162,9 +162,9 @@
           <tr><th></th><th>Duty＝值班</th><th>Duty＝沒值</th><th>列加（邊際）</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>Rain＝下雨</strong></td><td>0.20</td><td>0.10</td><td><strong>P(下雨)=0.30</strong></td></tr>
-          <tr><td><strong>Rain＝沒雨</strong></td><td>0.30</td><td>0.40</td><td><strong>P(沒雨)=0.70</strong></td></tr>
-          <tr><td><strong>欄加（邊際）</strong></td><td><strong>P(值班)=0.50</strong></td><td>P(沒值)=0.50</td><td>合計 1.00</td></tr>
+          <tr><td data-label=""><strong>Rain＝下雨</strong></td><td data-label="Duty＝值班">0.20</td><td data-label="Duty＝沒值">0.10</td><td data-label="列加（邊際）"><strong>P(下雨)=0.30</strong></td></tr>
+          <tr><td data-label=""><strong>Rain＝沒雨</strong></td><td data-label="Duty＝值班">0.30</td><td data-label="Duty＝沒值">0.40</td><td data-label="列加（邊際）"><strong>P(沒雨)=0.70</strong></td></tr>
+          <tr><td data-label=""><strong>欄加（邊際）</strong></td><td data-label="Duty＝值班"><strong>P(值班)=0.50</strong></td><td data-label="Duty＝沒值">P(沒值)=0.50</td><td data-label="列加（邊際）">合計 1.00</td></tr>
           </tbody>
           </table>
       <ul>
@@ -342,12 +342,12 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>12.1–2</td><td><strong>Probability Axiom Explorer</strong></td><td>拉 P(A)、P(B)、P(A∩B) 滑桿，看柯氏三公理與排容原理即時成立/違反</td><td>機率是 0–1 的度量，公理約束它</td></tr>
-          <tr><td>12.3</td><td><strong>Joint Distribution Table</strong></td><td>點 2×2×2（蛀牙×牙痛×探針）聯合表的格子下條件，看邊際化/正規化</td><td>任何查詢都從 full joint 算出</td></tr>
-          <tr><td>12.4</td><td><strong>Independence Explorer</strong></td><td>調「相依偏移」，比較「獨立聯合 P(A)P(B)」與「實際聯合」</td><td>獨立 ⟺ 聯合可拆成因子相乘</td></tr>
-          <tr><td>12.5</td><td><strong>Bayes' Rule Demo</strong></td><td>逐步跑腦膜炎例：先驗→概似→證據→後驗，五步動畫</td><td>後驗 ∝ 先驗 × 概似，用證據更新信念</td></tr>
-          <tr><td>12.6</td><td><strong>Naive Bayes Classifier</strong></td><td>勾選特徵詞（選舉/股票/降雨…），看四類別後驗長條即時更新</td><td>條件獨立證據一條條乘進來</td></tr>
-          <tr><td>12.7</td><td><strong>Wumpus World Uncertainty</strong></td><td>標微風/安全格，看各格 P(陷阱) 用邊界列舉更新</td><td>機率版知識庫推論在測試床運作</td></tr>
+          <tr><td data-label="§">12.1–2</td><td data-label="模組"><strong>Probability Axiom Explorer</strong></td><td data-label="核心互動">拉 P(A)、P(B)、P(A∩B) 滑桿，看柯氏三公理與排容原理即時成立/違反</td><td data-label="學習點">機率是 0–1 的度量，公理約束它</td></tr>
+          <tr><td data-label="§">12.3</td><td data-label="模組"><strong>Joint Distribution Table</strong></td><td data-label="核心互動">點 2×2×2（蛀牙×牙痛×探針）聯合表的格子下條件，看邊際化/正規化</td><td data-label="學習點">任何查詢都從 full joint 算出</td></tr>
+          <tr><td data-label="§">12.4</td><td data-label="模組"><strong>Independence Explorer</strong></td><td data-label="核心互動">調「相依偏移」，比較「獨立聯合 P(A)P(B)」與「實際聯合」</td><td data-label="學習點">獨立 ⟺ 聯合可拆成因子相乘</td></tr>
+          <tr><td data-label="§">12.5</td><td data-label="模組"><strong>Bayes' Rule Demo</strong></td><td data-label="核心互動">逐步跑腦膜炎例：先驗→概似→證據→後驗，五步動畫</td><td data-label="學習點">後驗 ∝ 先驗 × 概似，用證據更新信念</td></tr>
+          <tr><td data-label="§">12.6</td><td data-label="模組"><strong>Naive Bayes Classifier</strong></td><td data-label="核心互動">勾選特徵詞（選舉/股票/降雨…），看四類別後驗長條即時更新</td><td data-label="學習點">條件獨立證據一條條乘進來</td></tr>
+          <tr><td data-label="§">12.7</td><td data-label="模組"><strong>Wumpus World Uncertainty</strong></td><td data-label="核心互動">標微風/安全格，看各格 P(陷阱) 用邊界列舉更新</td><td data-label="學習點">機率版知識庫推論在測試床運作</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six panels that walk the whole arc above (probability axioms → full joint → independence → Bayes → naive Bayes): <strong>Probability Axiom Explorer</strong> (drag P(A), P(B), P(A∩B) and watch the Kolmogorov axioms and inclusion–exclusion hold or break), <strong>Joint Distribution Table</strong> (click cells of the 2×2×2 Cavity×Toothache×Catch joint to condition, and see marginalization/normalization), <strong>Independence Explorer</strong> (tune a dependency offset and compare the independent joint P(A)P(B) against the actual joint), <strong>Bayes' Rule Demo</strong> (step through the meningitis example: prior→likelihood→evidence→posterior), <strong>Naive Bayes Classifier</strong> (toggle feature words and watch the four class posteriors update — conditionally independent evidence multiplied in), and <strong>Wumpus World Uncertainty</strong> (mark breeze/safe cells and watch each cell's P(pit) update by frontier enumeration — probabilistic KB inference on the classic testbed).</p>

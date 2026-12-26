@@ -29,9 +29,9 @@
           <tr><th>介面</th><th>做什麼</th><th>關鍵性質</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>TELL(KB, 句子)</strong></td><td>把新知識（感知、公理）加進 KB</td><td>知識是<strong>宣告式</strong>的——說「世界是什麼」，不是「怎麼算」</td></tr>
-          <tr><td><strong>ASK(KB, 查詢)</strong></td><td>問「KB 蘊涵這句嗎？」</td><td>答案必須只回傳 <strong>KB 蘊涵（entail）</strong> 的結論</td></tr>
-          <tr><td><strong>inference 演算法</strong></td><td>實作 ASK 的那顆引擎</td><td><strong>領域無關</strong>：同一顆引擎服務任何 KB</td></tr>
+          <tr><td data-label="介面"><strong>TELL(KB, 句子)</strong></td><td data-label="做什麼">把新知識（感知、公理）加進 KB</td><td data-label="關鍵性質">知識是<strong>宣告式</strong>的——說「世界是什麼」，不是「怎麼算」</td></tr>
+          <tr><td data-label="介面"><strong>ASK(KB, 查詢)</strong></td><td data-label="做什麼">問「KB 蘊涵這句嗎？」</td><td data-label="關鍵性質">答案必須只回傳 <strong>KB 蘊涵（entail）</strong> 的結論</td></tr>
+          <tr><td data-label="介面"><strong>inference 演算法</strong></td><td data-label="做什麼">實作 ASK 的那顆引擎</td><td data-label="關鍵性質"><strong>領域無關</strong>：同一顆引擎服務任何 KB</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：Ch3–6 的代理把「知識」和「演算法」綁死在一起（搜尋問題的 `RESULT`、CSP 的約束都是寫死的程式）。Ch7 的突破是<strong>把兩者拆開</strong>——知識寫成<strong>宣告式句子</strong>存進 KB，推論交給<strong>一顆領域無關的引擎</strong>。於是「加一條新規則」只要 TELL 一句話，不必改演算法。這就是 declarative 的威力，也是後面邏輯程式、知識庫、乃至今天 RAG「把知識外置、推論內置」的祖型。</blockquote>
@@ -98,8 +98,8 @@
           <tr><th>健全 ↓ ＼ 完備 →</th><th>完備 ✓（不遺漏）</th><th>完備 ✗（會漏）</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>健全 ✓（不說謊）</strong></td><td><span class="tag-pass">理想引擎</span> ⊢ 恰好＝⊨：TT-ENTAILS／DPLL／resolution／Horn 鏈結</td><td><span class="tag-warn">安全但會漏</span> 推出的都對，但有些真的證不到：WalkSAT、短路 PL-TRUE?</td></tr>
-          <tr><td><strong>健全 ✗（會說謊）</strong></td><td><span class="tag-fail">完備卻無價值</span> 什麼都「推」得出（含假的），完備等於沒用</td><td><span class="tag-fail">最糟</span> 又漏又說謊，毫無保證</td></tr>
+          <tr><td data-label="健全 ↓ ＼ 完備 →"><strong>健全 ✓（不說謊）</strong></td><td data-label="完備 ✓（不遺漏）"><span class="tag-pass">理想引擎</span> ⊢ 恰好＝⊨：TT-ENTAILS／DPLL／resolution／Horn 鏈結</td><td data-label="完備 ✗（會漏）"><span class="tag-warn">安全但會漏</span> 推出的都對，但有些真的證不到：WalkSAT、短路 PL-TRUE?</td></tr>
+          <tr><td data-label="健全 ↓ ＼ 完備 →"><strong>健全 ✗（會說謊）</strong></td><td data-label="完備 ✓（不遺漏）"><span class="tag-fail">完備卻無價值</span> 什麼都「推」得出（含假的），完備等於沒用</td><td data-label="完備 ✗（會漏）"><span class="tag-fail">最糟</span> 又漏又說謊，毫無保證</td></tr>
           </tbody>
           </table>
       <p class="en"><strong>The sound × complete quadrant.</strong> The single question "can I trust this engine?" splits into two <em>independent</em> gates — does it <em>lie</em> (soundness) and does it <em>miss</em> (completeness). The four cells: <strong>sound ✓ + complete ✓</strong> = the ideal engine where ⊢ coincides exactly with ⊨ (TT-ENTAILS, DPLL, resolution, Horn chaining); <strong>sound ✓ + complete ✗</strong> = safe but lossy — everything derived is correct, but some true things can't be reached (WalkSAT, the short-circuit PL-TRUE?); <strong>sound ✗ + complete ✓</strong> = complete yet worthless — it can "derive" anything, including falsehoods, so completeness is meaningless; <strong>sound ✗ + complete ✗</strong> = the worst — it both misses and lies, no guarantee at all. The lesson: completeness only has value <em>on top of</em> soundness — first never lie, then try not to miss.</p>
@@ -188,11 +188,11 @@
           <tr><th>演算法 algorithm</th><th>路 family</th><th>一句話做法</th><th>健全</th><th>完備</th><th>複雜度／特點</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>TT-ENTAILS?</strong></td><td>模型檢查</td><td>列所有 2ⁿ 模型逐一檢查</td><td><span class="tag-pass">✓</span></td><td><span class="tag-pass">✓</span></td><td>O(2ⁿ)，概念最乾淨</td></tr>
-          <tr><td><strong>DPLL</strong></td><td>模型檢查</td><td>CNF 回溯＋單元傳播＋純符號＋提早終止</td><td><span class="tag-pass">✓</span></td><td><span class="tag-pass">✓</span></td><td>最壞指數，現代 SAT solver 骨架</td></tr>
-          <tr><td><strong>WalkSAT</strong></td><td>模型檢查</td><td>隨機賦值，每步翻一符號讓滿足子句變多</td><td><span class="tag-pass">✓</span></td><td><span class="tag-fail">✗</span></td><td>區域搜尋，大型可滿足極快（找不到 ≠ 不可滿足）</td></tr>
-          <tr><td><strong>resolution 解消</strong></td><td>定理證明</td><td>KB∧¬β→CNF，對互補文字解消到空子句 ∅</td><td><span class="tag-pass">✓</span></td><td><span class="tag-warn">反駁完備</span></td><td>最壞指數，反證法（證 ¬β 矛盾）</td></tr>
-          <tr><td><strong>前向／後向鏈結</strong></td><td>定理證明</td><td>限定句；前向＝資料驅動／後向＝目標驅動(Prolog)</td><td><span class="tag-pass">✓</span></td><td><span class="tag-pass">✓</span></td><td>線性時間（僅限 Horn／定句）</td></tr>
+          <tr><td data-label="演算法 algorithm"><strong>TT-ENTAILS?</strong></td><td data-label="路 family">模型檢查</td><td data-label="一句話做法">列所有 2ⁿ 模型逐一檢查</td><td data-label="健全"><span class="tag-pass">✓</span></td><td data-label="完備"><span class="tag-pass">✓</span></td><td data-label="複雜度／特點">O(2ⁿ)，概念最乾淨</td></tr>
+          <tr><td data-label="演算法 algorithm"><strong>DPLL</strong></td><td data-label="路 family">模型檢查</td><td data-label="一句話做法">CNF 回溯＋單元傳播＋純符號＋提早終止</td><td data-label="健全"><span class="tag-pass">✓</span></td><td data-label="完備"><span class="tag-pass">✓</span></td><td data-label="複雜度／特點">最壞指數，現代 SAT solver 骨架</td></tr>
+          <tr><td data-label="演算法 algorithm"><strong>WalkSAT</strong></td><td data-label="路 family">模型檢查</td><td data-label="一句話做法">隨機賦值，每步翻一符號讓滿足子句變多</td><td data-label="健全"><span class="tag-pass">✓</span></td><td data-label="完備"><span class="tag-fail">✗</span></td><td data-label="複雜度／特點">區域搜尋，大型可滿足極快（找不到 ≠ 不可滿足）</td></tr>
+          <tr><td data-label="演算法 algorithm"><strong>resolution 解消</strong></td><td data-label="路 family">定理證明</td><td data-label="一句話做法">KB∧¬β→CNF，對互補文字解消到空子句 ∅</td><td data-label="健全"><span class="tag-pass">✓</span></td><td data-label="完備"><span class="tag-warn">反駁完備</span></td><td data-label="複雜度／特點">最壞指數，反證法（證 ¬β 矛盾）</td></tr>
+          <tr><td data-label="演算法 algorithm"><strong>前向／後向鏈結</strong></td><td data-label="路 family">定理證明</td><td data-label="一句話做法">限定句；前向＝資料驅動／後向＝目標驅動(Prolog)</td><td data-label="健全"><span class="tag-pass">✓</span></td><td data-label="完備"><span class="tag-pass">✓</span></td><td data-label="複雜度／特點">線性時間（僅限 Horn／定句）</td></tr>
           </tbody>
           </table>
       <p class="en"><strong>Five inference algorithms at a glance.</strong> <em>Model checking</em> — <strong>TT-ENTAILS?</strong> (check all 2ⁿ models; sound+complete; O(2ⁿ), conceptually cleanest), <strong>DPLL</strong> (CNF backtracking + unit propagation + pure symbol + early termination; sound+complete; exponential worst case but the skeleton of modern SAT solvers), <strong>WalkSAT</strong> (random assignment, flip a symbol to satisfy more clauses; sound but <strong>incomplete</strong> — failure ≠ unsatisfiable; local search, very fast on large satisfiable instances). <em>Theorem proving</em> — <strong>resolution</strong> (KB∧¬β→CNF, resolve complementary literals to the empty clause ∅; <strong>refutation-complete</strong>; proof by contradiction), <strong>forward/backward chaining</strong> (definite clauses only; sound+complete; <strong>linear time</strong>; backward = Prolog's goal-driven model).</p>
@@ -399,10 +399,10 @@
           <tr><th>P</th><th>Q</th><th>R</th><th>KB 為真?</th><th>則 R</th></tr>
           </thead>
           <tbody>
-          <tr><td>T</td><td>T</td><td>T</td><td><span class="tag-pass">✓ 唯一</span></td><td>T</td></tr>
-          <tr><td>T</td><td>T</td><td>F</td><td><span class="tag-fail">✗</span> Q⇒R 假</td><td>–</td></tr>
-          <tr><td>T</td><td>F</td><td>–</td><td><span class="tag-fail">✗</span> P⇒Q 假</td><td>–</td></tr>
-          <tr><td>F</td><td>–</td><td>–</td><td><span class="tag-fail">✗</span> P 假</td><td>–</td></tr>
+          <tr><td data-label="P">T</td><td data-label="Q">T</td><td data-label="R">T</td><td data-label="KB 為真?"><span class="tag-pass">✓ 唯一</span></td><td data-label="則 R">T</td></tr>
+          <tr><td data-label="P">T</td><td data-label="Q">T</td><td data-label="R">F</td><td data-label="KB 為真?"><span class="tag-fail">✗</span> Q⇒R 假</td><td data-label="則 R">–</td></tr>
+          <tr><td data-label="P">T</td><td data-label="Q">F</td><td data-label="R">–</td><td data-label="KB 為真?"><span class="tag-fail">✗</span> P⇒Q 假</td><td data-label="則 R">–</td></tr>
+          <tr><td data-label="P">F</td><td data-label="Q">–</td><td data-label="R">–</td><td data-label="KB 為真?"><span class="tag-fail">✗</span> P 假</td><td data-label="則 R">–</td></tr>
           </tbody>
           </table>
       <blockquote>8 列裡只有 <strong>P=Q=R=T</strong> 一列讓 KB 真，其中 R=T → <strong>KB⊨R</strong>。概念最乾淨，但符號一多就 O(2ⁿ) 爆掉。</blockquote>
@@ -536,9 +536,9 @@
           <tr><th>任務類型（PREP 例證）</th><th>KB 子句形狀</th><th>選到的工具</th><th>代價</th></tr>
           </thead>
           <tbody>
-          <tr><td>診斷／專家系統（`發燒∧咳嗽⇒感冒`，全定句）</td><td>定句 Horn</td><td><span class="tag-pass">前向／後向鏈結</span></td><td>線性 ✓</td></tr>
-          <tr><td>電路／驗證／一般蘊涵且要<strong>保證完備</strong></td><td>一般 CNF</td><td>resolution 反證</td><td>指數最壞·反駁完備</td></tr>
-          <tr><td>排程／著色／SAT（只問有無滿足解）</td><td>CNF</td><td><span class="tag-warn">DPLL／WalkSAT</span></td><td>DPLL 完備·WalkSAT 快但不完備</td></tr>
+          <tr><td data-label="任務類型（PREP 例證）">診斷／專家系統（`發燒∧咳嗽⇒感冒`，全定句）</td><td data-label="KB 子句形狀">定句 Horn</td><td data-label="選到的工具"><span class="tag-pass">前向／後向鏈結</span></td><td data-label="代價">線性 ✓</td></tr>
+          <tr><td data-label="任務類型（PREP 例證）">電路／驗證／一般蘊涵且要<strong>保證完備</strong></td><td data-label="KB 子句形狀">一般 CNF</td><td data-label="選到的工具">resolution 反證</td><td data-label="代價">指數最壞·反駁完備</td></tr>
+          <tr><td data-label="任務類型（PREP 例證）">排程／著色／SAT（只問有無滿足解）</td><td data-label="KB 子句形狀">CNF</td><td data-label="選到的工具"><span class="tag-warn">DPLL／WalkSAT</span></td><td data-label="代價">DPLL 完備·WalkSAT 快但不完備</td></tr>
           </tbody>
           </table>
       <p class="en"><strong>Pick the tool, crayfish-style (PREP, plain version).</strong> One rule: ask <em>what clause shape is the KB</em>, and the tool surfaces. <strong>IKARI the doctor</strong> — diagnostic rules like `fever∧cough⇒flu` are all definite clauses → forward/backward <strong>chaining</strong> (linear). <strong>Manten the auditor</strong> — checking whether the house rules contradict, needing guaranteed completeness → general CNF → <strong>resolution</strong> refutation (exponential worst case but refutation-complete). <strong>5A10 the scheduler</strong> — a duty roster / seating is a SAT encoding, just "does a satisfying world exist?" → <strong>DPLL</strong> (complete) or <strong>WalkSAT</strong> (fast, tolerates incompleteness). Right shape → the cheap linear tool; general shape → pay the exponential price. Replace "which algorithm?" with "what clause shape is my KB?"</p>
@@ -556,13 +556,13 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>7.1</td><td><strong>KB-Agent</strong></td><td>逐步播放 感知→TELL→ASK→動作；切「第 3 步有無微風」看決策分叉</td><td>宣告式 KB 如何累積事實、驅動動作</td></tr>
-          <tr><td>7.2</td><td><strong>Wumpus World</strong></td><td>看代理在 4×4 格用命題 KB 推斷安全格、定位 Wumpus、找金子</td><td>知識庫推論在經典測試床上運作</td></tr>
-          <tr><td>7.3–4</td><td><strong>Logic & Entailment（TT-ENTAILS）</strong></td><td>切三例（Modus Ponens／反例／恆真式），逐列掃真值表</td><td>蘊涵＝「每個 KB 為真的列 α 也真」</td></tr>
-          <tr><td>7.4</td><td><strong>Truth Table</strong></td><td>枚舉 2ⁿ 列判定 (P⇒Q)∧(Q⇒R)⇒(P⇒R) 恆真</td><td>枚舉真值世界的 O(2ⁿ) 本質</td></tr>
-          <tr><td>7.5</td><td><strong>PL-Resolution</strong></td><td>看成對子句解消到空子句（已證明）或加不出新子句（否證）</td><td>反證法：證 KB∧¬α 不可滿足</td></tr>
-          <tr><td>7.6</td><td><strong>DPLL</strong></td><td>看單元傳播、純符號、回溯逐步解 SAT</td><td>現代 SAT solver 的骨架</td></tr>
-          <tr><td>7.6–7</td><td><strong>WalkSAT</strong></td><td>調雜訊 p，看每步貪婪/隨機翻轉與滿足子句比例</td><td>區域搜尋：快但不完備</td></tr>
+          <tr><td data-label="§">7.1</td><td data-label="模組"><strong>KB-Agent</strong></td><td data-label="核心互動">逐步播放 感知→TELL→ASK→動作；切「第 3 步有無微風」看決策分叉</td><td data-label="學習點">宣告式 KB 如何累積事實、驅動動作</td></tr>
+          <tr><td data-label="§">7.2</td><td data-label="模組"><strong>Wumpus World</strong></td><td data-label="核心互動">看代理在 4×4 格用命題 KB 推斷安全格、定位 Wumpus、找金子</td><td data-label="學習點">知識庫推論在經典測試床上運作</td></tr>
+          <tr><td data-label="§">7.3–4</td><td data-label="模組"><strong>Logic & Entailment（TT-ENTAILS）</strong></td><td data-label="核心互動">切三例（Modus Ponens／反例／恆真式），逐列掃真值表</td><td data-label="學習點">蘊涵＝「每個 KB 為真的列 α 也真」</td></tr>
+          <tr><td data-label="§">7.4</td><td data-label="模組"><strong>Truth Table</strong></td><td data-label="核心互動">枚舉 2ⁿ 列判定 (P⇒Q)∧(Q⇒R)⇒(P⇒R) 恆真</td><td data-label="學習點">枚舉真值世界的 O(2ⁿ) 本質</td></tr>
+          <tr><td data-label="§">7.5</td><td data-label="模組"><strong>PL-Resolution</strong></td><td data-label="核心互動">看成對子句解消到空子句（已證明）或加不出新子句（否證）</td><td data-label="學習點">反證法：證 KB∧¬α 不可滿足</td></tr>
+          <tr><td data-label="§">7.6</td><td data-label="模組"><strong>DPLL</strong></td><td data-label="核心互動">看單元傳播、純符號、回溯逐步解 SAT</td><td data-label="學習點">現代 SAT solver 的骨架</td></tr>
+          <tr><td data-label="§">7.6–7</td><td data-label="模組"><strong>WalkSAT</strong></td><td data-label="核心互動">調雜訊 p，看每步貪婪/隨機翻轉與滿足子句比例</td><td data-label="學習點">區域搜尋：快但不完備</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels that walk the whole arc above (declarative KB → aligning entailment/derivation → two toolchains): <strong>KB-Agent</strong> (step percept→TELL→ASK→action; toggle "breeze on step 3" to see the decision fork), <strong>Wumpus World</strong> (infer safe cells, locate the Wumpus and find the gold with a propositional KB), <strong>Logic & Entailment / TT-ENTAILS</strong> (switch Modus Ponens / counter-example / tautology and scan the truth table row by row — entailment = "α true in every KB-true row"), <strong>Truth Table</strong> (enumerate 2ⁿ rows to show (P⇒Q)∧(Q⇒R)⇒(P⇒R) is valid — the O(2ⁿ) nature of enumerating truth-worlds), <strong>PL-Resolution</strong> (resolve clause pairs to the empty clause = proved, or no new clauses = disproved — refutation: show KB∧¬α unsatisfiable), <strong>DPLL</strong> (unit propagation, pure symbol, backtracking — the skeleton of modern SAT solvers), and <strong>WalkSAT</strong> (tune noise p and watch greedy/random flips and the satisfied-clause ratio — local search, fast but incomplete).</p>
@@ -627,9 +627,9 @@
           <tr><th>問法</th><th>符號</th><th>白話（家規版）</th><th>怎麼查 · 代價</th></tr>
           </thead>
           <tbody>
-          <tr><td>蘊涵本身</td><td>`α ⊨ β`</td><td>凡「有菜」真的世界，「開飯」都真</td><td>枚舉所有模型 · 貴 O(2ⁿ)</td></tr>
-          <tr><td>(3) 變恆真</td><td>`(α⇒β)` valid</td><td>把「凡…則…」縮成一句恆真的話</td><td><span class="tag-pass">檢查是否恆真</span></td></tr>
-          <tr><td>(5) 變矛盾</td><td>`(α∧¬β)` unsat</td><td>「α 真但 β 假」的世界根本不存在</td><td><span class="tag-warn">反證法</span>：假設反例→推矛盾（resolution／DPLL 的地基）</td></tr>
+          <tr><td data-label="問法">蘊涵本身</td><td data-label="符號">`α ⊨ β`</td><td data-label="白話（家規版）">凡「有菜」真的世界，「開飯」都真</td><td data-label="怎麼查 · 代價">枚舉所有模型 · 貴 O(2ⁿ)</td></tr>
+          <tr><td data-label="問法">(3) 變恆真</td><td data-label="符號">`(α⇒β)` valid</td><td data-label="白話（家規版）">把「凡…則…」縮成一句恆真的話</td><td data-label="怎麼查 · 代價"><span class="tag-pass">檢查是否恆真</span></td></tr>
+          <tr><td data-label="問法">(5) 變矛盾</td><td data-label="符號">`(α∧¬β)` unsat</td><td data-label="白話（家規版）">「α 真但 β 假」的世界根本不存在</td><td data-label="怎麼查 · 代價"><span class="tag-warn">反證法</span>：假設反例→推矛盾（resolution／DPLL 的地基）</td></tr>
           </tbody>
           </table>
       <p class="en"><strong>Plain version: one entailment, three ways to ask (crayfish family).</strong> The same question "does α guarantee β?" can be rephrased three equivalent ways, and the third is cheapest. House-rule example: α = "fridge has ingredients," β = "dinner happens tonight." <strong>(3)</strong> α⊨β ⟺ (α⇒β) is <em>valid</em> — fold "if α then β" into a single sentence that holds in every world. <strong>(5)</strong> α⊨β ⟺ (α∧¬β) is <em>unsatisfiable</em> — a world where "ingredients exist but dinner fails" simply cannot be built. The payoff: to prove β you don't enumerate all worlds, you show its negation contradicts (proof by contradiction) — the theoretical floor under resolution and DPLL.</p>
@@ -736,13 +736,13 @@
           <tr><th>#</th><th>句子</th><th>判定</th><th>快判（反例 / 恆真理由）</th></tr>
           </thead>
           <tbody>
-          <tr><td>1</td><td>`Smoke ⇒ Smoke`</td><td>🟢 valid</td><td>α⇒α 恆真</td></tr>
-          <tr><td>2</td><td>`Smoke ⇒ Fire`</td><td>🟡 兩者皆非</td><td>S=T,F=F→假；S=F→真</td></tr>
-          <tr><td>3</td><td>`(Smoke⇒Fire) ⇒ (¬Smoke⇒¬Fire)`</td><td>🟡 兩者皆非</td><td>反例 S=F,F=T：`T⇒F`=假；S=T,F=T→真</td></tr>
-          <tr><td>4</td><td>`Smoke ∨ Fire ∨ ¬Fire`</td><td>🟢 valid</td><td>`Fire∨¬Fire` 恆真</td></tr>
-          <tr><td>5</td><td>`((S∧H)⇒F) ⇔ ((S⇒F)∨(H⇒F))`</td><td>🟢 valid</td><td>兩邊都<strong>僅在 S=H=T,F=F 為假</strong>→恆等</td></tr>
-          <tr><td>6</td><td>`(S⇒F) ⇒ ((S∧H)⇒F)`</td><td>🟢 valid</td><td>加強前件 monotonic（S 已夠推 F，多個 H 仍推 F）</td></tr>
-          <tr><td>7</td><td>`Big ∨ Dumb ∨ (Big⇒Dumb)`</td><td>🟢 valid</td><td>Big=F→蘊涵真；Big=T→Big 真</td></tr>
+          <tr><td data-label="#">1</td><td data-label="句子">`Smoke ⇒ Smoke`</td><td data-label="判定">🟢 valid</td><td data-label="快判（反例 / 恆真理由）">α⇒α 恆真</td></tr>
+          <tr><td data-label="#">2</td><td data-label="句子">`Smoke ⇒ Fire`</td><td data-label="判定">🟡 兩者皆非</td><td data-label="快判（反例 / 恆真理由）">S=T,F=F→假；S=F→真</td></tr>
+          <tr><td data-label="#">3</td><td data-label="句子">`(Smoke⇒Fire) ⇒ (¬Smoke⇒¬Fire)`</td><td data-label="判定">🟡 兩者皆非</td><td data-label="快判（反例 / 恆真理由）">反例 S=F,F=T：`T⇒F`=假；S=T,F=T→真</td></tr>
+          <tr><td data-label="#">4</td><td data-label="句子">`Smoke ∨ Fire ∨ ¬Fire`</td><td data-label="判定">🟢 valid</td><td data-label="快判（反例 / 恆真理由）">`Fire∨¬Fire` 恆真</td></tr>
+          <tr><td data-label="#">5</td><td data-label="句子">`((S∧H)⇒F) ⇔ ((S⇒F)∨(H⇒F))`</td><td data-label="判定">🟢 valid</td><td data-label="快判（反例 / 恆真理由）">兩邊都<strong>僅在 S=H=T,F=F 為假</strong>→恆等</td></tr>
+          <tr><td data-label="#">6</td><td data-label="句子">`(S⇒F) ⇒ ((S∧H)⇒F)`</td><td data-label="判定">🟢 valid</td><td data-label="快判（反例 / 恆真理由）">加強前件 monotonic（S 已夠推 F，多個 H 仍推 F）</td></tr>
+          <tr><td data-label="#">7</td><td data-label="句子">`Big ∨ Dumb ∨ (Big⇒Dumb)`</td><td data-label="判定">🟢 valid</td><td data-label="快判（反例 / 恆真理由）">Big=F→蘊涵真；Big=T→Big 真</td></tr>
           </tbody>
           </table>
       <blockquote><strong>對偶教學點</strong>：`α` valid（恆真）⟺ `¬α` unsatisfiable（恆假）——這就是流程圖兩端互為鏡像的原因。七題<strong>沒有一條 unsatisfiable</strong>：要嘛恆真（1,4,5,6,7）、要嘛可真可假（2,3）。<br><br>🦞 分工：<strong>IKARI</strong> 舉反例（找「為假」）、<strong>5A10</strong> 用鐵律鎖定只需試哪幾組、<strong>Manten</strong> 下最終判定。</blockquote>
@@ -762,9 +762,9 @@
           <tr><th>連接詞</th><th>回 <strong>True</strong> 當</th><th>回 <strong>False</strong> 當</th><th>否則</th></tr>
           </thead>
           <tbody>
-          <tr><td>`α∨β`</td><td>任一支 True</td><td>兩支皆 False</td><td>Unknown</td></tr>
-          <tr><td>`α∧β`</td><td>兩支皆 True</td><td>任一支 False</td><td>Unknown</td></tr>
-          <tr><td>`α⇒β`</td><td>前件 False 或後件 True</td><td>前真後假（T⇒F）</td><td>Unknown</td></tr>
+          <tr><td data-label="連接詞">`α∨β`</td><td data-label="回 True 當">任一支 True</td><td data-label="回 False 當">兩支皆 False</td><td data-label="否則">Unknown</td></tr>
+          <tr><td data-label="連接詞">`α∧β`</td><td data-label="回 True 當">兩支皆 True</td><td data-label="回 False 當">任一支 False</td><td data-label="否則">Unknown</td></tr>
+          <tr><td data-label="連接詞">`α⇒β`</td><td data-label="回 True 當">前件 False 或後件 True</td><td data-label="回 False 當">前真後假（T⇒F）</td><td data-label="否則">Unknown</td></tr>
           </tbody>
           </table>
       <p><strong>判定演練</strong>（部分模型 `m` 只給 `A=True`，B/其餘未知）：</p>
@@ -773,12 +773,12 @@
           <tr><th>句子</th><th>短路結果</th><th>判得出?</th><th>為什麼</th></tr>
           </thead>
           <tbody>
-          <tr><td>`A∨B`</td><td><strong>True</strong></td><td>✅</td><td>`A=True` → 左支短路，不必看 B</td></tr>
-          <tr><td>`A∨¬A`</td><td><strong>True</strong></td><td>✅</td><td>因 `A=True` <strong>已知</strong>才短路；<strong>不是</strong>因為它恆真（A 若未知則為 Unknown）</td></tr>
-          <tr><td>`A∧(B∨¬B)`</td><td><strong>Unknown</strong></td><td>❌</td><td>`B`=?、`¬B`=? → `B∨¬B` 兩支皆非 True → Unknown；再 `A∧Unknown`=Unknown。<strong>逐節點短路看不穿 `B∨¬B` 恆真</strong></td></tr>
-          <tr><td>`A∨B`（m 全未知）</td><td>Unknown</td><td>❌</td><td>無任一支確定</td></tr>
-          <tr><td>`(A∨B)∧(¬A∨B)`（語義 ≡ B）</td><td>Unknown</td><td>❌</td><td>跨子式化簡，短路看不穿</td></tr>
-          <tr><td>`A⇔A`（恆真）</td><td>Unknown</td><td>❌</td><td>A 未知時不展開等值化簡</td></tr>
+          <tr><td data-label="句子">`A∨B`</td><td data-label="短路結果"><strong>True</strong></td><td data-label="判得出?">✅</td><td data-label="為什麼">`A=True` → 左支短路，不必看 B</td></tr>
+          <tr><td data-label="句子">`A∨¬A`</td><td data-label="短路結果"><strong>True</strong></td><td data-label="判得出?">✅</td><td data-label="為什麼">因 `A=True` <strong>已知</strong>才短路；<strong>不是</strong>因為它恆真（A 若未知則為 Unknown）</td></tr>
+          <tr><td data-label="句子">`A∧(B∨¬B)`</td><td data-label="短路結果"><strong>Unknown</strong></td><td data-label="判得出?">❌</td><td data-label="為什麼">`B`=?、`¬B`=? → `B∨¬B` 兩支皆非 True → Unknown；再 `A∧Unknown`=Unknown。<strong>逐節點短路看不穿 `B∨¬B` 恆真</strong></td></tr>
+          <tr><td data-label="句子">`A∨B`（m 全未知）</td><td data-label="短路結果">Unknown</td><td data-label="判得出?">❌</td><td data-label="為什麼">無任一支確定</td></tr>
+          <tr><td data-label="句子">`(A∨B)∧(¬A∨B)`（語義 ≡ B）</td><td data-label="短路結果">Unknown</td><td data-label="判得出?">❌</td><td data-label="為什麼">跨子式化簡，短路看不穿</td></tr>
+          <tr><td data-label="句子">`A⇔A`（恆真）</td><td data-label="短路結果">Unknown</td><td data-label="判得出?">❌</td><td data-label="為什麼">A 未知時不展開等值化簡</td></tr>
           </tbody>
           </table>
 <figure class="lesson-hero" style="margin:12px 0">
@@ -875,9 +875,9 @@
           <tr><th>約束</th><th>白話</th><th>子句型態</th><th>條數</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>至少 k</strong></td><td>任取 `n−k+1` 個鄰，至少一顆雷</td><td>正文字析取 `(X_a∨X_b∨…)`</td><td>`C(n, n−k+1)`</td></tr>
-          <tr><td><strong>至多 k</strong></td><td>任取 `k+1` 個鄰，不可全是雷</td><td>全負文字析取 `(¬X_a∨¬X_b∨…)`</td><td>`C(n, k+1)`</td></tr>
-          <tr><td><strong>恰 k</strong></td><td>兩者合取</td><td>上面兩組一起</td><td>兩者相加</td></tr>
+          <tr><td data-label="約束"><strong>至少 k</strong></td><td data-label="白話">任取 `n−k+1` 個鄰，至少一顆雷</td><td data-label="子句型態">正文字析取 `(X_a∨X_b∨…)`</td><td data-label="條數">`C(n, n−k+1)`</td></tr>
+          <tr><td data-label="約束"><strong>至多 k</strong></td><td data-label="白話">任取 `k+1` 個鄰，不可全是雷</td><td data-label="子句型態">全負文字析取 `(¬X_a∨¬X_b∨…)`</td><td data-label="條數">`C(n, k+1)`</td></tr>
+          <tr><td data-label="約束"><strong>恰 k</strong></td><td data-label="白話">兩者合取</td><td data-label="子句型態">上面兩組一起</td><td data-label="條數">兩者相加</td></tr>
           </tbody>
           </table>
       <blockquote>範例 `[1,1]` 周圍 8 鄰、恰 2 雷：直接列「恰 2 個為真」的擺法＝ <strong>C(8,2)=28</strong> 種；拆 CNF 則＝「至少2」C(8,7)=<strong>8</strong> 條（各 7 正文字）∧「至多2」C(8,3)=<strong>56</strong> 條（各 3 負文字）。</blockquote>
@@ -941,9 +941,9 @@
           <tr><th>第①測 `KB∧X[i,j]`（假設放雷）</th><th>第②測 `KB∧¬X[i,j]`（假設不放雷）</th><th>判定</th><th>意思</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>UNSAT</strong> 放雷就矛盾</td><td>不用測</td><td><span class="tag-pass">安全 ✓</span></td><td>KB 蘊涵 `¬X[i,j]`</td></tr>
-          <tr><td>SAT</td><td><strong>UNSAT</strong> 不放雷就矛盾</td><td><span class="tag-fail">有雷 💣</span></td><td>KB 蘊涵 `X[i,j]`</td></tr>
-          <tr><td>SAT</td><td>SAT</td><td><span class="tag-warn">未定 ❓</span></td><td>兩種世界都存在，要再探</td></tr>
+          <tr><td data-label="第①測 `KB∧X[i,j]`（假設放雷）"><strong>UNSAT</strong> 放雷就矛盾</td><td data-label="第②測 `KB∧¬X[i,j]`（假設不放雷）">不用測</td><td data-label="判定"><span class="tag-pass">安全 ✓</span></td><td data-label="意思">KB 蘊涵 `¬X[i,j]`</td></tr>
+          <tr><td data-label="第①測 `KB∧X[i,j]`（假設放雷）">SAT</td><td data-label="第②測 `KB∧¬X[i,j]`（假設不放雷）"><strong>UNSAT</strong> 不放雷就矛盾</td><td data-label="判定"><span class="tag-fail">有雷 💣</span></td><td data-label="意思">KB 蘊涵 `X[i,j]`</td></tr>
+          <tr><td data-label="第①測 `KB∧X[i,j]`（假設放雷）">SAT</td><td data-label="第②測 `KB∧¬X[i,j]`（假設不放雷）">SAT</td><td data-label="判定"><span class="tag-warn">未定 ❓</span></td><td data-label="意思">兩種世界都存在，要再探</td></tr>
           </tbody>
           </table>
       <p><strong>🦞 真實演練：c4 到底安不安全？（接上面那條 1×5 盤）</strong>　萌蝦家族實際跑一次兩段反證——</p>

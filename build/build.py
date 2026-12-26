@@ -129,9 +129,23 @@ def split_cells(line):
 
 
 def render_table(lines):
+    headers = [h.strip() for h in split_cells(lines[0])]
+    # 純文字版表頭(供 RWD 堆疊版 td 的 data-label 用):去 inline 標記與標籤
+    def plain(s):
+        s = re.sub(r"<[^>]+>", "", inline(s))
+        return s.replace('"', "&quot;").strip()
+    labels = [plain(h) for h in headers]
+
     def row(cells, tag):
-        return "<tr>" + "".join(f"<{tag}>{inline(c.strip())}</{tag}>" for c in cells) + "</tr>"
-    out = ["<table>", "<thead>", row(split_cells(lines[0]), "th"), "</thead>", "<tbody>"]
+        if tag == "th":
+            return "<tr>" + "".join(f"<th>{inline(c.strip())}</th>" for c in cells) + "</tr>"
+        tds = []
+        for i, c in enumerate(cells):
+            lab = f' data-label="{labels[i]}"' if i < len(labels) else ""
+            tds.append(f"<td{lab}>{inline(c.strip())}</td>")
+        return "<tr>" + "".join(tds) + "</tr>"
+
+    out = ["<table>", "<thead>", row(headers, "th"), "</thead>", "<tbody>"]
     for l in lines[2:]:
         out.append(row(split_cells(l), "td"))
     out += ["</tbody>", "</table>"]

@@ -80,11 +80,11 @@ fusermount -u /mnt/myfuse     # 卸載</code></pre>
           <tr><th>應用</th><th>工具</th></tr>
           </thead>
           <tbody>
-          <tr><td>加密檔案系統</td><td>gocryptfs, encfs</td></tr>
-          <tr><td>雲端掛載</td><td>s3fs (S3), rclone（你在用！）</td></tr>
-          <tr><td>壓縮透明掛載</td><td>fuse-zip, archivemount</td></tr>
-          <tr><td>版本控制 FS</td><td>git-fuse</td></tr>
-          <tr><td>遠端 SSH 掛載</td><td>sshfs</td></tr>
+          <tr><td data-label="應用">加密檔案系統</td><td data-label="工具">gocryptfs, encfs</td></tr>
+          <tr><td data-label="應用">雲端掛載</td><td data-label="工具">s3fs (S3), rclone（你在用！）</td></tr>
+          <tr><td data-label="應用">壓縮透明掛載</td><td data-label="工具">fuse-zip, archivemount</td></tr>
+          <tr><td data-label="應用">版本控制 FS</td><td data-label="工具">git-fuse</td></tr>
+          <tr><td data-label="應用">遠端 SSH 掛載</td><td data-label="工具">sshfs</td></tr>
           </tbody>
           </table>
       <p>rclone 就是 FUSE 的應用：把 Google Drive 掛成本地目錄，`ls ~/gdrive` 實際上呼叫的是 rclone 的 FUSE daemon，它把 VFS 操作翻譯成 Drive API 呼叫。</p>

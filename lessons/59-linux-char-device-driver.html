@@ -55,9 +55,9 @@ static void __exit kfetch_exit(void) {
           <tr><th>方式</th><th>適用場景</th><th>要自己處理</th></tr>
           </thead>
           <tbody>
-          <tr><td>`register_chrdev` (舊式)</td><td>傳統驅動</td><td>major/minor number、`mknod`</td></tr>
-          <tr><td>`cdev` + `class` (現代)</td><td>生產級驅動</td><td>更多初始化步驟</td></tr>
-          <tr><td><strong>`misc_register`</strong></td><td>教學、原型、小工具</td><td><strong>幾乎不用</strong></td></tr>
+          <tr><td data-label="方式">`register_chrdev` (舊式)</td><td data-label="適用場景">傳統驅動</td><td data-label="要自己處理">major/minor number、`mknod`</td></tr>
+          <tr><td data-label="方式">`cdev` + `class` (現代)</td><td data-label="適用場景">生產級驅動</td><td data-label="要自己處理">更多初始化步驟</td></tr>
+          <tr><td data-label="方式"><strong>`misc_register`</strong></td><td data-label="適用場景">教學、原型、小工具</td><td data-label="要自己處理"><strong>幾乎不用</strong></td></tr>
           </tbody>
           </table>
       <p>`file_operations` 是整個 Linux VFS 的「插頭」設計精髓：你提供 handler，VFS 決定什麼時候呼叫你。user-space 的 `read(fd, ...)` → 系統呼叫 → kernel VFS → `kfetch_read()`，整條鏈路是標準 C struct 函式指標。</p>

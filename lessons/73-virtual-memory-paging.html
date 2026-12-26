@@ -51,10 +51,10 @@ cpu_switch_mm(mm-&gt;pgd, mm);    // 換 TTBR0_EL1，自動 TLB 刷新（ASID �
           <tr><th>Page Fault 類型</th><th>原因</th><th>OS 動作</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>Minor fault</strong></td><td>頁表項存在但 Present=0（demand paging）</td><td>分配物理頁，建 PTE，返回</td></tr>
-          <tr><td><strong>Copy-on-Write</strong></td><td>fork 後子行程寫父行程的唯讀頁</td><td>複製頁，更新 PTE，返回</td></tr>
-          <tr><td><strong>Major fault (swap-in)</strong></td><td>頁被 swap 到磁碟</td><td>從磁碟讀回頁，更新 PTE（慢！）</td></tr>
-          <tr><td><strong>Segfault</strong></td><td>存取不合法位址（no VMA covering it）</td><td>送 SIGSEGV</td></tr>
+          <tr><td data-label="Page Fault 類型"><strong>Minor fault</strong></td><td data-label="原因">頁表項存在但 Present=0（demand paging）</td><td data-label="OS 動作">分配物理頁，建 PTE，返回</td></tr>
+          <tr><td data-label="Page Fault 類型"><strong>Copy-on-Write</strong></td><td data-label="原因">fork 後子行程寫父行程的唯讀頁</td><td data-label="OS 動作">複製頁，更新 PTE，返回</td></tr>
+          <tr><td data-label="Page Fault 類型"><strong>Major fault (swap-in)</strong></td><td data-label="原因">頁被 swap 到磁碟</td><td data-label="OS 動作">從磁碟讀回頁，更新 PTE（慢！）</td></tr>
+          <tr><td data-label="Page Fault 類型"><strong>Segfault</strong></td><td data-label="原因">存取不合法位址（no VMA covering it）</td><td data-label="OS 動作">送 SIGSEGV</td></tr>
           </tbody>
           </table>
       <p><strong>OSC2022 Lab 6 要點</strong>（AArch64 identity paging + user space mapping）：</p>

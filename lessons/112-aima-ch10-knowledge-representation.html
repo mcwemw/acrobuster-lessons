@@ -29,10 +29,10 @@
           <tr><th>關係</th><th>意思</th><th>形式</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>成員 Member</strong></td><td>個體屬於某範疇</td><td>x ∈ C</td></tr>
-          <tr><td><strong>子集 Subset</strong></td><td>C₁ 的所有成員都在 C₂</td><td>C₁ ⊂ C₂</td></tr>
-          <tr><td><strong>互斥 Disjoint</strong></td><td>無共同成員</td><td>C₁ ∩ C₂ = ∅</td></tr>
-          <tr><td><strong>劃分 Partition</strong></td><td>互斥 + 窮盡覆蓋父範疇</td><td>Disjoint + ExhaustiveDecomposition</td></tr>
+          <tr><td data-label="關係"><strong>成員 Member</strong></td><td data-label="意思">個體屬於某範疇</td><td data-label="形式">x ∈ C</td></tr>
+          <tr><td data-label="關係"><strong>子集 Subset</strong></td><td data-label="意思">C₁ 的所有成員都在 C₂</td><td data-label="形式">C₁ ⊂ C₂</td></tr>
+          <tr><td data-label="關係"><strong>互斥 Disjoint</strong></td><td data-label="意思">無共同成員</td><td data-label="形式">C₁ ∩ C₂ = ∅</td></tr>
+          <tr><td data-label="關係"><strong>劃分 Partition</strong></td><td data-label="意思">互斥 + 窮盡覆蓋父範疇</td><td data-label="形式">Disjoint + ExhaustiveDecomposition</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：<strong>本體論工程就是 schema 設計與型別階層的祖先。</strong> 上層本體論做的事，和今天設計資料庫 schema、型別系統、或 RAG 知識圖譜的 node/edge 分類是同一件——<strong>先決定世界由哪些範疇組成，才能談論與重用</strong>（延續 Ch8 §8.4「決定詞彙」那條線）。而<strong>繼承</strong>（子範疇自動拿到父範疇的屬性）正是物件導向<strong>類別繼承</strong>的祖先：定義一次 `Animal.isAlive`，所有子類免費拿到。這是 KR 給軟體工程的禮物，只是後來大家忘了它生在這。</blockquote>
@@ -76,11 +76,11 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>10.1–2</td><td><strong>本體論工程</strong></td><td>點上層本體論的節點，看祖先鏈與繼承來的屬性；可加自訂範疇</td><td>階層＋成員/子集/互斥/劃分</td></tr>
-          <tr><td>10.3</td><td><strong>事件與時間</strong></td><td>拖兩個區間端點即時判定 13 種 Allen 關係之一；或走事件演算時間軸看流變量起訖</td><td>區間代數＋fluent</td></tr>
-          <tr><td>10.4</td><td><strong>模態邏輯</strong></td><td>切主體、調可及世界，看它「知道」哪些事實；加事實觀察指稱不透明</td><td>可能世界＋K 運算子</td></tr>
-          <tr><td>10.5</td><td><strong>語意網路／描述邏輯</strong></td><td>跑繼承查詢（含 John 的例外覆寫）；用 DL 把個體對概念定義分類</td><td>繼承/例外＋subsumption</td></tr>
-          <tr><td>10.6</td><td><strong>預設推理</strong></td><td>看 Nixon 菱形的兩個延伸、Reiter 預設邏輯的 Tweety、JTMS 收回信念的傳播</td><td>非單調＋理由維護</td></tr>
+          <tr><td data-label="§">10.1–2</td><td data-label="模組"><strong>本體論工程</strong></td><td data-label="核心互動">點上層本體論的節點，看祖先鏈與繼承來的屬性；可加自訂範疇</td><td data-label="學習點">階層＋成員/子集/互斥/劃分</td></tr>
+          <tr><td data-label="§">10.3</td><td data-label="模組"><strong>事件與時間</strong></td><td data-label="核心互動">拖兩個區間端點即時判定 13 種 Allen 關係之一；或走事件演算時間軸看流變量起訖</td><td data-label="學習點">區間代數＋fluent</td></tr>
+          <tr><td data-label="§">10.4</td><td data-label="模組"><strong>模態邏輯</strong></td><td data-label="核心互動">切主體、調可及世界，看它「知道」哪些事實；加事實觀察指稱不透明</td><td data-label="學習點">可能世界＋K 運算子</td></tr>
+          <tr><td data-label="§">10.5</td><td data-label="模組"><strong>語意網路／描述邏輯</strong></td><td data-label="核心互動">跑繼承查詢（含 John 的例外覆寫）；用 DL 把個體對概念定義分類</td><td data-label="學習點">繼承/例外＋subsumption</td></tr>
+          <tr><td data-label="§">10.6</td><td data-label="模組"><strong>預設推理</strong></td><td data-label="核心互動">看 Nixon 菱形的兩個延伸、Reiter 預設邏輯的 Tweety、JTMS 收回信念的傳播</td><td data-label="學習點">非單調＋理由維護</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea Knowledge Representation module (MIT) covers §10.1–10.6 with five panels that walk the arc above (ontology → time/modality → category systems/defaults): <strong>Ontological Engineering</strong> (click upper-ontology nodes to see ancestor chains and inherited properties; add custom categories — hierarchy + member/subset/disjoint/partition), <strong>Events & Time</strong> (drag two interval endpoints to classify one of the 13 Allen relations live, or step the event-calculus timeline watching fluents start/end — interval algebra + fluents), <strong>Modal Logic</strong> (switch agents, toggle accessible worlds to see what each "knows"; add a fact to observe referential opacity — possible worlds + K operator), <strong>Semantic Networks / Description Logic</strong> (run inheritance queries including John's exception override; classify individuals against DL concept definitions — inheritance/exception + subsumption), and <strong>Default Reasoning</strong> (see the Nixon diamond's two extensions, Reiter default logic on Tweety, and JTMS retraction propagation — non-monotonic + truth maintenance).</p>

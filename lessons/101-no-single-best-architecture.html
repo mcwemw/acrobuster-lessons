@@ -29,10 +29,10 @@
           <tr><th></th><th>做法</th><th>好</th><th>代價</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>S1</strong></td><td>Discrete cryptos 共用 system bus</td><td>彈性高</td><td>Key protection 與 Secure CPU 要另建</td></tr>
-          <tr><td><strong>S2</strong></td><td>Secure CPU + Mailbox 建主動式 secure subsystem</td><td>主動 HRoT、金鑰隔離</td><td>Secure CPU + ROM/RAM/Flash 為必須</td></tr>
-          <tr><td><strong>S3</strong></td><td>FSM coprocessor，固定功能</td><td>成本低、攻擊面最小</td><td>功能由 FSM 固定、彈性受限</td></tr>
-          <tr><td><strong>S4</strong></td><td>強化 Secure CPU+ for trusted apps</td><td>可跑完整安全應用、資產保護</td><td>複雜度最高、近似 SoC</td></tr>
+          <tr><td data-label=""><strong>S1</strong></td><td data-label="做法">Discrete cryptos 共用 system bus</td><td data-label="好">彈性高</td><td data-label="代價">Key protection 與 Secure CPU 要另建</td></tr>
+          <tr><td data-label=""><strong>S2</strong></td><td data-label="做法">Secure CPU + Mailbox 建主動式 secure subsystem</td><td data-label="好">主動 HRoT、金鑰隔離</td><td data-label="代價">Secure CPU + ROM/RAM/Flash 為必須</td></tr>
+          <tr><td data-label=""><strong>S3</strong></td><td data-label="做法">FSM coprocessor，固定功能</td><td data-label="好">成本低、攻擊面最小</td><td data-label="代價">功能由 FSM 固定、彈性受限</td></tr>
+          <tr><td data-label=""><strong>S4</strong></td><td data-label="做法">強化 Secure CPU+ for trusted apps</td><td data-label="好">可跑完整安全應用、資產保護</td><td data-label="代價">複雜度最高、近似 SoC</td></tr>
           </tbody>
           </table>
       <p>選哪個，從應用倒推：IoT/MCU 常落 S3，Consumer/Edge AI 落 S2，Payment/SE 要 S4。<strong>沒有單一最佳架構，只有對你的應用、資產與認證目標最合適的取捨。</strong></p>

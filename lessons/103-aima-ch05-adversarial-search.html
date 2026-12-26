@@ -34,11 +34,11 @@
           <tr><th>minimax 假設</th><th>哪裡會破</th><th>鬆綁後的方法</th><th>代價 / 性質</th></tr>
           </thead>
           <tbody>
-          <tr><td>① 對手會完美對弈</td><td>對手其實會犯錯</td><td>仍用 minimax（它是最壞情況下的保證）</td><td>保守但安全（§5.2，見下方 ex 5.7）</td></tr>
-          <tr><td>② 算得到終端</td><td>樹指數爆炸（西洋棋 b≈35, m≈80）</td><td><strong>深度截斷 + 評估函數 EVAL</strong>（§5.4）</td><td><strong>改變答案</strong>；引入 horizon effect</td></tr>
-          <tr><td>②′ 想省算但不改答案</td><td>很多分支其實不影響決策</td><td><strong>α-β 剪枝</strong>（§5.3）</td><td>最佳排序下 O(b^(m/2))，<strong>答案不變</strong></td></tr>
-          <tr><td>③ 動作是確定的</td><td>擲骰、翻牌等隨機事件</td><td><strong>CHANCE 節點取期望值＝expectiminimax</strong>（§5.5）</td><td>多一層機率加權平均</td></tr>
-          <tr><td>④ 完全可觀察</td><td>看不到對手的牌</td><td><strong>belief state 上對期望報酬決策</strong>（§5.6）</td><td>決策可能與完全資訊下不同</td></tr>
+          <tr><td data-label="minimax 假設">① 對手會完美對弈</td><td data-label="哪裡會破">對手其實會犯錯</td><td data-label="鬆綁後的方法">仍用 minimax（它是最壞情況下的保證）</td><td data-label="代價 / 性質">保守但安全（§5.2，見下方 ex 5.7）</td></tr>
+          <tr><td data-label="minimax 假設">② 算得到終端</td><td data-label="哪裡會破">樹指數爆炸（西洋棋 b≈35, m≈80）</td><td data-label="鬆綁後的方法"><strong>深度截斷 + 評估函數 EVAL</strong>（§5.4）</td><td data-label="代價 / 性質"><strong>改變答案</strong>；引入 horizon effect</td></tr>
+          <tr><td data-label="minimax 假設">②′ 想省算但不改答案</td><td data-label="哪裡會破">很多分支其實不影響決策</td><td data-label="鬆綁後的方法"><strong>α-β 剪枝</strong>（§5.3）</td><td data-label="代價 / 性質">最佳排序下 O(b^(m/2))，<strong>答案不變</strong></td></tr>
+          <tr><td data-label="minimax 假設">③ 動作是確定的</td><td data-label="哪裡會破">擲骰、翻牌等隨機事件</td><td data-label="鬆綁後的方法"><strong>CHANCE 節點取期望值＝expectiminimax</strong>（§5.5）</td><td data-label="代價 / 性質">多一層機率加權平均</td></tr>
+          <tr><td data-label="minimax 假設">④ 完全可觀察</td><td data-label="哪裡會破">看不到對手的牌</td><td data-label="鬆綁後的方法"><strong>belief state 上對期望報酬決策</strong>（§5.6）</td><td data-label="代價 / 性質">決策可能與完全資訊下不同</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：注意 α-β（§5.3）和截斷（§5.4）是<strong>不同性質</strong>的兩件事,常被初學者混為一談——<strong>α-β 保證給出與完整 minimax 一模一樣的走步,只是不去展開那些「已經不可能改變決策」的分支</strong>(β ≤ α 就剪);<strong>截斷則是真的放棄算到底、用啟發式 EVAL 猜一個值,會改變答案</strong>。一個是無損優化,一個是有損近似。</blockquote>
@@ -68,13 +68,13 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>5.1</td><td><strong>Game Theory（賽局理論）</strong></td><td>點井字遊戲樹節點看 MAX(方)/MIN(圓)、切換零和／非零和</td><td>六零件定義與「零和＝只追一個數」</td></tr>
-          <tr><td>5.2</td><td><strong>Minimax</strong></td><td>逐步播放後序遍歷、看回傳值由葉往根回填</td><td>minimax 遞迴怎麼「由下而上」定值</td></tr>
-          <tr><td>5.3</td><td><strong>Alpha-Beta</strong></td><td>同一棵樹看 α/β 邊界與被剪的分支（✕）</td><td>β≤α 剪枝為何<strong>不改</strong>最終走步</td></tr>
-          <tr><td>5.2–5.4</td><td><strong>MCTS</strong></td><td>選擇→擴展→模擬→反向傳播四階段配色</td><td>UCB1 取樣如何替代精確 minimax</td></tr>
-          <tr><td>5.5</td><td><strong>Stochastic（expectiminimax）</strong></td><td>拖骰子機率滑桿，看 CHANCE 節點的期望值自動更新</td><td>機率加權平均怎麼插進 min/max 之間</td></tr>
-          <tr><td>5.6</td><td><strong>Partially Observable</strong></td><td>拖 P(Ace) 看 belief state，切換完全／不完全資訊比較最佳決策</td><td>隱藏資訊如何改變最佳動作</td></tr>
-          <tr><td>5.7</td><td><strong>Limitations</strong></td><td>拖截斷深度，看 💣（視界外壞結果）沉到截斷線下消失</td><td>親眼看見 horizon effect</td></tr>
+          <tr><td data-label="§">5.1</td><td data-label="模組"><strong>Game Theory（賽局理論）</strong></td><td data-label="核心互動">點井字遊戲樹節點看 MAX(方)/MIN(圓)、切換零和／非零和</td><td data-label="學習點">六零件定義與「零和＝只追一個數」</td></tr>
+          <tr><td data-label="§">5.2</td><td data-label="模組"><strong>Minimax</strong></td><td data-label="核心互動">逐步播放後序遍歷、看回傳值由葉往根回填</td><td data-label="學習點">minimax 遞迴怎麼「由下而上」定值</td></tr>
+          <tr><td data-label="§">5.3</td><td data-label="模組"><strong>Alpha-Beta</strong></td><td data-label="核心互動">同一棵樹看 α/β 邊界與被剪的分支（✕）</td><td data-label="學習點">β≤α 剪枝為何<strong>不改</strong>最終走步</td></tr>
+          <tr><td data-label="§">5.2–5.4</td><td data-label="模組"><strong>MCTS</strong></td><td data-label="核心互動">選擇→擴展→模擬→反向傳播四階段配色</td><td data-label="學習點">UCB1 取樣如何替代精確 minimax</td></tr>
+          <tr><td data-label="§">5.5</td><td data-label="模組"><strong>Stochastic（expectiminimax）</strong></td><td data-label="核心互動">拖骰子機率滑桿，看 CHANCE 節點的期望值自動更新</td><td data-label="學習點">機率加權平均怎麼插進 min/max 之間</td></tr>
+          <tr><td data-label="§">5.6</td><td data-label="模組"><strong>Partially Observable</strong></td><td data-label="核心互動">拖 P(Ace) 看 belief state，切換完全／不完全資訊比較最佳決策</td><td data-label="學習點">隱藏資訊如何改變最佳動作</td></tr>
+          <tr><td data-label="§">5.7</td><td data-label="模組"><strong>Limitations</strong></td><td data-label="核心互動">拖截斷深度，看 💣（視界外壞結果）沉到截斷線下消失</td><td data-label="學習點">親眼看見 horizon effect</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea AIMA Visualizations adversarial-search module (MIT) covers §5.1–5.7 with five interactive panels matching the "one recursion + relaxed assumptions" line above: <strong>Game Theory</strong> (click tic-tac-toe tree nodes, MAX=square / MIN=circle, toggle zero-sum vs non-zero-sum), <strong>Minimax</strong> (step through the post-order traversal, watch values back up from leaves to root), <strong>Alpha-Beta</strong> (same tree with α/β bounds and pruned branches marked ✕ — see why β≤α pruning never changes the move), <strong>MCTS</strong> (selection → expansion → simulation → back-propagation, colour-coded), <strong>Stochastic / expectiminimax</strong> (drag the die-probability slider and watch CHANCE-node expectations update), <strong>Partially Observable</strong> (drag P(Ace) to see the belief state; toggle perfect vs imperfect info to compare the optimal decision), and <strong>Limitations</strong> (drag the cutoff depth and watch the 💣 horizon-threat node sink below the cutoff line — the horizon effect, visible).</p>

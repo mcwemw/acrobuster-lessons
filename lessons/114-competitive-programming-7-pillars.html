@@ -223,11 +223,11 @@ long long A(int m,int n){
           <tr><th>語法結構軸</th><th>C</th><th>C++</th><th>Python</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>型別系統</strong></td><td>靜態顯式,手動選 `int / long long`;<strong>溢位自己防</strong>(柱一/柱六量級陷阱)</td><td>同 C,多了 `template` 泛型、`auto` 推導</td><td>動態;`int` <strong>任意精度</strong>,不會溢位</td></tr>
-          <tr><td><strong>容器 / 結構</strong></td><td>裸陣列 + 指標,堆疊 / map 得自刻</td><td>STL 現成:`vector / stack / map / set / priority_queue`(柱三~五全靠它)</td><td>內建 `list / dict / set / tuple` + 切片,語法糖最多</td></tr>
-          <tr><td><strong>I/O 慣用</strong></td><td>`scanf / printf` 格式字串</td><td>`cin / cout` + `stringstream` 切 token(柱三兩層解析)</td><td>`input() / sys.stdin` + `.split()`,一行吃多重空白</td></tr>
-          <tr><td><strong>區塊劃分</strong></td><td>大括號 `{}` + 分號,型別前置宣告;<strong>編譯</strong></td><td>同 C 語法,編譯</td><td><strong>縮排</strong>定義區塊、無分號、變數免宣告;<strong>直譯</strong></td></tr>
-          <tr><td><strong>整數除法 / 取餘</strong></td><td>向 <strong>0</strong> 截斷(`-7/2 = -3`、`-7%2 = -1`)</td><td>同 C,向 0 截斷</td><td>`//` 向 <strong>−∞</strong> 取整(`-7//2 = -4`)、`%` 與除數同號——<strong>負數時與 C/C++ 不一致,要 AC 得自己對齊</strong></td></tr>
+          <tr><td data-label="語法結構軸"><strong>型別系統</strong></td><td data-label="C">靜態顯式,手動選 `int / long long`;<strong>溢位自己防</strong>(柱一/柱六量級陷阱)</td><td data-label="C++">同 C,多了 `template` 泛型、`auto` 推導</td><td data-label="Python">動態;`int` <strong>任意精度</strong>,不會溢位</td></tr>
+          <tr><td data-label="語法結構軸"><strong>容器 / 結構</strong></td><td data-label="C">裸陣列 + 指標,堆疊 / map 得自刻</td><td data-label="C++">STL 現成:`vector / stack / map / set / priority_queue`(柱三~五全靠它)</td><td data-label="Python">內建 `list / dict / set / tuple` + 切片,語法糖最多</td></tr>
+          <tr><td data-label="語法結構軸"><strong>I/O 慣用</strong></td><td data-label="C">`scanf / printf` 格式字串</td><td data-label="C++">`cin / cout` + `stringstream` 切 token(柱三兩層解析)</td><td data-label="Python">`input() / sys.stdin` + `.split()`,一行吃多重空白</td></tr>
+          <tr><td data-label="語法結構軸"><strong>區塊劃分</strong></td><td data-label="C">大括號 `{}` + 分號,型別前置宣告;<strong>編譯</strong></td><td data-label="C++">同 C 語法,編譯</td><td data-label="Python"><strong>縮排</strong>定義區塊、無分號、變數免宣告;<strong>直譯</strong></td></tr>
+          <tr><td data-label="語法結構軸"><strong>整數除法 / 取餘</strong></td><td data-label="C">向 <strong>0</strong> 截斷(`-7/2 = -3`、`-7%2 = -1`)</td><td data-label="C++">同 C,向 0 截斷</td><td data-label="Python">`//` 向 <strong>−∞</strong> 取整(`-7//2 = -4`)、`%` 與除數同號——<strong>負數時與 C/C++ 不一致,要 AC 得自己對齊</strong></td></tr>
           </tbody>
           </table>
       <p>### 同一題,三份 AC 並排:柱四後序求值

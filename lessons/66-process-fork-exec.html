@@ -46,9 +46,9 @@ if (pid &lt; 0) {
           <tr><th>syscall</th><th>做什麼</th><th>回傳</th></tr>
           </thead>
           <tbody>
-          <tr><td>`fork()`</td><td>複製當前行程（包含 fd、記憶體映射，copy-on-write）</td><td>父=子PID，子=0</td></tr>
-          <tr><td>`exec*()`</td><td>把當前行程的映像換成新程式（不建新行程）</td><td>成功不返回，失敗返回 -1</td></tr>
-          <tr><td>`wait`/`waitpid`</td><td>父行程等子行程結束，讀取退出狀態並清除 PCB</td><td>子PID</td></tr>
+          <tr><td data-label="syscall">`fork()`</td><td data-label="做什麼">複製當前行程（包含 fd、記憶體映射，copy-on-write）</td><td data-label="回傳">父=子PID，子=0</td></tr>
+          <tr><td data-label="syscall">`exec*()`</td><td data-label="做什麼">把當前行程的映像換成新程式（不建新行程）</td><td data-label="回傳">成功不返回，失敗返回 -1</td></tr>
+          <tr><td data-label="syscall">`wait`/`waitpid`</td><td data-label="做什麼">父行程等子行程結束，讀取退出狀態並清除 PCB</td><td data-label="回傳">子PID</td></tr>
           </tbody>
           </table>
       <p><strong>殭屍行程（zombie）</strong>：子行程結束後，PCB 殘留直到父行程 `wait`。若父行程先死，init/systemd 接手 `wait`。</p>

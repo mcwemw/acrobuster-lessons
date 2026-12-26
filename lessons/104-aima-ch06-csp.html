@@ -29,9 +29,9 @@
           <tr><th>零件</th><th>說明</th><th>澳洲地圖著色範例</th></tr>
           </thead>
           <tbody>
-          <tr><td>變數 Variables X</td><td>要賦值的對象</td><td>`{WA, NT, Q, NSW, V, SA, T}`</td></tr>
-          <tr><td>值域 Domains D</td><td>每個變數可取的值</td><td>`Dᵢ = {red, green, blue}`</td></tr>
-          <tr><td>約束 Constraints C</td><td>哪些賦值組合被允許</td><td>相鄰區域顏色必須不同</td></tr>
+          <tr><td data-label="零件">變數 Variables X</td><td data-label="說明">要賦值的對象</td><td data-label="澳洲地圖著色範例">`{WA, NT, Q, NSW, V, SA, T}`</td></tr>
+          <tr><td data-label="零件">值域 Domains D</td><td data-label="說明">每個變數可取的值</td><td data-label="澳洲地圖著色範例">`Dᵢ = {red, green, blue}`</td></tr>
+          <tr><td data-label="零件">約束 Constraints C</td><td data-label="說明">哪些賦值組合被允許</td><td data-label="澳洲地圖著色範例">相鄰區域顏色必須不同</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：關鍵不在「又一種問題」,而在<strong>表示法變了</strong>。Ch3–5 把「狀態」當<strong>原子黑箱</strong>(atomic),只能問「這是不是目標」、只能在 frontier 上排序;CSP 用 <strong>factored representation</strong>——狀態＝一組變數賦值——於是我們能問<strong>狀態內部</strong>的問題(「哪個變數快沒值了?」「這個約束現在違反了嗎?」)。打開黑箱,就換來三件 Ch3 做不到的武器:<strong>約束傳播、聰明排序、利用結構</strong>。</blockquote>
@@ -82,8 +82,8 @@
           <tr><th>弧修剪 Revise</th><th>變數 Var</th><th>初始 Initial</th><th>修剪後 After</th><th>變化</th></tr>
           </thead>
           <tbody>
-          <tr><td>`(X,Y)`</td><td>X</td><td>`{0..9}`</td><td>`{0,1,4,9}`</td><td>10 → 4</td></tr>
-          <tr><td>`(Y,X)`</td><td>Y</td><td>`{0..9}`</td><td>`{0,1,2,3}`</td><td>10 → 4</td></tr>
+          <tr><td data-label="弧修剪 Revise">`(X,Y)`</td><td data-label="變數 Var">X</td><td data-label="初始 Initial">`{0..9}`</td><td data-label="修剪後 After">`{0,1,4,9}`</td><td data-label="變化">10 → 4</td></tr>
+          <tr><td data-label="弧修剪 Revise">`(Y,X)`</td><td data-label="變數 Var">Y</td><td data-label="初始 Initial">`{0..9}`</td><td data-label="修剪後 After">`{0,1,2,3}`</td><td data-label="變化">10 → 4</td></tr>
           </tbody>
           </table>
       <p>→ 搜尋空間 Search space：10×10 = 100 → 4×4 ＝ <strong>16</strong>（未開搜 before any search）。動的看：上方互動頁 §6.2 面板可逐步跑佇列。</p>
@@ -100,12 +100,12 @@
           <tr><th>步 Step</th><th>MRV 選＋指派 Assign</th><th>前向檢查後鄰居值域 Neighbour domains after FC</th></tr>
           </thead>
           <tbody>
-          <tr><td>1</td><td>`WA=red`</td><td>`NT{G,B}`、`SA{G,B}`</td></tr>
-          <tr><td>2</td><td>`SA=blue`（5 鄰居最受限 most-constrained）</td><td>`NT{G}`、`Q{R,G}`、`NSW{R,G}`、`V{R,G}`</td></tr>
-          <tr><td>3</td><td>`NT=green`（只剩一色 singleton）</td><td>`Q{R}`</td></tr>
-          <tr><td>4</td><td>`Q=red`</td><td>`NSW{G}`</td></tr>
-          <tr><td>5</td><td>`NSW=green`</td><td>`V{R}`</td></tr>
-          <tr><td>6</td><td>`V=red`；`T` 隨意</td><td>完成 done — <strong>0 回溯 / 0 backtracks</strong></td></tr>
+          <tr><td data-label="步 Step">1</td><td data-label="MRV 選＋指派 Assign">`WA=red`</td><td data-label="前向檢查後鄰居值域 Neighbour domains after FC">`NT{G,B}`、`SA{G,B}`</td></tr>
+          <tr><td data-label="步 Step">2</td><td data-label="MRV 選＋指派 Assign">`SA=blue`（5 鄰居最受限 most-constrained）</td><td data-label="前向檢查後鄰居值域 Neighbour domains after FC">`NT{G}`、`Q{R,G}`、`NSW{R,G}`、`V{R,G}`</td></tr>
+          <tr><td data-label="步 Step">3</td><td data-label="MRV 選＋指派 Assign">`NT=green`（只剩一色 singleton）</td><td data-label="前向檢查後鄰居值域 Neighbour domains after FC">`Q{R}`</td></tr>
+          <tr><td data-label="步 Step">4</td><td data-label="MRV 選＋指派 Assign">`Q=red`</td><td data-label="前向檢查後鄰居值域 Neighbour domains after FC">`NSW{G}`</td></tr>
+          <tr><td data-label="步 Step">5</td><td data-label="MRV 選＋指派 Assign">`NSW=green`</td><td data-label="前向檢查後鄰居值域 Neighbour domains after FC">`V{R}`</td></tr>
+          <tr><td data-label="步 Step">6</td><td data-label="MRV 選＋指派 Assign">`V=red`；`T` 隨意</td><td data-label="前向檢查後鄰居值域 Neighbour domains after FC">完成 done — <strong>0 回溯 / 0 backtracks</strong></td></tr>
           </tbody>
           </table>
 <figure class="lesson-hero" style="margin:10px 0">
@@ -240,10 +240,10 @@
           <tr><th>約束圖長相 Graph shape</th><th>用哪招 Method</th><th>代價 Cost</th></tr>
           </thead>
           <tbody>
-          <tr><td>一棵樹（無迴圈）tree</td><td>拓撲排序＋反向弧相容＋前向指派</td><td><strong>O(n·d²)</strong>，無回溯</td></tr>
-          <tr><td>近樹／能砍小 cutset near-tree</td><td>cutset 條件化（砍 SA）</td><td>`dᶜ ×` 樹解（c = cutset 大小）</td></tr>
-          <tr><td>一般圖、約束密 dense</td><td>回溯＋MRV＋LCV＋前向檢查</td><td>最壞指數，啟發式大幅剪枝</td></tr>
-          <tr><td>大而密、解多 huge & dense</td><td>min-conflicts 區域搜尋</td><td>經驗上步數近常數</td></tr>
+          <tr><td data-label="約束圖長相 Graph shape">一棵樹（無迴圈）tree</td><td data-label="用哪招 Method">拓撲排序＋反向弧相容＋前向指派</td><td data-label="代價 Cost"><strong>O(n·d²)</strong>，無回溯</td></tr>
+          <tr><td data-label="約束圖長相 Graph shape">近樹／能砍小 cutset near-tree</td><td data-label="用哪招 Method">cutset 條件化（砍 SA）</td><td data-label="代價 Cost">`dᶜ ×` 樹解（c = cutset 大小）</td></tr>
+          <tr><td data-label="約束圖長相 Graph shape">一般圖、約束密 dense</td><td data-label="用哪招 Method">回溯＋MRV＋LCV＋前向檢查</td><td data-label="代價 Cost">最壞指數，啟發式大幅剪枝</td></tr>
+          <tr><td data-label="約束圖長相 Graph shape">大而密、解多 huge & dense</td><td data-label="用哪招 Method">min-conflicts 區域搜尋</td><td data-label="代價 Cost">經驗上步數近常數</td></tr>
           </tbody>
           </table>
       <p><strong>為什麼這樣挑？（決定因素 → 對症的招）</strong>——同一題,約束圖的「長相」決定哪招划算。依序問三件事:① <strong>有沒有迴圈</strong>(無＝樹→可用保證不回溯的樹法);② 有迴圈就問<strong>砍掉一小組點能不能變成樹</strong>(能→cutset 把難題縮成幾個樹);③ 都不行,再看<strong>規模與解的密度</strong>(巨大且解多→min-conflicts 滾下坡,否則一般密圖用回溯靠啟發式剪枝)。下圖是 5A10 的「選招流程」:</p>
@@ -471,11 +471,11 @@ Why MRV and LCV point in opposite directions yet are both right: choose the <em>
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>6.1</td><td><strong>CSP Definition（澳洲著色）</strong></td><td>點節點循環上色、看違反數即時更新、切「移除 SA–Q 約束」</td><td>變數/值域/約束怎麼決定「一致＋完整」</td></tr>
-          <tr><td>6.2</td><td><strong>AC-3（弧相容）</strong></td><td>逐步播放佇列、看值域收縮;切 `X = Y²` 範例看值域大幅修剪</td><td>弧相容如何在搜尋前偵測不一致（∅）</td></tr>
-          <tr><td>6.3</td><td><strong>Backtracking</strong></td><td>開/關前向檢查,看回溯次數差異、MRV/LCV 的影響</td><td>inference 塞進每一步如何砍掉回溯</td></tr>
-          <tr><td>6.4</td><td><strong>Min-Conflicts（N 皇后）</strong></td><td>調棋盤大小 N,看每欄衝突熱度、逐步移皇后到最少衝突列</td><td>區域搜尋為何對大型 CSP 出奇有效</td></tr>
-          <tr><td>6.5</td><td><strong>Structure（樹狀＋cutset）</strong></td><td>看鏈 A-B-C-D-E 的反向弧相容＋前向指派;切「移除 cutset SA」把澳洲圖變成樹</td><td>樹狀 O(n·d²)、cutset 條件化的價值</td></tr>
+          <tr><td data-label="§">6.1</td><td data-label="模組"><strong>CSP Definition（澳洲著色）</strong></td><td data-label="核心互動">點節點循環上色、看違反數即時更新、切「移除 SA–Q 約束」</td><td data-label="學習點">變數/值域/約束怎麼決定「一致＋完整」</td></tr>
+          <tr><td data-label="§">6.2</td><td data-label="模組"><strong>AC-3（弧相容）</strong></td><td data-label="核心互動">逐步播放佇列、看值域收縮;切 `X = Y²` 範例看值域大幅修剪</td><td data-label="學習點">弧相容如何在搜尋前偵測不一致（∅）</td></tr>
+          <tr><td data-label="§">6.3</td><td data-label="模組"><strong>Backtracking</strong></td><td data-label="核心互動">開/關前向檢查,看回溯次數差異、MRV/LCV 的影響</td><td data-label="學習點">inference 塞進每一步如何砍掉回溯</td></tr>
+          <tr><td data-label="§">6.4</td><td data-label="模組"><strong>Min-Conflicts（N 皇后）</strong></td><td data-label="核心互動">調棋盤大小 N,看每欄衝突熱度、逐步移皇后到最少衝突列</td><td data-label="學習點">區域搜尋為何對大型 CSP 出奇有效</td></tr>
+          <tr><td data-label="§">6.5</td><td data-label="模組"><strong>Structure（樹狀＋cutset）</strong></td><td data-label="核心互動">看鏈 A-B-C-D-E 的反向弧相容＋前向指派;切「移除 cutset SA」把澳洲圖變成樹</td><td data-label="學習點">樹狀 O(n·d²)、cutset 條件化的價值</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea CSP module (MIT) covers §6.1–6.5 with five panels matching the four weapons: <strong>CSP Definition</strong> (click to colour the Australia map, watch violations update, toggle "remove SA–Q"), <strong>AC-3</strong> (step the queue, watch domains shrink; the `X = Y²` example prunes dramatically — arc consistency detecting inconsistency as ∅), <strong>Backtracking</strong> (toggle forward checking to see the drop in backtracks, and MRV/LCV at work), <strong>Min-Conflicts</strong> (tune board size N, watch per-column conflict heat and queens move to the least-conflicting row — why local search is so strong on large CSPs), and <strong>Structure</strong> (backward arc consistency + forward assignment on the chain A-B-C-D-E; toggle "remove cutset SA" to turn the Australia graph into a tree — tree O(n·d²) and cutset conditioning).</p>

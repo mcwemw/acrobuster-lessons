@@ -59,10 +59,10 @@ static void __exit mymod_exit(void) {
           <tr><th></th><th>字元裝置 (`misc_register`)</th><th>/proc (`proc_create`)</th></tr>
           </thead>
           <tbody>
-          <tr><td>適用場景</td><td>read/write 雙向、bitmask 控制</td><td>唯讀診斷資訊</td></tr>
-          <tr><td>自動建節點</td><td>`/dev/kfetch`</td><td>`/proc/myinfo`</td></tr>
-          <tr><td>需要 major/minor</td><td>否（MISC_DYNAMIC_MINOR）</td><td>否</td></tr>
-          <tr><td>標準存取方式</td><td>`open/read/write` syscall</td><td>`cat /proc/myinfo`</td></tr>
+          <tr><td data-label="">適用場景</td><td data-label="字元裝置 (`misc_register`)">read/write 雙向、bitmask 控制</td><td data-label="/proc (`proc_create`)">唯讀診斷資訊</td></tr>
+          <tr><td data-label="">自動建節點</td><td data-label="字元裝置 (`misc_register`)">`/dev/kfetch`</td><td data-label="/proc (`proc_create`)">`/proc/myinfo`</td></tr>
+          <tr><td data-label="">需要 major/minor</td><td data-label="字元裝置 (`misc_register`)">否（MISC_DYNAMIC_MINOR）</td><td data-label="/proc (`proc_create`)">否</td></tr>
+          <tr><td data-label="">標準存取方式</td><td data-label="字元裝置 (`misc_register`)">`open/read/write` syscall</td><td data-label="/proc (`proc_create`)">`cat /proc/myinfo`</td></tr>
           </tbody>
           </table>
       <p>`kfetch` 作業選字元裝置是因為需要 write（設定 bitmask）。如果只是讀取 kernel 狀態，`/proc` 更簡單，`seq_printf` 就夠了。</p>

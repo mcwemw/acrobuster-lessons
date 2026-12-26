@@ -89,11 +89,11 @@ do_task(t);</code></pre>
           <tr><th></th><th>Process (`fork`)</th><th>Thread (`pthread`)</th></tr>
           </thead>
           <tbody>
-          <tr><td>位址空間</td><td>獨立（fork 後 copy-on-write）</td><td>共享</td></tr>
-          <tr><td>通訊</td><td>IPC（pipe/shm/socket）</td><td>直接讀寫（需鎖）</td></tr>
-          <tr><td>崩潰影響</td><td>子行程死，父不受影響</td><td>一個 thread crash → 整個行程死</td></tr>
-          <tr><td>建立代價</td><td>較高（需 mmap、複製 fd table）</td><td>低（只建 stack）</td></tr>
-          <tr><td>適用</td><td>安全隔離、multicore 純計算</td><td>共享大型資料結構、低延遲</td></tr>
+          <tr><td data-label="">位址空間</td><td data-label="Process (`fork`)">獨立（fork 後 copy-on-write）</td><td data-label="Thread (`pthread`)">共享</td></tr>
+          <tr><td data-label="">通訊</td><td data-label="Process (`fork`)">IPC（pipe/shm/socket）</td><td data-label="Thread (`pthread`)">直接讀寫（需鎖）</td></tr>
+          <tr><td data-label="">崩潰影響</td><td data-label="Process (`fork`)">子行程死，父不受影響</td><td data-label="Thread (`pthread`)">一個 thread crash → 整個行程死</td></tr>
+          <tr><td data-label="">建立代價</td><td data-label="Process (`fork`)">較高（需 mmap、複製 fd table）</td><td data-label="Thread (`pthread`)">低（只建 stack）</td></tr>
+          <tr><td data-label="">適用</td><td data-label="Process (`fork`)">安全隔離、multicore 純計算</td><td data-label="Thread (`pthread`)">共享大型資料結構、低延遲</td></tr>
           </tbody>
           </table>
       <p><strong>常見 bug</strong>：</p>

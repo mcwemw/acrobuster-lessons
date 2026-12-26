@@ -71,11 +71,11 @@ vnode.open / vnode.close / vnode.read / vnode.write</code></pre>
           <tr><th>FS</th><th>後端儲存</th><th>特色</th></tr>
           </thead>
           <tbody>
-          <tr><td>ext4</td><td>磁碟 block</td><td>日誌、extent tree、大規模使用</td></tr>
-          <tr><td>tmpfs</td><td>RAM</td><td>重開機消失；`/tmp`、`/dev/shm`</td></tr>
-          <tr><td>procfs</td><td>kernel data</td><td>動態生成，零磁碟（見卡片 <a href="62-proc-filesystem.html">62-proc-filesystem</a>）</td></tr>
-          <tr><td>FUSE</td><td>user process</td><td>彈性最大（見卡片 <a href="70-fuse-userspace-fs.html">70-fuse-userspace-fs</a>）</td></tr>
-          <tr><td>NFS/CIFS</td><td>網路</td><td>透過 VFS 完全透明給應用程式</td></tr>
+          <tr><td data-label="FS">ext4</td><td data-label="後端儲存">磁碟 block</td><td data-label="特色">日誌、extent tree、大規模使用</td></tr>
+          <tr><td data-label="FS">tmpfs</td><td data-label="後端儲存">RAM</td><td data-label="特色">重開機消失；`/tmp`、`/dev/shm`</td></tr>
+          <tr><td data-label="FS">procfs</td><td data-label="後端儲存">kernel data</td><td data-label="特色">動態生成，零磁碟（見卡片 <a href="62-proc-filesystem.html">62-proc-filesystem</a>）</td></tr>
+          <tr><td data-label="FS">FUSE</td><td data-label="後端儲存">user process</td><td data-label="特色">彈性最大（見卡片 <a href="70-fuse-userspace-fs.html">70-fuse-userspace-fs</a>）</td></tr>
+          <tr><td data-label="FS">NFS/CIFS</td><td data-label="後端儲存">網路</td><td data-label="特色">透過 VFS 完全透明給應用程式</td></tr>
           </tbody>
           </table>
       <p class="en">VFS is why `cat /proc/cpuinfo` and `cat /home/emma/notes.txt` both work with the same `open/read` path in glibc — the VFS dispatch table selects the right implementation at runtime. For OSC2022 Lab 7, you build a minimal VFS from scratch: implement the four objects, wire up `lookup`/`create`/`read`/`write` callbacks, and mount it as the root filesystem. The result is a working `ls`/`cat`/`echo` on a ramdisk with no disk at all.</p>

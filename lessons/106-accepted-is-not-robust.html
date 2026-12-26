@@ -29,8 +29,8 @@
           <tr><th>閘門</th><th>顏色</th><th>問的問題</th><th>容易被誤當成通過的訊號</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>AC</strong>（Accepted）</td><td><span class="tag-pass">綠</span></td><td>送出了嗎?判題過了嗎?跑得出來嗎?</td><td>「API 回 200」「CSV 顯示 submitted」「有輸出、格式完整」</td></tr>
-          <tr><td><strong>ROBUST</strong></td><td><span class="tag-fail">紅</span></td><td>可信嗎?可追溯嗎?別人重跑拿得到同結果嗎?</td><td>—（這關<strong>沒有</strong>便宜訊號,只能靠獨立證據）</td></tr>
+          <tr><td data-label="閘門"><strong>AC</strong>（Accepted）</td><td data-label="顏色"><span class="tag-pass">綠</span></td><td data-label="問的問題">送出了嗎?判題過了嗎?跑得出來嗎?</td><td data-label="容易被誤當成通過的訊號">「API 回 200」「CSV 顯示 submitted」「有輸出、格式完整」</td></tr>
+          <tr><td data-label="閘門"><strong>ROBUST</strong></td><td data-label="顏色"><span class="tag-fail">紅</span></td><td data-label="問的問題">可信嗎?可追溯嗎?別人重跑拿得到同結果嗎?</td><td data-label="容易被誤當成通過的訊號">—（這關<strong>沒有</strong>便宜訊號,只能靠獨立證據）</td></tr>
           </tbody>
           </table>
       <p>AC 綠是判題慣例裡「Accepted」的那個綠;但判題過只代表<strong>這一筆通過了你設的檢查</strong>,不代表結果在你沒檢查的地方站得住。ROBUST 是紅色那一關,它<strong>沒有</strong>對應的「成功回報」可以借——你必須自己拿獨立證據去確認。把綠燈當成整件事通過,就是把 AC 誤讀成 ROBUST。</p>

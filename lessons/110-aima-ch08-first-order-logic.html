@@ -75,9 +75,9 @@
           <tr><th>語言</th><th>承諾世界有…</th><th>能表達</th><th>代價</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>命題邏輯</strong></td><td>只有<strong>事實</strong>（真/假）</td><td>「下雨」為真</td><td>無法談物件之間的關係</td></tr>
-          <tr><td><strong>一階邏輯</strong></td><td><strong>物件＋關係＋函數</strong>，可量化</td><td>∀x (King(x)∧Greedy(x)⇒Evil(x))</td><td>蘊涵<strong>只半可判定</strong></td></tr>
-          <tr><td><strong>高階邏輯</strong></td><td>還能對<strong>關係與函數本身</strong>量化</td><td>∀P∀Q (P⊆Q⇒…)</td><td>更難處理</td></tr>
+          <tr><td data-label="語言"><strong>命題邏輯</strong></td><td data-label="承諾世界有…">只有<strong>事實</strong>（真/假）</td><td data-label="能表達">「下雨」為真</td><td data-label="代價">無法談物件之間的關係</td></tr>
+          <tr><td data-label="語言"><strong>一階邏輯</strong></td><td data-label="承諾世界有…"><strong>物件＋關係＋函數</strong>，可量化</td><td data-label="能表達">∀x (King(x)∧Greedy(x)⇒Evil(x))</td><td data-label="代價">蘊涵<strong>只半可判定</strong></td></tr>
+          <tr><td data-label="語言"><strong>高階邏輯</strong></td><td data-label="承諾世界有…">還能對<strong>關係與函數本身</strong>量化</td><td data-label="能表達">∀P∀Q (P⊆Q⇒…)</td><td data-label="代價">更難處理</td></tr>
           </tbody>
           </table>
       <blockquote>我的統整：Ch7 把知識變成<strong>宣告式句子</strong>，但那些句子只能在<strong>一組固定命題</strong>上開關真假——想說「所有手足都共有父母」，你得把每一對人的 ground 事實一條條寫出來。Ch8 的突破不是「又一種邏輯」，而是<strong>換了本體論承諾</strong>：承認世界由<strong>物件、關係、函數</strong>組成，於是能用 ∀／∃ <strong>量化</strong>。一旦能量化，<strong>一條</strong> `∀x,y Sibling(x,y)⇔∃z (Parent(z,x)∧Parent(z,y)∧x≠y)` 就替代了<strong>指數多條</strong>命題。這就是從「談事實」升級到「談物件與關係」——表示法變了，槓桿就出現。一階邏輯剛好<strong>夠用又不過貴</strong>（高階更強但更難搞），這是它成為知識表示主力的原因。</blockquote>
@@ -166,12 +166,12 @@
           <tr><th>步</th><th>做什麼</th><th>產出</th><th>今天的對應</th></tr>
           </thead>
           <tbody>
-          <tr><td>1 界定任務</td><td>KB 要回答哪類問題</td><td>任務邊界</td><td>定義 agent 要解的查詢範圍</td></tr>
-          <tr><td>2 彙整知識</td><td>蒐集領域事實與規律</td><td>原始素材</td><td>收集語料／文件／專家訪談</td></tr>
-          <tr><td><strong>3 決定詞彙</strong> ★</td><td>定謂詞／函數／常數</td><td><span class="tag-pass">本體論承諾</span></td><td>檢索 schema／欄位／工具參數</td></tr>
-          <tr><td>4 編碼通則</td><td>把規律寫成公理</td><td>一般公理</td><td>系統規則／prompt 契約</td></tr>
-          <tr><td>5 編碼實例</td><td>填 ground 事實</td><td>具體事實</td><td>知識庫內容／索引</td></tr>
-          <tr><td>6 查詢＋除錯</td><td>問 KB、修錯</td><td>可用的 KB</td><td>eval＋迭代修 schema</td></tr>
+          <tr><td data-label="步">1 界定任務</td><td data-label="做什麼">KB 要回答哪類問題</td><td data-label="產出">任務邊界</td><td data-label="今天的對應">定義 agent 要解的查詢範圍</td></tr>
+          <tr><td data-label="步">2 彙整知識</td><td data-label="做什麼">蒐集領域事實與規律</td><td data-label="產出">原始素材</td><td data-label="今天的對應">收集語料／文件／專家訪談</td></tr>
+          <tr><td data-label="步"><strong>3 決定詞彙</strong> ★</td><td data-label="做什麼">定謂詞／函數／常數</td><td data-label="產出"><span class="tag-pass">本體論承諾</span></td><td data-label="今天的對應">檢索 schema／欄位／工具參數</td></tr>
+          <tr><td data-label="步">4 編碼通則</td><td data-label="做什麼">把規律寫成公理</td><td data-label="產出">一般公理</td><td data-label="今天的對應">系統規則／prompt 契約</td></tr>
+          <tr><td data-label="步">5 編碼實例</td><td data-label="做什麼">填 ground 事實</td><td data-label="產出">具體事實</td><td data-label="今天的對應">知識庫內容／索引</td></tr>
+          <tr><td data-label="步">6 查詢＋除錯</td><td data-label="做什麼">問 KB、修錯</td><td data-label="產出">可用的 KB</td><td data-label="今天的對應">eval＋迭代修 schema</td></tr>
           </tbody>
           </table>
       <blockquote>★ 第 3 步是唯一「決定系統能說什麼」的一步；其餘五步都在它定下的詞彙上運作。這就是為什麼 context engineering 做不好，往往不是模型爛，而是<strong>詞彙／schema 一開始就選錯</strong>。</blockquote>
@@ -207,12 +207,12 @@
           <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
           </thead>
           <tbody>
-          <tr><td>8.1</td><td><strong>表示法（Representation）</strong></td><td>比較命題／一階／高階的表達力×複雜度與例子</td><td>一階剛好夠用又不過貴</td></tr>
-          <tr><td>8.2</td><td><strong>語法樹（Syntax Tree）</strong></td><td>看 ∀x (Human(x)⇒∃y (Loves(x,y)∧¬Mortal(y))) 的剖析樹、顏色分語法範疇</td><td>項/原子/量詞如何組成句子</td></tr>
-          <tr><td>8.2</td><td><strong>合一（Unification）</strong></td><td>逐步播放 Robinson 演算法，看 θ 綁定累積；切成功例與失敗例</td><td>MGU＝變數綁定；為何 f(x,x)≈f(a,b) 失敗</td></tr>
-          <tr><td>8.2</td><td><strong>量詞範圍（Quantifiers）</strong></td><td>逐步掃量詞、看巢狀深度與自由 vs 約束變數</td><td>∀／∃ 的作用域與綁定</td></tr>
-          <tr><td>8.3</td><td><strong>親屬 KB（Kinship）</strong></td><td>點任一 FOL 語句看結構與自然語言說明</td><td>一條量化公理如何定義一個關係</td></tr>
-          <tr><td>8.4</td><td><strong>知識工程（Knowledge Eng.）</strong></td><td>點六步中任一步看目的、例子、產出成品</td><td>先定詞彙再推理的系統化流程</td></tr>
+          <tr><td data-label="§">8.1</td><td data-label="模組"><strong>表示法（Representation）</strong></td><td data-label="核心互動">比較命題／一階／高階的表達力×複雜度與例子</td><td data-label="學習點">一階剛好夠用又不過貴</td></tr>
+          <tr><td data-label="§">8.2</td><td data-label="模組"><strong>語法樹（Syntax Tree）</strong></td><td data-label="核心互動">看 ∀x (Human(x)⇒∃y (Loves(x,y)∧¬Mortal(y))) 的剖析樹、顏色分語法範疇</td><td data-label="學習點">項/原子/量詞如何組成句子</td></tr>
+          <tr><td data-label="§">8.2</td><td data-label="模組"><strong>合一（Unification）</strong></td><td data-label="核心互動">逐步播放 Robinson 演算法，看 θ 綁定累積；切成功例與失敗例</td><td data-label="學習點">MGU＝變數綁定；為何 f(x,x)≈f(a,b) 失敗</td></tr>
+          <tr><td data-label="§">8.2</td><td data-label="模組"><strong>量詞範圍（Quantifiers）</strong></td><td data-label="核心互動">逐步掃量詞、看巢狀深度與自由 vs 約束變數</td><td data-label="學習點">∀／∃ 的作用域與綁定</td></tr>
+          <tr><td data-label="§">8.3</td><td data-label="模組"><strong>親屬 KB（Kinship）</strong></td><td data-label="核心互動">點任一 FOL 語句看結構與自然語言說明</td><td data-label="學習點">一條量化公理如何定義一個關係</td></tr>
+          <tr><td data-label="§">8.4</td><td data-label="模組"><strong>知識工程（Knowledge Eng.）</strong></td><td data-label="核心互動">點六步中任一步看目的、例子、產出成品</td><td data-label="學習點">先定詞彙再推理的系統化流程</td></tr>
           </tbody>
           </table>
       <p class="en">The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels that walk the arc above (ontological ladder → syntax/unification → knowledge engineering): <strong>Representation</strong> (compare propositional / first-order / higher-order by expressiveness × complexity with examples — FOL is just enough without being too costly), <strong>Syntax Tree</strong> (parse ∀x (Human(x)⇒∃y (Loves(x,y)∧¬Mortal(y))) with colours by syntactic category), <strong>Unification</strong> (step Robinson's algorithm watching θ bindings accumulate; toggle a success vs a failure case — MGU = variable binding, why f(x,x)≈f(a,b) fails), <strong>Quantifier Scope</strong> (step through quantifiers, nesting depth, free vs bound variables), <strong>Kinship KB</strong> (click any FOL sentence to see its structure and natural-language gloss — how one quantified axiom defines a relation), and <strong>Knowledge Engineering</strong> (click any of the six steps for purpose, example, artifacts — the systematic "decide vocabulary before reasoning" process).</p>
@@ -237,9 +237,9 @@
           <tr><th>符號類別</th><th>一個這種符號能怎麼解釋</th><th>一個有幾種</th><th>同類共 × 數量</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>常數</strong></td><td>指到論域 D 個物件之一</td><td>D</td><td><strong>D^c</strong></td></tr>
-          <tr><td><strong>k 元謂詞</strong></td><td>把 Dᵏ 個輸入元組<strong>任意</strong>標真/假（＝任取子集）</td><td>2^(Dᵏ)</td><td><strong>2^(pₖ·Dᵏ)</strong></td></tr>
-          <tr><td><strong>k 元函數</strong></td><td>每個 Dᵏ 輸入元組 → 映到 D 物件之一<strong>或無值</strong>（+1）</td><td>(D+1)^(Dᵏ)</td><td><strong>(D+1)^(fₖ·Dᵏ)</strong></td></tr>
+          <tr><td data-label="符號類別"><strong>常數</strong></td><td data-label="一個這種符號能怎麼解釋">指到論域 D 個物件之一</td><td data-label="一個有幾種">D</td><td data-label="同類共 × 數量"><strong>D^c</strong></td></tr>
+          <tr><td data-label="符號類別"><strong>k 元謂詞</strong></td><td data-label="一個這種符號能怎麼解釋">把 Dᵏ 個輸入元組<strong>任意</strong>標真/假（＝任取子集）</td><td data-label="一個有幾種">2^(Dᵏ)</td><td data-label="同類共 × 數量"><strong>2^(pₖ·Dᵏ)</strong></td></tr>
+          <tr><td data-label="符號類別"><strong>k 元函數</strong></td><td data-label="一個這種符號能怎麼解釋">每個 Dᵏ 輸入元組 → 映到 D 物件之一<strong>或無值</strong>（+1）</td><td data-label="一個有幾種">(D+1)^(Dᵏ)</td><td data-label="同類共 × 數量"><strong>(D+1)^(fₖ·Dᵏ)</strong></td></tr>
           </tbody>
           </table>
       <blockquote>全部相乘 → <strong>模型數 ＝ D^c · ∏_{k=1}^{A} 2^(pₖ·Dᵏ) · (D+1)^(fₖ·Dᵏ)</strong>。<br>關鍵是函數那欄的 <strong>+1</strong>：題目允許函數「部分輸入無值」（指向<strong>不可見物件</strong>），所以每個輸入的選擇不是 D 種而是 <strong>D+1</strong> 種。</blockquote>
@@ -386,10 +386,10 @@
           <tr><th>規則</th><th>方向</th><th>一階邏輯</th><th>管到什麼</th></tr>
           </thead>
           <tbody>
-          <tr><td><strong>診斷規則①</strong></td><td>效果→原因</td><td>`∀s Breezy(s) ⇒ ∃r (Adj(r,s)∧Pit(r))`</td><td>通風 ⇒ 有相鄰坑（⇔ 的「⇒」向）</td></tr>
-          <tr><td><strong>診斷規則②</strong></td><td>效果→原因</td><td>`∀s ¬Breezy(s) ⇒ ¬∃r (Adj(r,s)∧Pit(r))`</td><td>不通風 ⇒ 無相鄰坑（逆否＝⇔ 的「⇐」向）</td></tr>
-          <tr><td><strong>因果規則</strong></td><td>原因→效果</td><td>`∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))`</td><td>坑 ⇒ 相鄰格通風（<strong>只有一半</strong>）</td></tr>
-          <tr><td><strong>封閉公理</strong></td><td>補因果缺口</td><td>`∀s (¬∃r (Adj(r,s)∧Pit(r))) ⇒ ¬Breezy(s)`</td><td>無相鄰坑 ⇒ 不通風（補上另一半）</td></tr>
+          <tr><td data-label="規則"><strong>診斷規則①</strong></td><td data-label="方向">效果→原因</td><td data-label="一階邏輯">`∀s Breezy(s) ⇒ ∃r (Adj(r,s)∧Pit(r))`</td><td data-label="管到什麼">通風 ⇒ 有相鄰坑（⇔ 的「⇒」向）</td></tr>
+          <tr><td data-label="規則"><strong>診斷規則②</strong></td><td data-label="方向">效果→原因</td><td data-label="一階邏輯">`∀s ¬Breezy(s) ⇒ ¬∃r (Adj(r,s)∧Pit(r))`</td><td data-label="管到什麼">不通風 ⇒ 無相鄰坑（逆否＝⇔ 的「⇐」向）</td></tr>
+          <tr><td data-label="規則"><strong>因果規則</strong></td><td data-label="方向">原因→效果</td><td data-label="一階邏輯">`∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))`</td><td data-label="管到什麼">坑 ⇒ 相鄰格通風（<strong>只有一半</strong>）</td></tr>
+          <tr><td data-label="規則"><strong>封閉公理</strong></td><td data-label="方向">補因果缺口</td><td data-label="一階邏輯">`∀s (¬∃r (Adj(r,s)∧Pit(r))) ⇒ ¬Breezy(s)`</td><td data-label="管到什麼">無相鄰坑 ⇒ 不通風（補上另一半）</td></tr>
           </tbody>
           </table>
       <blockquote><strong>(1) 診斷規則（由觀察效果→隱藏原因）</strong>：規則①＋②。<br><br>&nbsp;&nbsp;<strong>證等價</strong>：規則①就是雙條件的「⇒」向；規則②的<strong>逆否（contrapositive）</strong>＝「∃相鄰坑 ⇒ Breezy」＝雙條件的「⇐」向。兩向合取 ＝ `Breezy(s) ⇔ ∃r (Adj(r,s)∧Pit(r))`。∎<br><br><strong>(2) 因果規則</strong>：`∀r Pit(r) ⇒ ∀s (Adj(r,s) ⇒ Breezy(s))`。<br><br>&nbsp;&nbsp;<strong>為何不完整</strong>：它只保證「有相鄰坑的格會通風」，卻<strong>沒禁止</strong>「沒有相鄰坑的格也通風」——少了「無坑則不通風」這個方向。<br><br>&nbsp;&nbsp;<strong>補上的公理（封閉/逆向）</strong>：`∀s (¬∃r (Adj(r,s) ∧ Pit(r))) ⇒ ¬Breezy(s)`。<br><br>教學點：<strong>因果規則給你「原因→效果」，但要再補一條封閉公理去釘住「效果何時不出現」</strong>；雙條件（⇔）之所以好用，正因為它<strong>一次打包兩個方向</strong>。這也呼應 Ch7：把世界的規律寫成可檢查的邏輯，是知識工程的核心手藝。</blockquote>
