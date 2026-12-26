@@ -18,6 +18,52 @@
     <p class="summary en">My unifying view: the logical agents of Ch7–11 assume the world is simply true or false; a real agent faces uncertainty — not because the world is fuzzy, but because we are both lazy (can't enumerate every exception) and ignorant (information is incomplete). Ch12's move is to change the ruler: use probability to turn 'how much do I believe this' into a number in 0–1, then connect it to decisions via maximum expected utility (MEU). The foundation is the full joint distribution (a giant table of the probability of every combination of variables) — in theory omnipotent: any query is answered by marginalization (sum out the variables you don't care about) + normalization (divide by the evidence probability). But its cells explode exponentially in the number of variables, so it can't be stored. Two scissors follow: (1) independence factors the big joint into a product of small factors; (2) Bayes' rule `P(cause|effect)=P(effect|cause)P(cause)/P(effect)` lets you compute the direction you want from the direction that's easy to get, and multiply evidence in one piece at a time (naive Bayes). In one line: probability is the language that quantifies uncertainty, the full joint is the definition, and independence + Bayes are the engineering that makes it tractable — the ancestor of today's calibrated-confidence, evidence-updates-belief RAG / trustworthy agents.</p>
 
     <section class="card">
+      <h2>🦞 5A10 縱貫導覽 <span class="en">· 5A10's Through-Line</span></h2>
+      <p><strong>🦞 嗨，我是 5A10。</strong> 開始這一章前，先給你一條<strong>縱貫線</strong>——看 Ch12 在整套 AIMA 的哪裡、從哪來、往哪去。這套講義是一條連續的故事，不是零散章節：</p>
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 240" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:全書是一條表示法階梯。左段是邏輯代理時期第 7 到 11 章(命題邏輯、一階邏輯、FOL 推論、知識表示、自動規劃),世界被當成非真即假。中間經過一個轉折 換一把尺、改用信念度,來到你現在這一章 第 12 章 量化不確定性,是機率的地基。右段往機率推理時期第 13 到 17 章(貝氏網路、時序推理、決策)延伸。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="240" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：全書是一條「表示法階梯」</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="18" y="92" width="74" height="80"/>
+<text x="55" y="186" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<!-- spine -->
+<line x1="104" y1="118" x2="700" y2="118" stroke="#2A335E" stroke-width="3"/>
+<!-- left: logic era -->
+<rect x="110" y="78" width="210" height="80" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="215" y="100" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">邏輯代理 Ch7–11</text>
+<text x="215" y="120" text-anchor="middle" fill="#8892b0" font-size="10">命題→一階→FOL推論→</text>
+<text x="215" y="136" text-anchor="middle" fill="#8892b0" font-size="10">知識表示→自動規劃</text>
+<text x="215" y="152" text-anchor="middle" fill="#e39a95" font-size="10">世界＝非真即假</text>
+<!-- transition arrow -->
+<path d="M322,118 H352" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl)"/>
+<defs><marker id="tl" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="360" y="70" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">換一把尺</text>
+<text x="360" y="172" text-anchor="middle" fill="#e6cf92" font-size="9">改用信念度</text>
+<!-- center: Ch12 YOU ARE HERE -->
+<rect x="356" y="84" width="150" height="68" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="431" y="106" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch12 量化不確定性</text>
+<text x="431" y="124" text-anchor="middle" fill="#9fd9b0" font-size="10">機率的地基</text>
+<text x="431" y="142" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">【你在這】</text>
+<path d="M508,118 H538" fill="none" stroke="#34C759" stroke-width="2.5" marker-end="url(#tr)"/>
+<defs><marker id="tr" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<text x="545" y="70" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">把獨立性畫成圖</text>
+<!-- right: prob era -->
+<rect x="542" y="82" width="162" height="72" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="623" y="104" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">機率推理 Ch13→17</text>
+<text x="623" y="124" text-anchor="middle" fill="#8892b0" font-size="10">貝氏網路→時序推理</text>
+<text x="623" y="140" text-anchor="middle" fill="#8892b0" font-size="10">→決策</text>
+<text x="360" y="212" text-anchor="middle" fill="#8892b0" font-size="10">同一條主線：每一章都在升級「能表示什麼」——從真假、到物件關係、到帶信念度、再到帶因果結構的信念網路。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>縱貫線</strong>：AIMA 是一條連續的<strong>表示法階梯</strong>。<strong>從哪來</strong>→ 邏輯代理（<a href="/acrobuster-lessons/lessons/113-aima-ch11-automated-planning.html">Ch11 自動規劃</a> 等 Ch7–11，世界非真即假）；<strong style="color:#34C759">你在這</strong>→ Ch12 換一把尺，用機率記「我有多相信」；<strong>往哪去</strong>→ <a href="/acrobuster-lessons/lessons/116-aima-ch13-probabilistic-reasoning.html">Ch13 貝氏網路</a>（把獨立性畫成圖）→ 時序推理 → 決策。<span class="en">The through-line: AIMA is one continuous representation ladder. From: logical agents (<a href="/acrobuster-lessons/lessons/113-aima-ch11-automated-planning.html">Ch11</a> etc., a true/false world). You are here: Ch12 changes the ruler to probability. To: <a href="/acrobuster-lessons/lessons/116-aima-ch13-probabilistic-reasoning.html">Ch13 Bayesian networks</a> → temporal reasoning → decisions.</span></figcaption>
+</figure>
+      <p><strong>🦞 5A10 的三句話導覽</strong> — <strong>① 從哪來</strong>：Ch7–11 的邏輯代理把世界當成<strong>非真即假</strong>，用宣告式句子＋推論演算法做事。<strong>② 你在這</strong>：真實代理面對的是不確定——不是世界模糊，而是我們<strong>又懶又無知</strong>；Ch12 換一把尺，用機率把「我有多相信」變成 0–1 的數字（這是機率的<strong>地基</strong>）。<strong>③ 往哪去</strong>：Ch13 把「獨立性」畫成一張圖（貝氏網路），讓機率算得動；再接時序推理（Ch14）與決策（Ch15–17）。<strong>一句話</strong>：全書是一條<strong>表示法階梯</strong>，每一章都在升級「能表示什麼」，而 Ch12 是從「邏輯」跨進「機率」的那一階。</p>
+      <p class="en"><strong>🦞 Hi, I'm 5A10.</strong> Before we start, here's the <em>through-line</em> — where Ch12 sits in the whole AIMA arc. This course is one continuous story, not scattered chapters. <strong>① From:</strong> the logical agents of Ch7–11 treat the world as crisply true/false, using declarative sentences + inference. <strong>② You are here:</strong> a real agent faces uncertainty — not a fuzzy world but our own laziness and ignorance; Ch12 changes the ruler, turning "how much I believe" into a 0–1 number (the foundation of probability). <strong>③ To:</strong> Ch13 draws independence as a graph (Bayesian networks) to make probability tractable, then temporal reasoning (Ch14) and decisions (Ch15–17). In one line: the whole book is a <em>representation ladder</em>, each chapter upgrading <em>what you can represent</em>, and Ch12 is the step that crosses from logic into probability.</p>
+      <div class="src">出處 Source：縱貫導覽為本站作者原創的全書脈絡統整（5A10 敘事），對應 AIMA 4th ed. 各章定位；表示法階梯觀點為作者論述。Author's original through-line overview (5A10 narration) of the AIMA 4e arc; the representation-ladder framing is the author's.</div>
+    </section>
+
+    <section class="card">
       <h2>是什麼 <span class="en">· What it is</span></h2>
 <figure class="lesson-hero">
 <svg viewBox="0 0 720 240" width="100%" role="img" aria-label="量化不確定性概觀圖：把『我有多相信』放上一條 0 到 1 的機率尺(0=一定不、0.5=對半、1=一定)。不確定來自兩個人為原因：laziness 懶得寫完所有例外、ignorance 資訊不全。地基是 full joint distribution 大表,任何查詢用邊際化加正規化算出;但格數指數爆炸,靠獨立性拆成小因子、貝氏規則換方向把它壓小。">
