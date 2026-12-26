@@ -273,13 +273,87 @@ The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels th
 
 **練習 8.6 — 設詞彙含 c 個常數、各元數 k 的 pₖ 個謂詞與 fₖ 個函數（1≤k≤A），論域固定為 D 個元素。推導可能模型數的公式（函數允許部分輸入無值＝不可見物件）。**
 
-> 逐類數可能的解釋：<br>
-> • **常數**：每個常數映到 D 個物件之一 → **D^c**。<br>
-> • **元數 k 的謂詞**：一個 k 元關係＝ Dᵏ 個輸入元組的任意子集 → 2^(Dᵏ) 種；共 pₖ 個 → **2^(pₖ·Dᵏ)**。<br>
-> • **元數 k 的函數**：每個 Dᵏ 輸入元組可映到 D 個物件**或「不可見物件」(無值)** → (D+1) 種；共 fₖ 個 → **(D+1)^(fₖ·Dᵏ)**。<br>
-> 全部相乘：<br>
-> &nbsp;&nbsp;**模型數 ＝ D^c · ∏_{k=1}^{A} 2^(pₖ·Dᵏ) · (D+1)^(fₖ·Dᵏ)**。<br>
-> 教學點：D 固定時模型數**有限但天文數字**；但論域 D 可無上限 → **模型無窮多**。這正是一階邏輯**蘊涵只半可判定**的根源：你沒辦法像命題邏輯那樣枚舉完所有模型。**表達力的代價寫在這條公式裡。**
+**白話**：「數模型」＝數「這套詞彙能擺出**幾種不同的可能世界**」。訣竅是——每個符號**怎麼解釋是各自獨立的選擇**，所以用**乘法原理**把各類的方法數全乘起來就是總模型數。逐類數：
+
+**逐類計數表**
+
+| 符號類別 | 一個這種符號能怎麼解釋 | 一個有幾種 | 同類共 × 數量 |
+|---|---|---|---|
+| **常數** | 指到論域 D 個物件之一 | D | **D^c** |
+| **k 元謂詞** | 把 Dᵏ 個輸入元組**任意**標真/假（＝任取子集） | 2^(Dᵏ) | **2^(pₖ·Dᵏ)** |
+| **k 元函數** | 每個 Dᵏ 輸入元組 → 映到 D 物件之一**或無值**（+1） | (D+1)^(Dᵏ) | **(D+1)^(fₖ·Dᵏ)** |
+
+> 全部相乘 → **模型數 ＝ D^c · ∏_{k=1}^{A} 2^(pₖ·Dᵏ) · (D+1)^(fₖ·Dᵏ)**。
+> 關鍵是函數那欄的 **+1**：題目允許函數「部分輸入無值」（指向**不可見物件**），所以每個輸入的選擇不是 D 種而是 **D+1** 種。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 560" width="100%" role="img" aria-label="練習 8.6 真實演練:3 隻蝦能擺出幾種可能世界。論域 D 等於 3(IKARI、5A10、Manten)。流程=逐類計數再相乘。常數 隊長 指到 3 隻之一,3 的 1 次方等於 3 種。一元謂詞 在線(x) 每隻蝦在線或離線各自獨立,2 的 3 次方等於 8 種。一元函數 室友(x) 每隻蝦的室友是 3 隻之一或無值,共 4 選擇,4 的 3 次方等於 64 種。三者相乘 3 乘 8 乘 64 等於 1536 種可能世界。加一隻蝦變 D 等於 4 時暴增到 40000 種,約 26 倍;D 可無上限則模型無窮多,這就是一階邏輯蘊涵只半可判定的根源。">
+<rect x="0" y="0" width="720" height="560" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">🦞 真實演練：3 隻蝦能擺出幾種「可能世界」？</text>
+<defs><marker id="e86" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- flow strip (流程圖) -->
+<rect x="24" y="44" width="150" height="34" rx="17" fill="#182046" stroke="#6b76a8"/><text x="99" y="66" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">逐類計數</text>
+<line x1="174" y1="61" x2="196" y2="61" stroke="#8892b0" stroke-width="2" marker-end="url(#e86)"/>
+<rect x="198" y="44" width="110" height="34" rx="17" fill="#13203f" stroke="#3B6EF2"/><text x="253" y="66" text-anchor="middle" fill="#9cc0ff" font-size="12" font-weight="700">×常數</text>
+<line x1="308" y1="61" x2="330" y2="61" stroke="#8892b0" stroke-width="2" marker-end="url(#e86)"/>
+<rect x="332" y="44" width="110" height="34" rx="17" fill="#13351f" stroke="#34C759"/><text x="387" y="66" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">×謂詞</text>
+<line x1="442" y1="61" x2="464" y2="61" stroke="#8892b0" stroke-width="2" marker-end="url(#e86)"/>
+<rect x="466" y="44" width="110" height="34" rx="17" fill="#3a2f10" stroke="#F2C14E"/><text x="521" y="66" text-anchor="middle" fill="#f0d88a" font-size="12" font-weight="700">×函數</text>
+<line x1="576" y1="61" x2="598" y2="61" stroke="#8892b0" stroke-width="2" marker-end="url(#e86)"/>
+<rect x="600" y="44" width="96" height="34" rx="17" fill="#182046" stroke="#E74238"/><text x="648" y="66" text-anchor="middle" fill="#efb0ab" font-size="12" font-weight="700">＝模型數</text>
+<!-- domain row -->
+<text x="56" y="112" fill="#8892b0" font-size="12" font-weight="700">論域</text>
+<text x="56" y="130" fill="#34C759" font-size="15" font-weight="700">D=3</text>
+<image href="../assets/acro-ikari.png" x="150" y="92" width="58" height="56" preserveAspectRatio="xMidYMid meet"/>
+<text x="179" y="160" text-anchor="middle" fill="#9fd9b0" font-size="10">IKARI</text>
+<image href="../assets/acro-5a10.png" x="300" y="92" width="58" height="56" preserveAspectRatio="xMidYMid meet"/>
+<text x="329" y="160" text-anchor="middle" fill="#9fd9b0" font-size="10">5A10</text>
+<image href="../assets/acro-manten.png" x="450" y="92" width="58" height="56" preserveAspectRatio="xMidYMid meet"/>
+<text x="479" y="160" text-anchor="middle" fill="#9fd9b0" font-size="10">Manten</text>
+<text x="600" y="128" fill="#6b7280" font-size="11">＝可用物件</text>
+<!-- three counting panels -->
+<!-- 常數 -->
+<rect x="24" y="178" width="214" height="196" rx="12" fill="#101838" stroke="#3B6EF2" stroke-width="2"/>
+<rect x="38" y="190" width="120" height="30" rx="15" fill="#3B6EF2"/><text x="98" y="211" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">常數：隊長</text>
+<text x="131" y="252" text-anchor="middle" fill="#c9d2f0" font-size="12">「隊長」可以是</text>
+<text x="131" y="272" text-anchor="middle" fill="#c9d2f0" font-size="12">3 隻蝦之一</text>
+<text x="131" y="306" text-anchor="middle" fill="#8892b0" font-size="11">3 選 1</text>
+<text x="131" y="348" text-anchor="middle" fill="#9cc0ff" font-size="20" font-weight="700">3^1 = 3 種</text>
+<!-- 謂詞 -->
+<rect x="253" y="178" width="214" height="196" rx="12" fill="#101838" stroke="#34C759" stroke-width="2"/>
+<rect x="267" y="190" width="150" height="30" rx="15" fill="#34C759"/><text x="342" y="211" text-anchor="middle" fill="#0F1535" font-size="13" font-weight="700">謂詞：在線(x)</text>
+<text x="360" y="250" text-anchor="middle" fill="#bfe8c9" font-size="12">每隻蝦 在線/離線</text>
+<text x="360" y="268" text-anchor="middle" fill="#bfe8c9" font-size="12">各自獨立（2 種）</text>
+<text x="360" y="304" text-anchor="middle" fill="#8892b0" font-size="11">2 × 2 × 2</text>
+<text x="360" y="348" text-anchor="middle" fill="#9fd9b0" font-size="20" font-weight="700">2^3 = 8 種</text>
+<!-- 函數 -->
+<rect x="482" y="178" width="214" height="196" rx="12" fill="#101838" stroke="#F2C14E" stroke-width="2"/>
+<rect x="496" y="190" width="150" height="30" rx="15" fill="#F2C14E"/><text x="571" y="211" text-anchor="middle" fill="#0F1535" font-size="13" font-weight="700">函數：室友(x)</text>
+<text x="589" y="248" text-anchor="middle" fill="#f0e0b0" font-size="12">每隻蝦的室友 =</text>
+<text x="589" y="266" text-anchor="middle" fill="#f0e0b0" font-size="12">3 隻之一 或 無室友</text>
+<text x="589" y="300" text-anchor="middle" fill="#efb0ab" font-size="11">(3+1) 選 1　← +1＝無值</text>
+<text x="589" y="348" text-anchor="middle" fill="#f0d88a" font-size="20" font-weight="700">4^3 = 64 種</text>
+<!-- multiply result -->
+<rect x="24" y="392" width="672" height="52" rx="12" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="360" y="425" text-anchor="middle" fill="#F5F7FC" font-size="20" font-weight="700">3 × 8 × 64 ＝ 1536 種可能世界</text>
+<!-- explosion note -->
+<rect x="24" y="456" width="672" height="56" rx="12" fill="#3a1513" stroke="#E74238" stroke-width="2"/>
+<text x="360" y="479" text-anchor="middle" fill="#efb0ab" font-size="13" font-weight="700">加一隻蝦（D=4）→ 4 × 16 × 625 ＝ 40000 種（約 26 倍暴增）</text>
+<text x="360" y="500" text-anchor="middle" fill="#e6b0ab" font-size="12">D 可無上限 → 模型無窮多 → 一階邏輯蘊涵「只半可判定」的根源</text>
+<!-- legend -->
+<rect x="24" y="524" width="672" height="26" rx="6" fill="#101838" stroke="#2A335E"/>
+<rect x="38" y="530" width="14" height="14" rx="3" fill="#3B6EF2"/><text x="58" y="541" fill="#9cc0ff" font-size="10">常數</text>
+<rect x="110" y="530" width="14" height="14" rx="3" fill="#34C759"/><text x="130" y="541" fill="#9fd9b0" font-size="10">謂詞</text>
+<rect x="182" y="530" width="14" height="14" rx="3" fill="#F2C14E"/><text x="202" y="541" fill="#f0d88a" font-size="10">函數</text>
+<text x="270" y="541" fill="#efb0ab" font-size="10">函數的 +1 ＝「無值／不可見物件」</text>
+<text x="560" y="541" fill="#8892b0" font-size="10">各類獨立 → 乘法原理相乘</text>
+</g>
+</svg>
+<figcaption>↑ <strong>真實演練（萌蝦家族）</strong>：論域就是 3 隻蝦（<strong>D=3</strong>）。<strong>流程</strong>＝逐類計數再相乘：常數「隊長」3 選 1（<strong style="color:#9cc0ff">3¹=3</strong>）× 謂詞「在線(x)」每隻在/離各自獨立（<strong style="color:#9fd9b0">2³=8</strong>）× 函數「室友(x)」每隻指到 3 隻之一或無值（<strong style="color:#f0d88a">(3+1)³=64</strong>）＝ <strong style="color:#34C759">1536 種可能世界</strong>。只要**多一隻蝦**（D=4）就暴增到 <strong style="color:#efb0ab">40000</strong>（約 26 倍）——D 可無上限 → 模型無窮多 → 這就是**蘊涵只半可判定**的根源。<span class="en">Worked example: the domain is 3 crayfish (D=3). Count each category then multiply: constant "captain" picks 1 of 3 (3¹=3) × predicate "online(x)" flags each crayfish independently (2³=8) × function "roommate(x)" maps each to one of 3 or <em>no value</em> (+1 → (3+1)³=64) = 1536 possible worlds. One more crayfish (D=4) explodes to 40000 (~26×); unbounded D → infinitely many models — the root of semi-decidability.</span></figcaption>
+</figure>
+
+> **教學點**：D 固定時模型數**有限但天文數字**（才 3 隻蝦＋三個符號就 1536 種）；但論域 D 可**無上限** → **模型無窮多**。這正是一階邏輯**蘊涵只半可判定**的根源：你沒辦法像命題邏輯那樣枚舉完所有模型。**表達力的代價，就寫在這條公式裡。**
 
 **練習 8.11 — 用給定詞彙（`Occupation(p,o)`、`Customer(p1,p2)`、`Boss(p1,p2)`；常數 Doctor/Surgeon/Lawyer/Actor、Emily/Joe）把下列敘述寫成一階邏輯。**
 
