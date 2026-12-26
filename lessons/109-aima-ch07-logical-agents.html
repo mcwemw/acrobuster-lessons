@@ -881,14 +881,78 @@
           </tbody>
           </table>
       <blockquote>範例 `[1,1]` 周圍 8 鄰、恰 2 雷：直接列「恰 2 個為真」的擺法＝ <strong>C(8,2)=28</strong> 種；拆 CNF 則＝「至少2」C(8,7)=<strong>8</strong> 條（各 7 正文字）∧「至多2」C(8,3)=<strong>56</strong> 條（各 3 負文字）。</blockquote>
-      <p><strong>(3) DPLL 判某格安不安全（反證法）</strong>：</p>
-      <pre><code class="language-mermaid">flowchart TD
-  Q[&quot;想知道 [i,j] 安不安全?&quot;] --&gt; S[&quot;測 KB ∧ X&amp;#40;i,j&amp;#41; 可滿足?&quot;]
-  S --&gt;|UNSAT 不可滿足| SAFE[&quot;必無雷：安全 ✅&quot;]
-  S --&gt;|SAT| M[&quot;測 KB ∧ ¬X&amp;#40;i,j&amp;#41; 可滿足?&quot;]
-  M --&gt;|UNSAT 不可滿足| MINE[&quot;必有雷：地雷 💣&quot;]
-  M --&gt;|SAT| UNK[&quot;兩者皆可 → 資訊不足、未定 ❓&quot;]</code></pre>
-      <blockquote>「安全」＝ KB 蘊涵 `¬Xᵢⱼ` ＝ `KB∧Xᵢⱼ` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬Xᵢⱼ`。這正是練習 7.6(5)：<strong>證蘊涵 ＝ 證其否定不可滿足</strong>。</blockquote>
+      <p><strong>(3) DPLL 判某格安不安全（反證法）</strong>——白話：<strong>不要去「算」這格，而是「假設它放雷、看會不會跟盤面矛盾」。</strong> 矛盾（UNSAT）＝這格放雷說不通＝一定安全；反過來假設「不放雷」也矛盾＝它一定是雷。最多問兩次 DPLL：</p>
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 416" width="100%" role="img" aria-label="DPLL 反證法判某格安不安全流程圖：從『想知道 [i,j] 安不安全？』出發。第①測：把這格當放雷丟進 KB，測 KB∧Xᵢⱼ 可滿足嗎？若 UNSAT（放雷就矛盾）→ 必無雷、安全，等於 KB 蘊涵 ¬Xᵢⱼ。若 SAT 則做第②測：改把這格當不放雷，測 KB∧¬Xᵢⱼ 可滿足嗎？若 UNSAT（不放雷就矛盾）→ 必有雷、地雷，等於 KB 蘊涵 Xᵢⱼ。若仍 SAT → 兩種世界都存在、資訊不足、未定，需要再探一格。IKARI 負責跑 DPLL 測試。">
+<rect x="0" y="0" width="720" height="416" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">反證法判格：最多問兩次 DPLL</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- Q -->
+<rect x="190" y="44" width="340" height="46" rx="12" fill="#1b2550" stroke="#2A335E" stroke-width="1"/>
+<text x="360" y="72" text-anchor="middle" fill="#F5F7FC" font-size="14" font-weight="700">想知道 [i,j] 安不安全？</text>
+<line x1="360" y1="90" x2="360" y2="120" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
+<defs><marker id="dpArr" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<!-- Test 1 -->
+<rect x="150" y="122" width="300" height="58" rx="12" fill="#F5F7FC"/>
+<text x="300" y="148" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">① 測 KB ∧ Xᵢⱼ 可滿足？</text>
+<text x="300" y="168" text-anchor="middle" fill="#5a6687" font-size="11">把這格當「放雷」丟進盤面規則</text>
+<!-- Test1 -> SAFE -->
+<line x1="450" y1="151" x2="500" y2="151" stroke="#34C759" stroke-width="2" marker-end="url(#dpGrn)"/>
+<defs><marker id="dpGrn" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<text x="475" y="143" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">UNSAT</text>
+<rect x="502" y="126" width="200" height="50" rx="12" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="602" y="148" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">必無雷 → 安全 ✓</text>
+<text x="602" y="166" text-anchor="middle" fill="#9fd9b0" font-size="10">KB ⊨ ¬Xᵢⱼ（放雷矛盾）</text>
+<!-- Test1 -> Test2 -->
+<line x1="300" y1="180" x2="300" y2="212" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
+<text x="318" y="200" fill="#8892b0" font-size="10" font-weight="700">SAT（放雷不矛盾）</text>
+<!-- Test 2 -->
+<rect x="150" y="214" width="300" height="58" rx="12" fill="#F5F7FC"/>
+<text x="300" y="240" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">② 測 KB ∧ ¬Xᵢⱼ 可滿足？</text>
+<text x="300" y="260" text-anchor="middle" fill="#5a6687" font-size="11">改當「不放雷」再丟一次</text>
+<!-- Test2 -> MINE -->
+<line x1="450" y1="243" x2="500" y2="243" stroke="#E74238" stroke-width="2" marker-end="url(#dpRed)"/>
+<defs><marker id="dpRed" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#E74238"/></marker></defs>
+<text x="475" y="235" text-anchor="middle" fill="#E74238" font-size="10" font-weight="700">UNSAT</text>
+<rect x="502" y="218" width="200" height="50" rx="12" fill="#2a1416" stroke="#E74238" stroke-width="2"/>
+<text x="602" y="240" text-anchor="middle" fill="#E74238" font-size="13" font-weight="700">必有雷 💣</text>
+<text x="602" y="258" text-anchor="middle" fill="#e39a95" font-size="10">KB ⊨ Xᵢⱼ（不放雷矛盾）</text>
+<!-- Test2 -> UNK -->
+<line x1="300" y1="272" x2="300" y2="304" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
+<text x="318" y="292" fill="#8892b0" font-size="10" font-weight="700">SAT（不放雷也不矛盾）</text>
+<rect x="180" y="306" width="360" height="52" rx="12" fill="#3a2f10" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="330" text-anchor="middle" fill="#F2C14E" font-size="13" font-weight="700">兩次都 SAT → 資訊不足 ❓ 未定</text>
+<text x="360" y="348" text-anchor="middle" fill="#e6cf92" font-size="10">放雷／不放雷的世界都湊得出來 → 這格還要再探</text>
+<image href="../assets/acro-ikari.png" x="34" y="150" width="84" height="92"/>
+<text x="76" y="258" text-anchor="middle" fill="#8892b0" font-size="10">IKARI 跑 DPLL</text>
+<!-- legend -->
+<rect x="24" y="374" width="672" height="28" rx="6" fill="#101838" stroke="#2A335E" stroke-width="1"/>
+<circle cx="44" cy="388" r="6" fill="#34C759"/><text x="56" y="392" fill="#9fd9b0" font-size="11">安全（放雷矛盾）</text>
+<circle cx="210" cy="388" r="6" fill="#E74238"/><text x="222" y="392" fill="#e39a95" font-size="11">有雷（不放雷矛盾）</text>
+<circle cx="392" cy="388" r="6" fill="#F2C14E"/><text x="404" y="392" fill="#e6cf92" font-size="11">未定（兩測皆 SAT）</text>
+<text x="560" y="392" fill="#8892b0" font-size="11">UNSAT = DPLL 回報「無解」</text>
+</g>
+</svg>
+<figcaption>↑ <strong>反證法判格流程</strong>：不直接「算」這格，而是<strong>假設它放雷</strong>（第①測 <code>KB∧Xᵢⱼ</code>）——若 DPLL 回 <strong style="color:#34C759">UNSAT（矛盾）</strong>，表示「放雷」在這盤規則下根本說不通 → 這格<strong style="color:#34C759">必安全</strong>（＝ KB 蘊涵 <code>¬Xᵢⱼ</code>）。若放雷不矛盾（SAT），對稱地<strong>假設它不放雷</strong>（第②測 <code>KB∧¬Xᵢⱼ</code>）——矛盾則<strong style="color:#E74238">必有雷 💣</strong>。兩測都 SAT ＝ 兩種世界都存在，<strong style="color:#F2C14E">資訊不足、未定</strong>，得再探一格。<span class="en">Prove-the-cell by refutation: don't *compute* the cell, *assume it's a mine* (test ① <code>KB∧Xᵢⱼ</code>) — if DPLL returns <strong>UNSAT</strong>, a mine here is impossible under the board rules → the cell is <strong>safe</strong> (KB ⊨ ¬Xᵢⱼ). If a mine is consistent (SAT), symmetrically assume *no mine* (test ② <code>KB∧¬Xᵢⱼ</code>) — contradiction ⇒ it <strong>is a mine</strong>. Both SAT ⇒ undetermined, probe elsewhere. At most two DPLL calls. Author's original figure of R&N Exercise 7.28(3).</span></figcaption>
+</figure>
+      <p><strong>三種結局一眼看懂</strong>（圖例同上）：</p>
+          <table>
+          <thead>
+          <tr><th>第①測 `KB∧Xᵢⱼ`（假設放雷）</th><th>第②測 `KB∧¬Xᵢⱼ`（假設不放雷）</th><th>判定</th><th>意思</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><strong>UNSAT</strong> 放雷就矛盾</td><td>不用測</td><td><span class="tag-pass">安全 ✓</span></td><td>KB 蘊涵 `¬Xᵢⱼ`</td></tr>
+          <tr><td>SAT</td><td><strong>UNSAT</strong> 不放雷就矛盾</td><td><span class="tag-fail">有雷 💣</span></td><td>KB 蘊涵 `Xᵢⱼ`</td></tr>
+          <tr><td>SAT</td><td>SAT</td><td><span class="tag-warn">未定 ❓</span></td><td>兩種世界都存在，要再探</td></tr>
+          </tbody>
+          </table>
+      <p><strong>🦞 真實演練：c4 到底安不安全？（接上面那條 1×5 盤）</strong>　萌蝦家族實際跑一次兩段反證——</p>
+      <ul>
+        <li><strong>5A10 編 CNF</strong>：c3 探得「1」、鄰為 `{c2,c4}` → 至少1 `(c2∨c4)` ∧ 至多1 `(¬c2∨¬c4)`；左端 c1＝1 只有一個鄰，已先逼出 `c2`（c2 是雷）。這幾條就是 KB。</li>
+        <li><strong>IKARI 跑第①測 `KB∧c4`（假設 c4 放雷）</strong>：KB 已知 `c2` 為真 → 子句 `(¬c2∨¬c4)` 逼出 `¬c4`；但假設又塞進 `c4` → `c4 ∧ ¬c4` <span class="tag-fail">撞車（UNSAT）</span>。</li>
+        <li><strong>Manten 宣判</strong>：第①測就矛盾，連第②測都不用做 → <strong>c4 必無雷：安全 ✓</strong>（＝ KB 蘊涵 `¬c4`）。這正是圖上最左那條綠箭頭，也對得上前面 1×5 圖裡「c4 安全」的結論。</li>
+      </ul>
+      <blockquote>「安全」＝ KB 蘊涵 `¬Xᵢⱼ` ＝ `KB∧Xᵢⱼ` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬Xᵢⱼ`。這正是練習 7.6(5)：<strong>證蘊涵 ＝ 證其否定不可滿足</strong>——跟 Manten 的反證法、resolution 證空子句是同一招。</blockquote>
       <p><strong>(4) 全域「全盤恰 M 雷」別硬展 CNF</strong>：用 (2) 的 `C(n,·)` 對整盤展開 → 子句數隨 N、M <strong>組合爆炸</strong>。改法：讓 DPLL 掛一顆<strong>計數傳播器</strong>（cardinality propagation）——維護「已定雷數」與「剩餘可放格」，當<strong>下界＝上界</strong>時直接強制賦值，隱式處理全域約束、不物化成子句。</p>
       <blockquote>📌 <strong>教學點</strong>：踩地雷把 Ch7 全套都用上了——命題編碼、CNF 基數約束、DPLL 反證、以及「<strong>展開 vs 專用傳播</strong>」的工程取捨（正是 Ch6 CSP 的 inference-in-search 在邏輯裡的回聲）。<br><br>🦞 分工：<strong>5A10</strong> 把盤面數字編成 CNF（挑要測哪格）、<strong>IKARI</strong> 跑 DPLL 反證（放雷會不會矛盾）、<strong>Manten</strong> 把計數傳播器接進求解器處理全盤雷數上限。</blockquote>
       <p class="en">Questions from the open-source <strong>aimacode/aima-exercises (MIT)</strong> Ch7; answers are the author's own derivations from AIMA §7.4–7.7. <strong>7.6 — (3) α⊨β ⟺ (α⇒β) valid; (5) α⊨β ⟺ (α∧¬β) unsatisfiable.</strong> (3,⟹) if α⊨β, any model either makes α false (so α⇒β true vacuously) or makes α true hence β true (so α⇒β true) — valid; (⟸) if α⇒β is valid, any α-true model has β true, so α⊨β. (5) by (3), α⊨β ⟺ (α⇒β) valid ⟺ ¬(α⇒β) unsatisfiable, and ¬(α⇒β) ≡ (α∧¬β). Lesson: (5) is the theoretical basis of resolution/DPLL — to prove α⊨β, show (α∧¬β) has <em>no</em> satisfying model (proof by refutation). <strong>7.12 — valid / unsatisfiable / neither.</strong> (1) Smoke⇒Smoke: valid; (2) Smoke⇒Fire: neither; (3) (Smoke⇒Fire)⇒(¬Smoke⇒¬Fire): neither (false at Smoke=F,Fire=T; true at Smoke=T,Fire=T); (4) Smoke∨Fire∨¬Fire: valid; (5) ((Smoke∧Heat)⇒Fire)⇔((Smoke⇒Fire)∨(Heat⇒Fire)): valid (both sides false only at Smoke=Heat=T,Fire=F); (6) (Smoke⇒Fire)⇒((Smoke∧Heat)⇒Fire): valid (monotonic antecedent strengthening); (7) Big∨Dumb∨(Big⇒Dumb): valid. None is unsatisfiable; valid and unsatisfiable are duals. <strong>7.3 — linear PL-TRUE?(s,m) + partial models.</strong> (1) Structural recursion: symbol→m[s]; ¬α→not PL-TRUE?(α,m); binary connectives→recurse both subexpressions and apply the truth table — O(1) per node, each visited once → O(sentence size). (4) Short-circuit version returning {True,False,Unknown}: α∨β returns True if either side is True; α∧β returns False if either is False; α⇒β True if antecedent False or consequent True — still linear. Detectable (m={A=True}): A∨B=True (A short-circuits the ∨), A∨¬A=True (because A is <em>known</em> True, not by recognising the tautology — if A were unknown this is Unknown under Kleene). Not detected (return Unknown): A∧(B∨¬B) (B and ¬B both Unknown, so B∨¬B=Unknown — node-local short-circuit can't see the tautology), A∨B with all unknown, (A∨B)∧(¬A∨B) (semantically ≡ B but short-circuit can't see cross-subexpression simplification), A⇔A. Lesson: the short-circuit version is <strong>sound but incomplete</strong> — whatever it decides is correct, but it misses some semantically-determined sentences — a miniature of sound-vs-complete. <strong>7.28 — Minesweeper.</strong> Let Xᵢⱼ ⟺ a mine at [i,j]. (1) "exactly 2 of the 8 neighbours" = at-least-2 ∧ at-most-2. (2) "exactly k of n neighbours" in CNF: <em>at least k</em> = for every (n−k+1)-subset, a positive-literal clause (≥1 mine) → C(n,n−k+1) clauses; <em>at most k</em> = for every (k+1)-subset, an all-negative clause (not all mined) → C(n,k+1) clauses; exactly-k is their conjunction. (3) To prove [i,j] safe, test whether KB∧Xᵢⱼ is unsatisfiable (DPLL false) ⇒ no mine; for a mine, test KB∧¬Xᵢⱼ unsatisfiable — i.e. the refutation of 7.6(5). (4) Expanding the global "exactly M mines" as C(n,·) clauses blows up combinatorially in N,M; instead don't materialise the cardinality constraint — give DPLL a counting/cardinality propagator (track mines placed vs squares left; force assignments when lower=upper), handling the global constraint implicitly. (6) On an N×1 board a probed number propagates along the whole chain, so a far square's contents become fully determined — a long-range dependency. Lesson: minesweeper uses all of Ch7 — propositional encoding, CNF cardinality constraints, DPLL refutation, and the "expand vs special-purpose propagation" engineering trade-off (echoing Ch6's inference-in-search).</p>

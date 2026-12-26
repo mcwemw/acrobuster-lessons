@@ -1005,18 +1005,77 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 > 範例 `[1,1]` 周圍 8 鄰、恰 2 雷：直接列「恰 2 個為真」的擺法＝ **C(8,2)=28** 種；拆 CNF 則＝「至少2」C(8,7)=**8** 條（各 7 正文字）∧「至多2」C(8,3)=**56** 條（各 3 負文字）。
 
-**(3) DPLL 判某格安不安全（反證法）**：
+**(3) DPLL 判某格安不安全（反證法）**——白話：**不要去「算」這格，而是「假設它放雷、看會不會跟盤面矛盾」。** 矛盾（UNSAT）＝這格放雷說不通＝一定安全；反過來假設「不放雷」也矛盾＝它一定是雷。最多問兩次 DPLL：
 
-```mermaid
-flowchart TD
-  Q["想知道 [i,j] 安不安全?"] --> S["測 KB ∧ X&#40;i,j&#41; 可滿足?"]
-  S -->|UNSAT 不可滿足| SAFE["必無雷：安全 ✅"]
-  S -->|SAT| M["測 KB ∧ ¬X&#40;i,j&#41; 可滿足?"]
-  M -->|UNSAT 不可滿足| MINE["必有雷：地雷 💣"]
-  M -->|SAT| UNK["兩者皆可 → 資訊不足、未定 ❓"]
-```
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 416" width="100%" role="img" aria-label="DPLL 反證法判某格安不安全流程圖：從『想知道 [i,j] 安不安全？』出發。第①測：把這格當放雷丟進 KB，測 KB∧Xᵢⱼ 可滿足嗎？若 UNSAT（放雷就矛盾）→ 必無雷、安全，等於 KB 蘊涵 ¬Xᵢⱼ。若 SAT 則做第②測：改把這格當不放雷，測 KB∧¬Xᵢⱼ 可滿足嗎？若 UNSAT（不放雷就矛盾）→ 必有雷、地雷，等於 KB 蘊涵 Xᵢⱼ。若仍 SAT → 兩種世界都存在、資訊不足、未定，需要再探一格。IKARI 負責跑 DPLL 測試。">
+<rect x="0" y="0" width="720" height="416" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">反證法判格：最多問兩次 DPLL</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- Q -->
+<rect x="190" y="44" width="340" height="46" rx="12" fill="#1b2550" stroke="#2A335E" stroke-width="1"/>
+<text x="360" y="72" text-anchor="middle" fill="#F5F7FC" font-size="14" font-weight="700">想知道 [i,j] 安不安全？</text>
+<line x1="360" y1="90" x2="360" y2="120" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
+<defs><marker id="dpArr" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<!-- Test 1 -->
+<rect x="150" y="122" width="300" height="58" rx="12" fill="#F5F7FC"/>
+<text x="300" y="148" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">① 測 KB ∧ Xᵢⱼ 可滿足？</text>
+<text x="300" y="168" text-anchor="middle" fill="#5a6687" font-size="11">把這格當「放雷」丟進盤面規則</text>
+<!-- Test1 -> SAFE -->
+<line x1="450" y1="151" x2="500" y2="151" stroke="#34C759" stroke-width="2" marker-end="url(#dpGrn)"/>
+<defs><marker id="dpGrn" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<text x="475" y="143" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">UNSAT</text>
+<rect x="502" y="126" width="200" height="50" rx="12" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="602" y="148" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">必無雷 → 安全 ✓</text>
+<text x="602" y="166" text-anchor="middle" fill="#9fd9b0" font-size="10">KB ⊨ ¬Xᵢⱼ（放雷矛盾）</text>
+<!-- Test1 -> Test2 -->
+<line x1="300" y1="180" x2="300" y2="212" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
+<text x="318" y="200" fill="#8892b0" font-size="10" font-weight="700">SAT（放雷不矛盾）</text>
+<!-- Test 2 -->
+<rect x="150" y="214" width="300" height="58" rx="12" fill="#F5F7FC"/>
+<text x="300" y="240" text-anchor="middle" fill="#182046" font-size="14" font-weight="700">② 測 KB ∧ ¬Xᵢⱼ 可滿足？</text>
+<text x="300" y="260" text-anchor="middle" fill="#5a6687" font-size="11">改當「不放雷」再丟一次</text>
+<!-- Test2 -> MINE -->
+<line x1="450" y1="243" x2="500" y2="243" stroke="#E74238" stroke-width="2" marker-end="url(#dpRed)"/>
+<defs><marker id="dpRed" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#E74238"/></marker></defs>
+<text x="475" y="235" text-anchor="middle" fill="#E74238" font-size="10" font-weight="700">UNSAT</text>
+<rect x="502" y="218" width="200" height="50" rx="12" fill="#2a1416" stroke="#E74238" stroke-width="2"/>
+<text x="602" y="240" text-anchor="middle" fill="#E74238" font-size="13" font-weight="700">必有雷 💣</text>
+<text x="602" y="258" text-anchor="middle" fill="#e39a95" font-size="10">KB ⊨ Xᵢⱼ（不放雷矛盾）</text>
+<!-- Test2 -> UNK -->
+<line x1="300" y1="272" x2="300" y2="304" stroke="#8892b0" stroke-width="2" marker-end="url(#dpArr)"/>
+<text x="318" y="292" fill="#8892b0" font-size="10" font-weight="700">SAT（不放雷也不矛盾）</text>
+<rect x="180" y="306" width="360" height="52" rx="12" fill="#3a2f10" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="330" text-anchor="middle" fill="#F2C14E" font-size="13" font-weight="700">兩次都 SAT → 資訊不足 ❓ 未定</text>
+<text x="360" y="348" text-anchor="middle" fill="#e6cf92" font-size="10">放雷／不放雷的世界都湊得出來 → 這格還要再探</text>
+<image href="../assets/acro-ikari.png" x="34" y="150" width="84" height="92"/>
+<text x="76" y="258" text-anchor="middle" fill="#8892b0" font-size="10">IKARI 跑 DPLL</text>
+<!-- legend -->
+<rect x="24" y="374" width="672" height="28" rx="6" fill="#101838" stroke="#2A335E" stroke-width="1"/>
+<circle cx="44" cy="388" r="6" fill="#34C759"/><text x="56" y="392" fill="#9fd9b0" font-size="11">安全（放雷矛盾）</text>
+<circle cx="210" cy="388" r="6" fill="#E74238"/><text x="222" y="392" fill="#e39a95" font-size="11">有雷（不放雷矛盾）</text>
+<circle cx="392" cy="388" r="6" fill="#F2C14E"/><text x="404" y="392" fill="#e6cf92" font-size="11">未定（兩測皆 SAT）</text>
+<text x="560" y="392" fill="#8892b0" font-size="11">UNSAT = DPLL 回報「無解」</text>
+</g>
+</svg>
+<figcaption>↑ <strong>反證法判格流程</strong>：不直接「算」這格，而是<strong>假設它放雷</strong>（第①測 <code>KB∧Xᵢⱼ</code>）——若 DPLL 回 <strong style="color:#34C759">UNSAT（矛盾）</strong>，表示「放雷」在這盤規則下根本說不通 → 這格<strong style="color:#34C759">必安全</strong>（＝ KB 蘊涵 <code>¬Xᵢⱼ</code>）。若放雷不矛盾（SAT），對稱地<strong>假設它不放雷</strong>（第②測 <code>KB∧¬Xᵢⱼ</code>）——矛盾則<strong style="color:#E74238">必有雷 💣</strong>。兩測都 SAT ＝ 兩種世界都存在，<strong style="color:#F2C14E">資訊不足、未定</strong>，得再探一格。<span class="en">Prove-the-cell by refutation: don't *compute* the cell, *assume it's a mine* (test ① <code>KB∧Xᵢⱼ</code>) — if DPLL returns <strong>UNSAT</strong>, a mine here is impossible under the board rules → the cell is <strong>safe</strong> (KB ⊨ ¬Xᵢⱼ). If a mine is consistent (SAT), symmetrically assume *no mine* (test ② <code>KB∧¬Xᵢⱼ</code>) — contradiction ⇒ it <strong>is a mine</strong>. Both SAT ⇒ undetermined, probe elsewhere. At most two DPLL calls. Author's original figure of R&N Exercise 7.28(3).</span></figcaption>
+</figure>
 
-> 「安全」＝ KB 蘊涵 `¬Xᵢⱼ` ＝ `KB∧Xᵢⱼ` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬Xᵢⱼ`。這正是練習 7.6(5)：**證蘊涵 ＝ 證其否定不可滿足**。
+**三種結局一眼看懂**（圖例同上）：
+
+| 第①測 `KB∧Xᵢⱼ`（假設放雷） | 第②測 `KB∧¬Xᵢⱼ`（假設不放雷） | 判定 | 意思 |
+|---|---|---|---|
+| **UNSAT** 放雷就矛盾 | 不用測 | <span class="tag-pass">安全 ✓</span> | KB 蘊涵 `¬Xᵢⱼ` |
+| SAT | **UNSAT** 不放雷就矛盾 | <span class="tag-fail">有雷 💣</span> | KB 蘊涵 `Xᵢⱼ` |
+| SAT | SAT | <span class="tag-warn">未定 ❓</span> | 兩種世界都存在，要再探 |
+
+**🦞 真實演練：c4 到底安不安全？（接上面那條 1×5 盤）**　萌蝦家族實際跑一次兩段反證——
+
+- **5A10 編 CNF**：c3 探得「1」、鄰為 `{c2,c4}` → 至少1 `(c2∨c4)` ∧ 至多1 `(¬c2∨¬c4)`；左端 c1＝1 只有一個鄰，已先逼出 `c2`（c2 是雷）。這幾條就是 KB。
+- **IKARI 跑第①測 `KB∧c4`（假設 c4 放雷）**：KB 已知 `c2` 為真 → 子句 `(¬c2∨¬c4)` 逼出 `¬c4`；但假設又塞進 `c4` → `c4 ∧ ¬c4` <span class="tag-fail">撞車（UNSAT）</span>。
+- **Manten 宣判**：第①測就矛盾，連第②測都不用做 → **c4 必無雷：安全 ✓**（＝ KB 蘊涵 `¬c4`）。這正是圖上最左那條綠箭頭，也對得上前面 1×5 圖裡「c4 安全」的結論。
+
+> 「安全」＝ KB 蘊涵 `¬Xᵢⱼ` ＝ `KB∧Xᵢⱼ` 無解（放雷就矛盾）；「有雷」對稱地測 `KB∧¬Xᵢⱼ`。這正是練習 7.6(5)：**證蘊涵 ＝ 證其否定不可滿足**——跟 Manten 的反證法、resolution 證空子句是同一招。
 
 **(4) 全域「全盤恰 M 雷」別硬展 CNF**：用 (2) 的 `C(n,·)` 對整盤展開 → 子句數隨 N、M **組合爆炸**。改法：讓 DPLL 掛一顆**計數傳播器**（cardinality propagation）——維護「已定雷數」與「剩餘可放格」，當**下界＝上界**時直接強制賦值，隱式處理全域約束、不物化成子句。
 
