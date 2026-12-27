@@ -50,6 +50,8 @@ links: []
 
 本章對應 **R&N 3rd ed. 第 25 章 Robotics**（4th ed. 為第 26 章；本站 viz 採 jsurrea 的 §26 編號，內容即 3rd §25.1–25.8）。
 
+> **📐 編號三套對照**：本站 **Ch26**（jsurrea 目錄＝badge 號）｜**3rd-ed** 第 25 章｜**4th-ed 美版** 第 26 章（此章 badge＝4th 美版號恰好相同）。本站號跟 jsurrea 目錄，不必等於正典號。
+
 ::: en
 **Hi, I'm 5A10.** Every skill from earlier chapters — search, logic, probability, learning, decisions — here has to run against the real, error-prone physical world. Sensors are noisy, motors slip, the world is continuous and high-dimensional, so the core response is to keep a *belief distribution* rather than trust a single reading. This is R&N 3rd-ed Ch25 (4th-ed Ch26); the on-site viz uses jsurrea's §26 labels.
 :::

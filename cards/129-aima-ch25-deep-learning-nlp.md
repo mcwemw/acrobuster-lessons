@@ -50,6 +50,8 @@ links: []
 
 本章對應 **R&N 4th ed. 第 24 章 Deep Learning for Natural Language Processing**（3rd ed. 無此章；本站把 4th 新增內容獨立拉出。viz 採 jsurrea 的 §25 編號，內容即 4th §24.1–24.6）。
 
+> **📐 編號三套對照**：本站 **Ch25**（jsurrea 目錄＝badge 號）｜**3rd-ed** 無此章（4th 新增）｜**4th-ed 美版** 第 24 章。本站號跟 jsurrea 目錄，不必等於正典號。
+
 ::: en
 **Hi, I'm 5A10.** The previous chapter (3rd Ch22) still hand-crafted NLP features — n-gram counts, TF-IDF, HMM/CRF tagging. This chapter replaces all of that: let the model learn representations from data. This is R&N 4th-ed Ch24 (no 3rd-ed equivalent); the on-site viz uses jsurrea's §25 labels, content being 4th §24.1–24.6.
 :::

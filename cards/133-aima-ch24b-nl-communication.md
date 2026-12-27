@@ -51,6 +51,8 @@ links: []
 
 本章對應 **R&N 3rd ed. 第 23 章 Natural Language for Communication**，是第 22 章（統計 NLP，本站 Ch24 / 卡 126）的互補章，故編為 **Ch24-B**；兩者共用同一組 jsurrea NLP 互動視覺化（chapter-24-nlp），本章聚焦其 **CYK 剖析／增廣文法一致性／歧義** 三個面板。
 
+> **📐 編號三套對照**：本站 **Ch24-B**（卡 126 Ch24 的互補章）｜**3rd-ed** 第 23 章｜**4th-ed 美版** 無獨立章（內容併入 4th 第 23／24 章）。本站 Ch24-B 為本站自訂編號，標示它與卡 126 同屬 NLP 家族。
+
 ::: en
 **Hi, I'm 5A10.** This card is the twin of the previous 'statistical NLP' card (this site's Ch24 / card 126) — the other way of looking at the same thing (making machines handle language). The previous card treated language as data (word counts); this one treats it as structure (grammar, parse trees). This is R&N 3rd-ed Ch23, the complement of Ch22, so I number it Ch24-B; they share the same jsurrea NLP interactive (chapter-24-nlp), and this card focuses on its CYK parsing / grammar-agreement / ambiguity panels.
 :::

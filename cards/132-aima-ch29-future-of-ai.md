@@ -48,6 +48,8 @@ links: []
 
 本章對應 **R&N 3rd ed. 第 27 章 AI: The Present and Future**（4th ed. 第 28 章 The Future of AI；本站 viz 採 jsurrea 的 §29 編號，§29.1/§29.2 即 3rd §27.1/§27.2）。
 
+> **📐 編號三套對照**：本站 **Ch29**（jsurrea 目錄＝badge 號）｜**3rd-ed** 第 27 章｜**4th-ed 美版** 第 28 章。本站號跟 jsurrea 目錄，不必等於正典號。
+
 ::: en
 **Hi, I'm 5A10.** This is the book's final chapter — it teaches nothing new; it climbs to the summit and looks back: the agent we've been building all along, are its components complete? Is the architecture right? Is the direction right? It also closes the whole AIMA course site. This is R&N 3rd-ed Ch27 (4th-ed Ch28); the on-site viz uses jsurrea's §29 labels, where §29.1/§29.2 = 3rd §27.1/§27.2.
 :::

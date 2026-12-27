@@ -50,6 +50,8 @@ links: []
 
 本章對應 **R&N 4th ed. 第 21 章 Deep Learning**（**全新章，3rd ed. 無獨立對應**，3rd 僅在神經網路一節淺談；本站 viz 採 jsurrea 的 §22 編號）。依課程站政策，4th-ed 新增章獨立成卡、完整涵蓋。
 
+> **📐 編號三套對照**：本站 **Ch22**（jsurrea 目錄＝badge 號）｜**3rd-ed** 無獨立章（僅神經網路一節淺談）｜**4th-ed 美版** 第 21 章。本站號跟 jsurrea 目錄，不必等於正典號。
+
 ::: en
 **Hi, I'm 5A10.** This is a 4th-ed-new chapter — AIMA formally admitting the deep-learning revolution. Earlier learning chapters asked you to pick features first; deep learning automates that too, stacking nonlinear layers so the network learns representations from raw data. Computation graphs + backpropagation are the engine. This is R&N 4th-ed Ch21 (no standalone 3rd-ed chapter; the on-site viz uses jsurrea's §22 labels). Per the course-site policy, 4th-ed-new chapters get their own complete card.
 :::

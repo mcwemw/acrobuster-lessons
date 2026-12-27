@@ -50,6 +50,8 @@ links: []
 
 本章對應 **R&N 3rd ed. 第 26 章 Philosophical Foundations**（4th ed. 擴充為第 27 章 Philosophy, Ethics, and Safety of AI；本站 viz 採 jsurrea 的 §28 編號，涵蓋 3rd §26 哲學主幹並納入 4th 大幅擴充的倫理／安全）。
 
+> **📐 編號三套對照**：本站 **Ch28**（jsurrea 目錄＝badge 號）｜**3rd-ed** 第 26 章｜**4th-ed 美版** 第 27 章。本站號跟 jsurrea 目錄，不必等於正典號。
+
 ::: en
 **Hi, I'm 5A10.** With the technical chapters done, the book steps back to ask three meta-questions: is a machine *acting* intelligent the same as a machine *really thinking*? *Should* we build it? Is it *safe and fair*? This is R&N 3rd-ed Ch26 (expanded to 4th-ed Ch27); the on-site viz uses jsurrea's §28 labels, covering the 3rd §26 philosophy backbone plus the 4th-ed's greatly expanded ethics/safety.
 :::

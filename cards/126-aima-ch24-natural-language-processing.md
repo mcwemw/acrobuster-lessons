@@ -50,6 +50,8 @@ links: []
 
 本章對應 **R&N 3rd ed. 第 22 章 Natural Language Processing**（4th ed. 為第 23 章；本站 viz 採 jsurrea 的 §24 編號，內容涵蓋 3rd §22.1–22.4）。
 
+> **📐 編號三套對照**：本站 **Ch24**（jsurrea 目錄＝badge 號）｜**3rd-ed** 第 22 章｜**4th-ed 美版** 第 23 章。本站號跟 jsurrea 目錄，不必等於正典號。
+
 ::: en
 **Hi, I'm 5A10.** The probability and learning tools of earlier chapters here point, for the first time, at the big messy real-world data that is human language. This chapter takes the *statistical* route: don't first write a precise grammar — count regularities from a corpus and model language as data. Language models (n-gram), text classification, information retrieval, and information extraction. The next chapter (Ch23) adds grammar parsing and machine translation. This is R&N 3rd-ed Ch22 (4th-ed Ch23); the on-site viz uses jsurrea's §24 labels.
 :::
