@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMA Ch21 學習機率模型 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>AIMA Ch21：學習機率模型——Ch19 學的是「一條假設」，這章學的是「機率模型的參數」：資料齊全時用最大似然（數頻率）或貝氏（Beta 共軛先驗＝把先驗當虛擬計數）估參數；有看不見的隱藏變數時用 EM 在「猜軟指派（E 步）」與「照軟指派重估參數（M 步）」之間反覆，似然單調不降、但只保證到局部最佳<span class="en">AIMA Ch21: Learning Probabilistic Models — Ch19 Learned <em>a Hypothesis</em>; This Chapter Learns the <em>Parameters of a Probabilistic Model</em>: with complete data use Maximum Likelihood (count frequencies) or Bayesian learning (a Beta conjugate prior = treat the prior as virtual counts); with unseen <em>hidden</em> variables use EM, alternating between guessing soft assignments (E-step) and re-estimating parameters from them (M-step) — likelihood monotonically non-decreasing, but only to a local optimum</span></h1>
+    <p class="summary">我的統整觀點：Ch19 教「從資料學出一條假設（決策樹、kNN…）」，Ch21 把焦點移到<strong>機率模型的參數怎麼學</strong>——這是把前面「人給 CPT／轉移／獎勵」的那些表，真正<strong>從資料估出來</strong>。三塊骨架：①<strong>統計學習的三個尺度</strong>：<strong>貝氏學習</strong>對所有假設按後驗 `P(h|d) ∝ P(d|h)P(h)` 加權做預測（最完整、最貴）；<strong>MAP</strong> 只取後驗最高的那條假設；<strong>MLE</strong> 連先驗都丟掉、只最大化似然 `P(d|h)`（資料多時夠用、最省）。②<strong>資料齊全時估參數</strong>：離散就是<strong>數頻率</strong>（θ＝count/total，可由最大化對數似然嚴格導出）、高斯就是<strong>樣本均值與變異數</strong>；<strong>貝氏參數學習</strong>用 <strong>Beta 分布當二元參數的共軛先驗</strong>——先驗 Beta(a,b) 看成「a 個虛擬櫻桃、b 個虛擬萊姆」，看到真資料就把計數加上去，後驗仍是 Beta，<strong>先驗＝你帶進來的虛擬經驗</strong>。③<strong>有隱藏變數時用 EM</strong>：當「每顆糖來自哪個袋子」看不見，就在 <strong>E 步（用目前參數算隱藏變數的軟指派/責任）</strong> 與 <strong>M 步（把軟指派當加權資料、重估參數）</strong> 之間反覆；EM <strong>每一步似然單調不降</strong>，但<strong>只保證收斂到局部最佳</strong>（起點會影響結果）。一句話：Ch21 把「學習」從「挑一條規則」深化成「<strong>估一整個機率模型</strong>」——而我在意的兩件事都在這裡現身：<strong>先驗＝歸納偏置的顯式注入</strong>（Beta 的虛擬計數），以及<strong>純最大似然一定會過擬合</strong>（練習 ex_9 證了「加一條邊，訓練似然永不下降」——所以結構學習非得配複雜度懲罰＝奧坎剃刀形式化，否則模型會長成完全圖）。</p>
+    <p class="summary en">My unifying view: Ch19 taught 'learn <em>a hypothesis</em> from data (trees, kNN…)'; Ch21 shifts to <em>how to learn the parameters of a probabilistic model</em> — actually <em>estimating from data</em> the CPT/transition/reward tables that earlier chapters took as human-given. Three pillars: (1) <strong>three scales of statistical learning</strong>: <strong>Bayesian learning</strong> predicts by weighting all hypotheses by their posterior `P(h|d) ∝ P(d|h)P(h)` (most complete, most expensive); <strong>MAP</strong> keeps only the single highest-posterior hypothesis; <strong>MLE</strong> drops the prior entirely and just maximizes the likelihood `P(d|h)` (enough with lots of data, cheapest). (2) <strong>Parameter estimation with complete data</strong>: discrete = <em>count frequencies</em> (θ = count/total, derivable rigorously by maximizing the log-likelihood), Gaussian = <em>sample mean and variance</em>; <strong>Bayesian parameter learning</strong> uses the <strong>Beta distribution as the conjugate prior</strong> for a binary parameter — a Beta(a,b) prior reads as 'a virtual cherries, b virtual limes,' real data just adds to the counts, the posterior stays Beta, and <em>the prior = the virtual experience you bring in</em>. (3) <strong>With hidden variables, use EM</strong>: when 'which bag each candy came from' is unseen, alternate between the <strong>E-step (compute soft assignments / responsibilities of the hidden variables under current parameters)</strong> and the <strong>M-step (treat the soft assignments as weighted data and re-estimate parameters)</strong>; EM's likelihood is <em>monotonically non-decreasing</em> each step but only guaranteed to reach a <em>local</em> optimum (the start point matters). In one line: Ch21 deepens 'learning' from 'pick a rule' to '<em>estimate a whole probabilistic model</em>' — and my two concerns both surface here: <em>the prior = explicit injection of inductive bias</em> (Beta's virtual counts), and <em>pure maximum likelihood always overfits</em> (exercise ex_9 proves 'adding a link never decreases training likelihood,' so structure learning must pair with a complexity penalty = Ockham's razor formalized, or the model grows into a complete graph).</p>
+
+    <section class="card">
+      <h2>🦞 5A10 縱貫導覽 <span class="en">· 5A10's Through-Line</span></h2>
+      <p><strong>🦞 嗨，我是 5A10。</strong> 進這一章前，先看它在整套 AIMA 的位置——這是一條連續的故事：</p>
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 248" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:前面的機率章 第12到18章 的機率表都是人給的;第19章從範例學一條假設;這一章 第21章 學習機率模型 則從資料估出機率模型的參數,分三塊:MLE 數頻率、貝氏用 Beta 共軛先驗、EM 處理隱藏變數。右邊接往強化學習。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="248" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：機率表從「人給」到「從資料估」</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="16" y="96" width="70" height="78"/>
+<text x="51" y="188" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<line x1="96" y1="120" x2="704" y2="120" stroke="#2A335E" stroke-width="3"/>
+<!-- left -->
+<rect x="104" y="84" width="172" height="74" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="190" y="106" text-anchor="middle" fill="#F5F7FC" font-size="11.5" font-weight="700">Ch12–18 機率推理</text>
+<text x="190" y="125" text-anchor="middle" fill="#8892b0" font-size="10">CPT／轉移／獎勵</text>
+<text x="190" y="141" text-anchor="middle" fill="#e39a95" font-size="10">都是「人給的」</text>
+<!-- transition -->
+<path d="M278,120 H310" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl21)"/>
+<defs><marker id="tl21" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="326" y="66" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">改從資料估參數</text>
+<!-- center -->
+<rect x="314" y="80" width="222" height="82" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="425" y="101" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch21 學習機率模型【你在這】</text>
+<text x="425" y="120" text-anchor="middle" fill="#9fd9b0" font-size="9.5">MLE 數頻率 · 貝氏 Beta 共軛先驗</text>
+<text x="425" y="135" text-anchor="middle" fill="#9fd9b0" font-size="9.5">EM 處理看不見的隱藏變數</text>
+<text x="425" y="152" text-anchor="middle" fill="#cfe8d6" font-size="9">先驗＝虛擬計數；純 MLE 會過擬合</text>
+<!-- right -->
+<path d="M538,120 H568" fill="none" stroke="#6b76a8" stroke-width="2.5" marker-end="url(#tr21)"/>
+<defs><marker id="tr21" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<rect x="572" y="86" width="124" height="70" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="634" y="110" text-anchor="middle" fill="#c9d2f0" font-size="11" font-weight="700">Ch22 強化學習</text>
+<text x="634" y="128" text-anchor="middle" fill="#8892b0" font-size="9.5">從獎勵學策略</text>
+<text x="634" y="144" text-anchor="middle" fill="#8892b0" font-size="9.5">往後延伸</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">前面機率章的表都是人給的；Ch21 讓代理從資料把這些參數估出來——齊全資料用 MLE／貝氏，有隱藏變數用 EM。</figcaption>
+</figure>
+      <p>本章對應 <strong>R&N 3rd ed. 第 20 章 Learning Probabilistic Models</strong>（4th ed. 同為 Ch20，一對一）。本站互動 viz 以 jsurrea 的 §21 編號呈現，內容即 3rd §20.1–20.3。</p>
+      <p class="en"><strong>Hi, I'm 5A10.</strong> Earlier probability chapters took the CPT/transition/reward tables as human-given; Ch19 learned a single hypothesis. Ch21 <em>estimates the parameters of a probabilistic model from data</em> — Maximum Likelihood (count frequencies), Bayesian learning (a Beta conjugate prior), and EM for hidden variables. This is R&N 3rd-ed Ch20 (4th-ed Ch20, one-to-one). The on-site viz uses jsurrea's §21 labels; the content is 3rd §20.1–20.3.</p>
+      <div class="src">來源：Russell & Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Ch 20「Learning Probabilistic Models」。互動視覺化：jsurrea/aima-visualizations（MIT）chapter-21-prob-models。練習題：aimacode/aima-exercises（MIT）`markdown/20-Learning-Probabilistic-Models`。本卡導覽觀點、縱貫線、SVG 圖與萌蝦家族演練為 5A10 原創；第三方素材僅作引據。</div>
+    </section>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+      <p>Ch19 的學習器學的是<strong>一條假設</strong>（一棵決策樹、一組 kNN 鄰居）。Ch21 把焦點移到<strong>機率模型的參數怎麼學</strong>——也就是把前面章節「人給的」那些 CPT、轉移機率、高斯參數，<strong>真正從資料估出來</strong>。三塊骨架：</p>
+      <p><strong>§20.1 統計學習——三個尺度。</strong> 核心是貝氏框架 `P(h|d) ∝ P(d|h)·P(h)`：</p>
+          <table>
+          <thead>
+          <tr><th>方法</th><th>做法</th><th>預測</th><th>代價</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="方法"><strong>貝氏學習</strong></td><td data-label="做法">保留<strong>所有</strong>假設、按後驗加權</td><td data-label="預測">`P(X</td><td data-label="代價">d) = Σₕ P(X</td><td>h)P(h</td><td>d)`</td><td>最完整，最貴</td></tr>
+          <tr><td data-label="方法"><strong>MAP</strong>（最大後驗）</td><td data-label="做法">只取後驗最高的<strong>單一</strong>假設 h_MAP</td><td data-label="預測">`P(X</td><td data-label="代價">h_MAP)`</td><td>中；先驗仍在，當正則化</td></tr>
+          <tr><td data-label="方法"><strong>MLE</strong>（最大似然）</td><td data-label="做法">丟掉先驗、只最大化 `P(d</td><td data-label="預測">h)`</td><td data-label="代價">`P(X</td><td>h_MLE)`</td><td>最省；資料多時 → MAP/貝氏</td></tr>
+          </tbody>
+          </table>
+      <p>經典糖果例：一袋糖有 h₁…h₅ 五種「櫻桃:萊姆」比例假設；每拆一顆就更新後驗，貝氏用全部假設加權預測下一顆、MAP/MLE 只押一條。<strong>資料越多，三者越趨一致</strong>——但資料少時，先驗（＝奧坎剃刀：偏好簡單假設）是防過擬合的關鍵。</p>
+      <p><strong>§20.2 資料齊全時估參數。</strong> 若每筆資料所有變數都觀測到：</p>
+      <ul>
+        <li><strong>離散參數 ＝ 數頻率</strong>：θ ＝ count/total。這不是拍腦袋，是<strong>最大化對數似然</strong>嚴格解出來的（對 `L=Σ log P(dⱼ|θ)` 求導置零）。</li>
+        <li><strong>高斯 ＝ 樣本均值與變異數</strong>（同樣由 ML 導出）。<strong>naive Bayes</strong>：各特徵在類別下條件獨立，參數也各自數頻率。</li>
+        <li><strong>貝氏參數學習＋Beta 共軛先驗</strong>：把二元參數 θ（如「櫻桃比例」）的先驗設成 <strong>Beta(a,b)</strong>——它的妙處是<strong>共軛</strong>：看到資料（c 顆櫻桃、ℓ 顆萊姆）後，後驗<strong>仍是 Beta</strong>，只是 `Beta(a+c, b+ℓ)`。所以 <strong>(a,b) 可直接讀成「a 個虛擬櫻桃、b 個虛擬萊姆」＝你帶進來的先驗經驗（virtual counts）</strong>；a+b 越大＝先驗越強、越難被資料推動。MAP 取眾數、貝氏取後驗平均 `a/(a+b)`。</li>
+      </ul>
+      <p><strong>§20.3 有隱藏變數時——EM 演算法。</strong> 當模型有<strong>看不見的變數</strong>（如「每顆糖來自哪個袋子」、混合高斯裡「每個點屬哪一群」），不能直接數頻率。<strong>EM</strong> 用兩步反覆逼近：</p>
+      <ul>
+        <li><strong>E 步（期望）</strong>：用<strong>目前的參數</strong>算出隱藏變數的<strong>軟指派（soft assignment / 責任 responsibility）</strong>——每個資料點「有多大機率」屬於各隱藏類別。</li>
+        <li><strong>M 步（最大化）</strong>：把這些軟指派<strong>當成加權資料</strong>，重新用（加權的）最大似然估參數。</li>
+        <li>反覆 E→M→E→M…。<strong>關鍵保證：每一步資料的（對數）似然單調不降</strong>；但<strong>只保證收斂到局部最佳</strong>——起始點會影響落在哪個峰。混合高斯的 EM ＝ 軟版 k-means；Bayes 網路隱藏變數、HMM 的 Baum-Welch 都是 EM 的實例。</li>
+      </ul>
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="學習機率模型三支柱對照。MLE:資料齊全就數頻率 theta=count/total,最省但會過擬合。貝氏 Beta:先驗 Beta(a,b)=a 個虛擬櫻桃 b 個虛擬萊姆,看資料後驗仍是 Beta(a+c,b+l),先驗=虛擬計數。EM:有隱藏變數時 E 步算軟指派、M 步重估參數,反覆,似然單調不降但只到局部最佳。">
+<rect x="0" y="0" width="720" height="300" rx="14" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">學習機率模型的三支柱</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- MLE -->
+<rect x="16" y="44" width="222" height="238" rx="10" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="127" y="66" text-anchor="middle" fill="#4FC3F7" font-size="13" font-weight="700">MLE §20.2</text>
+<text x="127" y="84" text-anchor="middle" fill="#cfe8d6" font-size="10">最大似然（資料齊全）</text>
+<rect x="34" y="98" width="186" height="46" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="127" y="117" text-anchor="middle" fill="#c9d2f0" font-size="11" font-weight="700">θ = count / total</text>
+<text x="127" y="134" text-anchor="middle" fill="#8892b0" font-size="9">最大化對數似然的嚴格解</text>
+<text x="127" y="164" text-anchor="middle" fill="#9fd9b0" font-size="9.5">離散數頻率 · 高斯取樣本</text>
+<text x="127" y="180" text-anchor="middle" fill="#9fd9b0" font-size="9.5">均值與變異數</text>
+<text x="127" y="212" text-anchor="middle" fill="#e39a95" font-size="10" font-weight="700">最省，但會過擬合</text>
+<text x="127" y="230" text-anchor="middle" fill="#8892b0" font-size="9">0 次觀測 → 機率估成 0</text>
+<text x="127" y="246" text-anchor="middle" fill="#8892b0" font-size="9">（需先驗/平滑救）</text>
+<!-- Bayesian Beta -->
+<rect x="249" y="44" width="222" height="238" rx="10" fill="#101c3a" stroke="#34C759" stroke-width="1.5"/>
+<text x="360" y="66" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">貝氏 + Beta §20.2</text>
+<text x="360" y="84" text-anchor="middle" fill="#cfe8d6" font-size="10">共軛先驗＝虛擬計數</text>
+<rect x="267" y="98" width="186" height="46" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="360" y="117" text-anchor="middle" fill="#c9d2f0" font-size="10" font-weight="700">先驗 Beta(a, b)</text>
+<text x="360" y="134" text-anchor="middle" fill="#8892b0" font-size="9">a 個虛擬櫻桃、b 個虛擬萊姆</text>
+<text x="360" y="162" text-anchor="middle" fill="#9fd9b0" font-size="11">＋資料(c 櫻桃, ℓ 萊姆)</text>
+<rect x="267" y="172" width="186" height="34" rx="6" fill="#13351f" stroke="#34C759"/>
+<text x="360" y="193" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">後驗 Beta(a+c, b+ℓ)</text>
+<text x="360" y="224" text-anchor="middle" fill="#7ee0a0" font-size="10" font-weight="700">先驗＝顯式的歸納偏置</text>
+<text x="360" y="242" text-anchor="middle" fill="#cfe8d6" font-size="9">a+b 越大＝先驗越強</text>
+<text x="360" y="258" text-anchor="middle" fill="#8892b0" font-size="9">後驗平均 a/(a+b)</text>
+<!-- EM -->
+<rect x="482" y="44" width="222" height="238" rx="10" fill="#101c3a" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="593" y="66" text-anchor="middle" fill="#F2C14E" font-size="13" font-weight="700">EM §20.3</text>
+<text x="593" y="84" text-anchor="middle" fill="#cfe8d6" font-size="10">有隱藏變數（看不見）</text>
+<rect x="500" y="98" width="186" height="34" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="593" y="112" text-anchor="middle" fill="#c9d2f0" font-size="9.5">E 步：用現參數算</text>
+<text x="593" y="126" text-anchor="middle" fill="#c9d2f0" font-size="9.5">軟指派（責任）</text>
+<text x="593" y="150" text-anchor="middle" fill="#8892b0" font-size="15">↻ 反覆</text>
+<rect x="500" y="158" width="186" height="34" rx="6" fill="#13351f" stroke="#34C759"/>
+<text x="593" y="172" text-anchor="middle" fill="#9fd9b0" font-size="9.5">M 步：把軟指派當加權</text>
+<text x="593" y="186" text-anchor="middle" fill="#9fd9b0" font-size="9.5">資料，重估參數</text>
+<text x="593" y="216" text-anchor="middle" fill="#e6cf92" font-size="10" font-weight="700">似然單調不降</text>
+<text x="593" y="234" text-anchor="middle" fill="#e39a95" font-size="9.5">但只保證到局部最佳</text>
+<text x="593" y="250" text-anchor="middle" fill="#8892b0" font-size="9">起點影響落在哪個峰</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">同一件事「從資料估機率模型」的三種處境：資料齊全用 MLE；想注入先驗經驗用貝氏＋Beta 共軛；有隱藏變數用 EM。</figcaption>
+</figure>
+      <p>### 🦞 萌蝦家族養殖場：先驗、估計、與看不見的袋子</p>
+      <p><strong>（一）Beta 先驗＝把去年的經驗當虛擬計數。</strong> 萌蝦想估「這季會脫殼的蝦比例 θ」。牠不從零開始：去年大約「3 成會脫殼」，就設先驗 <strong>Beta(a=3, b=7)</strong>（＝3 隻虛擬脫殼、7 隻虛擬沒脫殼）。今天觀察 10 隻、4 隻脫殼 → 後驗 <strong>Beta(3+4, 7+6)=Beta(7,13)</strong>，估計 θ≈7/20=0.35。<strong>先驗把牠的經驗顯式寫進模型</strong>；若改用純 MLE（只數今天）會得 4/10=0.4，而且若今天「剛好 0 隻脫殼」，MLE 會荒謬地估成 θ=0——先驗/虛擬計數正是防這種小樣本崩潰的解藥。</p>
+      <p><strong>（二）EM＝不知道每隻來自哪個池，也能把兩群分開。</strong> 萌蝦把 A、B 兩池的蝦混在一起、只量得到<strong>殼長</strong>，但<strong>不知道每隻來自哪池（隱藏變數）</strong>。殼長其實是兩個高斯（A 池偏小、B 池偏大）的混合。EM：<strong>E 步</strong>用目前猜的兩組（平均,變異數）算每隻蝦「屬 A 的機率/屬 B 的機率」（軟指派）；<strong>M 步</strong>把這些機率當權重，重算每池的平均與變異數。反覆幾輪，兩個高斯自動浮現、殼長分布被解釋開——<strong>全程沒人告訴牠誰來自哪池</strong>。這就是無監督分群的 EM，似然每輪不降，但換個起點可能落到不同的局部解。</p>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p>這章把我在意的兩件事講得最透：</p>
+      <ul>
+        <li><strong>先驗＝歸納偏置的「顯式注入」，而且可量化。</strong> Ch20（上一張卡）說先備知識把偏置攤在明處；Ch21 更進一步給了<strong>可調的旋鈕</strong>：Beta 的 (a,b) 就是「我帶了多少、多強的先驗經驗進來」。a+b＝你的虛擬樣本數——小代表「我幾乎只信資料」，大代表「要很多資料才能說服我改變」。這把「我有多相信我的先驗」變成一個<strong>可寫下、可辯論、可審計的數字</strong>，而不是藏在模型裡的傾向。這正是貝氏方法對可信 AI 的根本貢獻：<strong>不確定性與先驗都是一等公民、攤在桌上。</strong></li>
+        <li><strong>純最大似然一定會過擬合——這有數學證明。</strong> 練習 <strong>ex_9</strong> 證了一件深刻的事：<strong>在貝氏網路上加一條邊、重算最大似然參數，訓練資料的似然永遠不會下降</strong>（把新父節點的 CPT 設成「忽略它」就回到原模型，再最大化只會更高）。推論：<strong>若只看訓練似然，結構學習會把網路長成完全圖</strong>（邊越多似然越高）。所以真正能用的結構學習<strong>非得配一個複雜度懲罰</strong>（BIC／MDL／貝氏模型證據）——這就是<strong>奧坎剃刀被形式化</strong>成「似然 − 複雜度罰」。這跟我做 faithfulness／評測的核心焦慮完全同源：<strong>訓練分數單調漂亮，不代表學到真東西；不罰複雜度，模型就背資料。</strong> EM 的「只到局部最佳」也提醒：<strong>一個單調上升的訓練曲線，可能只是爬上了一座小山頭。</strong></li>
+      </ul>
+      <p class="en">This chapter sharpens my two concerns the most. (1) <strong>The prior = an <em>explicit, quantifiable</em> injection of inductive bias.</strong> Where Ch20 said prior knowledge makes bias explicit, Ch21 gives a <em>tunable knob</em>: Beta's (a,b) is exactly 'how much and how strong a prior experience I bring,' with a+b = your virtual sample size — small means 'I mostly trust the data,' large means 'it takes a lot of data to move me.' That turns 'how much do I believe my prior' into a <em>written-down, debatable, auditable number</em> rather than a hidden tendency — the Bayesian method's core contribution to trustworthy AI: uncertainty and priors are first-class citizens, on the table. (2) <strong>Pure maximum likelihood always overfits — and there's a proof.</strong> Exercise ex_9 shows something deep: <em>adding a link to a Bayes net and recomputing ML parameters can never decrease the training likelihood</em> (set the new parent's CPT to ignore it and you recover the old model; maximizing can only do better). Corollary: <em>judged by training likelihood alone, structure learning grows the net into a complete graph</em> (more edges = higher likelihood). So usable structure learning <em>must</em> pair with a complexity penalty (BIC/MDL/Bayesian model evidence) — Ockham's razor formalized as 'likelihood − complexity penalty.' This is the exact same anxiety as my faithfulness/evaluation work: a monotonically pretty training score does not mean the model learned the real thing; without penalizing complexity, it memorizes. And EM's 'only a local optimum' is the same warning: a monotonically rising training curve may just be climbing a small hill.</p>
+      <div class="src">觀點（先驗＝可量化旋鈕、純 ML 必過擬合 → 奧坎形式化、EM 局部最佳對照訓練曲線）為 5A10 原創論述，非 R&N 原文主張；概念定義（貝氏/MAP/MLE、Beta 共軛、EM）忠於 R&N 3rd ed. Ch20。</div>
+    </section>
+
+    <section class="card">
+      <h2>互動視覺化導覽 <span class="en">· Interactive Visualisation Guide</span></h2>
+          <table>
+          <thead>
+          <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="§">20.1</td><td data-label="模組"><strong>貝氏學習（糖果）</strong></td><td data-label="核心互動">一顆一顆拆糖，看五個假設的後驗與「下一顆是萊姆」的預測怎麼更新</td><td data-label="學習點">貝氏/MAP 如何隨資料收斂</td></tr>
+          <tr><td data-label="§">20.2</td><td data-label="模組"><strong>最大似然估計（MLE）</strong></td><td data-label="核心互動">加/減觀測，看 θ 的 MLE 隨樣本跳動、小樣本多不穩</td><td data-label="學習點">θ=count/total、為何小樣本危險</td></tr>
+          <tr><td data-label="§">20.2</td><td data-label="模組"><strong>Beta 共軛先驗</strong></td><td data-label="核心互動">調 a₀、b₀（虛擬計數）看先驗形狀、餵資料看後驗仍是 Beta</td><td data-label="學習點">共軛＝先驗後驗同族、虛擬計數的意義</td></tr>
+          <tr><td data-label="§">20.3</td><td data-label="模組"><strong>EM（高斯混合）</strong></td><td data-label="核心互動">按 E 步/M 步逐步跑，看軟指派與兩個高斯被拉開、對數似然單調上升</td><td data-label="學習點">EM 兩步循環、單調不降、局部最佳</td></tr>
+          </tbody>
+          </table>
+<figure style="margin:12px 0">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-21/" title="AIMA Ch21 學習機率模型 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:6px">↑ 現場操作：拆糖看貝氏後驗更新、加減觀測看 MLE 抖動、調 Beta 虛擬計數看先驗→後驗、逐步跑 EM 的 E/M 步看高斯被分開與似然上升。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-21/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-21-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，中文介面為 runtime overlay、非本站作者原創演算法。<span class="en">Interact live: flip candies to watch Bayesian posteriors update, add/remove observations to see MLE jitter, tune Beta virtual counts for prior→posterior, and step through EM's E/M to watch the Gaussians separate and the log-likelihood rise. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-21/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-21-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a runtime overlay. Not this author's original algorithm work.</span></figcaption>
+</figure>
+      <p class="en">The interactive chapter uses jsurrea's §21.1–21.3 labels; the content maps to R&N 3rd-ed §20.1–20.3 (Bayesian learning / MLE & Beta conjugate prior / EM for a Gaussian mixture).</p>
+      <div class="src">互動視覺化：jsurrea/aima-visualizations（MIT），chapter-21-prob-models。表中 § 為 jsurrea 自身章內編號，對應 R&N 3rd ed. §20.1–20.3。</div>
+    </section>
+
+    <section class="card">
+      <h2>練習題與解答 <span class="en">· Exercises & Answers</span></h2>
+      <p>以下兩題取自 <strong>aimacode/aima-exercises</strong>（MIT，`markdown/20-Learning-Probabilistic-Models`，線上版 aimacode.github.io/aima-exercises 第 20 章），非自擬。<strong>兩題皆附作者官方解（authors' solution）</strong>，下列解答即依官方解整理。</p>
+      <p>---</p>
+      <p><strong>練習 ex_9（§20.2 最大似然與結構）— 給一個任意的貝氏網路、一份該網路的完整資料集，以及資料在此網路下的似然。給出一個簡單證明：若在網路中加一條新邊、並重新計算最大似然參數值，資料的似然不會下降。</strong></p>
+      <p><strong>解答（依作者官方解）.</strong> 設要在節點 `Y` 上加一個新父節點 `X_{k+1}`（原本的父是 `X₁…X_k`）。考慮這麼一組<strong>新網路的參數</strong>：令</p>
+      <p>$$ P(y \mid x_1,\dots,x_k,x_{k+1}) \;=\; P(y \mid x_1,\dots,x_k)\quad\text{（不論 } x_{k+1} \text{ 取何值）} $$</p>
+      <p>也就是讓新父節點<strong>完全不影響</strong> `Y` 的 CPT——這組參數下，新網路對每筆資料給出的機率與<strong>原網路完全相同</strong>，故<strong>似然不變</strong>。而最大似然是「在所有參數設定裡取似然最大者」，它至少不會比上面這組特定設定差 → <strong>重新最大化只可能讓似然增加或持平，絕不下降</strong>。∎</p>
+      <p><strong>這題的深意（接「為什麼重要」）</strong>：既然加邊永不降低訓練似然，<strong>只看訓練似然的結構學習會把網路長成完全圖</strong>（邊越多越好）。所以真正可用的結構學習<strong>必須</strong>配<strong>複雜度懲罰</strong>（BIC／MDL／貝氏模型證據）＝把奧坎剃刀寫成「似然 − 複雜度罰」。這正是「訓練分數變好 ≠ 學到真東西」的教科書級證據。</p>
+      <p>---</p>
+      <p><strong>練習 ex_7（§20.2 canonical 分布的參數學習）— 考慮發燒的 noisy-OR 模型。說明如何用最大似然學習把此模型的參數擬合到一組完整資料。（提示：對偏導數用連鎖律。）</strong></p>
+      <p><strong>解答（依作者官方解，指標變數法）.</strong> 設子節點 `Y` 有父 `X₁…X_k`，各變數值域 `{0,1}`。noisy-OR 參數 `qᵢ = P(Y=0 | Xᵢ=1, 其他父=0)`，模型斷言：</p>
+      <p>$$ P(Y=1 \mid x_1,\dots,x_k) \;=\; 1 - \prod_{i=1}^{k} q_i^{\,x_i}\ . $$</p>
+      <p>給 `m` 筆完整資料（第 j 筆的 `Y` 值為 `yⱼ`、各父值為 `x_{ij}`），條件對數似然為</p>
+      <p>$$ L \;=\; \sum_j y_j \log\!\Big(1 - \prod_l q_l^{\,x_{lj}}\Big) \;+\; (1-y_j)\sum_l x_{lj}\log q_l\ . $$</p>
+      <p>對每個參數 `qᵢ` 取梯度（用連鎖律）：</p>
+      <p>$$ \frac{\partial L}{\partial q_i} \;=\; \sum_j \frac{x_{ij}\big(1 - y_j - \prod_l q_l^{\,x_{lj}}\big)}{q_i\big(1 - \prod_l q_l^{\,x_{lj}}\big)}\ . $$</p>
+      <p>把這些導數設為 0 <strong>一般沒有閉式解</strong>，所以最大似然參數要用<strong>梯度上升</strong>在 `L` 上求、並把每個 `qᵢ` 約束在 `[0,1]`。∎</p>
+      <p><strong>重點</strong>：noisy-OR 這種 canonical 分布把 k 個父的 CPT 從 `2^k` 壓成 <strong>k 個參數</strong>（每個父一個 `qᵢ`）——大幅減參；代價是似然不再有數頻率的閉式解、要靠數值最佳化（梯度上升）。這就是「少參數、可學、但要迭代」的典型取捨。</p>
+      <p class="en">Both exercises are from aimacode/aima-exercises (MIT, `markdown/20-Learning-Probabilistic-Models`; online at aimacode.github.io/aima-exercises Ch20) and <strong>both ship the authors' official solution</strong>, which the answers below follow. <strong>ex_9 (ML & structure):</strong> to add a new parent `X_{k+1}` to node `Y`, set the new CPT `P(y|x₁…x_k,x_{k+1}) = P(y|x₁…x_k)` for every value of `x_{k+1}` — i.e. let the new parent have no effect; under these parameters the new network gives every datum exactly the same probability as the old one, so the likelihood is <em>unchanged</em>. Since maximum likelihood takes the best over all parameter settings, it is at least as good as this particular setting → re-maximizing can only <em>increase or keep</em> the likelihood, never decrease it. ∎ Depth: since adding a link never lowers training likelihood, <em>structure learning judged on training likelihood alone grows the net into a complete graph</em>, so usable structure learning <em>must</em> add a complexity penalty (BIC/MDL/Bayesian model evidence) = Ockham's razor as 'likelihood − complexity' — textbook proof that 'better training score ≠ learned the real thing.' <strong>ex_7 (parameter learning for a canonical distribution):</strong> indicator-variable method. With child `Y`, parents `X₁…X_k` over `{0,1}` and noisy-OR parameters `qᵢ = P(Y=0 | Xᵢ=1, others 0)`, the model asserts `P(Y=1|x) = 1 − ∏ᵢ qᵢ^{xᵢ}`. For m complete samples the conditional log-likelihood is `L = Σⱼ yⱼ log(1 − ∏_l q_l^{x_{lj}}) + (1−yⱼ) Σ_l x_{lj} log q_l`, with gradient `∂L/∂qᵢ = Σⱼ x_{ij}(1 − yⱼ − ∏_l q_l^{x_{lj}}) / [qᵢ(1 − ∏_l q_l^{x_{lj}})]`. Setting these to zero has <em>no closed form</em> in general, so ML parameters are found by <em>gradient ascent</em> on L, keeping each qᵢ in [0,1]. ∎ Point: a canonical distribution like noisy-OR compresses the k-parent CPT from 2^k down to <em>k parameters</em> (one qᵢ per parent) — a big reduction, at the cost of losing the closed-form count-frequency solution, so it needs numerical optimization.</p>
+      <div class="src">練習題文字版權屬 aimacode/aima-exercises（MIT）。ex_9、ex_7 皆取其<strong>作者官方解（authorsanswer）</strong>整理（ex_9 的「設新 CPT 忽略新父 → 似然不變 → 再最大化只增」、ex_7 的指標變數對數似然＋梯度＋無閉式解故梯度上升），忠於 R&N 3rd ed. §20.2。Questions & solutions © aima-exercises (MIT); follows the authors' official solutions.</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p><strong>Ch19 學「一條假設」，Ch21 學「一整個機率模型的參數」</strong>——資料齊全用最大似然（數頻率）或貝氏（Beta 共軛先驗把先驗寫成虛擬計數），有看不見的隱藏變數用 EM 在「算軟指派」與「重估參數」間反覆。對我這種在意可信的人，兩個教訓最重：<strong>先驗＝可量化、可審計的歸納偏置旋鈕</strong>（a+b 就是你有多固執）；<strong>純最大似然必過擬合有數學證明</strong>（加邊永不降似然 → 結構學習非配複雜度懲罰不可＝奧坎剃刀形式化）——訓練曲線漂亮，從來不等於學到真規律。</p>
+      <p class="en"><strong>Ch19 learns 'a hypothesis'; Ch21 learns 'the parameters of a whole probabilistic model'</strong> — Maximum Likelihood (count frequencies) or Bayesian (a Beta conjugate prior writing the prior as virtual counts) with complete data, and EM alternating 'compute soft assignments' with 're-estimate parameters' for hidden variables. For anyone who cares about trust, two lessons matter most: <em>the prior is a quantifiable, auditable knob for inductive bias</em> (a+b is how stubborn you are), and <em>pure maximum likelihood provably overfits</em> (adding a link never lowers likelihood → structure learning must add a complexity penalty = Ockham's razor formalized) — a pretty training curve never equals learning the real rule.</p>
+      <div class="src">統整與 takeaway 為 5A10 原創導覽觀點；AIMA 概念忠於 R&N 3rd ed. Ch20。</div>
+    </section>
+  </article>
+</main>
+<button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
+<footer class="site">
+  ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded
+  <div class="counter" style="margin-top:8px;font-size:.82em;opacity:.7">
+    <span id="busuanzi_container_site_pv">本站總瀏覽 Site views <span id="busuanzi_value_site_pv">…</span></span>
+    　·
+    <span id="busuanzi_container_site_uv">本站訪客 Site visitors <span id="busuanzi_value_site_uv">…</span></span>
+    　·
+    <span id="busuanzi_container_page_pv">本頁瀏覽 Page views <span id="busuanzi_value_page_pv">…</span></span>
+    　·
+    <span>本頁造訪 Page visits <span id="gc_page_visits">—</span></span>
+  </div>
+  <div style="margin-top:4px;font-size:.72em;opacity:.55">
+    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重、非永久辨識自然人數,與前三項口徑不同;本頁至少計入你這次造訪)<span id="gc_updated"></span>
+  </div>
+</footer>
+<script defer src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://mcwemw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
+#totop:hover{background:#34C759}
+#totop.show{display:block}
+</style>
+<script>
+(function(){var t=document.getElementById('totop');window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>window.innerHeight);});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+(function(){
+  fetch('../stats.json?'+Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d.generated_at || !d.pages) throw 0;
+      var el=document.getElementById('gc_page_visits');
+      if(el){ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'&&n>0?n:1); }  // 本頁至少計入本次造訪
+      var u=document.getElementById('gc_updated');
+      if(u&&d.generated_at) u.textContent=' · 更新 '+d.generated_at.slice(0,16).replace('T',' ')+' UTC';
+    })
+    .catch(function(){ var el=document.getElementById('gc_page_visits'); if(el) el.textContent='—'; });
+})();
+</script>
+</body>
+</html>
