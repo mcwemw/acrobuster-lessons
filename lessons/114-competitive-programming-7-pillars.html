@@ -49,7 +49,7 @@ int main(){ long long x,y;
 }</code></pre>
       <p><strong>陷阱</strong>:① `x≤1e9 → x²≤1e18`、和 `≤2e18`,爆 `int`(2.1e9),但在 `long long`(9.2e18)內 → <strong>必用 64-bit</strong>。② 直徑 200 → 半徑 100 → `r²=10000`(別把直徑當半徑)。③「圓周上算」用 `≤`。</p>
       <p><strong>複雜度</strong>:每點 O(1)。</p>
-      <p>### 經典範例走查:最近點對(Closest Pair,CLRS §33.4)</p>
+      <h3>經典範例走查:最近點對(Closest Pair,CLRS §33.4)</h3>
       <p><strong>題</strong>:平面 n 點,找最近的一對。<strong>它與本柱共用同一紀律:全程比 `d²=dx²+dy²`,不開根。</strong></p>
       <ul>
         <li><strong>暴力 O(n²)</strong>:兩兩比 `d²` 取最小。</li>
@@ -69,7 +69,7 @@ int main(){ long long x,y;
 long long gcd(long long a,long long b){ while(b){ long long t=a%b; a=b; b=t; } return a; }
 int main(){ long long a,b; scanf(&quot;%lld %lld&quot;,&amp;a,&amp;b); printf(&quot;%lld\n&quot;,gcd(a,b)); }</code></pre>
       <p><strong>複雜度</strong>:歐幾里得 `O(log min(a,b))`。</p>
-      <p>### 經典範例走查:歐幾里得的「切正方形」幾何意義</p>
+      <h3>經典範例走查:歐幾里得的「切正方形」幾何意義</h3>
       <p>`gcd(48,18)` 兩種看法並列——<strong>它們是同一件事</strong>:</p>
       <ul>
         <li><strong>輾轉相除</strong>:48 = 2×<strong>18</strong> + 12 → 18 = 1×<strong>12</strong> + 6 → 12 = 2×<strong>6</strong> + 0 → gcd = <strong>6</strong>。</li>
@@ -100,7 +100,7 @@ int main(){ string line;
     }
 }</code></pre>
       <p><strong>複雜度</strong>:O(總字元數)。</p>
-      <p>### 經典範例走查:Reverse Words in a String(LeetCode 151)</p>
+      <h3>經典範例走查:Reverse Words in a String(LeetCode 151)</h3>
       <p><strong>題</strong>:`"  the sky  is blue  "` → `"blue is sky the"`(反轉單字序、去多餘空白)。</p>
       <ul>
         <li><strong>tokenize 法</strong>(同本柱):切出 `[the, sky, is, blue]` → 反序輸出。</li>
@@ -136,7 +136,7 @@ int main(){ string t; vector&lt;long long&gt; st;
 }</code></pre>
       <p><strong>陷阱</strong>:① <strong>運算元順序</strong>:`a op b`,b 先彈——`-`/`/`/`%` 順序錯就 WA。② C++ 的 `/ %` 本就「向 0 取整、`a%b=a-(a/b)*b`」,符合多數題目要求。③ 中間值大 → `long long`。</p>
       <p><strong>複雜度</strong>:O(token 數)。</p>
-      <p>### 經典範例走查:Shunting-yard(中序→後序)+ 求值全管線</p>
+      <h3>經典範例走查:Shunting-yard(中序→後序)+ 求值全管線</h3>
       <p><strong>題</strong>:把人類寫的 `3 + 5 * 2 - 8 / 4` 算出來。</p>
       <ul>
         <li><strong>步驟1 Shunting-yard(Dijkstra)</strong>:用運算子堆疊依優先序(`<em> /` > `+ -`)把中序轉後序:`3 + 5 </em> 2 - 8 / 4` → `3 5 2 * + 8 4 / -`。</li>
@@ -157,7 +157,7 @@ int main(){ string t; vector&lt;long long&gt; st;
 // column、block 同法;block 的 (br,bc)=((bk/3)*3,(bk%3)*3)</code></pre>
       <p><strong>陷阱(此題難在輸出規格,不在演算法)</strong>:① 輸出序 row→column→block,各 1–9。② 每單位只輸出<strong>掃描時最早第二次出現</strong>的數(非最小值)。③ 格式精確:`row1 #1`(名+號無空白、號與 `#` 間一空白)。④ 0 跳過、不求解。</p>
       <p><strong>複雜度</strong>:O(81) 常數。</p>
-      <p>### 經典範例走查:N 皇后的 bitmask 解法</p>
+      <h3>經典範例走查:N 皇后的 bitmask 解法</h3>
       <p><strong>題</strong>:n×n 棋盤放 n 個皇后互不攻擊。</p>
       <ul>
         <li><strong>核心</strong>:逐列放,用<strong>三個遮罩</strong>記被攻擊的行:`col`(同行)、`diag`(↘)、`anti`(↙)。某列可放位置 = `~(col|diag|anti)`;往下一列時 `diag<<1`、`anti>>1`(對角線平移一格)。</li>
@@ -180,7 +180,7 @@ while(n.size()&gt;1&amp;&amp;n.back()==0) n.pop_back();              // 去前�
 // 反序輸出,10..15 印 A..F;全零印 &quot;0&quot;</code></pre>
       <p><strong>陷阱</strong>:① <strong>大數</strong>:不能 `stoll` 存(溢位)。② <strong>三關驗證</strong>:base∈[2,16]、字元是 `0-9/A-F` 大寫、字元值 `<B1`;小寫/負號/小數點/值≥base 全 → `Input Error`。③ 前導零輸入可帶、輸出要去;<strong>值為 0 輸出單一 `0`</strong>。</p>
       <p><strong>複雜度</strong>:≈O(L²),L≤256。</p>
-      <p>### 經典範例走查:大數乘法(Multiply Strings,LeetCode 43)</p>
+      <h3>經典範例走查:大數乘法(Multiply Strings,LeetCode 43)</h3>
       <p><strong>題</strong>:`"123" × "456"`,長到任何原生整數都裝不下。</p>
       <ul>
         <li><strong>小學直式法</strong>:`num[i+j]` 累加 `a[i]×b[j]`,最後統一處理進位。</li>
@@ -205,7 +205,7 @@ long long A(int m,int n){
 }</code></pre>
       <p><strong>陷阱</strong>:① 不 memo → 每呼叫展成多個子呼叫,指數爆炸 TLE。② <strong>值不會爆</strong>:實測此題最大 `A(249,249)=470138061 < 5e8`(`min()` 一直把參數壓小),`long long` 綽綽。③ `min()` 保證索引落在 [0,249]。</p>
       <p><strong>複雜度</strong>:O(狀態數 × O(1)) = O(m·n)。</p>
-      <p>### 經典範例走查:費氏數列的記憶化(＋ Ackermann 差異澄清)</p>
+      <h3>經典範例走查:費氏數列的記憶化(＋ Ackermann 差異澄清)</h3>
       <p><strong>題</strong>:`fib(n)=fib(n-1)+fib(n-2)`——「重疊子問題 → 記憶化」最乾淨的原型。</p>
       <ul>
         <li><strong>為什麼要 memo</strong>:純遞迴算 `fib(5)` 會重複算 `fib(3)` 兩次、`fib(2)` 三次… 呼叫數 ≈ <strong>O(φⁿ) 指數爆炸</strong>;加表「算過就存」→ 每個 `fib(k)` 只算一次 → <strong>O(n)</strong>。這跟本柱「62500 狀態各算一次」同理。</li>
@@ -230,8 +230,8 @@ long long A(int m,int n){
           <tr><td data-label="語法結構軸"><strong>整數除法 / 取餘</strong></td><td data-label="C">向 <strong>0</strong> 截斷(`-7/2 = -3`、`-7%2 = -1`)</td><td data-label="C++">同 C,向 0 截斷</td><td data-label="Python">`//` 向 <strong>−∞</strong> 取整(`-7//2 = -4`)、`%` 與除數同號——<strong>負數時與 C/C++ 不一致,要 AC 得自己對齊</strong></td></tr>
           </tbody>
           </table>
-      <p>### 同一題,三份 AC 並排:柱四後序求值
-同一個「push 運算元、遇運算子 pop 兩個算完再 push」的演算法,看三種語法骨架:</p>
+      <h3>同一題,三份 AC 並排:柱四後序求值</h3>
+      <p>同一個「push 運算元、遇運算子 pop 兩個算完再 push」的演算法,看三種語法骨架:</p>
       <pre><code class="language-c">/* C:裸陣列當堆疊,scanf 讀 token,型別全手宣告 */
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;

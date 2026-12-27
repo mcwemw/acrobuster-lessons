@@ -19,7 +19,7 @@
 
     <section class="card">
       <h2>是什麼 <span class="en">· What it is</span></h2>
-      <p>### Buddy System（頁面分配器）</p>
+      <h3>Buddy System（頁面分配器）</h3>
       <p><strong>核心思想</strong>：每個 order（0–10）維護一個 free list，order-k 的 block = 2^k 頁。</p>
       <pre><code>Order 0: [ ][ ][ ]...  各 1 page (4KB)
 Order 1: [  ][  ]...   各 2 pages (8KB)
@@ -39,7 +39,7 @@ void __free_pages(struct page *page, unsigned int order);
 
 // 更常用的包裝（自動計算 order）
 void *__get_free_pages(gfp_t gfp, unsigned int order);  // 返回虛擬位址</code></pre>
-      <p>### Slab Allocator（物件分配器）</p>
+      <h3>Slab Allocator（物件分配器）</h3>
       <p>Buddy 最小單位是 1 page (4KB)。若 kernel 大量分配 `task_struct`（≈7KB）或 `kmalloc(64)`，直接走 buddy 太浪費。</p>
       <pre><code>Slab Cache &quot;task_struct&quot;: slab slab slab ...
                            ↑ 每個 slab = 幾個 buddy page，切成固定大小的 object slots</code></pre>

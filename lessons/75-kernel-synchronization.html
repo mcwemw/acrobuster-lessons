@@ -19,7 +19,7 @@
 
     <section class="card">
       <h2>是什麼 <span class="en">· What it is</span></h2>
-      <p>### 1. Spinlock — 忙等，不可睡眠</p>
+      <h3>1. Spinlock — 忙等，不可睡眠</h3>
       <pre><code class="language-c">#include &lt;linux/spinlock.h&gt;
 
 static DEFINE_SPINLOCK(my_lock);
@@ -35,7 +35,7 @@ unsigned long flags;
 spin_lock_irqsave(&amp;my_lock, flags);
 /* critical section */
 spin_unlock_irqrestore(&amp;my_lock, flags);</code></pre>
-      <p>### 2. Semaphore & Mutex — 可睡眠</p>
+      <h3>2. Semaphore & Mutex — 可睡眠</h3>
       <pre><code class="language-c">#include &lt;linux/semaphore.h&gt;
 
 static DEFINE_SEMAPHORE(my_sem, 1);  // 初始值 1 = binary semaphore = mutex
@@ -50,7 +50,7 @@ static DEFINE_MUTEX(my_mutex);
 mutex_lock(&amp;my_mutex);
 /* critical section */
 mutex_unlock(&amp;my_mutex);</code></pre>
-      <p>### 3. RCU（Read-Copy-Update）— 無鎖讀</p>
+      <h3>3. RCU（Read-Copy-Update）— 無鎖讀</h3>
       <pre><code class="language-c">#include &lt;linux/rcupdate.h&gt;
 
 // 讀者：不需要鎖，只要在 RCU read-side critical section 內

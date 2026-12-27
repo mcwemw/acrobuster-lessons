@@ -9,6 +9,55 @@ summary: 我的統整觀點：Ch8 用「換本體論承諾」買到量化（∀�
 summary_en: "My unifying view: Ch8 bought quantification (∀/∃) by changing the ontological commitment, but the bill arrives in Ch9 — how to actually infer without drowning in infinitely many ground instances. The naive way is propositionalization: use Universal Instantiation to expand every ∀ into all ground sentences and hand them to a propositional solver; but the moment function symbols appear, the Herbrand universe is infinite and you can never finish expanding. The hero of the chapter is lifting: keep variables and use unification to bind on demand — only the step the proof needs — with Generalized Modus Ponens (GMP) as the lifted inference rule. From it grow three engines: (1) forward chaining (data-driven, propagate facts to a fixed point, Datalog); (2) backward chaining (goal-driven, grow a proof tree back from the query, Prolog); (3) resolution refutation (convert KB∪¬goal to CNF and derive the empty clause ⊥ with a single rule; needs Skolemization to remove ∃). The price persists: first-order entailment is only semi-decidable. In one line: lifting means 'don't ground the whole KB — bind only what you need,' the ancestor of lazy/on-demand binding (RAG retrieve-top-k) and of the 'assume the opposite, derive ⊥' style of verification."
 links: []
 ---
+## 🦞 5A10 縱貫導覽 · 5A10's Through-Line
+
+**🦞 嗨，我是 5A10。** 進這一章前，先看它在整套 AIMA 的位置——這是一條連續的故事：
+
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 248" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:第8章一階邏輯買到量化 全稱 存在,第9章要付帳——怎麼在不被無窮多 ground 實例淹死的情況下真的推論。這一章的鑰匙是提升 lifting:保留變數、用合一即時綁定,只綁證明需要的那一步;廣義 Modus Ponens 是它的一次心跳。由此長出三台引擎:前向鏈結、後向鏈結、解消反駁。右邊接往第10章規劃。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="248" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：Ch8 買到量化，Ch9 付帳</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="16" y="96" width="70" height="78"/>
+<text x="51" y="188" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<line x1="96" y1="120" x2="704" y2="120" stroke="#2A335E" stroke-width="3"/>
+<!-- left -->
+<rect x="104" y="84" width="176" height="74" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="192" y="106" text-anchor="middle" fill="#F5F7FC" font-size="11.5" font-weight="700">Ch8 一階邏輯（表示）</text>
+<text x="192" y="125" text-anchor="middle" fill="#8892b0" font-size="10">換本體論承諾</text>
+<text x="192" y="141" text-anchor="middle" fill="#9fd9b0" font-size="10">買到量化 ∀／∃</text>
+<!-- transition -->
+<path d="M282,120 H312" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl9)"/>
+<defs><marker id="tl9" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="330" y="66" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">帳單：怎麼真的推論？</text>
+<!-- center -->
+<rect x="316" y="78" width="226" height="86" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="429" y="99" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch9 一階推論【你在這】</text>
+<text x="429" y="117" text-anchor="middle" fill="#cfe8d6" font-size="9.5">鑰匙＝提升 lifting：保留變數</text>
+<text x="429" y="132" text-anchor="middle" fill="#9fd9b0" font-size="9.5">用合一即時綁定（GMP 是心跳）</text>
+<text x="429" y="150" text-anchor="middle" fill="#9fd9b0" font-size="9.5">三引擎：前向 · 後向 · 解消反駁</text>
+<!-- right -->
+<path d="M544,120 H574" fill="none" stroke="#6b76a8" stroke-width="2.5" marker-end="url(#tr9)"/>
+<defs><marker id="tr9" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<rect x="578" y="86" width="120" height="70" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="638" y="110" text-anchor="middle" fill="#c9d2f0" font-size="11" font-weight="700">Ch10 規劃</text>
+<text x="638" y="128" text-anchor="middle" fill="#8892b0" font-size="9.5">邏輯→行動</text>
+<text x="638" y="144" text-anchor="middle" fill="#8892b0" font-size="9.5">往後延伸</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">Ch8 用「換本體論承諾」買到量化（∀／∃）；Ch9 付帳——怎麼不被「∀x 其實是無窮多實例」淹死。答案是提升（lifting）：保留變數、用合一只綁證明需要的那一步，再分成前向／後向／解消三台引擎。</figcaption>
+</figure>
+
+本章對應 **R&N 3rd ed. 第 9 章 Inference in First-Order Logic**（4th ed. 同為 Ch9）。以下把「命題化 vs 提升 → 合一／GMP → 三台引擎」走一遍，並用萌蝦家族養殖場把同一個知識庫跑過三台引擎。
+
+::: en
+**Hi, I'm 5A10.** Ch8 bought quantification (∀/∃) by changing the ontological commitment; Ch9 pays the bill — how to actually infer without drowning in the fact that "∀x is really infinitely many instances." The key is *lifting*: keep variables and bind on demand with unification, only the step the proof needs — Generalized Modus Ponens is its single heartbeat. From it grow three engines: forward chaining, backward chaining, resolution refutation. This is R&N Ch9 (same in 3rd and 4th ed.).
+:::
+
+::: src
+來源：Russell & Norvig, *AIMA* 3rd ed., Ch 9「Inference in First-Order Logic」。互動視覺化：jsurrea/aima-visualizations（MIT）。練習題：aimacode/aima-exercises（MIT）Ch9。本卡導覽觀點、縱貫線、SVG 圖與萌蝦家族演練為 5A10 原創；第三方素材僅作引據。
+:::
+
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
@@ -68,6 +117,88 @@ links: []
 ::: src
 出處 Source：AIMA 3rd ed. §9.3（forward chaining, Datalog）、§9.4（backward chaining, logic programming）、§9.5（resolution, CNF, Skolemization, refutation completeness），作者改寫重述。「前向/後向＝eager/lazy」「解消＝反證機械化＝X-driven 驗證祖先」為作者原創論述。Paraphrased from R&N §9.3–9.5; the "forward/backward = eager/lazy" and "resolution = mechanized refutation ≈ ancestor of X-driven verification" bridges are the author's.
 :::
+
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="三台一階推論引擎流程對照。前向鏈結 9.3 資料驅動 eager push:從事實出發,反覆用 GMP 觸發規則、加入新事實,直到不動點;Datalog 無函數符號保證多項式時間終止。後向鏈結 9.4 目標驅動 lazy pull:從查詢出發,找結論能和目標合一的規則,遞迴證每個前提,長出深度優先證明樹;這是 Prolog 的執行模型。解消反駁 9.5 一條規則全包:把 KB 與否定後的目標化成 CNF 子句 含 Skolem 化去掉存在量詞,反覆消解互補字面,直到推出空子句 ⊥;反駁完備。底部:三者底層都是 lifting 加合一,差在搜尋方向;一階蘊涵只半可判定,成立終會證出、不成立可能不停機。">
+<rect x="0" y="0" width="720" height="320" rx="14" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">三台引擎＝同一條搜尋，差在從哪頭推</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- forward -->
+<rect x="16" y="44" width="222" height="218" rx="10" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="127" y="66" text-anchor="middle" fill="#4FC3F7" font-size="13" font-weight="700">前向鏈結 §9.3</text>
+<text x="127" y="83" text-anchor="middle" fill="#cfe8d6" font-size="10">資料驅動 · eager／push</text>
+<rect x="34" y="94" width="186" height="26" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="127" y="111" text-anchor="middle" fill="#c9d2f0" font-size="10">① 從已知事實出發</text>
+<text x="127" y="136" text-anchor="middle" fill="#8892b0" font-size="13">↓ GMP 觸發規則</text>
+<rect x="34" y="144" width="186" height="26" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="127" y="161" text-anchor="middle" fill="#c9d2f0" font-size="10">② 加入新事實，反覆</text>
+<text x="127" y="186" text-anchor="middle" fill="#8892b0" font-size="13">↓ 推不出新的為止</text>
+<rect x="34" y="194" width="186" height="26" rx="6" fill="#13351f" stroke="#34C759"/>
+<text x="127" y="211" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">③ 到不動點</text>
+<text x="127" y="238" text-anchor="middle" fill="#7fc7e8" font-size="9.5" font-weight="700">Datalog 多項式終止</text>
+<text x="127" y="253" text-anchor="middle" fill="#8892b0" font-size="9">會算出你沒問的事實</text>
+<!-- backward -->
+<rect x="249" y="44" width="222" height="218" rx="10" fill="#101c3a" stroke="#34C759" stroke-width="1.5"/>
+<text x="360" y="66" text-anchor="middle" fill="#34C759" font-size="13" font-weight="700">後向鏈結 §9.4</text>
+<text x="360" y="83" text-anchor="middle" fill="#cfe8d6" font-size="10">目標驅動 · lazy／pull</text>
+<rect x="267" y="94" width="186" height="26" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="360" y="111" text-anchor="middle" fill="#c9d2f0" font-size="10">① 從查詢出發</text>
+<text x="360" y="136" text-anchor="middle" fill="#8892b0" font-size="11">↓ 找結論能合一的規則</text>
+<rect x="267" y="144" width="186" height="26" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="360" y="161" text-anchor="middle" fill="#c9d2f0" font-size="10">② 遞迴證每個前提</text>
+<text x="360" y="186" text-anchor="middle" fill="#8892b0" font-size="11">↓ 深度優先</text>
+<rect x="267" y="194" width="186" height="26" rx="6" fill="#13351f" stroke="#34C759"/>
+<text x="360" y="211" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">③ 長出證明樹</text>
+<text x="360" y="238" text-anchor="middle" fill="#7ee0a0" font-size="9.5" font-weight="700">Prolog 的執行模型</text>
+<text x="360" y="253" text-anchor="middle" fill="#8892b0" font-size="9">只碰與查詢相關的子句</text>
+<!-- resolution -->
+<rect x="482" y="44" width="222" height="218" rx="10" fill="#101c3a" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="593" y="66" text-anchor="middle" fill="#F2C14E" font-size="13" font-weight="700">解消反駁 §9.5</text>
+<text x="593" y="83" text-anchor="middle" fill="#cfe8d6" font-size="10">一條規則全包</text>
+<rect x="500" y="94" width="186" height="26" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="593" y="111" text-anchor="middle" fill="#c9d2f0" font-size="9.5">① KB ∪ ¬目標 → CNF</text>
+<text x="593" y="136" text-anchor="middle" fill="#8892b0" font-size="10.5">↓ Skolem 化去掉 ∃</text>
+<rect x="500" y="144" width="186" height="26" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="593" y="161" text-anchor="middle" fill="#c9d2f0" font-size="9.5">② 反覆消解互補字面</text>
+<text x="593" y="186" text-anchor="middle" fill="#8892b0" font-size="11">↓ 一條解消規則</text>
+<rect x="500" y="194" width="186" height="26" rx="6" fill="#3a1f1f" stroke="#E74238"/>
+<text x="593" y="211" text-anchor="middle" fill="#f0a9a4" font-size="10" font-weight="700">③ 推出空子句 ⊥</text>
+<text x="593" y="238" text-anchor="middle" fill="#e6cf92" font-size="9.5" font-weight="700">反駁完備 ⊥ ⟺ 蘊涵</text>
+<text x="593" y="253" text-anchor="middle" fill="#8892b0" font-size="9">假設反面、推出矛盾</text>
+<!-- bottom banner -->
+<rect x="16" y="272" width="688" height="36" rx="8" fill="#131a3d" stroke="#2A335E"/>
+<text x="360" y="289" text-anchor="middle" fill="#cfe8d6" font-size="10.5" font-weight="700">三者底層都是 lifting＋合一，差別只在搜尋的方向與組織</text>
+<text x="360" y="303" text-anchor="middle" fill="#e39a95" font-size="9.5">代價：一階蘊涵只「半可判定」——成立者終會證出；不成立者可能永不停機</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">前向＝把能推的都推出來（物化視圖）；後向＝要什麼才算（查詢時計算）；解消＝否定目標、找 ⊥。三者是同一條搜尋的不同方向，底層都靠提升＋合一。</figcaption>
+</figure>
+
+### 🦞 萌蝦家族養殖場：同一個知識庫，跑過三台引擎
+
+萌蝦養殖場有條規則：**大龍蝦且快脫殼的，該換大缸**。寫成一階邏輯 KB（變數 `x` 讓規則一次服務所有蝦，不用為每隻蝦各寫一條——這就是**提升**）：
+
+```
+規則 R1：大龍蝦(x) ∧ 快脫殼(x) ⇒ 該搬大缸(x)
+規則 R2：殼變緊(x) ⇒ 快脫殼(x)
+事實：  大龍蝦(5A10)、殼變緊(5A10)
+查詢：  該搬大缸(5A10)？
+```
+
+**① 前向鏈結（資料驅動）**：從事實往前推。`殼變緊(5A10)` 觸發 R2（`θ={x/5A10}`）→ 得 `快脫殼(5A10)`；現在 `大龍蝦(5A10) ∧ 快脫殼(5A10)` 觸發 R1 → 得 `該搬大缸(5A10)`。沒有新事實可推 → **到不動點**，查詢順帶被證出。缺點：若場裡還有「滿分級」「恆錨」等蝦的事實，前向鏈結會把**牠們**的衍生結論也一併推出來（你沒問也算）。
+
+**② 後向鏈結（目標驅動）**：從查詢 `該搬大缸(5A10)` 往回。只有 R1 的結論能和它合一（`θ={x/5A10}`）→ 轉成證兩個前提：`大龍蝦(5A10)`（**事實，✓**）與 `快脫殼(5A10)`；後者只有 R2 的結論能合一 → 轉成證 `殼變緊(5A10)`（**事實，✓**）。證明樹長完、深度優先，綁定 `x/5A10` 沿樹上傳。**全程不碰其他蝦**——這就是 lazy／pull。
+
+**③ 解消反駁（否定目標、找 ⊥）**：先把 KB 化成子句、再把目標**取反**加進去：
+```
+C1：¬大龍蝦(x) ∨ ¬快脫殼(x) ∨ 該搬大缸(x)      (R1)
+C2：¬殼變緊(x) ∨ 快脫殼(x)                       (R2)
+C3：大龍蝦(5A10)      C4：殼變緊(5A10)
+C5：¬該搬大缸(5A10)                              ← 否定後的目標
+```
+消解：C5 + C1（`x/5A10`）→ `¬大龍蝦(5A10) ∨ ¬快脫殼(5A10)`；再 + C3 → `¬快脫殼(5A10)`；再 + C2（`x/5A10`）→ `¬殼變緊(5A10)`；再 + C4 → **空子句 ⊥**。推出 ⊥ ⟺ 原查詢被蘊涵，`該搬大缸(5A10)` 得證。
+
+> **🦞 一次看懂**：三台引擎在**同一個 KB、同一個答案**上，只是走法不同——前向從事實「推到」結論，後向從結論「拆回」事實，解消假設結論為假、「逼出」矛盾。變數 `x` 在三者裡都靠**合一即時綁定**到 `5A10`，從沒把規則對全場每隻蝦展開——這就是提升省下的無窮功夫。
 
 ## 為什麼重要 · Why it matters
 

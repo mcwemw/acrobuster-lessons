@@ -129,7 +129,7 @@
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">同一件事「把已知放進學習」的三種作法：EBL 演繹加速、RBL 用決定性一例泛化、ILP 歸納出一階關係規則。</figcaption>
 </figure>
-      <p>### 🦞 萌蝦家族養殖場：一個故事串起 RBL 與 ILP</p>
+      <h3>🦞 萌蝦家族養殖場：一個故事串起 RBL 與 ILP</h3>
       <p>萌蝦家族開了一座蝦塘，想讓場裡的 AI 助手「學會」兩件事。</p>
       <p><strong>（一）用決定性，一隻蝦就泛化（RBL §19.4）。</strong> 老師傅有一條先備知識：<strong>「池水礦物質決定蝦殼色」</strong>，寫成決定性 `Pond(s) ≻ ShellColor(s)`——<em>同一池的蝦，殼色一定一樣</em>。助手只在 A 池撈起<strong>一隻</strong>青殼蝦，加上這條決定性，就能推論「<strong>A 池所有蝦都是青殼</strong>」——不必一隻一隻看。這就是 `背景(決定性) ∧ 描述 ∧ 分類 ⊨ 假設`。對照一條<strong>假的</strong>決定性「體型決定脾氣」`Size ≻ Temperament`：同樣大的蝦脾氣可以天差地別 → 它<strong>不是函數</strong>，不能拿來一例泛化。<em>一條決定性能不能用，看它是不是真的成函數</em>——這正是下面練習 ex_2 的核心。</p>
       <p><strong>（二）用 FOIL，學出家族關係規則（ILP §19.5）。</strong> 助手手上只有一堆 `Parent` 事實（大金是誰的親代……）。要它學會 `Ancestor(x,y)`，FOIL 從<strong>空身子句</strong>（`⇒ Ancestor(x,y)`，涵蓋所有正例也錯涵所有負例）開始，貪婪加 literal：先加 `Parent(x,y)`（直接親代），再加遞迴的 `Parent(x,z) ∧ Ancestor(z,y)`。每個新 literal（如 `z`）都<strong>連回已用過的變數</strong>（`x`、`y`），所以規則真的在講「這一家蝦」；若亂加一條 `Pond(w)` 這種跟 `x,y` 無關的孤立條件，FOIL 會拒絕——<strong>這就是 ex_7 第 3 問的道理</strong>。</p>

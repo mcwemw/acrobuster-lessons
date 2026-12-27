@@ -183,6 +183,17 @@ def render_blocks(text):
         line = lines[i]
         if not line.strip():
             i += 1; continue
+        # 子標題 ### / #### / … → <h3>…<h6>（與 h2 一致支援 " · " 中英拆分）
+        hm = re.match(r"^(#{3,6})\s+(.*\S)\s*$", line.strip())
+        if hm:
+            lvl = len(hm.group(1)); htxt = hm.group(2).strip()
+            if " · " in htxt:
+                zh, en = htxt.split(" · ", 1)
+                htxt = f'{inline(zh.strip())} <span class="en">· {inline(en.strip())}</span>'
+            else:
+                htxt = inline(htxt)
+            out.append(f'      <h{lvl}>{htxt}</h{lvl}>')
+            i += 1; continue
         # fenced div: ::: en / ::: src
         m = re.match(r"^::: (\w+)\s*$", line.strip())
         if m:
