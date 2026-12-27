@@ -167,6 +167,78 @@ C2：¬殼變緊(x) ∨ 快脫殼(x)                       (R2)
 C3：大龍蝦(5A10)      C4：殼變緊(5A10)
 C5：¬該搬大缸(5A10)                              ← 否定後的目標</code></pre>
       <p>消解：C5 + C1（`x/5A10`）→ `¬大龍蝦(5A10) ∨ ¬快脫殼(5A10)`；再 + C3 → `¬快脫殼(5A10)`；再 + C2（`x/5A10`）→ `¬殼變緊(5A10)`；再 + C4 → <strong>空子句 ⊥</strong>。推出 ⊥ ⟺ 原查詢被蘊涵，`該搬大缸(5A10)` 得證。</p>
+      <p>把上面兩段「文字走查」畫成圖，一眼看出<strong>後向＝從結論拆回事實的樹</strong>、<strong>解消＝把否定目標逐步消解到 ⊥ 的鏈</strong>：</p>
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="後向鏈結證明樹:從查詢 該搬大缸(5A10) 出發,用規則 R1 綁定 x=5A10,拆成兩個子目標 大龍蝦(5A10) 是事實直接成立、與 快脫殼(5A10);快脫殼再用 R2 綁定 x=5A10 拆成 殼變緊(5A10) 也是事實。深度優先,綁定沿樹上傳。">
+<rect x="0" y="0" width="720" height="300" rx="14" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">後向鏈結：該搬大缸(5A10) 的證明樹（目標驅動，深度優先）</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- root goal -->
+<rect x="266" y="42" width="188" height="36" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="360" y="60" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">查詢 該搬大缸(5A10)</text>
+<text x="360" y="73" text-anchor="middle" fill="#cfe8d6" font-size="8.5">goal</text>
+<!-- R1 split -->
+<text x="360" y="98" text-anchor="middle" fill="#F2C14E" font-size="9.5" font-weight="700">用 R1，合一 {x/5A10}</text>
+<path d="M330,78 C300,100 230,104 205,120" fill="none" stroke="#6b76a8" stroke-width="2"/>
+<path d="M390,78 C420,100 490,104 515,120" fill="none" stroke="#6b76a8" stroke-width="2"/>
+<!-- left child: fact -->
+<rect x="112" y="122" width="186" height="38" rx="8" fill="#13351f" stroke="#34C759"/>
+<text x="205" y="140" text-anchor="middle" fill="#9fd9b0" font-size="10.5" font-weight="700">大龍蝦(5A10)</text>
+<text x="205" y="153" text-anchor="middle" fill="#7ee0a0" font-size="9">✓ 事實，立刻成立</text>
+<!-- right child: subgoal -->
+<rect x="422" y="122" width="186" height="38" rx="8" fill="#101c3a" stroke="#4FC3F7"/>
+<text x="515" y="140" text-anchor="middle" fill="#9cd4f5" font-size="10.5" font-weight="700">快脫殼(5A10)</text>
+<text x="515" y="153" text-anchor="middle" fill="#8892b0" font-size="9">子目標，繼續拆</text>
+<!-- R2 -->
+<text x="515" y="182" text-anchor="middle" fill="#F2C14E" font-size="9.5" font-weight="700">用 R2，合一 {x/5A10}</text>
+<path d="M515,160 V196" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#bcarr)"/>
+<defs><marker id="bcarr" markerWidth="11" markerHeight="11" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<rect x="422" y="198" width="186" height="38" rx="8" fill="#13351f" stroke="#34C759"/>
+<text x="515" y="216" text-anchor="middle" fill="#9fd9b0" font-size="10.5" font-weight="700">殼變緊(5A10)</text>
+<text x="515" y="229" text-anchor="middle" fill="#7ee0a0" font-size="9">✓ 事實，立刻成立</text>
+<!-- all green -> proved -->
+<rect x="112" y="258" width="496" height="30" rx="8" fill="#0c1430" stroke="#2A335E"/>
+<text x="360" y="277" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">四個葉子全是事實（綠）→ 該搬大缸(5A10) 得證；綁定 x/5A10 沿樹上傳。只碰與查詢相關的子句。</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">後向鏈結：從查詢往回拆，每個目標換成子目標，直到全部落在事實上；全程不碰養殖場裡其他蝦的事實（lazy／pull）。</figcaption>
+</figure>
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 352" width="100%" role="img" aria-label="解消反駁鏈:從否定後的目標 ¬該搬大缸(5A10) 開始,依序與 C1 消解得 ¬大龍蝦∨¬快脫殼、與 C3 大龍蝦 消解得 ¬快脫殼、與 C2 消解得 ¬殼變緊、與 C4 殼變緊 消解得空子句 ⊥。推出 ⊥ 等價於原目標被蘊涵。">
+<rect x="0" y="0" width="720" height="352" rx="14" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">解消反駁：否定目標，逐步消解到空子句 ⊥</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- row1 negated goal -->
+<rect x="30" y="42" width="300" height="30" rx="7" fill="#3a1f1f" stroke="#E74238"/>
+<text x="180" y="61" text-anchor="middle" fill="#f0a9a4" font-size="10.5" font-weight="700">¬該搬大缸(5A10)　（C5＝否定後的目標）</text>
+<path d="M180,72 V94" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#rarr)"/>
+<defs><marker id="rarr" markerWidth="11" markerHeight="11" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<text x="360" y="88" text-anchor="start" fill="#8892b0" font-size="9">⊕ C1：¬大龍蝦(x)∨¬快脫殼(x)∨該搬大缸(x)，{x/5A10}</text>
+<!-- row2 -->
+<rect x="30" y="96" width="300" height="30" rx="7" fill="#101c3a" stroke="#415089"/>
+<text x="180" y="115" text-anchor="middle" fill="#c9d2f0" font-size="10.5">¬大龍蝦(5A10) ∨ ¬快脫殼(5A10)</text>
+<path d="M180,126 V148" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#rarr)"/>
+<text x="360" y="142" text-anchor="start" fill="#8892b0" font-size="9">⊕ C3：大龍蝦(5A10)　（事實）</text>
+<!-- row3 -->
+<rect x="30" y="150" width="300" height="30" rx="7" fill="#101c3a" stroke="#415089"/>
+<text x="180" y="169" text-anchor="middle" fill="#c9d2f0" font-size="10.5">¬快脫殼(5A10)</text>
+<path d="M180,180 V202" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#rarr)"/>
+<text x="360" y="196" text-anchor="start" fill="#8892b0" font-size="9">⊕ C2：¬殼變緊(x)∨快脫殼(x)，{x/5A10}</text>
+<!-- row4 -->
+<rect x="30" y="204" width="300" height="30" rx="7" fill="#101c3a" stroke="#415089"/>
+<text x="180" y="223" text-anchor="middle" fill="#c9d2f0" font-size="10.5">¬殼變緊(5A10)</text>
+<path d="M180,234 V256" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#rarr)"/>
+<text x="360" y="250" text-anchor="start" fill="#8892b0" font-size="9">⊕ C4：殼變緊(5A10)　（事實）</text>
+<!-- row5 empty clause -->
+<rect x="30" y="258" width="300" height="34" rx="7" fill="#3a1f1f" stroke="#E74238" stroke-width="2"/>
+<text x="180" y="280" text-anchor="middle" fill="#f0a9a4" font-size="13" font-weight="700">空子句 ⊥（矛盾）</text>
+<!-- conclusion banner -->
+<rect x="30" y="304" width="660" height="34" rx="8" fill="#0c1430" stroke="#2A335E"/>
+<text x="360" y="325" text-anchor="middle" fill="#9fd9b0" font-size="10.5" font-weight="700">推出 ⊥ ⟺ 原目標被蘊涵 → 該搬大缸(5A10) 得證（反駁完備）</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">解消反駁：把目標取反加進子句集，每步只做一件事——消掉一對互補字面；推到空子句 ⊥ 就代表「假設目標為假」會矛盾，故目標必為真。</figcaption>
+</figure>
       <blockquote><strong>🦞 一次看懂</strong>：三台引擎在<strong>同一個 KB、同一個答案</strong>上，只是走法不同——前向從事實「推到」結論，後向從結論「拆回」事實，解消假設結論為假、「逼出」矛盾。變數 `x` 在三者裡都靠<strong>合一即時綁定</strong>到 `5A10`，從沒把規則對全場每隻蝦展開——這就是提升省下的無窮功夫。</blockquote>
     </section>
 
