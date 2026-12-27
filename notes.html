@@ -56,6 +56,56 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-recon-rag-knowledge-conflict" class="note" data-tag="RAG" data-search="2026-12-28 recon — type-aware rlvr 解 rag 混合知識衝突失衡 recon — balanced learning under inter-context and context-memory conflicts ma, song et al. 2026 · arxiv:2611.35803 · preprint, non-cc rag 核心問題 · question rag 中 inter-context 與 context-memory 衝突並存時，rlvr 為什麼會偏斜，recon 如何防止強衝突類型壟斷策略更新、實現均衡學習？ 🔴 背景與痛點 · red ma, song, ma, zhou, yang et al. (2026-11-26)，arxiv:2611.35803 痛點①：rag 有兩種知識衝突——inter-context（文件間矛盾）vs context-memory（context vs 參數記憶） 痛點②：現有 rlvr 假設單一衝突類型；混合設定下直接套用會讓優勢信號強的類型壟斷策略更新，弱類型持續 under-optimized → 混合衝突 faithfulness 失效不是判錯，而是訓練偏斜的系統性問題 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow recon：type-aware rlvr，訓練時區分 inter-context vs context-memory 衝突類型 step-level imbalance signal：計算各類型 type-wise mean absolute advantage 偵測到 imbalance 時觸發 resampling（非從頭重採） informative failure 選取：用 uncertainty + closeness 兩個信號選失敗軌跡 entropy-jump point：推理關鍵決策點，集中額外 rollout 在難點 效果：knowledge-conflict + multi-hop qa benchmark 更強且更均衡 🔵 原文依據 · blue (quotes) &quot;knowledge conflicts arise when retrieved contexts disagree with each other or with the model's parametric memory&quot;&quot;unified rlvr optimization does not distinguish conflict types&quot;&quot;type with stronger advantage signals dominates policy updates, leaving the other under-optimized&quot;&quot;recon computes a step-level imbalance signal from type-wise mean absolute advantage&quot;&quot;branches from informative failures... selects an informative failed trajectory using uncertainty and closeness signals&quot;&quot;then branches at an entropy-jump point, concentrating additional rollouts on critical reasoning decisions&quot; 🟠 我的想法 · takeaway rlvr 優化偏斜 = 新型 faithfulness 失效：訓練時多數衝突類型壓制少數 與 warn 類別共鳴：context-memory 衝突中選記憶 = 忠實度最常見失效路徑 judge-pilot 若用 rlvr 訓練判官，需區分衝突類型，否則系統性偏差被放大 entropy-jump branching 概念可類比 maker/checker 在推理難點重算">
+      <div class="id">2026-12-28</div>
+      <h2 style="margin:4px 0 2px">ReCon — Type-Aware RLVR 解 RAG 混合知識衝突失衡<span class="en">ReCon — Balanced Learning under Inter-Context and Context-Memory Conflicts</span></h2>
+      <div class="src">出處 Source：Ma, Song et al. 2026 · arXiv:2611.35803 · preprint, non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 中 inter-context 與 context-memory 衝突並存時，RLVR 為什麼會偏斜，ReCon 如何防止強衝突類型壟斷策略更新、實現均衡學習？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Ma, Song, Ma, Zhou, Yang et al. (2026-11-26)，arXiv:2611.35803</li>
+        <li>痛點①：RAG 有兩種知識衝突——inter-context（文件間矛盾）vs context-memory（context vs 參數記憶）</li>
+        <li>痛點②：現有 RLVR 假設單一衝突類型；混合設定下直接套用會讓優勢信號強的類型壟斷策略更新，弱類型持續 under-optimized</li>
+        <li>→ 混合衝突 faithfulness 失效不是判錯，而是訓練偏斜的系統性問題</li>
+        <li>授權：preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>ReCon：type-aware RLVR，訓練時區分 inter-context vs context-memory 衝突類型</li>
+        <li>Step-level imbalance signal：計算各類型 type-wise mean absolute advantage</li>
+        <li>偵測到 imbalance 時觸發 resampling（非從頭重採）</li>
+        <li>Informative failure 選取：用 uncertainty + closeness 兩個信號選失敗軌跡</li>
+        <li>Entropy-jump point：推理關鍵決策點，集中額外 rollout 在難點</li>
+        <li>效果：knowledge-conflict + multi-hop QA benchmark 更強且更均衡</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"knowledge conflicts arise when retrieved contexts disagree with each other or with the model's parametric memory"<br>"unified RLVR optimization does not distinguish conflict types"<br>"type with stronger advantage signals dominates policy updates, leaving the other under-optimized"<br>"ReCon computes a step-level imbalance signal from type-wise mean absolute advantage"<br>"branches from informative failures... selects an informative failed trajectory using uncertainty and closeness signals"<br>"then branches at an entropy-jump point, concentrating additional rollouts on critical reasoning decisions"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>RLVR 優化偏斜 = 新型 faithfulness 失效：訓練時多數衝突類型壓制少數</li>
+        <li>與 WARN 類別共鳴：context-memory 衝突中選記憶 = 忠實度最常見失效路徑</li>
+        <li>judge-pilot 若用 RLVR 訓練判官，需區分衝突類型，否則系統性偏差被放大</li>
+        <li>entropy-jump branching 概念可類比 Maker/Checker 在推理難點重算</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-28_recon-rag-knowledge-conflict_mindmap.png" alt="筆記心智圖 ReCon — Type-Aware RLVR 解 RAG 混合知識衝突失衡" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-28_recon-rag-knowledge-conflict.png" alt="ReCon — Type-Aware RLVR 解 RAG 混合知識衝突失衡" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-faithfulness-qa" class="note" data-tag="RAG" data-search="2026-12-27 faithfulness-qa — 反事實替換製造知識衝突，訓練 rag 優先用 context faithfulness-qa — counterfactual entity substitution dataset for context-faithful rag ju, wang, zhang 2026 · preprint · non-cc · arxiv (2026-04-28) rag 核心問題 · question rag 模型常以參數記憶取代檢索上下文作答——如何大規模製造「知識衝突」訓練資料，逼模型學會優先用 context？ 🔴 背景與痛點 · red ju, li; wang, junzhe; zhang, qi (2026-04-28) · preprint · zotero rag evaluation (h8r6rmjs) 痛點：rag 模型答題常依賴參數記憶而非檢索上下文，違背 rag 核心承諾 根本障礙：缺乏訓練資料明確要求模型優先採用 context 而非內部知識 知識衝突(knowledge conflict)是忠實度壓力測試的核心場景 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow counterfactual entity substitution：反事實實體替換，製造 controlled knowledge conflict 起點：squad + triviaqa extractive qa benchmarks，自動識別 answer-bearing named entities 76,953 實體庫，涵蓋 8 類命名實體，以 type-consistent 替代實體替換原始答案實體 四層自動品質篩選 — 200 樣本隨機審計通過率 100% 雙用途設計：訓練資源(attention-based faithfulness objectives) + 評測基準 → 與 warn 類別接點：事實正確但脫離上下文 = parametric memory wins 的典型表現 🔵 原文依據 · blue (quotes) &quot;rag models frequently produce answers grounded in parametric memory rather than the retrieved context&quot;&quot;manufacture controlled knowledge conflicts between context and parametric memory&quot;&quot;99,094 samples constructed through counterfactual entity substitution&quot;&quot;type-consistent alternatives drawn from a curated bank of 76,953 entities&quot;&quot;100% pass rates across four automated checks on random 200-sample audits&quot; 🟠 我的想法 · takeaway 反事實替換 = 低成本大規模製造忠實度壓力測試資料的高效策略 warn 類別(事實正確但脫離上下文)正是「parametric memory wins」的表現——faithfulness-qa 直攻這個痛點 judge-pilot 評測集設計可借 counterfactual substitution 強化知識衝突覆蓋，補 ragtruth 的不足 faithfulness-qa 可作 ragtruth 之外的第二套 faithfulness 評測基準，驗證跨資料集泛化">
       <div class="id">2026-12-27</div>
       <h2 style="margin:4px 0 2px">Faithfulness-QA — 反事實替換製造知識衝突，訓練 RAG 優先用 context<span class="en">Faithfulness-QA — counterfactual entity substitution dataset for context-faithful RAG</span></h2>

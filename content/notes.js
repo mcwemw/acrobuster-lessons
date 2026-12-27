@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-28",
+    "title": "ReCon — Type-Aware RLVR 解 RAG 混合知識衝突失衡",
+    "title_en": "ReCon — Balanced Learning under Inter-Context and Context-Memory Conflicts",
+    "source": "Ma, Song et al. 2026 · arXiv:2611.35803 · preprint, non-CC",
+    "img": "2026-12-28_recon-rag-knowledge-conflict.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-27",
     "title": "Faithfulness-QA — 反事實替換製造知識衝突，訓練 RAG 優先用 context",
     "title_en": "Faithfulness-QA — counterfactual entity substitution dataset for context-faithful RAG",
