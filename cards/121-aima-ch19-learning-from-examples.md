@@ -283,7 +283,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch18; answers a
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch18 ex_7（information-gain 非負）/ ex_14（leave-one-out 多數分類器）；解答為作者原創，依 AIMA 第 18 章概念推導。熵凹性/Jensen 歸約與留一翻轉多數為標準結果。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch18 ex_7（information-gain 非負）/ ex_14（leave-one-out 多數分類器）；解答依 AIMA 第 18 章概念推導，並已對照題庫**作者官方解**核對：ex_7 官方以 **Lagrange 乘子**證「除非各子集比例相同否則增益>0」，與此處的 **Jensen 凹性**版本等價（證同一結論）；ex_14 與官方解一致。Questions © aima-exercises (MIT); answers cross-checked against the authors' official solutions (ex_7 proved via Lagrange multipliers there; the Jensen-concavity version here is equivalent).
 :::
 
 ## 一句話帶走 · Takeaway

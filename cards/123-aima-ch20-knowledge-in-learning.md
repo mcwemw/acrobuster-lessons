@@ -180,7 +180,7 @@ The interactive chapter uses jsurrea's §20.1–20.5 labels; the content maps ex
 
 ## 練習題與解答 · Exercises & Answers
 
-以下兩題取自 **aimacode/aima-exercises**（MIT 開源官方題庫，`markdown/19-Knowledge-In-Learning`），非自擬。官方題庫未附解答，下列解答為 5A10 依 R&N 第 19 章方法原創推導。
+以下兩題取自 **aimacode/aima-exercises**（MIT 開源題庫，線上版在 aimacode.github.io/aima-exercises「Exercises without a 4th-edition chapter」＝ 4th 版拿掉的 3rd-ed 知識學習章），非自擬。此章只有**社群解答（community answer）、無作者官方解（authors' solution）**；下列解答為 5A10 的推導，並已對照社群解答核對（ex_7 的 literal 計數＝35，依 FOIL「至少含一個已用變數」排除雙新變數情形）。
 
 ---
 
@@ -202,28 +202,27 @@ The interactive chapter uses jsurrea's §20.1–20.5 labels; the content maps ex
 
 **解答.**
 
-**（1）二元 `P`、`n = 5`：共 37 個。** `P` 的兩個參數位置，每個位置可填「5 個舊變數之一」或「一個新變數」；功能相同＝新變數換名後一樣。分類數：
+**（1）二元 `P`、`n = 5`：共 35 個。** `P` 的兩個參數位置，每個位置可填「5 個舊變數之一」或「一個新變數」；功能相同＝新變數換名後一樣。但 FOIL 規定**每個 literal 至少要含一個已用過的變數**（即本題第 3 問的限制），所以「兩個位置都是新變數」的 literal（`P(z,z)`、`P(z,w)`）**不允許**。分類數：
 - 兩位置都填舊變數：`5 × 5 = 25`
 - 第一位舊、第二位新（新變數換名不影響）：`5`
 - 第一位新、第二位舊：`5`
-- 兩位置都新：要嘛**同一個**新變數 `P(z,z)`（1 種），要嘛**兩個不同**新變數 `P(z,w)`（1 種）：共 `2`
 
-合計 `25 + 5 + 5 + 2 = 37`。（若同時允許否定 literal `¬P`，再乘 2 = 74。）
+合計 `25 + 5 + 5 = 35`。（若同時允許否定 literal `¬P`，再乘 2 = 70。）
 
 **（2）一般公式（元數 `r`、已用 `n` 個變數）：**
 
-$$ \#\text{literals} \;=\; \sum_{k=0}^{r} \binom{r}{k}\, n^{\,r-k}\, B(k) $$
+$$ \#\text{literals} \;=\; \sum_{k=0}^{r-1} \binom{r}{k}\, n^{\,r-k}\, B(k) $$
 
-其中 `k` ＝ 填「新變數」的位置數，`\binom{r}{k}` 選哪些位置填新變數，`n^{r-k}` 把舊變數指派給其餘位置，`B(k)` 為 **Bell 數**（把那 `k` 個新位置分成「共用同一個新變數」的群組的方法數）。驗證 `r=2, n=5`：`k=0` 項 `1·25·1=25`；`k=1` 項 `2·5·1=10`；`k=2` 項 `1·1·B(2)=1·1·2=2` → `25+10+2=37` ✓。（`B(0)=B(1)=1, B(2)=2, B(3)=5…`。）
+其中 `k` ＝ 填「新變數」的位置數（上界取 `r-1`，因 FOIL 規定至少一個位置必須填舊變數），`\binom{r}{k}` 選哪些位置填新變數，`n^{r-k}` 把舊變數指派給其餘位置，`B(k)` 為 **Bell 數**（把那 `k` 個新位置分成「共用同一個新變數」的群組的方法數）。驗證 `r=2, n=5`：`k=0` 項 `1·25·1=25`；`k=1` 項 `2·5·1=10` → `25+10=35` ✓；`r=3, n=5` 則 `125+75+30=230`。（`B(0)=B(1)=1, B(2)=2, B(3)=5…`。）
 
 **（3）為何禁「不含任何已用變數」的 literal？** 這種 literal（參數全是新變數、如 `Q(w,v)` 而 `w,v` 在別處都沒出現）跟子句其餘部分**完全不相連**：它對頭部要描述的那些目標物件**沒有任何約束力**。結果是——它要嘛對所有元組都可滿足（只要 `Q` 對某物成立）→ **資訊增益為 0**、分不開正負例；要嘛恆假 → 直接殺死整條子句。更糟的是它會讓搜尋空間塞滿這種**不具區別力的孤立 literal**，並破壞 FOIL 賴以運作的「**連通子句**」保證（每個新變數最終都要能連回頭部，規則才真的在講目標物件）。所以 FOIL 要求每個新加 literal **至少共用一個已用過的變數**。
 
 ::: en
-Both exercises are from aimacode/aima-exercises (MIT, `markdown/19-Knowledge-In-Learning`), not self-authored; the official repo ships no answer keys, so the worked solutions above are 5A10's original derivations following R&N Ch19's methods. **ex_2 (determinations):** a determination `P ≻ Q` means `∀x,y. P(x)=P(y) ⇒ Q(x)=Q(y)` (a functional dependency). (1) design+denomination ≻ mass — approximately true (same mint spec; wear/tolerance make it approximate); (2) program+input ≻ output — true under determinism, false with randomness/clock/concurrency; (3) climate+food+exercise+metabolism ≻ weight-change — true in principle by energy conservation if those variables capture the energy budget (right causal variables, coarsely measured → approximate); (4) maternal-grandfather baldness ≻ baldness — false: polygenic/hormonal/age-dependent; the X-linked androgen-receptor gene gives a *statistical correlation*, not a function. Takeaway: the most useful determinations (1, 3) hold only approximately → motivates probabilistic determinations (ex_4). **ex_7 (ILP/FOIL hypothesis space):** (1) binary P, n=5 previously-used vars → 37 functionally-distinct literals (25 both-old + 5 + 5 one-old-one-new + 2 both-new being P(z,z) vs P(z,w)); with negation, 74. (2) general formula for arity r, n vars: Σ_{k=0}^{r} C(r,k)·n^{r−k}·B(k), where k = positions holding new variables and B(k) is the Bell number (ways to partition those k positions into groups sharing one new variable); checks to 37 at r=2,n=5. (3) a literal with no previously-used variable is *disconnected* from the clause: it can't constrain the target objects, so it has zero information gain (always satisfiable) or kills the clause (always false), floods the search with non-discriminating literals, and breaks the connected-clause guarantee FOIL relies on — hence FOIL requires every new literal to share ≥1 existing variable.
+Both exercises are from aimacode/aima-exercises (MIT; rendered at aimacode.github.io/aima-exercises under "Exercises without a 4th-edition chapter" — the 3rd-ed Knowledge-in-Learning set the 4th ed. dropped), not self-authored. This chapter carries a *community* answer but no *authors'* solution; the worked solutions above are 5A10's derivations, cross-checked against that community answer. **ex_2 (determinations):** a determination `P ≻ Q` means `∀x,y. P(x)=P(y) ⇒ Q(x)=Q(y)` (a functional dependency). (1) design+denomination ≻ mass — approximately true (same mint spec; wear/tolerance make it approximate); (2) program+input ≻ output — true under determinism, false with randomness/clock/concurrency; (3) climate+food+exercise+metabolism ≻ weight-change — true in principle by energy conservation if those variables capture the energy budget (right causal variables, coarsely measured → approximate); (4) maternal-grandfather baldness ≻ baldness — false: polygenic/hormonal/age-dependent; the X-linked androgen-receptor gene gives a *statistical correlation*, not a function. Takeaway: the most useful determinations (1, 3) hold only approximately → motivates probabilistic determinations (ex_4). **ex_7 (ILP/FOIL hypothesis space):** (1) binary P, n=5 previously-used vars → 35 functionally-distinct literals (25 both-old + 10 one-old-one-new; the both-new case P(z,z)/P(z,w) is disallowed because FOIL requires every literal to contain ≥1 previously-used variable — see part 3); with negation, 70. (2) general formula for arity r, n vars: Σ_{k=0}^{r−1} C(r,k)·n^{r−k}·B(k), where k = positions holding new variables (upper bound r−1, since ≥1 position must be an old variable) and B(k) is the Bell number (ways to partition those k positions into groups sharing one new variable); checks to 35 at r=2,n=5 (230 at r=3,n=5). (3) a literal with no previously-used variable is *disconnected* from the clause: it can't constrain the target objects, so it has zero information gain (always satisfiable) or kills the clause (always false), floods the search with non-discriminating literals, and breaks the connected-clause guarantee FOIL relies on — hence FOIL requires every new literal to share ≥1 existing variable.
 :::
 
 ::: src
-練習題文字版權屬 aimacode/aima-exercises（MIT）。解答、Bell 數一般公式與推導為 5A10 原創，忠於 R&N 3rd ed. §19.4–19.5 方法。
+練習題文字版權屬 aimacode/aima-exercises（MIT）。解答、Bell 數一般公式與推導為 5A10 整理，已對照該題庫社群解答核對（此章無作者官方解），忠於 R&N 3rd ed. §19.4–19.5 方法。
 :::
 
 ## 一句話帶走 · Takeaway

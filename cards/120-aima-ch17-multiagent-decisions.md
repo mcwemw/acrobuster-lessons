@@ -300,7 +300,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT) 4th-ed Ch18 (Mult
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）**4th ed Ch18 ex_4（2×2 賽局解概念）/ ex_5（五海盜分金）**；解答為作者原創推導，依 AIMA 第 18 章概念（優勢/納許/帕累托/社會福利、反向歸納）。協調賽局反例、Nash 議價乘積、五海盜 (98,0,1,0,1) 為標準結果。Questions © aima-exercises (MIT) 4th-ed Ch18; answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）**4th ed Ch18 ex_4（2×2 賽局解概念）/ ex_5（五海盜分金）**；解答依 AIMA 第 18 章概念（優勢/納許/帕累托/社會福利、反向歸納）推導。ex_5 已對照題庫**作者官方解**核對一致（反向歸納 → 最資深海盜提 **(98,0,1,0,1)**、無人被丟下海）；ex_4 該題庫無作者官方解，為作者自行推導。Questions © aima-exercises (MIT) 4th-ed Ch18; ex_5 matches the authors' official solution, ex_4 has none (authored here).
 :::
 
 ## 一句話帶走 · Takeaway
