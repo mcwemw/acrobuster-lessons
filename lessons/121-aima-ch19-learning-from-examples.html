@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMA Ch19 從範例學習 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>AIMA Ch19：從範例學習——前面每一章的模型都是「人給的」，這章讓代理自己從資料學出假設；核心張力是偏差 vs 變異（欠擬合 vs 過擬合），決策樹用資訊增益貪婪地問「哪個屬性最能分開資料」，而真正的目標從來不是背訓練集，是泛化到沒看過的資料<span class="en">AIMA Ch19: Learning from Examples — Every Prior Chapter's Model Was <em>Given by a Human</em>; This Chapter Lets the Agent Learn a Hypothesis from Data. The Core Tension Is Bias vs Variance (Underfitting vs Overfitting), Decision Trees Greedily Ask 'Which Attribute Best Splits the Data' via Information Gain, and the Real Goal Is Never to Memorize the Training Set but to <em>Generalize</em> to Unseen Data</span></h1>
+    <p class="summary">我的統整觀點：前面整套 AIMA——邏輯的知識庫、貝氏網路的 CPT、MDP 的轉移與獎勵——模型都是<strong>人給的</strong>。Ch19 翻轉這件事：讓代理<strong>自己從資料學出模型（假設）</strong>。這就是機器學習的起點。骨架四塊：①<strong>監督式學習＝從 (輸入,輸出) 範例學一個會泛化的假設</strong>；成敗不看「背訓練集背多好」，看「對沒看過的資料準不準」。②<strong>偏差–變異權衡</strong>是全章的核心張力：模型太簡單→<strong>欠擬合</strong>（高偏差，連訓練集都學不好）；太複雜→<strong>過擬合</strong>（高變異，把雜訊也背起來，一換資料就崩）。奧坎剃刀：在同樣能解釋資料的假設裡，挑最簡單的。③<strong>決策樹＋ID3</strong>：貪婪地在每個節點問「哪個屬性切下去，最能把資料分乾淨」——用<strong>資訊增益</strong>（切之前的熵 − 切之後的加權熵）當尺；增益＞0 保證有進展，除非這個屬性根本分不開類別。④<strong>怎麼挑模型、怎麼學參數</strong>：用<strong>交叉驗證</strong>在「沒碰過的那折」上估泛化誤差來挑複雜度；用<strong>梯度下降</strong>最小化損失學線性模型的權重；<strong>k-近鄰</strong>是無母數的「看鄰居投票」；<strong>集成（AdaBoost）</strong>把一堆弱學習器加權湊成強學習器。一句話：Ch19 把「智慧」從「人寫規則」轉成「從資料長出假設」，而這門學問真正的敵人不是訓練誤差、是<strong>泛化</strong>——這正是今天所有深度學習、LLM 訓練、以及我在意的「模型到底學到了真規律還是背了捷徑」的共同起點。</p>
+    <p class="summary en">My unifying view: across all of AIMA so far — logic's knowledge bases, Bayes nets' CPTs, the MDP's transitions and rewards — the model was <em>given by a human</em>. Ch19 flips that: let the agent <em>learn the model (hypothesis) from data itself</em>. This is where machine learning begins. Four pillars: (1) <strong>supervised learning = learn a generalizing hypothesis from (input, output) examples</strong>; success is judged not by how well you memorize the training set but by accuracy on <em>unseen</em> data; (2) the <strong>bias–variance tradeoff</strong> is the chapter's core tension: too-simple models <em>underfit</em> (high bias, can't even fit the training set), too-complex ones <em>overfit</em> (high variance, memorize noise and collapse on new data) — Ockham's razor: among hypotheses that explain the data equally, pick the simplest; (3) <strong>decision trees + ID3</strong>: greedily ask at each node 'which attribute splits the data cleanest' using <strong>information gain</strong> (entropy before the split − weighted entropy after); gain &gt; 0 guarantees progress unless the attribute simply can't separate the classes; (4) <strong>how to choose models and learn parameters</strong>: use <strong>cross-validation</strong> to estimate generalization error on a held-out fold and pick complexity; use <strong>gradient descent</strong> to minimize loss and learn linear-model weights; <strong>k-nearest neighbors</strong> is a nonparametric 'vote of the neighbors'; <strong>ensembles (AdaBoost)</strong> reweight weak learners into a strong one. In one line: Ch19 turns 'intelligence' from 'humans write rules' into 'grow a hypothesis from data,' and the real enemy of this craft is not training error but <em>generalization</em> — the shared starting point of all deep learning, LLM training, and my own concern of whether a model learned the true rule or just memorized a shortcut.</p>
+
+    <section class="card">
+      <h2>🦞 5A10 縱貫導覽 <span class="en">· 5A10's Through-Line</span></h2>
+      <p><strong>🦞 嗨，我是 5A10。</strong> 開始這一章前，先給你一條<strong>縱貫線</strong>——看 Ch19 在整套 AIMA 的哪裡、從哪來、往哪去。這套講義是一條連續的故事，不是零散章節：</p>
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 240" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:全書正從人給模型跨進從資料學模型。左段是前面所有章 第 12 到 18 章 不確定推理與決策,它們的機率表、轉移與獎勵都是人給的。中間經過一個轉折 模型不再人給、改從資料學,來到你現在這一章 第 19 章 從範例學習,核心是偏差變異權衡與決策樹。右段往第 20 章機率模型學習與第 21 章之後的強化學習延伸。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="240" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：從「人給模型」跨進「從資料學模型」</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="18" y="92" width="74" height="80"/>
+<text x="55" y="186" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<line x1="104" y1="118" x2="700" y2="118" stroke="#2A335E" stroke-width="3"/>
+<!-- left -->
+<rect x="110" y="80" width="202" height="76" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="211" y="102" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">Ch12–18 推理與決策</text>
+<text x="211" y="122" text-anchor="middle" fill="#8892b0" font-size="10">機率表／轉移／獎勵</text>
+<text x="211" y="138" text-anchor="middle" fill="#8892b0" font-size="10">都是「人給的」模型</text>
+<text x="211" y="152" text-anchor="middle" fill="#e39a95" font-size="10">但資料從哪來？</text>
+<!-- transition -->
+<path d="M314,118 H346" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl19)"/>
+<defs><marker id="tl19" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="358" y="70" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">模型改從資料學</text>
+<text x="358" y="172" text-anchor="middle" fill="#e6cf92" font-size="9">機器學習開篇</text>
+<!-- center -->
+<rect x="350" y="82" width="160" height="72" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="430" y="104" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch19 從範例學習</text>
+<text x="430" y="122" text-anchor="middle" fill="#9fd9b0" font-size="10">偏差變異＋決策樹</text>
+<text x="430" y="142" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">【你在這】</text>
+<path d="M512,118 H540" fill="none" stroke="#6b76a8" stroke-width="2.5" marker-end="url(#tr19)"/>
+<defs><marker id="tr19" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<!-- right -->
+<rect x="544" y="80" width="160" height="76" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="624" y="102" text-anchor="middle" fill="#F5F7FC" font-size="12" font-weight="700">Ch20→21+</text>
+<text x="624" y="122" text-anchor="middle" fill="#8892b0" font-size="10">機率模型學習</text>
+<text x="624" y="138" text-anchor="middle" fill="#8892b0" font-size="10">強化學習</text>
+<text x="624" y="152" text-anchor="middle" fill="#9fd9b0" font-size="10">從資料 → 從互動學</text>
+<text x="360" y="212" text-anchor="middle" fill="#8892b0" font-size="10">同一條主線：從「人把知識寫進系統」轉成「系統自己從資料學出知識」——真正的敵人是泛化，不是訓練誤差。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>縱貫線</strong>：AIMA 從「人給模型」跨進「從資料學模型」。<strong>從哪來</strong>→ <a href="/acrobuster-lessons/lessons/116-aima-ch13-probabilistic-reasoning.html">Ch13 貝氏網路</a>、<a href="/acrobuster-lessons/lessons/119-aima-ch16-complex-decisions.html">Ch16 MDP</a>（機率表、轉移、獎勵都是人給的）；<strong style="color:#34C759">你在這</strong>→ Ch19 讓代理**自己從資料學假設**，核心是**偏差–變異**與**決策樹**；<strong>往哪去</strong>→ Ch20 機率模型學習、Ch21+ 強化學習（從互動學）。<span class="en">The through-line: AIMA crosses from *human-given models* to *learning models from data*. From: <a href="/acrobuster-lessons/lessons/116-aima-ch13-probabilistic-reasoning.html">Ch13 Bayes nets</a>, <a href="/acrobuster-lessons/lessons/119-aima-ch16-complex-decisions.html">Ch16 MDP</a> (probability tables, transitions, rewards all given by humans). You are here: Ch19 lets the agent *learn a hypothesis from data*, centered on bias–variance and decision trees. To: Ch20 learning probabilistic models, Ch21+ reinforcement learning (learn from interaction).</span></figcaption>
+</figure>
+      <p><strong>🦞 5A10 的三句話導覽</strong> — <strong>① 從哪來</strong>：前面每一章的「模型」都是<strong>人給的</strong>——邏輯的知識庫、貝氏網路的 CPT、MDP 的轉移與獎勵。好用，但誰來寫這些？<strong>② 你在這</strong>：Ch19 讓代理<strong>自己從資料學</strong>。監督式學習＝從 (輸入,輸出) 範例學一個會<strong>泛化</strong>的假設。核心張力是<strong>偏差 vs 變異</strong>（欠擬合 vs 過擬合）；決策樹用<strong>資訊增益</strong>貪婪地問「哪個屬性最能分開資料」；靠<strong>交叉驗證</strong>挑複雜度、<strong>梯度下降</strong>學權重、<strong>k-近鄰</strong>看鄰居投票、<strong>集成</strong>把弱學習器湊強。<strong>③ 往哪去</strong>：Ch20 學機率模型、Ch21+ 強化學習（從互動學）。<strong>一句話</strong>：智慧從「人寫規則」變成「從資料長出假設」——真正的敵人是泛化，不是訓練誤差。</p>
+      <p class="en"><strong>🦞 Hi, I'm 5A10.</strong> <strong>① From:</strong> every prior chapter's model was <em>given by a human</em> — logic's KB, Bayes nets' CPTs, the MDP's transitions and rewards. Useful, but who writes them? <strong>② You are here:</strong> Ch19 lets the agent <em>learn from data</em>. Supervised learning = learn a <em>generalizing</em> hypothesis from (input, output) examples. The core tension is bias vs variance (underfit vs overfit); decision trees greedily ask 'which attribute best splits the data' via information gain; cross-validation picks complexity, gradient descent learns weights, k-NN votes with neighbors, ensembles combine weak learners into a strong one. <strong>③ To:</strong> Ch20 learn probabilistic models, Ch21+ reinforcement learning (learn from interaction). In one line: intelligence shifts from 'humans write rules' to 'grow a hypothesis from data' — the real enemy is generalization, not training error.</p>
+      <div class="src">出處 Source：縱貫導覽為本站作者原創的全書脈絡統整（5A10 敘事），對應 AIMA 各章定位。Author's original through-line overview (5A10 narration) of the AIMA arc.</div>
+    </section>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+<figure class="lesson-hero">
+<img src="../assets/121-aima-ch19-learning-from-examples.png?v=1" alt="ACROBUSTER AIMA Ch19 圖卡：從範例學習。前面模型都是人給的，這章讓代理從資料學假設。監督式學習＝從輸入輸出範例學會泛化。核心張力偏差變異：太簡單欠擬合、太複雜過擬合，奧坎剃刀挑最簡單。決策樹用資訊增益貪婪選屬性，資訊增益＝切前的熵減切後加權熵。挑模型用交叉驗證、學權重用梯度下降、k近鄰看鄰居投票、集成把弱學習器湊強。一句話：真正的敵人是泛化不是訓練誤差。" />
+</figure>
+      <p><strong>監督式學習：從範例學一個會「泛化」的假設；成敗看沒看過的資料，不看背訓練集</strong>。前面整套 AIMA 的模型都是人給的，Ch19 讓代理從一堆 (輸入,輸出) 範例自己學出一個假設 h。關鍵不是「h 在訓練集上多準」，而是「h 對<strong>沒看過</strong>的新資料多準」——這就是<strong>泛化</strong>。而學習最深的張力，是下面這條：</p>
+<figure class="lesson-hero">
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="偏差變異權衡。三張小圖並排,橫軸是輸入、縱軸是輸出,黑點是訓練資料。左圖欠擬合:一條直線硬套彎曲資料,連訓練點都離很遠,叫高偏差、太簡單。中圖剛好:一條平滑曲線順著資料趨勢走,泛化最好。右圖過擬合:一條劇烈扭動的曲線穿過每一個訓練點,包含雜訊,叫高變異、太複雜,換新資料就崩。下方一條誤差曲線:橫軸模型複雜度、縱軸誤差,訓練誤差隨複雜度單調下降,但測試誤差先降後升成U形,最低點就是甜蜜點。奧坎剃刀:同樣能解釋資料時挑最簡單的假設。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">偏差–變異權衡：欠擬合 ↔ 剛好 ↔ 過擬合</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- three mini plots -->
+<!-- underfit -->
+<rect x="28" y="46" width="206" height="128" rx="8" fill="#101838" stroke="#E74238"/>
+<text x="131" y="66" text-anchor="middle" fill="#efb0ab" font-size="12" font-weight="700">欠擬合（高偏差）</text>
+<circle cx="60" cy="150" r="3" fill="#9cc0ff"/><circle cx="90" cy="120" r="3" fill="#9cc0ff"/><circle cx="120" cy="135" r="3" fill="#9cc0ff"/><circle cx="150" cy="95" r="3" fill="#9cc0ff"/><circle cx="185" cy="110" r="3" fill="#9cc0ff"/><circle cx="205" cy="80" r="3" fill="#9cc0ff"/>
+<line x1="50" y1="150" x2="215" y2="100" stroke="#E74238" stroke-width="2.5"/>
+<text x="131" y="167" text-anchor="middle" fill="#8892b0" font-size="9">太簡單：連訓練集都學不好</text>
+<!-- good fit -->
+<rect x="257" y="46" width="206" height="128" rx="8" fill="#101838" stroke="#34C759" stroke-width="2"/>
+<text x="360" y="66" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">剛好（泛化最好）</text>
+<circle cx="289" cy="150" r="3" fill="#9cc0ff"/><circle cx="319" cy="120" r="3" fill="#9cc0ff"/><circle cx="349" cy="135" r="3" fill="#9cc0ff"/><circle cx="379" cy="95" r="3" fill="#9cc0ff"/><circle cx="414" cy="110" r="3" fill="#9cc0ff"/><circle cx="434" cy="80" r="3" fill="#9cc0ff"/>
+<path d="M283,152 Q340,118 360,122 Q400,128 440,82" fill="none" stroke="#34C759" stroke-width="2.5"/>
+<text x="360" y="167" text-anchor="middle" fill="#8892b0" font-size="9">順著趨勢：對新資料也準</text>
+<!-- overfit -->
+<rect x="486" y="46" width="206" height="128" rx="8" fill="#101838" stroke="#F2C14E"/>
+<text x="589" y="66" text-anchor="middle" fill="#f0d88a" font-size="12" font-weight="700">過擬合（高變異）</text>
+<circle cx="518" cy="150" r="3" fill="#9cc0ff"/><circle cx="548" cy="120" r="3" fill="#9cc0ff"/><circle cx="578" cy="135" r="3" fill="#9cc0ff"/><circle cx="608" cy="95" r="3" fill="#9cc0ff"/><circle cx="643" cy="110" r="3" fill="#9cc0ff"/><circle cx="663" cy="80" r="3" fill="#9cc0ff"/>
+<path d="M515,150 L548,120 L578,135 L608,95 L643,110 L663,80" fill="none" stroke="#F2C14E" stroke-width="2"/>
+<text x="589" y="167" text-anchor="middle" fill="#8892b0" font-size="9">穿過每點(含雜訊)：換資料就崩</text>
+<!-- error curve -->
+<rect x="28" y="190" width="664" height="112" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="44" y="210" fill="#9fd9b0" font-size="11" font-weight="700">誤差 vs 模型複雜度</text>
+<line x1="90" y1="285" x2="420" y2="285" stroke="#8892b0" stroke-width="1.5"/>
+<line x1="90" y1="285" x2="90" y2="222" stroke="#8892b0" stroke-width="1.5"/>
+<text x="255" y="300" text-anchor="middle" fill="#8892b0" font-size="9">模型複雜度 →</text>
+<!-- training error: monotone down -->
+<path d="M96,232 Q200,275 414,280" fill="none" stroke="#3B6EF2" stroke-width="2"/>
+<text x="420" y="282" fill="#9cc0ff" font-size="9">訓練誤差↓</text>
+<!-- test error: U shape -->
+<path d="M96,240 Q210,292 250,290 Q340,286 414,236" fill="none" stroke="#E74238" stroke-width="2"/>
+<text x="420" y="238" fill="#efb0ab" font-size="9">測試誤差(U形)</text>
+<circle cx="250" cy="290" r="4" fill="#34C759"/><text x="250" y="278" text-anchor="middle" fill="#34C759" font-size="9" font-weight="700">甜蜜點</text>
+<!-- ockham -->
+<rect x="446" y="208" width="238" height="86" rx="8" fill="#13351f" stroke="#34C759"/>
+<text x="565" y="230" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">奧坎剃刀</text>
+<text x="565" y="252" text-anchor="middle" fill="#c9d2f0" font-size="10">同樣能解釋資料的假設裡，</text>
+<text x="565" y="270" text-anchor="middle" fill="#c9d2f0" font-size="10">挑**最簡單**的那個 →</text>
+<text x="565" y="287" text-anchor="middle" fill="#bfe8c9" font-size="10">簡單＝不容易過擬合</text>
+</g>
+</svg>
+<figcaption>↑ <strong>偏差–變異權衡</strong>（全章核心張力）：模型**太簡單**→<strong style="color:#E74238">欠擬合</strong>（高偏差，連訓練集都學不好）；**太複雜**→<strong style="color:#F2C14E">過擬合</strong>（高變異，把雜訊也背起來，一換資料就崩）；中間才<strong style="color:#34C759">泛化最好</strong>。下方曲線：隨複雜度上升，<strong style="color:#3B6EF2">訓練誤差</strong>單調下降，但<strong style="color:#E74238">測試誤差</strong>先降後升成 U 形，最低點是<strong style="color:#34C759">甜蜜點</strong>。<strong style="color:#34C759">奧坎剃刀</strong>：同樣能解釋資料時，挑最簡單的假設——簡單＝不容易過擬合。<span class="en">The bias–variance tradeoff (the chapter's core tension): too-simple → underfit (high bias, can't even fit training data); too-complex → overfit (high variance, memorizes noise and collapses on new data); the middle generalizes best. Below: as complexity rises, training error falls monotonically, but test error is U-shaped (down then up), with the minimum the sweet spot. Ockham's razor: among hypotheses that explain the data equally, pick the simplest — simple = less prone to overfitting. Author's original figure of R&N Ch18.</span></figcaption>
+</figure>
+      <p><strong>決策樹＋ID3：貪婪地問「哪個屬性切下去最能把資料分乾淨」——用資訊增益當尺</strong></p>
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 340" width="100%" role="img" aria-label="決策樹與資訊增益。左邊一棵決策樹:根節點問第一個屬性,分出兩枝,其中一枝已純就是葉節點直接給答案,另一枝再問第二個屬性繼續分。ID3 的原則是每個節點選資訊增益最高的屬性來問。右邊是資訊增益公式:熵 H 等於對每個類別的機率乘以負的以二為底的對數再加總,衡量一堆資料有多混亂,全同類熵是零、對半分熵是一。資訊增益等於切之前的熵,減去切之後每個子集照大小加權的熵。增益越大代表這個屬性把資料分得越乾淨。下方一句:ID3 貪婪地選增益最高的屬性,讓樹盡快變純,但要配合剪枝或深度限制避免過擬合。">
+<rect x="0" y="0" width="720" height="340" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">決策樹（ID3）：每個節點選「資訊增益」最高的屬性來問</text>
+<defs><marker id="dt19" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- tree -->
+<rect x="120" y="56" width="128" height="40" rx="8" fill="#2a2140" stroke="#F2C14E"/>
+<text x="184" y="81" text-anchor="middle" fill="#f0d88a" font-size="12" font-weight="700">屬性 A？</text>
+<line x1="150" y1="96" x2="96" y2="130" stroke="#8892b0" stroke-width="2" marker-end="url(#dt19)"/>
+<line x1="218" y1="96" x2="272" y2="130" stroke="#8892b0" stroke-width="2" marker-end="url(#dt19)"/>
+<text x="112" y="120" fill="#8892b0" font-size="9">是</text>
+<text x="252" y="120" fill="#8892b0" font-size="9">否</text>
+<rect x="36" y="132" width="120" height="40" rx="8" fill="#13351f" stroke="#34C759"/>
+<text x="96" y="151" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">葉：預測 ✔</text>
+<text x="96" y="165" text-anchor="middle" fill="#9fd9b0" font-size="9">已純，不用再問</text>
+<rect x="210" y="132" width="128" height="40" rx="8" fill="#2a2140" stroke="#F2C14E"/>
+<text x="274" y="157" text-anchor="middle" fill="#f0d88a" font-size="12" font-weight="700">屬性 B？</text>
+<line x1="245" y1="172" x2="210" y2="204" stroke="#8892b0" stroke-width="2" marker-end="url(#dt19)"/>
+<line x1="305" y1="172" x2="338" y2="204" stroke="#8892b0" stroke-width="2" marker-end="url(#dt19)"/>
+<rect x="150" y="206" width="110" height="36" rx="8" fill="#13351f" stroke="#34C759"/><text x="205" y="229" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">葉：✔</text>
+<rect x="288" y="206" width="110" height="36" rx="8" fill="#381c2b" stroke="#E74238"/><text x="343" y="229" text-anchor="middle" fill="#efb0ab" font-size="11" font-weight="700">葉：✘</text>
+<text x="200" y="270" text-anchor="middle" fill="#8892b0" font-size="9.5">ID3：由根往下，每個節點選「增益最高」的屬性，讓子集盡快變純。</text>
+<!-- info gain formula -->
+<rect x="420" y="52" width="272" height="118" rx="10" fill="#101838" stroke="#F2C14E"/>
+<text x="436" y="74" fill="#9fd9b0" font-size="11" font-weight="700">熵（亂度）：</text>
+<text x="436" y="96" fill="#F5F7FC" font-size="12">H ＝ −Σ p · log₂ p</text>
+<text x="436" y="114" fill="#8892b0" font-size="9.5">全同類 → H=0；對半分 → H=1（最亂）</text>
+<text x="436" y="138" fill="#9fd9b0" font-size="11" font-weight="700">資訊增益：</text>
+<text x="436" y="158" fill="#f0d88a" font-size="12" font-weight="700">Gain ＝ H(切前) − H(切後加權)</text>
+<rect x="420" y="182" width="272" height="100" rx="10" fill="#13351f" stroke="#34C759"/>
+<text x="556" y="204" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">怎麼讀增益：</text>
+<text x="436" y="226" fill="#c9d2f0" font-size="10.5">· 增益大 → 這屬性把資料切得越乾淨</text>
+<text x="436" y="246" fill="#c9d2f0" font-size="10.5">· 增益＞0 → 有進展（除非各子集</text>
+<text x="446" y="262" fill="#c9d2f0" font-size="10.5">正負比例都一樣，見練習 18.7）</text>
+<text x="436" y="278" fill="#efb0ab" font-size="10">· 貪婪會過擬合 → 配剪枝／深度限制</text>
+</g>
+</svg>
+<figcaption>↑ <strong>決策樹＋ID3</strong>：從根往下，每個節點選**資訊增益**最高的屬性來問，讓子集盡快變「純」（同一類）；純了就成葉節點給預測。<strong style="color:#F2C14E">熵</strong> H＝−Σ p·log₂p 衡量一堆資料的亂度（全同類 H=0、對半分 H=1 最亂）；<strong style="color:#f0d88a">資訊增益</strong>＝切之前的熵 − 切之後各子集照大小加權的熵。增益越大、切得越乾淨；<strong>增益＞0 保證有進展，除非這屬性根本分不開類別</strong>（下方練習 18.7 證）。貪婪生長會過擬合 → 要配**剪枝／深度限制**。<span class="en">Decision trees + ID3: top-down, each node picks the attribute with the highest information gain to split on, driving subsets toward "purity" (one class); a pure subset becomes a leaf. Entropy H = −Σ p·log₂p measures disorder (all-one-class H=0, 50/50 H=1, maximally mixed); information gain = entropy before the split − size-weighted entropy after. Larger gain = cleaner split; gain &gt; 0 guarantees progress unless the attribute can't separate the classes (proved in Exercise 18.7 below). Greedy growth overfits → pair with pruning / depth limits. Author's original figure of R&N §18.3.</span></figcaption>
+</figure>
+      <p><strong>🦞 真實演練：5A10 用決策樹學「今天該不該擺攤」——從六天紀錄算資訊增益、挑第一個該問的屬性</strong></p>
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 420" width="100%" role="img" aria-label="萌蝦家族決策樹真實演練。資料是六天擺攤紀錄,每天看兩個屬性 天氣晴或雨、週末是或否,以及結果 賺或賠。資料:晴週末賺、晴平日賺、雨週末賺、雨平日賠、晴平日賺、雨平日賠。總共六天四賺兩賠。先算切前的熵:四賺兩賠,機率三分之二與三分之一,熵約零點九二。再比兩個屬性。用天氣切:晴有三天全賺、熵零;雨有三天一賺兩賠、熵約零點九二;加權後約零點四六,天氣的資訊增益約零點四六。用週末切:週末兩天全賺熵零、平日四天兩賺兩賠熵一;加權零點六七,週末增益約零點二五。天氣增益零點四六大於週末零點二五,所以 ID3 先問天氣。解讀:天氣把資料分得更乾淨,是更好的第一個問題。5A10 看天氣、IKARI 記資料、Manten 算熵。">
+<rect x="0" y="0" width="720" height="420" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">🦞 學「該不該擺攤」：算資訊增益，挑第一個該問的屬性</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="24" y="40" width="46" height="50"/>
+<image href="../assets/acro-ikari.png" x="330" y="42" width="44" height="46"/>
+<image href="../assets/acro-manten.png" x="650" y="42" width="44" height="46"/>
+<!-- data table -->
+<rect x="80" y="44" width="240" height="118" rx="8" fill="#101838" stroke="#2A335E"/>
+<text x="200" y="62" text-anchor="middle" fill="#9fd9b0" font-size="10.5" font-weight="700">六天紀錄（天氣／週末／結果）</text>
+<text x="94" y="80" fill="#c9d2f0" font-size="9.5">晴 · 週末 · 賺　｜　晴 · 平日 · 賺</text>
+<text x="94" y="98" fill="#c9d2f0" font-size="9.5">雨 · 週末 · 賺　｜　雨 · 平日 · 賠</text>
+<text x="94" y="116" fill="#c9d2f0" font-size="9.5">晴 · 平日 · 賺　｜　雨 · 平日 · 賠</text>
+<line x1="94" y1="126" x2="306" y2="126" stroke="#2A335E"/>
+<text x="94" y="144" fill="#9cc0ff" font-size="10">合計：6 天　4 賺 · 2 賠</text>
+<text x="94" y="158" fill="#8892b0" font-size="9">切前熵 H ≈ −(4/6)log₂(4/6) −(2/6)log₂(2/6) ≈ 0.92</text>
+<!-- weather split -->
+<rect x="24" y="178" width="336" height="118" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="40" y="198" fill="#34C759" font-size="12" font-weight="700">① 用「天氣」切</text>
+<text x="40" y="220" fill="#bfe8c9" font-size="11">☀️ 晴（3 天）：全賺 → H = 0</text>
+<text x="40" y="240" fill="#bfe8c9" font-size="11">🌧 雨（3 天）：1 賺 2 賠 → H ≈ 0.92</text>
+<text x="40" y="262" fill="#c9d2f0" font-size="10.5">加權：(3/6)·0 + (3/6)·0.92 ≈ 0.46</text>
+<text x="40" y="285" fill="#f0d88a" font-size="12" font-weight="700">增益 ≈ 0.92 − 0.46 = 0.46</text>
+<!-- weekend split -->
+<rect x="372" y="178" width="324" height="118" rx="10" fill="#13203f" stroke="#3B6EF2" stroke-width="2"/>
+<text x="388" y="198" fill="#9cc0ff" font-size="12" font-weight="700">② 用「週末」切</text>
+<text x="388" y="220" fill="#c9d2f0" font-size="11">週末（2 天）：全賺 → H = 0</text>
+<text x="388" y="240" fill="#c9d2f0" font-size="11">平日（4 天）：2 賺 2 賠 → H = 1</text>
+<text x="388" y="262" fill="#c9d2f0" font-size="10.5">加權：(2/6)·0 + (4/6)·1 ≈ 0.67</text>
+<text x="388" y="285" fill="#9cc0ff" font-size="12" font-weight="700">增益 ≈ 0.92 − 0.67 = 0.25</text>
+<!-- decision -->
+<rect x="24" y="308" width="672" height="56" rx="12" fill="#2a2140" stroke="#F2C14E"/>
+<text x="40" y="330" fill="#f0d88a" font-size="13" font-weight="700">決策：天氣增益 0.46 &gt; 週末增益 0.25 → ID3 先問「天氣」</text>
+<text x="40" y="352" fill="#e6cf92" font-size="11">因為「天氣」把資料分得更乾淨（晴那枝直接全賺、已純）。剩下的「雨」子集再挑下一個屬性繼續分。</text>
+<!-- caution -->
+<rect x="24" y="372" width="672" height="34" rx="8" fill="#381c2b" stroke="#E74238"/>
+<text x="360" y="393" text-anchor="middle" fill="#f0c4c0" font-size="10.5">⚠️ 只有 6 筆、貪婪生長很容易過擬合 → 真實情境要交叉驗證＋剪枝；資訊增益也偏好「值很多」的屬性（用增益比修正）。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>真實演練（萌蝦家族）</strong>：六天擺攤紀錄（天氣／週末 → 賺賠），4 賺 2 賠，<strong>切前熵 ≈ 0.92</strong>。<strong style="color:#34C759">① 用天氣切</strong>：晴 3 天全賺（H=0）、雨 3 天 1賺2賠（H≈0.92），加權 ≈ 0.46 → <strong style="color:#f0d88a">增益 ≈ 0.46</strong>。<strong style="color:#9cc0ff">② 用週末切</strong>：週末全賺（H=0）、平日 2賺2賠（H=1），加權 ≈ 0.67 → 增益 ≈ 0.25。<strong style="color:#f0d88a">天氣增益 &gt; 週末 → ID3 先問「天氣」</strong>（它把資料分得更乾淨）。⚠️ 只有 6 筆、貪婪很容易過擬合，真實情境要**交叉驗證＋剪枝**；資訊增益也偏好值多的屬性（用增益比修正）。<span class="en">Worked example (crayfish family): six days of stall records (weather / weekend → profit), 4 profit / 2 loss, entropy before ≈ 0.92. Split on weather: sunny (3 days, all profit, H=0), rainy (3 days, 1 profit 2 loss, H≈0.92), weighted ≈ 0.46 → gain ≈ 0.46. Split on weekend: weekend (all profit, H=0), weekday (2/2, H=1), weighted ≈ 0.67 → gain ≈ 0.25. Weather's gain &gt; weekend's, so ID3 asks about weather first (it splits cleanest). Caveat: with only 6 rows greedy growth overfits easily — real settings need cross-validation + pruning, and information gain is biased toward many-valued attributes (fix with gain ratio). Author's original worked example.</span></figcaption>
+</figure>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p>Ch19 是全書從「<strong>人把知識寫進系統</strong>」跨到「<strong>系統自己從資料學出知識</strong>」的轉捩點——機器學習的起點。前面所有章的模型（邏輯知識庫、貝氏網路 CPT、MDP 轉移與獎勵）都假設有人提供；Ch19 問：<strong>如果沒人提供，能不能從資料學？</strong> 它延續整條主線——表示（Ch7–10）→ 不確定（Ch12–15）→ 決策（Ch16–17）→ <strong>學習（Ch19＋）</strong>。</p>
+      <p><strong>怎麼用（P-R-E-P 論述）</strong></p>
+      <blockquote><strong>Point（論點）</strong>：面對「規則太多、太模糊、或根本沒人會寫」的問題，別硬寫規則——<strong>收集 (輸入,輸出) 範例，讓模型自己學假設</strong>；但第一天就要盯住<strong>泛化</strong>：用一塊<strong>沒碰過的驗證／測試資料</strong>評估，而不是看訓練集分數。<br><br><strong>Reason（理由）</strong>：因為「在訓練集上準」毫無意義——只要模型夠複雜，背下整個訓練集就能 100%，卻對新資料一無所知（過擬合）。真正要最小化的是<strong>泛化誤差</strong>；偏差–變異權衡告訴你「多複雜才剛好」，交叉驗證幫你在沒碰過的資料上估這件事，奧坎剃刀給你「不確定就選簡單」的先驗。<br><br><strong>Example（例證）</strong>：垃圾郵件分類、醫療診斷、信用評分、推薦系統、影像辨識、以及所有深度學習與 LLM——核心都是「從範例學會泛化」。決策樹（可解釋）、線性模型＋梯度下降（深度學習的基石）、k-近鄰（最簡單的無母數法）、集成/boosting（Kaggle 常勝）都是這章的直系後代。<br><br><strong>Point（結論）</strong>：把「我該寫什麼規則」換成「<strong>我有什麼資料、模型該多複雜、以及它對沒看過的資料準不準</strong>」，會泛化的假設就會從資料裡長出來。</blockquote>
+      <blockquote><strong>一個我想接起來的橋：泛化 vs 背捷徑，就是我 trustworthy AI 的起點。</strong> Ch19 把「學習的敵人是過擬合」講得很乾淨——模型可以在訓練集上滿分卻什麼都沒學到。放到今天的 LLM，這件事升級成<strong>「模型是真的學到規律，還是背了資料裡的捷徑／假相關」</strong>：一個在基準測試上高分的模型，可能只是記住了測試集的近似樣本，或學到「這類題目通常選 C」這種捷徑——這正是我在 faithfulness／評測可信度上追的核心。偏差–變異、交叉驗證、奧坎剃刀這些 Ch19 的老工具，是我判斷「這個高分到底可不可信」的第一層尺；而 Ch19 的「決策樹可解釋 vs 神經網路黑箱」張力，也直接接上我關心的「模型給的答案能不能追溯、能不能檢查」。機器學習從這章開始，而「學到真東西還是背捷徑」的警覺，也該從這章開始。</blockquote>
+      <p class="en">Ch19 is the turning point from <em>humans writing knowledge into the system</em> to <em>the system learning knowledge from data</em> — the start of machine learning. Every prior chapter's model (logic KBs, Bayes-net CPTs, MDP transitions and rewards) assumed a human provided it; Ch19 asks: <em>if no one does, can we learn from data?</em> It continues the arc — representation (Ch7–10) → uncertainty (Ch12–15) → decisions (Ch16–17) → <strong>learning (Ch19+)</strong>. <strong>P-R-E-P: Point</strong> — when rules are too many, too fuzzy, or no one can write them, don't hand-code; <em>collect (input, output) examples and let the model learn a hypothesis</em>, but watch <em>generalization</em> from day one by evaluating on <em>held-out</em> validation/test data, not the training score. <strong>Reason</strong> — "accurate on the training set" is meaningless: a complex-enough model can memorize it for 100% while knowing nothing about new data (overfitting). What you minimize is <em>generalization error</em>; the bias–variance tradeoff tells you how complex is "just right," cross-validation estimates it on unseen data, and Ockham's razor gives the prior "when unsure, go simpler." <strong>Example</strong> — spam filtering, medical diagnosis, credit scoring, recommenders, image recognition, and all of deep learning and LLMs are "learn to generalize from examples"; decision trees (interpretable), linear models + gradient descent (the bedrock of deep learning), k-NN (the simplest nonparametric method), and ensembles/boosting (Kaggle winners) are direct descendants of this chapter. <strong>Point</strong> — replace "what rules should I write?" with "what data do I have, how complex should the model be, and is it accurate on unseen data?" and a generalizing hypothesis grows out of the data. <strong>A bridge I want to draw: generalization vs memorizing a shortcut is where my trustworthy-AI concern begins.</strong> Ch19 states the enemy cleanly — a model can score perfectly on the training set yet learn nothing. For today's LLMs this upgrades to <em>did the model learn the rule, or memorize a shortcut / spurious correlation in the data?</em> A model that scores high on a benchmark may just have memorized near-duplicates of the test set, or learned "this kind of question is usually C" — exactly my concern in faithfulness and evaluation trustworthiness. Bias–variance, cross-validation, and Ockham's razor — Ch19's old tools — are my first ruler for judging whether a high score is trustworthy; and Ch19's "interpretable decision tree vs black-box neural net" tension connects straight to my concern of whether a model's answer can be traced and checked. Machine learning begins in this chapter — and so should the vigilance about learning the real thing vs memorizing a shortcut.</p>
+      <div class="src">出處 Source：AIMA 3rd ed. 第 18 章（Learning from Examples）§18.1–18.3、18.6–18.10 及作者觀點整合（泛化→LLM 捷徑學習、偏差變異/交叉驗證→評測可信度、可解釋 vs 黑箱→可追溯 為作者原創論述，非 R&N 原文）。4th ed. 對應第 19 章。Author's synthesis based on R&N Ch18 (4th-ed Ch19); the shortcut-learning, eval-trust, and interpretability bridges are the author's.</div>
+    </section>
+
+    <section class="card">
+      <h2>互動視覺化導覽 <span class="en">· Interactive Visualisation Guide</span></h2>
+      <p><strong>jsurrea AIMA Visualizations — Learning from Examples</strong>（MIT）用五個互動模組覆蓋監督式學習的核心（＝ R&N 3rd ed. 第 18 章／4th ed. 第 19 章），正好把上面「偏差變異 → 決策樹 → 迴歸 → 近鄰 → 集成」走一遍（下表 § 用 jsurrea 自身的章內編號）：</p>
+          <table>
+          <thead>
+          <tr><th>§</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="§">19.2</td><td data-label="模組"><strong>監督式學習與偏差–變異</strong></td><td data-label="核心互動">調模型複雜度，看欠擬合↔過擬合與誤差曲線</td><td data-label="學習點">泛化、U 形測試誤差</td></tr>
+          <tr><td data-label="§">19.3</td><td data-label="模組"><strong>決策樹（ID3）</strong></td><td data-label="核心互動">在經典「餐廳」資料上一步步選最高增益屬性分裂</td><td data-label="學習點">資訊增益／熵怎麼挑屬性</td></tr>
+          <tr><td data-label="§">19.6</td><td data-label="模組"><strong>線性迴歸與梯度下降</strong></td><td data-label="核心互動">看權重沿最陡下降一步步逼近、MSE 下降</td><td data-label="學習點">梯度下降怎麼學參數</td></tr>
+          <tr><td data-label="§">19.7</td><td data-label="模組"><strong>k-近鄰（kNN）</strong></td><td data-label="核心互動">調 k，看決策邊界如何從破碎變平滑</td><td data-label="學習點">無母數法、k 就是偏差變異旋鈕</td></tr>
+          <tr><td data-label="§">19.8</td><td data-label="模組"><strong>集成學習（AdaBoost）</strong></td><td data-label="核心互動">看弱學習器（決策樁）被逐輪加權湊成強分類器</td><td data-label="學習點">boosting 為何有效</td></tr>
+          </tbody>
+          </table>
+      <p class="en">The jsurrea Learning-from-Examples module (MIT) covers the core of supervised learning (= R&N 3rd-ed Ch18 / 4th-ed Ch19) with five panels walking the arc above (the § below use jsurrea's own in-chapter numbering): <strong>Supervised Learning & Bias–Variance</strong> (tune model complexity, watch underfit↔overfit and the error curve — generalization, the U-shaped test error), <strong>Decision Trees (ID3)</strong> (step through highest-information-gain splits on the classic restaurant dataset — how entropy/gain picks attributes), <strong>Linear Regression & Gradient Descent</strong> (watch weights descend along the steepest direction as MSE falls — how gradient descent learns parameters), <strong>k-Nearest Neighbors</strong> (tune k, watch the decision boundary go from jagged to smooth — a nonparametric method where k is the bias–variance knob), and <strong>Ensemble Learning (AdaBoost)</strong> (watch weak learners, decision stumps, get reweighted round by round into a strong classifier — why boosting works).</p>
+      <div class="src">出處 Source：jsurrea, <em>AIMA Visualizations</em>, Learning from Examples（chapter-19-learning），開源 MIT，`github.com/jsurrea/aima-visualizations`。此互動章對應 AIMA 3rd ed. 第 18 章（4th ed. 第 19 章）；表中 § 為 jsurrea 自身的章內編號、非 R&N 節號。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch18 (4th-ed Ch19); the § labels are jsurrea's in-chapter numbering.</div>
+      <p><strong>動畫互動 · Live Interactive</strong>——下面直接嵌入 Ch19 互動頁，可當場操作（監督式學習）；右上角「中」鈕可切換中英：</p>
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-19/" title="AIMA Ch19 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：拖複雜度看偏差變異、在餐廳資料上跑 ID3 分裂、看梯度下降收斂、調 kNN 的 k 看決策邊界、看 AdaBoost 逐輪加權。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-19/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-19-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，中文介面為 runtime overlay、非本站作者原創演算法。<span class="en">Interact live: drag complexity for bias–variance, run ID3 splits on the restaurant data, watch gradient descent converge, tune k in kNN for the decision boundary, see AdaBoost reweight round by round. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-19/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-19-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a runtime overlay. Not this author's original algorithm work.</span></figcaption>
+</figure>
+    </section>
+
+    <section class="card">
+      <h2>練習題與解答 <span class="en">· Exercises & Answers</span></h2>
+      <p>題目取自開源題庫 <strong>aimacode/aima-exercises（MIT）</strong> 第 18 章（Learning from Examples）；解答為作者依 AIMA 第 18 章概念推導的原創版本。</p>
+      <p><strong>練習 18.7（information-gain 非負）— 某屬性把範例集 E 切成子集 Eₖ，每個子集有 pₖ 個正例、nₖ 個負例。證明：此屬性的資訊增益嚴格為正，除非每個子集的正例比例 pₖ/(pₖ+nₖ) 都相同。</strong></p>
+      <blockquote><strong>設定</strong>：記一個集合裡正例比例為 q，其熵 H(q)＝−q·log₂q −(1−q)·log₂(1−q)，這是個<strong>嚴格凹</strong>函數（在 (0,1) 上二階導 &lt; 0）。資訊增益 ＝ 切前的熵 − 切後各子集照大小加權的熵：<br><br>&nbsp;&nbsp;Gain ＝ H(q) − Σₖ wₖ·H(qₖ)，其中 qₖ＝pₖ/(pₖ+nₖ)、wₖ＝(pₖ+nₖ)/|E| 且 Σ wₖ＝1，而<strong>整體比例 q ＝ Σₖ wₖ·qₖ</strong>（正例總數守恆）。<br><br><strong>證明</strong>：由 <strong>Jensen 不等式</strong>，對嚴格凹的 H：<br><br>&nbsp;&nbsp;Σₖ wₖ·H(qₖ) ≤ H( Σₖ wₖ·qₖ ) ＝ H(q)，<br><br>&nbsp;&nbsp;所以 <strong>Gain ＝ H(q) − Σₖ wₖH(qₖ) ≥ 0</strong>。<br><br>又因 H <strong>嚴格</strong>凹，Jensen 取等號<strong>若且唯若</strong>所有被平均的點相同，即 <strong>所有 qₖ 相等</strong>（＝都等於 q）。因此只要各子集的正例比例不全相同，就 <strong>Gain &gt; 0</strong>。∎<br><br>教學點：<strong>資訊增益永遠 ≥ 0，而且只要這個屬性能把「類別比例」拉開，就嚴格 &gt; 0</strong>——這就是 ID3「選增益最高屬性」為何總能往「更純」推進。反面也成立：若某屬性切完每個子集的正負比例都跟切前一樣（白切了），增益恰為 0，ID3 不會選它。這本質上是熵的凹性＝Jensen 不等式，和 Ch15 風險趨避同一把數學工具。</blockquote>
+      <p><strong>練習 18.14（leave-one-out 悖論）— 100 正 + 100 負的資料集，用「留一交叉驗證」評估一個「多數分類器」（永遠輸出訓練集裡較多的那類）。你以為它約 50%，結果每次都得 0 分。為什麼？</strong></p>
+      <blockquote><strong>關鍵：留一法每次把「要測的那一筆」從訓練集抽掉</strong>，而資料剛好正負各半。<br><br>&nbsp;&nbsp;· 若抽出的測試例是<strong>正</strong>例 → 剩下訓練集 <strong>99 正 + 100 負</strong> → 多數是<strong>負</strong> → 多數分類器輸出「負」→ 把這個正例判成負 → <strong>錯</strong>。<br><br>&nbsp;&nbsp;· 若抽出的測試例是<strong>負</strong>例 → 剩下 <strong>100 正 + 99 負</strong> → 多數是<strong>正</strong> → 輸出「正」→ 把這個負例判成正 → <strong>錯</strong>。<br><br>每一折，拿掉測試例後<strong>多數恰好倒向另一類</strong>，於是分類器<strong>永遠預測成測試例的相反類別</strong> → 200 折全錯 → <strong>準確率 0%</strong>。∎<br><br>教學點：這是<strong>評估協定與資料分布交互作用</strong>的經典陷阱。平衡資料 + 留一法，讓「拿掉一筆」足以翻轉多數——基準分類器因此系統性地全錯，而非隨機的 50%。它提醒兩件事：①<strong>別只看一個數字</strong>，要懂評估協定在做什麼；②<strong>基準（baseline）要慎選</strong>——這裡 0% 不代表多數分類器比亂猜還爛，而是評估設計製造了反相關。真實評測（與我在意的 LLM 評測可信度）同理：<strong>分數的意義取決於你怎麼切資料</strong>。</blockquote>
+      <p class="en">Questions from the open-source <strong>aimacode/aima-exercises (MIT)</strong> Ch18; answers are the author's own derivations from AIMA Ch18. <strong>18.7 (information gain ≥ 0).</strong> Let a set's positive fraction be q with entropy H(q) = −q log₂q − (1−q) log₂(1−q), which is <em>strictly concave</em> on (0,1). Information gain = entropy before − size-weighted entropy after: Gain = H(q) − Σₖ wₖ H(qₖ), where qₖ = pₖ/(pₖ+nₖ), wₖ = (pₖ+nₖ)/|E| with Σwₖ = 1, and the overall fraction q = Σₖ wₖ qₖ (positives are conserved). By Jensen's inequality for strictly concave H: Σₖ wₖ H(qₖ) ≤ H(Σₖ wₖ qₖ) = H(q), so Gain ≥ 0; and because H is <em>strictly</em> concave, equality holds iff all averaged points coincide, i.e. all qₖ are equal (= q). Hence unless every subset has the same positive ratio, Gain &gt; 0. ∎ Lesson: information gain is always ≥ 0 and strictly &gt; 0 whenever the attribute separates the class ratios — why ID3's "pick the highest-gain attribute" always pushes toward purity; conversely an attribute whose splits leave every subset's ratio unchanged has gain exactly 0 and won't be chosen. This is entropy's concavity = Jensen's inequality, the same tool as Ch15 risk aversion. <strong>18.14 (leave-one-out paradox).</strong> Leave-one-out removes the <em>test example</em> from the training set each time, and the data is exactly balanced. If the held-out example is positive, the remaining training set is 99 pos + 100 neg → majority is negative → the majority classifier outputs "negative" → misclassifies the positive → wrong; symmetrically for a negative held-out (100 pos + 99 neg → outputs positive → wrong). Every fold, removing the test example tips the majority to the <em>opposite</em> class, so the classifier always predicts the opposite of the test label → all 200 folds wrong → 0% accuracy. ∎ Lesson: a classic trap of the evaluation protocol interacting with the data distribution — balanced data + leave-one-out makes "remove one" enough to flip the majority, so the baseline is systematically always wrong rather than a random 50%. Two reminders: don't read a single number without understanding the protocol, and choose baselines carefully; 0% here doesn't mean the majority classifier is worse than chance, the evaluation design manufactured an anti-correlation. Real evaluation (and my concern for LLM eval trustworthiness) is the same: a score's meaning depends on how you split the data.</p>
+      <div class="src">出處 Source：題目 aimacode/aima-exercises（MIT）Ch18 ex_7（information-gain 非負）/ ex_14（leave-one-out 多數分類器）；解答為作者原創，依 AIMA 第 18 章概念推導。熵凹性/Jensen 歸約與留一翻轉多數為標準結果。Questions © aima-exercises (MIT); answers authored here.</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p>從範例學習不是「又一種推理」，而是把 AI 從「<strong>人把知識寫進系統</strong>」翻轉成「<strong>系統自己從資料學出知識</strong>」。三件事最該帶走：①<strong>監督式學習的目標是泛化，不是背訓練集</strong>——在沒碰過的資料上準才算數。②<strong>偏差–變異權衡</strong>是核心張力：太簡單欠擬合（高偏差）、太複雜過擬合（高變異），奧坎剃刀教你「同樣能解釋就選簡單」，交叉驗證幫你在沒碰過的資料上挑複雜度。③<strong>決策樹用資訊增益</strong>（切前熵 − 切後加權熵）貪婪選屬性，增益＞0 保證往更純推進（除非屬性分不開類別）；其餘工具——梯度下降學權重、k-近鄰看鄰居投票、集成/boosting 把弱學習器湊強——都是為同一個目標服務。這章是所有機器學習、深度學習、LLM 的共同起點，而它最該留下的警覺是：<strong>模型是真的學到規律，還是只是背了資料裡的捷徑？</strong> 泛化，才是這門學問真正的敵人。</p>
+      <p class="en">Learning from examples isn't "another kind of reasoning" — it flips AI from <em>humans writing knowledge into the system</em> to <em>the system learning knowledge from data</em>. Three things to keep: (1) supervised learning's goal is <em>generalization, not memorizing the training set</em> — only accuracy on unseen data counts; (2) the bias–variance tradeoff is the core tension — too simple underfits (high bias), too complex overfits (high variance), Ockham's razor says "when equally explanatory, pick simpler," and cross-validation picks complexity on held-out data; (3) decision trees use information gain (entropy before − weighted entropy after) to greedily pick attributes, with gain &gt; 0 guaranteeing progress toward purity (unless the attribute can't separate classes); the other tools — gradient descent for weights, k-NN's neighbor vote, ensembles/boosting combining weak learners — all serve the same goal. This chapter is the shared starting point of all machine learning, deep learning, and LLMs, and its most important vigilance is: <em>did the model learn the real rule, or just memorize a shortcut in the data?</em> Generalization is the true enemy of the craft.</p>
+    </section>
+  </article>
+</main>
+<button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
+<footer class="site">
+  ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded
+  <div class="counter" style="margin-top:8px;font-size:.82em;opacity:.7">
+    <span id="busuanzi_container_site_pv">本站總瀏覽 Site views <span id="busuanzi_value_site_pv">…</span></span>
+    　·
+    <span id="busuanzi_container_site_uv">本站訪客 Site visitors <span id="busuanzi_value_site_uv">…</span></span>
+    　·
+    <span id="busuanzi_container_page_pv">本頁瀏覽 Page views <span id="busuanzi_value_page_pv">…</span></span>
+    　·
+    <span>本頁造訪 Page visits <span id="gc_page_visits">—</span></span>
+  </div>
+  <div style="margin-top:4px;font-size:.72em;opacity:.55">
+    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重、非永久辨識自然人數,與前三項口徑不同;本頁至少計入你這次造訪)<span id="gc_updated"></span>
+  </div>
+</footer>
+<script defer src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://mcwemw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
+#totop:hover{background:#34C759}
+#totop.show{display:block}
+</style>
+<script>
+(function(){var t=document.getElementById('totop');window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>window.innerHeight);});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+(function(){
+  fetch('../stats.json?'+Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d.generated_at || !d.pages) throw 0;
+      var el=document.getElementById('gc_page_visits');
+      if(el){ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'&&n>0?n:1); }  // 本頁至少計入本次造訪
+      var u=document.getElementById('gc_updated');
+      if(u&&d.generated_at) u.textContent=' · 更新 '+d.generated_at.slice(0,16).replace('T',' ')+' UTC';
+    })
+    .catch(function(){ var el=document.getElementById('gc_page_visits'); if(el) el.textContent='—'; });
+})();
+</script>
+</body>
+</html>
