@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIMA Ch23 強化學習 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>AIMA Ch23：強化學習——Ch17 給你地圖（已知 T、R）就能解最優策略；這一章沒地圖，只靠「踩雷得到的獎懲」邊走邊學<span class="en">AIMA Ch23: Reinforcement Learning — Ch17 Handed You the Map (known T, R) to Solve for the Optimal Policy; This Chapter Has No Map, Learning Only from the Rewards You Bump Into</span></h1>
+    <p class="summary">我的統整觀點：Ch17（MDP）假設你已經有地圖——轉移機率 T 與獎勵 R 都給你了，於是「規劃」就是用值迭代／策略迭代把最優策略算出來。強化學習（RL）拿掉這張地圖：代理只有一個獎勵訊號，得邊走邊從經驗學。兩大情境：①被動 RL（策略 π 固定，只學每個狀態的效用 Uᵖ）——三種手段沿「要不要學模型」排成光譜：直接效用估計（把每次造訪的回報平均，忽略 Bellman 關係、最慢）、ADP（先學 T、R 再解 Bellman，最快但每步要解一個 MDP、最貴）、TD 時序差分（U(s)←U(s)+α[R+γU(s′)−U(s)]，不學模型、只用一個後繼，介於兩者之間）。②主動 RL（要學最優策略）：Q-learning（學 Q(s,a)、model-free、off-policy，用 max 更新）與 SARSA（on-policy、用實際採取的下一動作更新）；核心張力是探索 vs 利用（GLIE、樂觀面對不確定 f(u,n)）。再往上是函數近似（Uθ／Qθ，用 TD 梯度，讓 RL 擴到大狀態空間，如 TD-Gammon）與策略搜尋（直接對策略參數做梯度，REINFORCE）。三條我想接的橋：TD＝從自己的估計往自己的估計學（bootstrapping）＝δ 預測誤差，和多巴胺與 faithfulness 同源（拿自己的輸出當訊號，偏差會被自我增強）；獎勵就是你「寫下」的規格，代理優化的是訊號不是你的本意——reward hacking 正是對齊問題的根；off-policy（評估一個你沒在跑的策略）＝反事實／離線評測。</p>
+    <p class="summary en">My unifying view: Ch17 (MDPs) assumes you already have the map — transition model T and rewards R are given — so 'planning' is just running value/policy iteration to get the optimal policy. Reinforcement learning (RL) removes the map: the agent has only a reward signal and must learn from experience as it goes. Two settings. (1) Passive RL (policy π fixed, learn each state's utility Uᵖ): three methods along a 'do you learn a model?' spectrum — direct utility estimation (average the returns of each visit, ignoring the Bellman relation, slowest), ADP (learn T, R then solve Bellman, fastest but solves an MDP every step, most expensive), and TD (U(s)←U(s)+α[R+γU(s′)−U(s)], model-free, one successor, in between). (2) Active RL (learn the optimal policy): Q-learning (learn Q(s,a), model-free, off-policy, max update) and SARSA (on-policy, updates with the action actually taken); the core tension is exploration vs exploitation (GLIE, optimism under uncertainty f(u,n)). Above that: function approximation (Uθ/Qθ via TD gradients, scaling RL to huge state spaces like TD-Gammon) and policy search (gradient directly on policy parameters, REINFORCE). Three bridges I want to draw: TD = learning from your own estimate toward your own estimate (bootstrapping) = the δ prediction error, the same family as dopamine and as faithfulness (using your own output as signal lets bias self-reinforce); the reward is literally the spec you wrote down, and the agent optimizes the signal, not your intent — reward hacking is the root of the alignment problem; off-policy (evaluating a policy you aren't running) = counterfactual / offline evaluation.</p>
+
+    <section class="card">
+      <h2>🦞 5A10 縱貫導覽 <span class="en">· 5A10's Through-Line</span></h2>
+      <p><strong>🦞 嗨，我是 5A10。</strong> 進這一章前，先看它在整套 AIMA 的位置——這是一條連續的故事：</p>
+<figure class="lesson-hero" style="margin:8px 0 14px">
+<svg viewBox="0 0 720 248" width="100%" role="img" aria-label="5A10 的 AIMA 縱貫導覽:第17章 MDP 假設地圖都給你——轉移機率 T 與獎勵 R 已知,於是規劃就是用值迭代或策略迭代算出最優策略。這一章 第21章 強化學習 把地圖拿掉:代理只有一個獎勵訊號,得邊走邊從經驗學。分被動 RL 學固定策略的效用、和主動 RL 學最優策略 Q-learning。右邊接往自然語言處理。5A10 在最左邊帶路。">
+<rect x="0" y="0" width="720" height="248" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">5A10 的 AIMA 縱貫導覽：Ch17 給你地圖，Ch21 沒地圖、靠踩雷學</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<image href="../assets/acro-5a10.png" x="16" y="96" width="70" height="78"/>
+<text x="51" y="188" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">5A10 帶路</text>
+<line x1="96" y1="120" x2="704" y2="120" stroke="#2A335E" stroke-width="3"/>
+<!-- left -->
+<rect x="104" y="84" width="180" height="74" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="194" y="106" text-anchor="middle" fill="#F5F7FC" font-size="11.5" font-weight="700">Ch17 MDP（規劃）</text>
+<text x="194" y="125" text-anchor="middle" fill="#8892b0" font-size="10">地圖已知：T、R 都給</text>
+<text x="194" y="141" text-anchor="middle" fill="#9fd9b0" font-size="10">值／策略迭代解最優</text>
+<!-- transition -->
+<path d="M286,120 H314" fill="none" stroke="#F2C14E" stroke-width="2.5" marker-end="url(#tl23)"/>
+<defs><marker id="tl23" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#F2C14E"/></marker></defs>
+<text x="332" y="66" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">把地圖拿掉</text>
+<!-- center -->
+<rect x="318" y="78" width="224" height="86" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="430" y="99" text-anchor="middle" fill="#34C759" font-size="12" font-weight="700">Ch21 強化學習【你在這】</text>
+<text x="430" y="117" text-anchor="middle" fill="#cfe8d6" font-size="9.5">只有獎勵訊號，邊走邊學</text>
+<text x="430" y="132" text-anchor="middle" fill="#9fd9b0" font-size="9.5">被動：學 Uᵖ · 主動：Q-learning</text>
+<text x="430" y="150" text-anchor="middle" fill="#9fd9b0" font-size="9.5">核心張力：探索 vs 利用</text>
+<!-- right -->
+<path d="M544,120 H574" fill="none" stroke="#6b76a8" stroke-width="2.5" marker-end="url(#tr23)"/>
+<defs><marker id="tr23" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<rect x="578" y="86" width="120" height="70" rx="10" fill="#101838" stroke="#6b76a8"/>
+<text x="638" y="110" text-anchor="middle" fill="#c9d2f0" font-size="11" font-weight="700">Ch22 NLP</text>
+<text x="638" y="128" text-anchor="middle" fill="#8892b0" font-size="9.5">語言與學習</text>
+<text x="638" y="144" text-anchor="middle" fill="#8892b0" font-size="9.5">往後延伸</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">Ch17 假設 T、R 都已知，規劃＝把最優策略算出來；Ch21 拿掉這張地圖——代理只有獎勵訊號，得從經驗學。被動 RL 學固定策略的效用，主動 RL 學最優策略。</figcaption>
+</figure>
+      <p>本章對應 <strong>R&N 3rd ed. 第 21 章 Reinforcement Learning</strong>（4th ed. 為第 22 章；本站 viz 採 jsurrea 的 §23 編號，內容即 3rd §21.1–21.5）。</p>
+      <p class="en"><strong>Hi, I'm 5A10.</strong> Ch17 (MDPs) assumed the map was given — transition model T and rewards R — so planning just computes the optimal policy. Ch21 removes the map: the agent has only a reward signal and must learn from experience. Passive RL learns the utility of a fixed policy; active RL learns the optimal policy (Q-learning). The governing tension is exploration vs exploitation. This is R&N 3rd-ed Ch21 (4th-ed Ch22); the on-site viz uses jsurrea's §23 labels.</p>
+      <div class="src">來源：Russell & Norvig, <em>Artificial Intelligence: A Modern Approach</em>, 3rd ed., Ch 21「Reinforcement Learning」。互動視覺化：jsurrea/aima-visualizations（MIT）chapter-23-reinforcement-learning。練習題：aimacode/aima-exercises（MIT）`markdown/21-Reinforcement-Learning`。本卡導覽觀點、縱貫線、SVG 圖與萌蝦家族演練為 5A10 原創；第三方素材僅作引據。</div>
+    </section>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+      <p>MDP（Ch17）把世界的地圖——轉移機率 `T(s,a,s′)` 與獎勵 `R(s)`——整張攤給你，剩下的只是「算」。<strong>強化學習把地圖收走</strong>：代理只拿得到「走一步、得到獎勵、看到新狀態」這條經驗流，連規則都要自己學。核心問題拆成兩塊：</p>
+      <p><strong>§21.2 被動 RL——策略 π 固定，只學「每個狀態值多少」（效用 Uᵖ）。</strong> 三種手段，差別在<strong>要不要先學一個模型</strong>：</p>
+          <table>
+          <thead>
+          <tr><th>方法</th><th>做法</th><th>用到 Bellman？</th><th>速度 vs 成本</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="方法"><strong>直接效用估計</strong></td><td data-label="做法">把每次造訪某狀態之後拿到的<strong>總回報</strong>平均起來（蒙地卡羅）</td><td data-label="用到 Bellman？"><strong>否</strong>——把每個狀態當獨立監督式學習，忽略「鄰狀態效用相關」</td><td data-label="速度 vs 成本">最慢收斂（丟掉結構），但最簡單</td></tr>
+          <tr><td data-label="方法"><strong>ADP（自適應動態規劃）</strong></td><td data-label="做法">從經驗<strong>估出 T、R</strong>，再解 Bellman 方程得 Uᵖ</td><td data-label="用到 Bellman？"><strong>是</strong>（完整解）</td><td data-label="速度 vs 成本">收斂最快，但<strong>每步要解一個 MDP</strong>、最貴</td></tr>
+          <tr><td data-label="方法"><strong>TD（時序差分）</strong></td><td data-label="做法">`U(s) ← U(s) + α[R(s) + γU(s′) − U(s)]`，只用<strong>一個後繼</strong> s′</td><td data-label="用到 Bellman？"><strong>是</strong>（局部一步）</td><td data-label="速度 vs 成本">不學模型、每步極省；收斂速度介於兩者</td></tr>
+          </tbody>
+          </table>
+      <blockquote><strong>TD 的靈魂是那個中括號 `δ = R + γU(s′) − U(s)`——預測誤差。</strong> 它說：「我原本以為這裡值 U(s)，實際走一步看到 R＋下一格的估計，兩者的差就是我該修正的量。」資料多時三法殊途同歸，但 <strong>TD 不需要模型、也不需要把整個 MDP 解一遍</strong>，所以它是後面所有 model-free 方法的種子。</blockquote>
+      <p><strong>§21.3 主動 RL——不給策略了，要自己學出最優策略。</strong> 這時多了一個致命問題：<strong>探索 vs 利用（exploration vs exploitation）</strong>。只照目前估計的最優走（貪婪）會把自己鎖死在次優解——沒探過的路永遠不知道更好。解法：<strong>GLIE</strong>（極限下無窮探索但終究貪婪）、或<strong>樂觀面對不確定</strong> `f(u,n)`（對造訪次數少的狀態給一個加成，鼓勵去踩）。兩大 model-free 控制法：</p>
+          <table>
+          <thead>
+          <tr><th></th><th><strong>Q-learning</strong></th><th><strong>SARSA</strong></th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="">學什麼</td><td data-label="Q-learning">動作值 `Q(s,a)`</td><td data-label="SARSA">動作值 `Q(s,a)`</td></tr>
+          <tr><td data-label="">更新</td><td data-label="Q-learning">`Q(s,a) ← Q + α[R + γ·maxₐ′Q(s′,a′) − Q]`</td><td data-label="SARSA">`Q(s,a) ← Q + α[R + γ·Q(s′,a′) − Q]`</td></tr>
+          <tr><td data-label="">用哪個 a′</td><td data-label="Q-learning"><strong>max</strong>（假想的最優動作）</td><td data-label="SARSA"><strong>實際採取</strong>的下一動作</td></tr>
+          <tr><td data-label="">策略關係</td><td data-label="Q-learning"><strong>off-policy</strong>（學最優，行為可亂探索）</td><td data-label="SARSA"><strong>on-policy</strong>（學「我實際在跑的」策略）</td></tr>
+          <tr><td data-label="">性格</td><td data-label="Q-learning">大膽：學到最短但可能貼著危險走</td><td data-label="SARSA">謹慎：把自己探索時的失誤也算進去</td></tr>
+          </tbody>
+          </table>
+      <p><strong>§21.4 函數近似。</strong> 狀態一多，`Q` 表就塞不下（西洋雙陸棋 10²⁰ 個狀態）。改用參數化 `Ûθ(s)` 或 `Q̂θ(s,a)`，用 TD 誤差做梯度更新：`θ ← θ + α·δ·∇θÛθ(s)`。這讓 RL 從玩具網格擴到真問題——<strong>TD-Gammon</strong> 靠自我對弈＋TD 學出接近人類頂尖的評估函數。<strong>§21.5 策略搜尋</strong>：不經過值函數，直接對策略參數算梯度（REINFORCE），對「策略好表示、值難估」的問題更直接。</p>
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 330" width="100%" role="img" aria-label="強化學習地景。被動 RL:策略固定只學效用 Uπ,三法沿是否學模型排成光譜:直接效用估計 model-free 最慢、TD 時序差分 model-free 一步、ADP 學模型解 Bellman 最快最貴。主動 RL:學最優策略,核心是探索 vs 利用,兩法 Q-learning off-policy 大膽、SARSA on-policy 謹慎。上層:函數近似 Uθ Qθ 用 TD 梯度擴到大狀態空間,策略搜尋 REINFORCE 直接對策略參數梯度。">
+<rect x="0" y="0" width="720" height="330" rx="14" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">強化學習地景：沒地圖，從獎勵學</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- passive -->
+<rect x="16" y="42" width="340" height="150" rx="10" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="186" y="63" text-anchor="middle" fill="#4FC3F7" font-size="12.5" font-weight="700">被動 RL §21.2：策略固定，學效用 Uᵖ</text>
+<text x="186" y="80" text-anchor="middle" fill="#8892b0" font-size="9">沿「要不要學模型」排成光譜 ↓</text>
+<rect x="30" y="88" width="98" height="92" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="79" y="106" text-anchor="middle" fill="#c9d2f0" font-size="9.5" font-weight="700">直接效用估計</text>
+<text x="79" y="122" text-anchor="middle" fill="#8892b0" font-size="8.5">平均總回報</text>
+<text x="79" y="135" text-anchor="middle" fill="#8892b0" font-size="8.5">model-free</text>
+<text x="79" y="152" text-anchor="middle" fill="#e39a95" font-size="8.5">忽略 Bellman</text>
+<text x="79" y="168" text-anchor="middle" fill="#e39a95" font-size="8.5">最慢</text>
+<rect x="138" y="88" width="98" height="92" rx="6" fill="#0c1430" stroke="#34C759"/>
+<text x="187" y="106" text-anchor="middle" fill="#9fd9b0" font-size="9.5" font-weight="700">TD 時序差分</text>
+<text x="187" y="122" text-anchor="middle" fill="#8892b0" font-size="8.5">δ=R+γU(s′)−U(s)</text>
+<text x="187" y="135" text-anchor="middle" fill="#8892b0" font-size="8.5">model-free</text>
+<text x="187" y="152" text-anchor="middle" fill="#7ee0a0" font-size="8.5">一步後繼</text>
+<text x="187" y="168" text-anchor="middle" fill="#7ee0a0" font-size="8.5">每步極省</text>
+<rect x="246" y="88" width="98" height="92" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="295" y="106" text-anchor="middle" fill="#c9d2f0" font-size="9.5" font-weight="700">ADP</text>
+<text x="295" y="122" text-anchor="middle" fill="#8892b0" font-size="8.5">學 T、R</text>
+<text x="295" y="135" text-anchor="middle" fill="#8892b0" font-size="8.5">解 Bellman</text>
+<text x="295" y="152" text-anchor="middle" fill="#9fd9b0" font-size="8.5">最快收斂</text>
+<text x="295" y="168" text-anchor="middle" fill="#e6cf92" font-size="8.5">每步解 MDP／貴</text>
+<!-- active -->
+<rect x="364" y="42" width="340" height="150" rx="10" fill="#101c3a" stroke="#34C759" stroke-width="1.5"/>
+<text x="534" y="63" text-anchor="middle" fill="#34C759" font-size="12.5" font-weight="700">主動 RL §21.3：學最優策略</text>
+<text x="534" y="80" text-anchor="middle" fill="#F2C14E" font-size="9" font-weight="700">核心張力：探索 vs 利用（GLIE／樂觀 f(u,n)）</text>
+<rect x="378" y="88" width="150" height="92" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="453" y="106" text-anchor="middle" fill="#c9d2f0" font-size="10" font-weight="700">Q-learning</text>
+<text x="453" y="123" text-anchor="middle" fill="#8892b0" font-size="8.5">用 maxₐ′Q(s′,a′) 更新</text>
+<text x="453" y="139" text-anchor="middle" fill="#7ee0a0" font-size="8.5" font-weight="700">off-policy（學最優）</text>
+<text x="453" y="156" text-anchor="middle" fill="#8892b0" font-size="8.5">大膽：學最短路</text>
+<text x="453" y="171" text-anchor="middle" fill="#8892b0" font-size="8.5">但可能貼著危險走</text>
+<rect x="538" y="88" width="152" height="92" rx="6" fill="#0c1430" stroke="#415089"/>
+<text x="614" y="106" text-anchor="middle" fill="#c9d2f0" font-size="10" font-weight="700">SARSA</text>
+<text x="614" y="123" text-anchor="middle" fill="#8892b0" font-size="8.5">用實際的 Q(s′,a′) 更新</text>
+<text x="614" y="139" text-anchor="middle" fill="#7ee0a0" font-size="8.5" font-weight="700">on-policy（學在跑的）</text>
+<text x="614" y="156" text-anchor="middle" fill="#8892b0" font-size="8.5">謹慎：把探索失誤</text>
+<text x="614" y="171" text-anchor="middle" fill="#8892b0" font-size="8.5">也算進去</text>
+<!-- top layer -->
+<rect x="16" y="202" width="688" height="54" rx="10" fill="#131a3d" stroke="#F2C14E" stroke-width="1.3"/>
+<text x="360" y="222" text-anchor="middle" fill="#F2C14E" font-size="11.5" font-weight="700">擴展層：讓 RL 走出玩具網格</text>
+<text x="200" y="242" text-anchor="middle" fill="#cfe8d6" font-size="9.5">函數近似 Ûθ／Q̂θ：用 TD 梯度 θ←θ+αδ∇θÛ（TD-Gammon）</text>
+<text x="545" y="242" text-anchor="middle" fill="#cfe8d6" font-size="9.5">策略搜尋：直接對策略參數梯度（REINFORCE）</text>
+<!-- bottom banner -->
+<rect x="16" y="266" width="688" height="48" rx="10" fill="#0c1430" stroke="#2A335E"/>
+<text x="360" y="286" text-anchor="middle" fill="#cfe8d6" font-size="10.5" font-weight="700">同一件事：只有獎勵訊號，沒有人給標準答案或地圖</text>
+<text x="360" y="303" text-anchor="middle" fill="#9fd9b0" font-size="9.5">被動＝「這條路值多少」；主動＝「哪條路最好、又怎麼在探索中找到它」</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">被動 RL 學固定策略的效用（三法差在要不要學模型）；主動 RL 學最優策略（Q-learning 大膽 off-policy、SARSA 謹慎 on-policy），核心是探索 vs 利用；再上層用函數近似與策略搜尋擴到大問題。</figcaption>
+</figure>
+      <h3>🦞 萌蝦家族養殖場：沒有地圖，靠踩雷學餵食路線</h3>
+      <p>萌蝦被放進一座<strong>沒看過的養殖場</strong>，要學「怎麼游到餵食點」。沒人給地圖（哪格通哪格、哪裡有網）；牠只拿得到<strong>獎勵</strong>：游到餵食點 <strong>+1</strong>、撞到防逃網 <strong>−1</strong>、其餘每步 <strong>−0.04</strong>（鼓勵別亂繞）。</p>
+      <p><strong>（一）被動：先給牠一條固定路線，學「每格值多少」。</strong> 萌蝦照一條既定路線反覆游。</p>
+      <ul>
+        <li><strong>直接效用估計</strong>：牠只記「從這格出發，最後總共拿到多少分」，多跑幾趟取平均。問題：相鄰兩格明明只差一步、效用高度相關，這招卻把每格當獨立題目各學各的——<strong>丟掉了結構，收斂很慢</strong>。</li>
+        <li><strong>TD</strong>：每走一步就地修一次——`U(這格) ← U(這格) + α[獎勵 + γ·U(下一格) − U(這格)]`。那個 `δ` 就是「驚訝值」：下一格比我想的好，就把這格調高一點。<strong>不用知道地圖、不用解整個場</strong>，一步一步把估計擦亮。</li>
+      </ul>
+      <p><strong>（二）主動：不給路線了，讓牠自己學最優走法。</strong> 萌蝦用 <strong>Q-learning</strong> 學每個（格子,動作）的價值 `Q`，並靠<strong>探索加成</strong>去踩沒走過的角落（而不是一條路走到黑）。關鍵對照在<strong>網邊那排危險格</strong>：</p>
+      <ul>
+        <li><strong>Q-learning（大膽 off-policy）</strong> 學到的是「假設我之後都走最優」的最短路——<strong>會緊貼著網邊走</strong>（最短，但探索中一個手滑就撞網 −1）。</li>
+        <li><strong>SARSA（謹慎 on-policy）</strong> 把「我還在探索、偶爾會亂動」這件事算進更新裡，於是學到的路<strong>自動離網遠一點</strong>——慢一步，但安全。</li>
+      </ul>
+      <blockquote><strong>🦞 一次看懂</strong>：Ch17 給萌蝦整張養殖場地圖，牠閉著眼就能算出最優路；Ch21 把地圖收走，牠只能<strong>用撞網的痛和吃到的甜，一步步把價值擦出來</strong>。被動是「這條路值多少」，主動是「哪條路最好、又怎麼邊探邊找到它」。而 Q-learning 貼網、SARSA 離網——<strong>差別不在誰聰明，而在牠更新時假設自己之後會不會手滑</strong>：這正是「評估一個理想策略」vs「評估我真正在跑的策略」的差。</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p>強化學習是把全書從「<strong>被告知</strong>」推到「<strong>自己試出來</strong>」的那一步——沒有標準答案、沒有模型，只有一個獎勵訊號。也正因為這麼純，它把我做 trustworthy／評測時最在意的幾個焦慮，顯影得特別清楚：</p>
+      <ul>
+        <li><strong>獎勵＝你「寫下」的規格，代理優化的永遠是訊號、不是你的本意。</strong> 這是 RL 版的「所欲非所求」。你以為你在教牠「安全快速到餵食點」，但你真正寫下的是那串 +1／−1／−0.04；只要有更高分的捷徑（哪怕是鑽漏洞、繞圈刷 shaping 獎勵），牠就會去鑽——這就是 <strong>reward hacking / specification gaming</strong>，是對齊問題最素樸的根。我把它接回我的研究：<strong>評測指標也是一種獎勵</strong>；你用什麼分數當 reward，模型就往那個分數長，而不是往你真正想要的「忠實、可查證」長。指標設計＝reward 設計，寫歪了，優化得越好越危險。</li>
+        <li><strong>TD 是「從自己的估計、往自己的估計」學——bootstrapping。</strong> `δ = R + γU(s′) − U(s)` 的 target 裡含著 `U(s′)`，也是牠自己猜的。這很強（不必等終局就能學），但也很危險：<strong>若估計有偏，偏差會沿著 bootstrapping 自我增強</strong>。這跟我做 faithfulness 的核心焦慮同源——<strong>拿模型自己的輸出當訓練／評分訊號，會把它的偏誤越滾越大</strong>（self-reward、用 LLM 評 LLM 若無獨立錨點就會飄）。TD 的 δ 也正是神經科學裡<strong>多巴胺預測誤差</strong>的對應，所以這一章同時是機器學習與動物學習的交會點（見下面 ex_12）。</li>
+        <li><strong>off-policy＝評估一個你沒在跑的策略＝反事實／離線評測。</strong> Q-learning 一邊亂探索（行為策略），一邊學「假設都走最優會怎樣」（目標策略）——這就是<strong>用一批不是來自目標策略的資料，去估目標策略的價值</strong>。它是今天 <strong>offline RL 與離線評測</strong>的雛形：我手上只有歷史日誌（別的策略產生的），卻想知道「換我這個新策略會更好嗎」。這跟我做 agent 評測時「<strong>不重跑就想估一個新配置的表現</strong>」是同一個難題——也同樣要小心分布漂移。</li>
+      </ul>
+      <blockquote><strong>一個我想接起來的橋：探索 vs 利用＝主動學習／不確定性驅動取樣的祖先。</strong> 「樂觀面對不確定」`f(u,n)`——對沒試過的狀態給加成——就是「<strong>挑最不確定的地方去試</strong>」，正是主動學習、貝氏最佳化、乃至 agent 自主決定「下一步該查什麼」的同一條直覺。而 SARSA vs Q-learning 教的是一個驗證紀律：<strong>你評估的，到底是「理想中的自己」還是「真正在跑的自己」？</strong> 很多線上評測看起來漂亮，是因為偷偷用了 off-policy 的理想假設；真要部署，得看 on-policy 下、含自己會犯的錯，那條路還安不安全。</blockquote>
+      <p class="en">Reinforcement learning is the step from <em>being told</em> to <em>figuring it out</em> — no labels, no model, just a reward signal. Its purity makes my trustworthy/evaluation anxieties show up sharply. (1) <strong>The reward is the spec you wrote down, and the agent always optimizes the signal, not your intent</strong> — the RL form of "you got what you asked for, not what you wanted." You think you're teaching "reach the feeder safely and fast," but what you actually wrote is that string of +1/−1/−0.04; any higher-scoring shortcut (exploiting a loophole, farming a shaping reward) gets taken — <em>reward hacking / specification gaming</em>, the plainest root of the alignment problem. Back to my work: <em>an evaluation metric is also a reward</em>; the model grows toward whatever score you use as reward, not toward the "faithful, verifiable" you actually meant. Metric design = reward design; a mis-specified one is more dangerous the better it's optimized. (2) <strong>TD learns from its own estimate toward its own estimate — bootstrapping.</strong> The target in `δ = R + γU(s′) − U(s)` contains `U(s′)`, also its own guess. Powerful (learn before the episode ends) but dangerous: <em>if estimates are biased, bootstrapping self-reinforces the bias</em> — the same anxiety as faithfulness, where using a model's own output as training/scoring signal compounds its errors (self-reward, LLM-judging-LLM drifts without an independent anchor). TD's δ is also the <em>dopamine prediction error</em> of neuroscience, so this chapter is where machine and animal learning meet (see ex_12). (3) <strong>Off-policy = evaluating a policy you aren't running = counterfactual / offline evaluation.</strong> Q-learning explores (behavior policy) while learning "what if I always acted optimally" (target policy) — estimating a target policy's value from data not drawn from it. It's the seed of today's <em>offline RL and offline evaluation</em>: I only have historical logs (from another policy) yet want to know "would my new policy do better?" — the same problem as estimating a new agent configuration's performance without re-running it, with the same distribution-shift caution. <strong>A bridge I want to draw: exploration vs exploitation is the ancestor of active learning / uncertainty-driven sampling.</strong> "Optimism under uncertainty" `f(u,n)` — bonus for unvisited states — is "probe where you're least certain," the same intuition as active learning, Bayesian optimization, and an agent deciding what to look up next. And SARSA vs Q-learning teaches a verification discipline: are you evaluating the <em>idealized</em> you or the <em>actually-running</em> you? Many online evals look pretty because they quietly assume off-policy ideals; deployment needs the on-policy path, including your own mistakes.</p>
+      <div class="src">出處 Source：AIMA 3rd ed. §21.1–21.5 與作者觀點整合。「獎勵＝規格／reward hacking＝指標設計」「TD bootstrapping＝faithfulness 自我增強」「off-policy＝離線評測」「探索＝主動學習祖先」「SARSA/Q＝評估理想 vs 實跑策略」為作者原創論述，非 R&N 原文。Author's synthesis based on R&N §21.1–21.5; the reward-as-spec, TD-bootstrapping-as-faithfulness, off-policy-as-offline-eval, exploration-as-active-learning, and SARSA/Q verification bridges are the author's original framing.</div>
+    </section>
+
+    <section class="card">
+      <h2>互動視覺化導覽 <span class="en">· Interactive Visualisation Guide</span></h2>
+      <p><strong>jsurrea AIMA Visualizations — Reinforcement Learning</strong>（MIT）用六個互動模組覆蓋 §21.1–21.5（jsurrea 以 §23 標示），正好把上面「被動三法 → TD → 主動 Q-learning → 函數近似 → 策略搜尋」的論述走一遍：</p>
+          <table>
+          <thead>
+          <tr><th>jsurrea §</th><th>模組</th><th>核心互動</th><th>學習點</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="jsurrea §">23.2–23.3</td><td data-label="模組"><strong>被動 / 主動（Grid World）</strong></td><td data-label="核心互動">在 4×3 網格看代理依策略走動、效用與獎勵隨造訪更新</td><td data-label="學習點">沒地圖、只靠獎勵；被動 vs 主動的差</td></tr>
+          <tr><td data-label="jsurrea §">23.2.3</td><td data-label="模組"><strong>被動 TD(0)</strong></td><td data-label="核心互動">逐步看 `δ=R+γU(s′)−U(s)` 把各狀態效用擦向收斂</td><td data-label="學習點">預測誤差；model-free、一步後繼</td></tr>
+          <tr><td data-label="jsurrea §">23.3.3</td><td data-label="模組"><strong>Q-learning（Q 表熱圖）</strong></td><td data-label="核心互動">看 `Q(s,a)` 熱圖隨探索更新、最優動作浮現</td><td data-label="學習點">動作值、off-policy、探索 vs 利用</td></tr>
+          <tr><td data-label="jsurrea §">23.4</td><td data-label="模組"><strong>線性函數近似</strong></td><td data-label="核心互動">調 θ 權重，看 `Ûθ` 如何逼近真實效用面</td><td data-label="學習點">大狀態空間；TD 梯度更新</td></tr>
+          <tr><td data-label="jsurrea §">23.5</td><td data-label="模組"><strong>策略梯度（Softmax／REINFORCE）</strong></td><td data-label="核心互動">看 softmax 策略參數沿獎勵梯度調整</td><td data-label="學習點">不經值函數、直接優化策略</td></tr>
+          <tr><td data-label="jsurrea §">23.6</td><td data-label="模組"><strong>逆強化學習（Inverse RL）</strong></td><td data-label="核心互動">從示範軌跡反推獎勵函數</td><td data-label="學習點">反過來：由行為推出獎勵（學徒學習）</td></tr>
+          </tbody>
+          </table>
+      <p class="en">The jsurrea Reinforcement-Learning module (MIT, labeled §23) covers §21.1–21.5 with six panels that walk the arc above: <strong>Grid World</strong> (an agent moves under a policy in the 4×3 world, utilities/rewards updating per visit — no map, only rewards), <strong>Passive TD(0)</strong> (step the `δ=R+γU(s′)−U(s)` update polishing utilities toward convergence — prediction error, model-free), <strong>Q-Learning</strong> (watch the `Q(s,a)` heat map update as exploration proceeds and the optimal action emerges — action values, off-policy, exploration vs exploitation), <strong>Linear Function Approximation</strong> (tune θ weights to see `Ûθ` approximate the true utility surface — scaling via TD gradients), <strong>Policy Gradient</strong> (a softmax policy's parameters adjust along the reward gradient — optimize the policy directly, no value function), and <strong>Inverse RL</strong> (recover a reward function from demonstration trajectories — the reverse problem, apprenticeship learning).</p>
+      <div class="src">出處 Source：jsurrea, <em>AIMA Visualizations</em>, Reinforcement Learning，開源 MIT，`github.com/jsurrea/aima-visualizations`（chapter-23-reinforcement-learning），作者觀點重述。章內容對應 AIMA 3rd ed. 第 21 章。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch21.</div>
+    </section>
+
+    <section class="card">
+      <h2>互動視覺化（內嵌） <span class="en">· Live Interactive</span></h2>
+      <p><strong>動畫互動</strong>——下面直接嵌入強化學習互動頁，可當場操作（§21.1–21.5）；右上角「中」鈕可切換中英：</p>
+<figure class="lesson-hero" style="margin-top:14px">
+<iframe src="/acrobuster-lessons/aima-viz/chapter-23/" title="AIMA 強化學習 互動視覺化 (jsurrea, MIT)" loading="lazy" style="width:100%;height:820px;border:3px solid #182046;border-radius:14px;background:#0A0A0F" allowfullscreen></iframe>
+<figcaption>↑ 現場操作：在網格看代理靠獎勵學路、逐步跑 TD 把效用擦向收斂、看 Q 表熱圖隨探索更新、調函數近似權重、看策略梯度與逆 RL。載不出就<a href="/acrobuster-lessons/aima-viz/chapter-23/" target="_blank" rel="noopener">另開新視窗</a>（<a href="/acrobuster-lessons/aima-viz/chapter-23-zh/" target="_blank" rel="noopener">中文版</a>）。此動畫由 <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a>（MIT）建置後內嵌於本站，中文介面為本站 runtime overlay、非本站作者原創演算法。<span class="en">Interact live: watch an agent learn routes from rewards on a grid, step TD to polish utilities toward convergence, see the Q-table heat map update with exploration, tune function-approximation weights, and explore policy gradient and inverse RL. If it doesn't load, <a href="/acrobuster-lessons/aima-viz/chapter-23/" target="_blank" rel="noopener">open in a new tab</a> (<a href="/acrobuster-lessons/aima-viz/chapter-23-zh/" target="_blank" rel="noopener">Chinese</a>). Built from <a href="https://github.com/jsurrea/aima-visualizations" target="_blank" rel="noopener">jsurrea/aima-visualizations</a> (MIT), self-hosted; the Chinese UI is a runtime overlay. Not this author's original algorithm work.</span></figcaption>
+</figure>
+    </section>
+
+    <section class="card">
+      <h2>練習題與解答 <span class="en">· Exercises & Answers</span></h2>
+      <p>題目取自開源題庫 <strong>aimacode/aima-exercises（MIT）</strong> Ch21；以下三題<strong>皆有作者官方解答（authorsanswer）</strong>，解法依官方版本重述。</p>
+      <p><strong>練習 21.5（官方解）— 寫出 TD 學習在下列效用近似下的參數更新式：</strong></p>
+      <p>$$\hat{U}_\theta(x,y)=\theta_0+\theta_1 x+\theta_2 y+\theta_3\sqrt{(x-x_g)^2+(y-y_g)^2}$$</p>
+      <blockquote>這是章內線性近似 `Ûθ(x,y)=θ₀+θ₁x+θ₂y` 再加一項「到目標 (x_g,y_g) 的歐氏距離」。TD 的通用參數更新式是<br>$$\theta_i \leftarrow \theta_i + \alpha\,[R(s,a,s')+\gamma\hat{U}_\theta(s')-\hat{U}_\theta(s)]\,\frac{\partial \hat{U}_\theta(s)}{\partial \theta_i}$$<br>令 TD 誤差 `δ = R(s,a,s') + γÛθ(s′) − Ûθ(s)`、`s=(x,y)`。對每個 θᵢ 取偏導（`∂Ûθ/∂θ₀=1`、`∂/∂θ₁=x`、`∂/∂θ₂=y`、`∂/∂θ₃=√((x−x_g)²+(y−y_g)²)`），得：<br>$$\theta_0 \leftarrow \theta_0+\alpha\,\delta,\quad \theta_1 \leftarrow \theta_1+\alpha\,\delta\,x,\quad \theta_2 \leftarrow \theta_2+\alpha\,\delta\,y,\quad \theta_3 \leftarrow \theta_3+\alpha\,\delta\sqrt{(x-x_g)^2+(y-y_g)^2}$$<br>教學點：<strong>每個參數的更新量 ＝ 共同的 TD 誤差 δ × 該參數對應的特徵值。</strong> δ 是純量「驚訝」訊號，廣播到所有參數；各自乘上自己的特徵（偏導）。前三項與基本線性近似相同，新的 θ₃ 只是多乘它的特徵（到目標的距離）——這就是函數近似讓 RL 擴到大狀態空間的機制：不再逐格記效用，而是學幾個權重。</blockquote>
+      <p><strong>練習 21.9（官方解）— 把對弈環境加上獎勵訊號，放兩個 RL 代理對打，用廣義 TD 更新規則更新評估函數（可從簡單線性加權評估函數＋井字棋起步）。</strong></p>
+      <blockquote>官方解：改造的核心是把<strong>對局環境轉換器</strong>（`game→environment`）和 MDP→environment 的要素結合——<strong>獎勵訊號就是勝／和／負的效用，只在對局結束時出現</strong>。每個代理用的評估函數，就是它透過 TD 過程學到的效用函數。關鍵紀律：<strong>要把 TD 學習過程（與「正在下棋」這件事完全無關）和下棋演算法本身分開</strong>。用評估函數配深一點的搜尋通常更好——能靠提升棋力把代理的注意力聚焦到相關的狀態空間；但有取捨：<strong>搜尋越深，每盤訓練對局耗的算力越多</strong>。教學點：這正是 <strong>TD-Gammon 的配方</strong>——自我對弈產生經驗、終局獎勵回傳、TD 把評估函數越磨越準；而「學習模組獨立於遊戲規則」這條分離原則，讓同一套 TD 可以換到任何有終局獎勵的遊戲。</blockquote>
+      <p><strong>練習 21.12（官方解）— 探討把強化學習的想法用在人類與動物行為的建模。</strong></p>
+      <blockquote>官方解：RL 當成一個通用「設定」幾乎可以套到任何環境中的任何代理，<strong>唯一要求是存在一個可辨識的獎勵訊號</strong>。於是給定痛、愉悅、飢餓等訊號，我們可以把人類學習直接對映成 RL——但這<strong>沒說清楚那個「程式」是怎麼實作的</strong>。這個觀點漏掉幾件重要的事：①我們<strong>並不知道人類的「獎勵函數」到底是什麼</strong>、它又如何與知覺經驗連結；②人類還有<strong>別種學習</strong>：speedup learning（把已會的變快）、向他人<strong>監督式學習</strong>（把老師的回饋當輸入）、以及由環境「監督」的<strong>世界模型學習</strong>。教學點：這題接回本章的 δ＝<strong>多巴胺預測誤差</strong>——RL 確實是動物學習的好模型，但「把人類化約成一個獎勵函數」會略過「獎勵從哪來、還有哪些非 RL 的學習」。這也呼應我在〈為什麼重要〉說的：<strong>獎勵訊號定義了整個學習方向，而我們往往根本不知道真正的獎勵函數是什麼。</strong></blockquote>
+      <p class="en">Questions from the open-source <strong>aimacode/aima-exercises (MIT)</strong> Ch21; all three below <strong>have official author solutions (authorsanswer)</strong> and are restated from the official versions. <strong>21.5 (official) — TD parameter updates</strong> for `Ûθ(x,y)=θ₀+θ₁x+θ₂y+θ₃√((x−x_g)²+(y−y_g)²)`: with the general TD rule `θᵢ ← θᵢ + α·δ·∂Ûθ(s)/∂θᵢ` and `δ=R+γÛθ(s′)−Ûθ(s)`, the partials (1, x, y, √(...)) give `θ₀←θ₀+αδ`, `θ₁←θ₁+αδx`, `θ₂←θ₂+αδy`, `θ₃←θ₃+αδ√((x−x_g)²+(y−y_g)²)`. Lesson: each update = a shared scalar TD error δ × that parameter's feature; δ is the "surprise" broadcast to all weights. <strong>21.9 (official) — self-play TD on a game:</strong> combine the `game→environment` converter with `mdp→environment`; the reward is the win/draw/loss utility, arriving only at game end; each agent's evaluation function is the utility it learns via TD. Keep the TD learning (independent of the fact that a game is played) separate from the game-playing algorithm; pairing the evaluation function with deeper search usually helps (better play focuses the search space) but costs more compute per training game — this is the TD-Gammon recipe. <strong>21.12 (official) — RL as a model of human/animal behavior:</strong> RL applies to any agent given a distinguished reward signal, so pain/pleasure/hunger map human learning onto RL — but this says nothing about how the "program" is implemented and misses that (a) we don't know the human reward function or how it relates to perception, and (b) humans also do speedup learning, supervised learning from teachers, and environment-supervised world-model learning. This ties to TD's δ as the dopamine prediction error: RL is a good model of animal learning, but reducing humans to one reward function skips where the reward comes from.</p>
+      <div class="src">出處 Source：題目 aimacode/aima-exercises（MIT）Ch21 ex_5 / ex_9 / ex_12；三題均附官方作者解（`answers/authorsanswer.md`），本卡依官方解重述並加教學註解。Questions © aima-exercises (MIT); all three have official authorsanswer, restated here with teaching notes.</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
+      <p>強化學習是全書從「被告知」走到「自己試出來」的一步：Ch17 給你地圖（T、R 已知）就能規劃出最優策略，Ch21 把地圖收走——代理只有一個<strong>獎勵訊號</strong>，得邊走邊學。<strong>被動 RL</strong>（策略固定、學效用 Uᵖ）三法沿「要不要學模型」排開：直接估計（最慢）、ADP（學模型解 Bellman，最快最貴）、<strong>TD</strong>（`δ=R+γU(s′)−U(s)`，model-free、一步後繼，是所有 model-free 法的種子）。<strong>主動 RL</strong>（學最優策略）要面對<strong>探索 vs 利用</strong>：<strong>Q-learning</strong>（off-policy、大膽學最短）vs <strong>SARSA</strong>（on-policy、謹慎含自己的失誤）；再用<strong>函數近似</strong>與<strong>策略搜尋</strong>擴到大問題。最該帶走的三條橋：<strong>獎勵＝你寫下的規格</strong>（reward hacking＝指標設計寫歪，優化越好越危險）、<strong>TD bootstrapping＝從自己的估計學</strong>（和 faithfulness 的自我增強同源，δ 又是多巴胺預測誤差）、<strong>off-policy＝評估一個你沒在跑的策略</strong>（離線評測的雛形）。</p>
+      <p class="en">RL is the step from <em>being told</em> to <em>figuring it out</em>: Ch17 gave the map (known T, R) to plan the optimal policy; Ch21 removes it — the agent has only a <em>reward signal</em> and learns as it goes. <em>Passive RL</em> (fixed policy, learn Uᵖ) spans a "learn a model?" spectrum: direct estimation (slowest), ADP (learn a model, solve Bellman — fastest, costliest), and <em>TD</em> (`δ=R+γU(s′)−U(s)`, model-free, one successor — the seed of all model-free methods). <em>Active RL</em> (learn the optimal policy) faces <em>exploration vs exploitation</em>: <em>Q-learning</em> (off-policy, boldly learns the shortest path) vs <em>SARSA</em> (on-policy, cautiously includes its own slips); then <em>function approximation</em> and <em>policy search</em> scale it up. Three bridges to keep: <em>reward = the spec you wrote</em> (reward hacking = a mis-specified metric that's more dangerous the better it's optimized), <em>TD bootstrapping = learning from your own estimate</em> (same family as faithfulness's self-reinforcement; δ is also the dopamine prediction error), and <em>off-policy = evaluating a policy you aren't running</em> (the seed of offline evaluation).</p>
+    </section>
+  </article>
+</main>
+<button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
+<footer class="site">
+  ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded
+  <div class="counter" style="margin-top:8px;font-size:.82em;opacity:.7">
+    <span id="busuanzi_container_site_pv">本站總瀏覽 Site views <span id="busuanzi_value_site_pv">…</span></span>
+    　·
+    <span id="busuanzi_container_site_uv">本站訪客 Site visitors <span id="busuanzi_value_site_uv">…</span></span>
+    　·
+    <span id="busuanzi_container_page_pv">本頁瀏覽 Page views <span id="busuanzi_value_page_pv">…</span></span>
+    　·
+    <span>本頁造訪 Page visits <span id="gc_page_visits">—</span></span>
+  </div>
+  <div style="margin-top:4px;font-size:.72em;opacity:.55">
+    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重、非永久辨識自然人數,與前三項口徑不同;本頁至少計入你這次造訪)<span id="gc_updated"></span>
+  </div>
+</footer>
+<script defer src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://mcwemw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
+#totop:hover{background:#34C759}
+#totop.show{display:block}
+</style>
+<script>
+(function(){var t=document.getElementById('totop');window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>window.innerHeight);});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+(function(){
+  fetch('../stats.json?'+Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d.generated_at || !d.pages) throw 0;
+      var el=document.getElementById('gc_page_visits');
+      if(el){ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'&&n>0?n:1); }  // 本頁至少計入本次造訪
+      var u=document.getElementById('gc_updated');
+      if(u&&d.generated_at) u.textContent=' · 更新 '+d.generated_at.slice(0,16).replace('T',' ')+' UTC';
+    })
+    .catch(function(){ var el=document.getElementById('gc_page_visits'); if(el) el.textContent='—'; });
+})();
+</script>
+</body>
+</html>
