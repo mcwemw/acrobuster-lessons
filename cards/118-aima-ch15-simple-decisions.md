@@ -176,6 +176,48 @@ links: []
 <figcaption>↑ <strong>凹效用＝風險趨避</strong>：賭局「50% $0／50% $1000」期望金額＝<strong style="color:#f0d88a">$500</strong>。效用曲線是<strong style="color:#34C759">凹</strong>的（越有錢、每塊錢的開心遞減），所以 <strong style="color:#34C759">U($500)（拿穩的）</strong> 高於 <strong style="color:#9cc0ff">賭局的期望效用（弦中點）</strong>——這條落差**就是**風險趨避。讓你覺得「跟賭局一樣好」的那筆確定金額叫<strong style="color:#E74238">確定等價</strong>，它小於 $500；<strong style="color:#f0d88a">$500 − 確定等價＝風險溢酬</strong>，也就是你願意付出去買安心的錢——**保險公司賺的正是這筆**。<span class="en">Concave utility = risk aversion. A gamble "50% $0 / 50% $1000" has expected value $500. Because utility is concave (each extra dollar adds less happiness), U($500) (the sure thing) sits above the gamble's expected utility (the chord midpoint) — that gap *is* risk aversion. The certain amount that feels as good as the gamble is the certainty equivalent (below $500); $500 − certainty equivalent = the risk premium you'll pay for peace of mind — exactly what insurers earn. Author's original figure of R&N §16.3.</span></figcaption>
 </figure>
 
+**多屬性效用：當一個結果有好幾個面向（價格、品質、等待時間…），怎麼壓成一個效用？（§16.4）**
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="多屬性效用。左半講支配:兩個方案 A 與 B,各有三個屬性 價格、品質、等待。若 A 在每個屬性都不比 B 差、且至少一項更好,A 就嚴格支配 B,不必算出確切效用就能直接刪掉 B。不確定時改用隨機支配,比的是累積分布。右半講偏好獨立:當各屬性彼此偏好獨立(互相偏好獨立 MPI),整體價值函數就能加法分解成各屬性分價值的加權總和 V 等於 w1 乘 V1 加 w2 乘 V2 加 w3 乘 V3。下方一句:支配先免費剪枝,剩下的再用加權總和比較。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">多屬性效用：① 支配先剪枝　② 偏好獨立 → 加權總和</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<!-- left: dominance -->
+<text x="186" y="58" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">① 支配 Dominance（免算效用就剪枝）</text>
+<rect x="40" y="72" width="292" height="150" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="70" y="96" fill="#8892b0" font-size="11">屬性</text>
+<text x="160" y="96" text-anchor="middle" fill="#9cc0ff" font-size="11">價格↓</text>
+<text x="228" y="96" text-anchor="middle" fill="#9cc0ff" font-size="11">品質↑</text>
+<text x="300" y="96" text-anchor="middle" fill="#9cc0ff" font-size="11">等待↓</text>
+<line x1="56" y1="104" x2="316" y2="104" stroke="#2A335E"/>
+<text x="62" y="128" fill="#34C759" font-size="12" font-weight="700">方案 A</text>
+<text x="160" y="128" text-anchor="middle" fill="#bfe8c9" font-size="11">$$</text>
+<text x="228" y="128" text-anchor="middle" fill="#bfe8c9" font-size="11">高</text>
+<text x="300" y="128" text-anchor="middle" fill="#bfe8c9" font-size="11">短</text>
+<text x="62" y="156" fill="#e39a95" font-size="12" font-weight="700">方案 B</text>
+<text x="160" y="156" text-anchor="middle" fill="#efb0ab" font-size="11">$$$</text>
+<text x="228" y="156" text-anchor="middle" fill="#efb0ab" font-size="11">低</text>
+<text x="300" y="156" text-anchor="middle" fill="#efb0ab" font-size="11">長</text>
+<line x1="56" y1="168" x2="316" y2="168" stroke="#2A335E"/>
+<text x="186" y="190" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">A 每項都不比 B 差、且更好 → A 嚴格支配 B</text>
+<text x="186" y="210" text-anchor="middle" fill="#e6cf92" font-size="10">不確定時用「隨機支配」比累積分布</text>
+<!-- right: additive -->
+<text x="532" y="58" text-anchor="middle" fill="#9fd9b0" font-size="12" font-weight="700">② 偏好獨立 → 加法分解</text>
+<rect x="356" y="72" width="328" height="150" rx="10" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="520" y="104" text-anchor="middle" fill="#c9d2f0" font-size="11">各屬性彼此「互相偏好獨立」(MPI) 時，</text>
+<text x="520" y="124" text-anchor="middle" fill="#c9d2f0" font-size="11">整體價值可攤成各屬性分價值的加權和：</text>
+<rect x="396" y="138" width="248" height="40" rx="8" fill="#2a2140" stroke="#F2C14E"/>
+<text x="520" y="164" text-anchor="middle" fill="#f0d88a" font-size="14" font-weight="700">V(x) ＝ w₁V₁(x₁)＋w₂V₂(x₂)＋…</text>
+<text x="520" y="200" text-anchor="middle" fill="#e6cf92" font-size="10">權重 wᵢ ＝ 各屬性的相對重要性；賭局版 → 乘法效用</text>
+<!-- bottom -->
+<rect x="40" y="236" width="644" height="34" rx="8" fill="#101838" stroke="#2A335E"/>
+<text x="362" y="258" text-anchor="middle" fill="#8892b0" font-size="11">先用支配免費剪掉爛選項；剩下的若屬性偏好獨立，就用加權總和比，不必問一堆兩兩賭局。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>多屬性效用</strong>：結果常有好幾個面向，硬要人對每種組合排序不切實際。兩個工具讓它可算：<strong style="color:#34C759">① 支配</strong>——若方案 A 在<strong>每個</strong>屬性都不比 B 差、且至少一項更好，A <strong>嚴格支配</strong> B，免算效用就能刪掉 B（不確定時改用比累積分布的<strong>隨機支配</strong>）；<strong style="color:#F2C14E">② 偏好獨立</strong>——當各屬性<strong>互相偏好獨立（MPI）</strong>，整體價值就能<strong>加法分解</strong>成各屬性分價值的加權總和 <strong style="color:#f0d88a">V(x)＝Σwᵢ Vᵢ(xᵢ)</strong>（賭局/不確定版則分解成乘法效用）。先剪枝、再加權，把「對無數組合排序」縮成「定幾個權重」。<span class="en">Multiattribute utility. Outcomes usually have several dimensions; ranking every combination by hand is hopeless. Two tools make it tractable: <strong>(1) Dominance</strong> — if A is no worse than B on <em>every</em> attribute and strictly better on at least one, A <em>strictly dominates</em> B and can be pruned without computing utility (under uncertainty, use <em>stochastic dominance</em> on the cumulative distributions); <strong>(2) Preference independence</strong> — when attributes are <em>mutually preferentially independent (MPI)</em>, overall value decomposes <em>additively</em> into a weighted sum of per-attribute values V(x)=ΣwᵢVᵢ(xᵢ) (the lottery version decomposes into a multiplicative utility). Prune first, then weight — turning "rank infinitely many bundles" into "set a few weights." Author's original figure of R&N §16.4.</span></figcaption>
+</figure>
+
 **情報的價值（VOI）＝它讓你改變決定、因而多賺的期望效用**——決策網路把這一切接起來：
 
 <figure class="lesson-hero" style="margin:12px 0">
@@ -210,6 +252,56 @@ links: []
 </g>
 </svg>
 <figcaption>↑ <strong>決策網路</strong>用三種節點把問題畫清楚：<strong style="color:#3B6EF2">機率節點</strong>（橢圓，不確定狀態如天氣）、<strong style="color:#34C759">決策節點</strong>（方形，你能選的行動）、<strong style="color:#F2C14E">效用節點</strong>（菱形，結果的好壞）。<strong>情報價值 VOI</strong>＝「先查情報再決定」比「直接決定」多賺的期望效用；**若情報不會改變你的選擇，它的價值＝0**。理性代理只在 <strong style="color:#34C759">VOI > 情報成本</strong> 時才付錢去查——這正是「該不該先查清楚再決定」的那把尺。<span class="en">A decision network draws the problem with three node types: chance nodes (ovals, uncertain states like weather), decision nodes (rectangles, actions you choose), and utility nodes (diamonds, how good an outcome is). VOI = the extra expected utility of "gather info, then decide" over "decide now"; if the info wouldn't change your choice, its value is 0. A rational agent pays for information only when VOI > its cost — the ruler for "should I check first before deciding." Author's original figure of R&N §16.5–16.6.</span></figcaption>
+</figure>
+
+**決策論專家系統：把 MEU／VOI 變成真實世界的決策支援流程（§16.7）**
+
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="決策論專家系統的建置流程,以醫療 主動脈窄縮 為例,六個步驟串成一條管線。第一步建因果模型,把所有症狀、疾病、治療、結果的定性關係畫成圖。第二步簡化成定性決策網路,刪掉跟決策無關的變數。第三步填機率,來自資料、文獻或專家。第四步填效用,醫療用品質調整壽命年 QALY 與微死亡率 micromort 當單位。第五步輸入病患證據並評估網路,取最大期望效用得到最佳治療。第六步做敏感度分析,看決策對機率與效用的小幅變動是否穩健,穩健才採信,否則回頭補資料。下方一句:專家系統不是給一個答案,而是給一個可檢查、可做敏感度分析的決策網路。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">決策論專家系統：六步建一個「可檢查」的決策網路（醫療例：主動脈窄縮）</text>
+<defs><marker id="es15" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif" font-size="10.5">
+<!-- 6 pipeline boxes in two rows -->
+<rect x="28" y="58" width="150" height="58" rx="9" fill="#13203f" stroke="#3B6EF2"/>
+<text x="103" y="80" text-anchor="middle" fill="#9cc0ff" font-size="11" font-weight="700">① 建因果模型</text>
+<text x="103" y="98" text-anchor="middle" fill="#c9d2f0">症狀·疾病·治療·結果</text>
+<text x="103" y="111" text-anchor="middle" fill="#8892b0" font-size="9">定性關係全畫出</text>
+<path d="M178,87 H206" stroke="#8892b0" stroke-width="2" marker-end="url(#es15)"/>
+<rect x="208" y="58" width="150" height="58" rx="9" fill="#13203f" stroke="#3B6EF2"/>
+<text x="283" y="80" text-anchor="middle" fill="#9cc0ff" font-size="11" font-weight="700">② 簡化為決策網路</text>
+<text x="283" y="98" text-anchor="middle" fill="#c9d2f0">刪與決策無關的變數</text>
+<text x="283" y="111" text-anchor="middle" fill="#8892b0" font-size="9">定性 → 可評估</text>
+<path d="M358,87 H386" stroke="#8892b0" stroke-width="2" marker-end="url(#es15)"/>
+<rect x="388" y="58" width="150" height="58" rx="9" fill="#2a2140" stroke="#F2C14E"/>
+<text x="463" y="80" text-anchor="middle" fill="#f0d88a" font-size="11" font-weight="700">③ 填機率</text>
+<text x="463" y="98" text-anchor="middle" fill="#e6cf92">資料／文獻／專家</text>
+<text x="463" y="111" text-anchor="middle" fill="#8892b0" font-size="9">P(結果│治療,狀態)</text>
+<path d="M538,87 H566" stroke="#8892b0" stroke-width="2" marker-end="url(#es15)"/>
+<rect x="540" y="58" width="152" height="58" rx="9" fill="#2a2140" stroke="#F2C14E"/>
+<text x="616" y="80" text-anchor="middle" fill="#f0d88a" font-size="11" font-weight="700">④ 填效用</text>
+<text x="616" y="98" text-anchor="middle" fill="#e6cf92">QALY／micromort</text>
+<text x="616" y="111" text-anchor="middle" fill="#8892b0" font-size="9">把生命/健康換成效用</text>
+<!-- row 2 -->
+<path d="M616,116 V134" stroke="#8892b0" stroke-width="2" marker-end="url(#es15)"/>
+<rect x="388" y="136" width="304" height="58" rx="9" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="540" y="158" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">⑤ 輸入病患證據 → 評估網路取 MEU</text>
+<text x="540" y="176" text-anchor="middle" fill="#bfe8c9">算出期望效用最高的治療方案</text>
+<text x="540" y="189" text-anchor="middle" fill="#8892b0" font-size="9">= 前面 MEU／決策網路那套直接上場</text>
+<path d="M388,165 H360 V165" stroke="#8892b0" stroke-width="2"/>
+<path d="M386,165 H360" stroke="#8892b0" stroke-width="2" marker-end="url(#es15)"/>
+<rect x="28" y="136" width="330" height="58" rx="9" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="193" y="158" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">⑥ 敏感度分析（關鍵一步）</text>
+<text x="193" y="176" text-anchor="middle" fill="#bfe8c9">機率/效用小幅變動，決策會翻盤嗎？</text>
+<text x="193" y="189" text-anchor="middle" fill="#e39a95" font-size="9">穩健 → 採信；會翻 → 回頭補資料</text>
+<!-- footer -->
+<rect x="28" y="212" width="664" height="68" rx="10" fill="#101838" stroke="#2A335E"/>
+<text x="360" y="234" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">核心洞見</text>
+<text x="360" y="254" text-anchor="middle" fill="#c9d2f0" font-size="10.5">專家系統給的不是「一個神諭式答案」，而是一個<tspan fill="#f0d88a" font-weight="700">可檢查、可做敏感度分析</tspan>的決策網路。</text>
+<text x="360" y="272" text-anchor="middle" fill="#8892b0" font-size="10">決策穩不穩，比決策本身更重要——這正是「可信賴決策支援」的精神。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>決策論專家系統</strong>（R&N 以醫療「主動脈窄縮」診療為例）：把前面所有工具組成一條**真實世界決策支援管線**——① 建**因果模型**（症狀·疾病·治療·結果的定性關係）→ ② 簡化成**定性決策網路**（刪與決策無關的變數）→ ③ 填**機率**（資料／文獻／專家）→ ④ 填**效用**（醫療用 <strong>QALY</strong> 品質調整壽命年、<strong>micromort</strong> 百萬分之一死亡率當單位，把生命與健康換算成效用）→ ⑤ 輸入病患證據、**評估網路取 MEU** 得最佳治療 → ⑥ **敏感度分析**：若機率／效用小幅變動就讓決策翻盤，代表還不能採信、得回頭補資料。<strong style="color:#f0d88a">關鍵洞見</strong>：專家系統給的不是神諭式答案，而是一個**可檢查、可做敏感度分析**的決策網路——決策穩不穩，比答案本身更重要。<span class="en">Decision-theoretic expert systems (R&N's medical example: aortic coarctation). The whole chapter's tools become a real-world decision-support pipeline: (1) build a <strong>causal model</strong> (qualitative links among symptoms, disorders, treatments, outcomes); (2) simplify to a <strong>qualitative decision network</strong> (drop variables irrelevant to the decision); (3) assign <strong>probabilities</strong> (data / literature / experts); (4) assign <strong>utilities</strong> — medicine uses <strong>QALYs</strong> (quality-adjusted life years) and <strong>micromorts</strong> (one-in-a-million chance of death) to turn life and health into utility; (5) enter the patient's evidence and <strong>evaluate the network for MEU</strong> → best treatment; (6) <strong>sensitivity analysis</strong>: if small changes in probabilities/utilities flip the decision, it isn't yet trustworthy — go back and gather more data. Key insight: the system delivers not an oracle's answer but a <em>checkable</em> decision network on which you can run sensitivity analysis — whether the decision is <em>robust</em> matters more than the decision itself. Author's original figure of R&N §16.7.</span></figcaption>
 </figure>
 
 **🦞 真實演練：5A10 的週末抉擇——擺攤賣龍蝦堡，還是在家複習？（MEU ＋ VOI）**
@@ -279,7 +371,7 @@ Ch15 is the book's hinge from *knowing the world* to *what to do*. All the earli
 :::
 
 ::: src
-出處 Source：AIMA 3rd ed. §16.1–16.6 及作者觀點整合（MEU→agent 工具選擇、VOI→「要不要多檢索」、效用公理→trustworthy 一致性 為作者原創論述，非 R&N 原文）。Author's synthesis based on R&N §16.1–16.6; the agent/tool-use, retrieval-VOI, and consistency bridges are the author's original framing.
+出處 Source：AIMA 3rd ed. §16.1–16.7 及作者觀點整合（MEU→agent 工具選擇、VOI→「要不要多檢索」、效用公理→trustworthy 一致性 為作者原創論述，非 R&N 原文）。Author's synthesis based on R&N §16.1–16.7; the agent/tool-use, retrieval-VOI, and consistency bridges are the author's original framing.
 :::
 
 ## 互動視覺化導覽 · Interactive Visualisation Guide
@@ -301,7 +393,7 @@ The jsurrea Making-Simple-Decisions module (MIT) covers §16.1–16.6 with seven
 :::
 
 ::: src
-出處 Source：jsurrea, *AIMA Visualizations*, Making Simple Decisions（chapter-15-simple-decisions），開源 MIT，`github.com/jsurrea/aima-visualizations`。章內容對應 AIMA 3rd ed. 第 16 章（4th ed. 第 15 章）。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch16 (4th-ed Ch15).
+出處 Source：jsurrea, *AIMA Visualizations*, Making Simple Decisions（chapter-15-simple-decisions），開源 MIT，`github.com/jsurrea/aima-visualizations`。章內容對應 AIMA 3rd ed. 第 16 章（4th ed. 第 15 章）。注意：jsurrea 的「§16.7 未知偏好與關機問題」是 4th-ed 新增的輔助賽局／off-switch 主題，與本卡正文教的 3rd-ed §16.7「決策論專家系統」不同主題，兩者互補並列。Open-source MIT; author's paraphrase. Content corresponds to R&N 3rd-ed Ch16 (4th-ed Ch15). Note: jsurrea's "§16.7 Unknown Preferences & Off-Switch" is the 4th-ed assistance-game/off-switch topic, distinct from the 3rd-ed §16.7 "Decision-Theoretic Expert Systems" taught in the body above — the two are complementary.
 :::
 
 **動畫互動 · Live Interactive**——下面直接嵌入 Ch15 互動頁，可當場操作（§16.1–16.6）；右上角「中」鈕可切換中英：
