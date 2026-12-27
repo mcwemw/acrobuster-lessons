@@ -289,6 +289,63 @@ Ch9 是把 Ch8 的「能寫出量化知識」變成「能真的從中推論」�
 >
 > **Point（結論）**：把「用哪台引擎」換成「**資料 vs 目標、全部 vs 單一、終止 vs 完備**」三問，引擎自己浮出來。而**三者底層都是提升＋合一**——差別只在搜尋的方向與組織。
 
+把上面的 PREP 選型論述畫成**決策流程圖**：從左邊的任務出發、依序問三句話，每問一個「是」就岔到對應的引擎（右欄），一路問到底自然落在解消反駁：
+
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 344" width="100%" role="img" aria-label="選推論引擎決策流程圖。從拿到一階推論任務出發,依序問三件事。問① 要所有衍生後果都維護嗎(資料驅動、事實一直進來、eager push)?是→前向鏈結 9.3 Datalog,多項式終止但會算你沒問的事實。否則往下問② 只回答單一窄查詢嗎(目標驅動、只算相關、lazy pull)?是→後向鏈結 9.4 Prolog,只碰相關子句但可能無窮遞迴。否則問③ 要通用完備的證明程序、或要證不存在這種需要反駁的命題嗎(否定目標找空子句 ⊥)?→解消反駁 9.5,反駁完備 ⊥ 等價於蘊涵,但目標不成立時可能不停機。底部:三台引擎底層都是 lifting 提升加合一,差別只在搜尋的方向與組織;表達力、完備性、可終止性三者不可兼得,因為一階蘊涵只半可判定。">
+<rect x="0" y="0" width="720" height="344" rx="14" fill="#0F1535"/>
+<text x="360" y="25" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">選推論引擎：三問 → 前向／後向／解消</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<defs><marker id="pe" markerWidth="11" markerHeight="11" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#9aa3cf"/></marker></defs>
+<!-- start -->
+<rect x="30" y="38" width="320" height="28" rx="8" fill="#131a3d" stroke="#6b76a8"/>
+<text x="190" y="56" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">拿到一階推論任務 → 先問三件事</text>
+<path d="M190,66 V80" fill="none" stroke="#9aa3cf" stroke-width="2" marker-end="url(#pe)"/>
+<!-- Q1 -->
+<rect x="30" y="82" width="320" height="50" rx="10" fill="#2a2416" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="190" y="102" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">① 要維護「所有」衍生後果嗎？（資料驅動）</text>
+<text x="190" y="120" text-anchor="middle" fill="#cdd5f0" font-size="9.5">事實一直進來 · eager／push · 物化視圖</text>
+<!-- Q1 yes -> forward -->
+<path d="M350,100 H388" fill="none" stroke="#9aa3cf" stroke-width="2" marker-end="url(#pe)"/>
+<text x="369" y="94" text-anchor="middle" fill="#7ee0a0" font-size="9" font-weight="700">是</text>
+<rect x="392" y="80" width="300" height="52" rx="10" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="542" y="100" text-anchor="middle" fill="#4FC3F7" font-size="11.5" font-weight="700">前向鏈結 §9.3 · Datalog</text>
+<text x="542" y="117" text-anchor="middle" fill="#cfe8d6" font-size="9">多項式終止，但會算出你沒問的事實</text>
+<!-- Q1 no -> Q2 -->
+<path d="M190,132 V148" fill="none" stroke="#9aa3cf" stroke-width="2" marker-end="url(#pe)"/>
+<text x="202" y="145" text-anchor="start" fill="#e39a95" font-size="9" font-weight="700">否</text>
+<!-- Q2 -->
+<rect x="30" y="150" width="320" height="50" rx="10" fill="#2a2416" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="190" y="170" text-anchor="middle" fill="#F2C14E" font-size="11" font-weight="700">② 只想回答「單一」窄查詢嗎？（目標驅動）</text>
+<text x="190" y="188" text-anchor="middle" fill="#cdd5f0" font-size="9.5">KB 大、查詢窄 · lazy／pull · 只算相關</text>
+<!-- Q2 yes -> backward -->
+<path d="M350,168 H388" fill="none" stroke="#9aa3cf" stroke-width="2" marker-end="url(#pe)"/>
+<text x="369" y="162" text-anchor="middle" fill="#7ee0a0" font-size="9" font-weight="700">是</text>
+<rect x="392" y="148" width="300" height="52" rx="10" fill="#101c3a" stroke="#34C759" stroke-width="1.5"/>
+<text x="542" y="168" text-anchor="middle" fill="#34C759" font-size="11.5" font-weight="700">後向鏈結 §9.4 · Prolog</text>
+<text x="542" y="185" text-anchor="middle" fill="#cfe8d6" font-size="9">只碰相關子句，但可能無窮遞迴（左遞迴）</text>
+<!-- Q2 no -> Q3 -->
+<path d="M190,200 V216" fill="none" stroke="#9aa3cf" stroke-width="2" marker-end="url(#pe)"/>
+<text x="202" y="213" text-anchor="start" fill="#e39a95" font-size="9" font-weight="700">否</text>
+<!-- Q3 -->
+<rect x="30" y="218" width="320" height="50" rx="10" fill="#2a2416" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="190" y="238" text-anchor="middle" fill="#F2C14E" font-size="10.5" font-weight="700">③ 要通用完備／證「不存在」（需反駁）？</text>
+<text x="190" y="256" text-anchor="middle" fill="#cdd5f0" font-size="9.5">否定目標 → 化 CNF → 找空子句 ⊥</text>
+<!-- Q3 -> resolution -->
+<path d="M350,243 H388" fill="none" stroke="#9aa3cf" stroke-width="2" marker-end="url(#pe)"/>
+<rect x="392" y="216" width="300" height="52" rx="10" fill="#101c3a" stroke="#E74238" stroke-width="1.5"/>
+<text x="542" y="236" text-anchor="middle" fill="#f0a9a4" font-size="11.5" font-weight="700">解消反駁 §9.5</text>
+<text x="542" y="253" text-anchor="middle" fill="#cfe8d6" font-size="9">反駁完備 ⊥⟺蘊涵，但不成立時可能不停機</text>
+<!-- bottom banners -->
+<rect x="30" y="280" width="662" height="26" rx="8" fill="#131a3d" stroke="#2A335E"/>
+<text x="361" y="297" text-anchor="middle" fill="#cfe8d6" font-size="10" font-weight="700">三台引擎底層都是提升（lifting）＋合一，差別只在搜尋的方向與組織</text>
+<rect x="30" y="310" width="662" height="24" rx="8" fill="#1a1230" stroke="#2A335E"/>
+<text x="361" y="326" text-anchor="middle" fill="#e39a95" font-size="9.5" font-weight="700">表達力 × 完備性 × 可終止性：三者不可兼得（一階蘊涵只「半可判定」）</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">選推論引擎＝依序問三句話：要所有後果（前向）？只要單一答案（後向）？要完備或要證「不存在」（解消）？三者底層都是提升＋合一，差別只在搜尋方向；而表達力、完備性、可終止性不可兼得。<span class="en">Picking an engine = ask three questions in order: all consequences (forward)? a single answer (backward)? completeness or proving "does not exist" (resolution)? All three rest on lifting + unification, differing only in search direction — and expressiveness, completeness, and termination can't all be had at once.</span></figcaption>
+</figure>
+
 > **一個我想接起來的橋：lifting 就是 lazy／on-demand binding 的祖先，解消反駁就是「反證找 ⊥」驗證紀律的祖先。** 命題化（把整個 KB ground 出來）在生成式時代的對應，是「把整個知識庫塞進 prompt」——必然爆 context；lifting（只綁證明需要的那一步）則對應 **RAG 的 retrieve-top-k-and-bind**：別物化全部，只取回並綁定相關的。而解消「假設反面、推出矛盾」是**反證法機械化**，正是我做驗證時「**別急著確認它對，去找能打死它的反例**」那條 X-driven 紀律的邏輯祖先。最後那個**半可判定**的誠實限制也要帶走：一個推論迴圈在**不可答**的查詢上可能永不停機——所以 agent 要配**資源上限**，把「還沒答出來」和「答案是否」**分開**，不要把不停機誤讀成否定。
 >
 > 這條「命題化→lifting→合一綁定」與「解消→反證→X-driven 驗證」的線，是我把 Ch9 接回自己 **檢索（RAG）× 可信推論** 研究的主軸。
