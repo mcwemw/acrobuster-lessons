@@ -548,9 +548,9 @@ The jsurrea CSP module (MIT) covers §6.1–6.5 with five panels matching the fo
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch6；解答為作者依 AIMA §6.1–6.5 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch6。**出處分級（2026-12-28 核對）**：6.1／6.2／6.9／6.11 **四題題庫皆有官方作者解 authorsanswer**，本卡解已逐一比對、**與官方一致**（6.1 的 18／768／0、6.11 的 AC-3 傳播到 Q 清空等關鍵結果皆同）。
 
-**練習 6.1 — 澳洲地圖著色有幾組解？四色？二色？**
+**練習 6.1 — 澳洲地圖著色有幾組解？四色？二色？** 〔✅ 官方作者解 authorsanswer〕
 
 > **先搞懂題目:澳洲地圖是什麼、怎麼「著色」。** 澳洲本土分成 6 個區塊——西澳 **WA**、北領地 **NT**、南澳 **SA**、昆士蘭 **Q**、新南威爾斯 **NSW**、維多利亞 **V**,外加一個離島塔斯馬尼亞 **T**,共 7 區。所謂「著色」就是**替每一區塗上一個顏色,規矩只有一條:任何兩個共用邊界(相鄰)的區不能同色**——這樣地圖上鄰邦才分得開。寫成 CSP 就是:**變數**＝7 個區、**值域**＝手上可用的幾種顏色、**約束**＝每對相鄰區「顏色不同」。相鄰關係共 **9 條**:WA–NT、WA–SA、NT–SA、NT–Q、SA–Q、SA–NSW、SA–V、Q–NSW、NSW–V;**T 不與任何大陸區相鄰**。把它畫成約束圖,立刻看出三個關鍵長相:**WA–NT–SA 兩兩相鄰 ＝ 一個三角形(K₃)**、**SA 一口氣連了 5 個鄰居(最忙的樞紐)**、**T 是孤立點**。解有幾組,就看你手上**給幾種顏色**。
 
@@ -590,7 +590,7 @@ The jsurrea CSP module (MIT) covers §6.1–6.5 with five panels matching the fo
 > **二色:白話說明為什麼是 0 組。** 想像只給你**兩種顏色**去塗 WA、NT、SA 這三個「兩兩都相鄰」的區:先塗 WA(第 1 色);NT 跟 WA 相鄰,只能用第 2 色;輪到 SA——它**同時**跟 WA、NT 都相鄰,必須跟這兩者都不同色,可是兩種顏色已經被 WA、NT 用光了,**沒有第 3 色可選**。三個兩兩相鄰的區,天生就至少需要 3 種顏色(這就是「K₃ 不可能 2 著色」)。所以整張澳洲地圖只給 2 色 → **0 組解**,連搜尋都不用開。<br>
 > 教學點:解數由**約束圖的結構**決定——三角形鎖死二色、SA 的高連結度(degree 5)讓它是天然的 cutset 與 MRV 首選。
 
-**練習 6.2 — 在 n×n 棋盤放 k 個互不攻擊的騎士(knight),如何形式化成 CSP？再用區域搜尋求「能放最多」。**
+**練習 6.2 — 在 n×n 棋盤放 k 個互不攻擊的騎士(knight),如何形式化成 CSP？再用區域搜尋求「能放最多」。** 〔✅ 官方作者解 authorsanswer〕
 
 > **先看題目:騎士(knight)怎麼走、什麼叫「互相攻擊」。** 西洋棋的騎士走「日」字形 L 步——橫 2 直 1、或橫 1 直 2,從一格出發一次有 **8 個落點**(見下圖紅格)。兩個騎士「互相攻擊」就是:其中一個能一步跳到另一個身上。所以「放 k 個互不攻擊的騎士」＝ 在 n×n 盤上擺 k 個騎士,使**任兩個都不差一個 L 步**。
 
@@ -641,14 +641,14 @@ The jsurrea CSP module (MIT) covers §6.1–6.5 with five panels matching the fo
 
 > **一句話總結:** 固定 k 個 ＝ 標準 CSP(變數＝騎士、值域＝格子、約束＝不同格＋非 L 步);「放最多」＝ 把它當最佳化、用 min-conflicts 局部搜尋,並用 **⌈n²/2⌉(同色格上限)** 當對答案的標尺。
 
-**練習 6.9 — 為什麼「選最受限的變數、卻選最不設限的值」是好啟發式？**
+**練習 6.9 — 為什麼「選最受限的變數、卻選最不設限的值」是好啟發式？** 〔✅ 官方作者解 authorsanswer〕
 
 > 兩者**故意反向**,而且都對:<br>
 > **MRV(選最受限變數＝剩餘合法值最少):fail-first。** 若某變數只剩 1–2 個值,先指派它——要嘛成功(順便剪掉其餘),要嘛**立刻失敗**,在樹根附近就砍掉大子樹,而不是指派一堆別的變數、走很深才發現死路再全部回溯。選最受限變數＝**最小化搜尋樹的分支因子**。<br>
 > **LCV(選最不設限值＝排除鄰居選項最少的值):succeed-first。** 一旦**決定**要賦值某變數,你只需要**一個**值成功即可;所以先試**讓鄰居保留最多選項**的值,最大化「這步能延伸成完整解、不必回溯」的機率。<br>
 > **為什麼不對稱?** 選變數是「先問哪一題」——問最會卡的(fail-first,好剪枝);選值是「先試哪個答案」——試最可能成功的(succeed-first,因為一個就夠)。合起來:**把樹變窄,再走最可能開花結果的那一枝。**
 
-**練習 6.11 — 用 AC-3 證明弧相容能偵測出局部賦值 WA=green、V=red 的不一致。**
+**練習 6.11 — 用 AC-3 證明弧相容能偵測出局部賦值 WA=green、V=red 的不一致。** 〔✅ 官方作者解 authorsanswer〕
 
 > 固定 `WA={green}`、`V={red}`,其餘 `{red,green,blue}`,跑 AC-3 傳播:<br>
 > ① `WA=green` → 鄰居 NT、SA 去掉 green → NT{red,blue}、SA{red,blue}。<br>
@@ -702,11 +702,11 @@ The jsurrea CSP module (MIT) covers §6.1–6.5 with five panels matching the fo
 </figure>
 
 ::: en
-Questions from the open-source **aimacode/aima-exercises (MIT)** Ch6; answers are the author's own derivations from AIMA §6.1–6.5. **6.1 — Australia solution counts.** Key structure: WA–NT–SA form a triangle (K₃); SA also borders Q, NSW, V (degree 5); T is disconnected. *Three colours:* fix SA (3), the path WA–NT–Q–NSW–V must each differ from SA (2 colours left) and from neighbours — a 5-node path 2-coloured has exactly 2 proper colourings, so mainland = 3×2 = 6; Tasmania ×3 → **18**. *Four colours:* SA (4); path with 3 remaining colours = 3·2⁴ = 48; mainland = 4×48 = 192; T ×4 → **768**. *Two colours:* the triangle WA–NT–SA is not 2-colourable → **0**. Lesson: solution counts follow the constraint-graph structure — the triangle kills 2-colouring, and SA's high degree makes it the natural cutset / MRV pick. **6.2 — k non-attacking knights as a CSP.** Variables = the k knights; domain of each = all n² squares; binary constraints: distinct squares, and no two squares a knight's-move apart (8 L-offsets). Max knights via local search: states = any placement; ACTIONS = add a knight on an empty non-attacked square / remove / move; RESULT applies it; maximise (knights − attacking-pairs penalty) via min-conflicts/hill-climbing with random restarts. Sanity check: knights always move to the opposite colour, so all-same-colour placement is attack-free, bound ⌈n²/2⌉. **6.9 — Most-constrained variable, least-constraining value.** MRV (fewest legal values) is *fail-first*: assign the variable most likely to fail now, pruning big subtrees near the root instead of deep after wasted work — it minimises the branching factor. LCV (rules out fewest neighbour choices) is *succeed-first*: once committed to a variable you need only *one* value to work, so try the one that keeps the subproblem most solvable. Asymmetric on purpose: pick the *variable* to fail fast (prune), the *value* to succeed fast (one suffices) — narrow the tree, then walk the branch most likely to bear fruit. **6.11 — AC-3 detects WA=green, V=red.** Fix WA={green}, V={red}; propagate: WA⇒NT,SA drop green; V⇒SA,NSW drop red ⇒ SA={blue}; SA={blue}⇒NT={red}, NSW={green}, Q drops blue; NT={red}⇒Q={green}; revising arc (Q,NSW) — Q={green} has no support in NSW={green} ⇒ **Q empties to ∅**. AC-3 returns failure: arc consistency proves the partial assignment unsolvable **without any backtracking** — propagation turning a would-be deep contradiction into a single domain wipe-out.
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch6. **Provenance (checked 2026-12-28):** 6.1, 6.2, 6.9, 6.11 **all have official author solutions (authorsanswer)** and this card's answers were checked against them and **match** (18/768/0 for 6.1, the AC-3 domain-wipe for 6.11, etc.). **6.1 — Australia solution counts.** Key structure: WA–NT–SA form a triangle (K₃); SA also borders Q, NSW, V (degree 5); T is disconnected. *Three colours:* fix SA (3), the path WA–NT–Q–NSW–V must each differ from SA (2 colours left) and from neighbours — a 5-node path 2-coloured has exactly 2 proper colourings, so mainland = 3×2 = 6; Tasmania ×3 → **18**. *Four colours:* SA (4); path with 3 remaining colours = 3·2⁴ = 48; mainland = 4×48 = 192; T ×4 → **768**. *Two colours:* the triangle WA–NT–SA is not 2-colourable → **0**. Lesson: solution counts follow the constraint-graph structure — the triangle kills 2-colouring, and SA's high degree makes it the natural cutset / MRV pick. **6.2 — k non-attacking knights as a CSP.** Variables = the k knights; domain of each = all n² squares; binary constraints: distinct squares, and no two squares a knight's-move apart (8 L-offsets). Max knights via local search: states = any placement; ACTIONS = add a knight on an empty non-attacked square / remove / move; RESULT applies it; maximise (knights − attacking-pairs penalty) via min-conflicts/hill-climbing with random restarts. Sanity check: knights always move to the opposite colour, so all-same-colour placement is attack-free, bound ⌈n²/2⌉. **6.9 — Most-constrained variable, least-constraining value.** MRV (fewest legal values) is *fail-first*: assign the variable most likely to fail now, pruning big subtrees near the root instead of deep after wasted work — it minimises the branching factor. LCV (rules out fewest neighbour choices) is *succeed-first*: once committed to a variable you need only *one* value to work, so try the one that keeps the subproblem most solvable. Asymmetric on purpose: pick the *variable* to fail fast (prune), the *value* to succeed fast (one suffices) — narrow the tree, then walk the branch most likely to bear fruit. **6.11 — AC-3 detects WA=green, V=red.** Fix WA={green}, V={red}; propagate: WA⇒NT,SA drop green; V⇒SA,NSW drop red ⇒ SA={blue}; SA={blue}⇒NT={red}, NSW={green}, Q drops blue; NT={red}⇒Q={green}; revising arc (Q,NSW) — Q={green} has no support in NSW={green} ⇒ **Q empties to ∅**. AC-3 returns failure: arc consistency proves the partial assignment unsolvable **without any backtracking** — propagation turning a would-be deep contradiction into a single domain wipe-out.
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch6 ex_1 / ex_2 / ex_9 / ex_11（2026-12-08 閱覽）；解答為作者原創,依 AIMA §6.1–6.5 概念推導。澳洲三色 18 組為 AIMA 標準結果。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch6 ex_1 / ex_2 / ex_9 / ex_11（2026-12-08 閱覽，2026-12-28 核對官方解狀態）；**四題題庫皆有官方作者解 authorsanswer，本卡解已比對、與官方一致**。澳洲三色 18 組／四色 768／二色 0 為 AIMA 官方結果。Questions © aima-exercises (MIT); all four match official authorsanswer.
 :::
 
 ## 一句話帶走 · Takeaway

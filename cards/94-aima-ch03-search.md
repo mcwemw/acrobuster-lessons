@@ -254,20 +254,20 @@ The jsurrea AIMA Visualizations site (chapter-03, MIT) covers §3.1–3.6 with s
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）**；解答為作者原創（該題庫 Ch3 尚無社群解答）。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch3。**出處分級（2026-12-28 核對）**：3.1／3.31 題庫**有官方作者解 authorsanswer**，本卡解已比對、**與官方一致**；3.3 題庫**僅有社群解（community）、無官方解**，本卡解為作者依 AIMA §3.1–3.6 概念推導。
 
-**練習 3.1 — 為什麼 problem formulation 必須在 goal formulation 之後？**
+**練習 3.1 — 為什麼 problem formulation 必須在 goal formulation 之後？** 〔✅ 官方作者解 authorsanswer〕
 
 > 因為「目標」決定了哪些世界細節**值得被建模**。goal formulation 挑定「什麼狀態算成功」；在此之前，你無從判斷該用多粗/多細的狀態表示、哪些動作相關、成本該怎麼量。先有目標（如「到 Bucharest」）才知道「城市層級的節點」就夠、不必建模油門角度。目標一換（如「觀光最多城市」），相關的狀態與動作就整組改變——所以形式化是**相對於某個目標**的最小抽象，順序不能反。
 
-**練習 3.3 — 機器人走迷宮：形式化並估狀態空間，再重構。**
+**練習 3.3 — 機器人走迷宮：形式化並估狀態空間，再重構。** 〔社群解 community；本卡解為作者推導〕
 
 > **(1) 原始形式化**：狀態 =（位置, 朝向∈{N,E,S,W}）；動作 = 轉向到某方位、前進到撞牆為止。若迷宮離散成 c 個可走格，狀態空間 ≈ **4c**（連續位置則無限）。<br>
 > **(2) 只在路口轉向**：既然只有在走廊交會處才需決策，狀態只保留「在哪個路口」＝ 4 ×（路口數），遠小於 4c。<br>
 > **(3) 動作＝往某方向走到下一個轉彎點**：這樣「朝向」不再是狀態的一部分（由動作隱含），狀態 = 路口本身，空間降到 **路口數**（去掉 ×4）。<br>
 > 教學點：**重構＝把與目標無關的細節抽掉**（連續位置→路口、消去朝向），在不丟解的前提下讓狀態空間數量級下降——呼應練習 3.1「形式化相對於目標」。
 
-**練習 3.31 — heuristic path algorithm：f(n) = (2−w)·g(n) + w·h(n)。何時完備？何時最優（h 可採納）？w=0,1,2 各是什麼搜尋？**
+**練習 3.31 — heuristic path algorithm：f(n) = (2−w)·g(n) + w·h(n)。何時完備？何時最優（h 可採納）？w=0,1,2 各是什麼搜尋？** 〔✅ 官方作者解 authorsanswer〕
 
 > 把式子除以 (2−w)（w<2）得 f′ = g + [w/(2−w)]·h，即**加權 A\***，對 h 的權重 ε = w/(2−w)。<br>
 > **w=0**：f=2g ∝ g → **UCS**（常數不影響排序）；完備且最優。<br>
@@ -277,11 +277,11 @@ The jsurrea AIMA Visualizations site (chapter-03, MIT) covers §3.1–3.6 with s
 > **最優性**：加權 A\* 在 ε≤1 時最優，即 w/(2−w) ≤ 1 → **w ≤ 1**。故 **0≤w≤1 最優**；1<w<2 為有界次優（解成本 ≤ ε × 最優）。
 
 ::: en
-Questions from the open-source **aimacode/aima-exercises (MIT)**; answers are the author's own (the bank has no community answers for Ch3). **3.1 — Why must problem formulation follow goal formulation?** The goal decides which world details are worth modelling: before fixing "what counts as success," you can't tell how coarse/fine a state representation to use, which actions matter, or how to measure cost. "Drive to Bucharest" makes city-level nodes sufficient; change the goal and the relevant states/actions change wholesale — formulation is the minimal abstraction *relative to a goal*. **3.3 — Robot in a maze.** (1) State = (position, heading∈{N,E,S,W}); size ≈ 4c for c discrete cells (infinite if continuous). (2) Decide only at junctions → state = junction, size = 4×(#junctions). (3) Action = "go in a direction to the next turning point" makes heading implicit → state = junction only, size = #junctions. Lesson: reformulation strips goal-irrelevant detail to cut the state space by orders of magnitude without losing solutions. **3.31 — Heuristic path algorithm f=(2−w)g+wh.** Dividing by (2−w) gives weighted A\* with weight ε=w/(2−w) on h. w=0 → UCS (complete, optimal); w=1 → A\* (complete, optimal if h admissible); w=2 → Greedy (generally neither). Complete for 0≤w<2 (g has positive weight); optimal for 0≤w≤1 (ε≤1); 1<w<2 is bounded-suboptimal.
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch3. **Provenance (checked 2026-12-28):** 3.1 and 3.31 **have official author solutions (authorsanswer)** and this card's answers match them; 3.3 has **only a community answer (no official)**, so that answer is author-derived from AIMA §3.1–3.6. **3.1 — Why must problem formulation follow goal formulation?** The goal decides which world details are worth modelling: before fixing "what counts as success," you can't tell how coarse/fine a state representation to use, which actions matter, or how to measure cost. "Drive to Bucharest" makes city-level nodes sufficient; change the goal and the relevant states/actions change wholesale — formulation is the minimal abstraction *relative to a goal*. **3.3 — Robot in a maze.** (1) State = (position, heading∈{N,E,S,W}); size ≈ 4c for c discrete cells (infinite if continuous). (2) Decide only at junctions → state = junction, size = 4×(#junctions). (3) Action = "go in a direction to the next turning point" makes heading implicit → state = junction only, size = #junctions. Lesson: reformulation strips goal-irrelevant detail to cut the state space by orders of magnitude without losing solutions. **3.31 — Heuristic path algorithm f=(2−w)g+wh.** Dividing by (2−w) gives weighted A\* with weight ε=w/(2−w) on h. w=0 → UCS (complete, optimal); w=1 → A\* (complete, optimal if h admissible); w=2 → Greedy (generally neither). Complete for 0≤w<2 (g has positive weight); optimal for 0≤w≤1 (ε≤1); 1<w<2 is bounded-suboptimal.
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch3 ex_1 / ex_3 / ex_31（2026-12-07 閱覽）；解答為作者原創，依 AIMA §3.1–3.6 概念推導。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch3：3.1（ex_1，**官方作者解 authorsanswer**）/ 3.3（ex_3，社群解）/ 3.31（ex_31，**官方解**）（2026-12-07 閱覽，2026-12-28 核對官方解狀態）。**3.1／3.31 本卡解已比對官方 authorsanswer、與官方一致**；3.3 題庫無官方解，本卡解為作者依 §3.1–3.6 推導。Questions © aima-exercises (MIT); 3.1/3.31 match official authorsanswer, 3.3 author-derived (community only).
 :::
 
 ## 一句話帶走 · Takeaway
