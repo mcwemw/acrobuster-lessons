@@ -418,15 +418,15 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 
 ## 練習題與解答 · Exercises & Answers
 
-**練習 12.1（3rd ed 13.1）— 從定義證明 `P(a | b∧a) = 1`。**
+**練習 12.1（3rd ed 13.1）— 從定義證明 `P(a | b∧a) = 1`。** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **解**：照條件機率定義 `P(a|b∧a) = P(a ∧ (b∧a)) / P(b∧a)`。而 `a ∧ b ∧ a ＝ a ∧ b ＝ b ∧ a`（合取冪等＋交換），所以分子＝分母＝`P(b∧a)`，比值＝**1**（前提 `P(b∧a)>0`）。白話：**「已知 b 且 a 成立」的前提裡已經放進 a，再問 a 當然必真。**
 
-**練習 12.2（3rd ed 13.2）— 用機率公理證明：離散隨機變數的機率分布必加總為 1。**
+**練習 12.2（3rd ed 13.2）— 用機率公理證明：離散隨機變數的機率分布必加總為 1。** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **解**：設變數 X 的值域 `{x_1,…,x_n}`，各值**互斥且窮盡**。窮盡 → `x_1∨…∨x_n` 恆真，由公理 `P(真)=1`。互斥 → 由加法公理（`P(A∨B)=P(A)+P(B)` 當 A、B 互斥）推廣，`P(x_1∨…∨x_n)=∑P(x_i)`。兩者合起來：`∑P(x_i)=1`。
 
-**練習 12.10（3rd ed 13.4）— 分賭本（Pascal, 1654）：擲骰，偶數 E 得分、奇數 O 得分，先到 7 分贏整鍋。賽局在 E 領先 4–2 時中止，該怎麼公平分？通式？**
+**練習 12.10（3rd ed 13.10）— 分賭本（Pascal, 1654）：擲骰，偶數 E 得分、奇數 O 得分，先到 7 分贏整鍋。賽局在 E 領先 4–2 時中止，該怎麼公平分？通式？** 〔✅ 官方作者解 authorsanswer，已比對一致（99/128 = 0.7734375）〕
 
 🦞 **解**：公平分法＝**按「若賽局繼續，各自最終獲勝的機率」分**。E 還差 `r=3` 分、O 還差 `s=5` 分，每回合各 1/2。最多再打 `r+s−1 = 7` 回合必分勝負；**E 獲勝 ⟺ 這 7 回合中 E 至少拿 3 分**（拿到 3 分就先攻頂）。故
 `P(E 贏) = Σ_{k=3}^{7} C(7,k)(1/2)⁷ = (35+35+21+7+1)/128 = 99/128`。
@@ -456,7 +456,7 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 <figcaption>↑ 不是按「目前 4:2」分，而是按<strong>「若繼續打，各自最終獲勝的機率」</strong>分。最多再 7 回合、共 128 種等機率結果；E 只要拿 ≥3 分就贏，組合數 35+35+21+7+1＝<strong style="color:#34C759">99</strong>，O 得 <strong style="color:#E74238">29</strong>。這就是 Pascal 與 Fermat 1654 年開創機率論的那道題。<span class="en">Split not by the current 4:2 but by each player's probability of *eventually* winning. Within 7 more rounds (128 equally-likely outcomes), E wins by scoring ≥3: 35+35+21+7+1 = 99, leaving O with 29 — the very problem that launched probability theory (Pascal & Fermat, 1654). Author's figure.</span></figcaption>
 </figure>
 
-**練習 12.13（3rd ed）— 傳 n 位元訊息，每位元獨立以 ε 機率被翻錯；加 1 個同位元後，若「整條訊息（含同位元）至多 1 位元錯」即可糾正。要讓正確收到的機率 ≥ 1−δ，n 的最大可行值？代入 ε=0.001、δ=0.01。**
+**練習 12.13（3rd ed 13.13）— 傳 n 位元訊息，每位元獨立以 ε 機率被翻錯；加 1 個同位元後，若「整條訊息（含同位元）至多 1 位元錯」即可糾正。要讓正確收到的機率 ≥ 1−δ，n 的最大可行值？代入 ε=0.001、δ=0.01。** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **解**：總共 `m=n+1` 位元。可糾正 ⟺ 錯 0 或 1 位：
 `P(對) = (1−ε)ᵐ + m·ε·(1−ε)^{m−1} = (1−ε)^{m−1}·(1+(m−1)ε)`。
@@ -469,7 +469,7 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）4e-12 / 3rd-ed ch13 ex_1 / ex_2 / ex_10 / ex_13（2026-12-26 閱覽）；解答為作者原創，依 AIMA 4th ed. §12 推導。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch13（`13-Quantifying-Uncertainity`）ex_1 / ex_2 / ex_10 / ex_13（＝本卡 12.1 / 12.2 / 12.10 / 12.13；2026-12-26 閱覽，2026-12-28 核對官方解狀態並更正原誤標的 4e-12 引用——4e-12 的 ex_1/ex_2/ex_10 為不同題目）。**ex_10（分賭本）題庫有官方作者解 authorsanswer，本卡 99/128 與官方 w_E(0.5,4,2,7)=0.7734375 一致**（本卡用「打滿 7 回合、E 至少 3 分」等價算法，官方用「按確切比分獲勝」遞迴式，同值）；**ex_1 / ex_2 / ex_13 題庫僅有社群解（無官方）**，本卡解為作者依機率公理推導。本卡屬 4th ed. Ch12（＝3rd ed Ch13 同章改號）。Questions © aima-exercises (MIT); ex_10 matches the official authorsanswer (99/128 = 0.7734375), ex_1/ex_2/ex_13 are community-only (author's own derivations); the earlier 4e-12 citation was corrected as those are different questions.
 :::
 
 ## 一句話帶走 · Takeaway

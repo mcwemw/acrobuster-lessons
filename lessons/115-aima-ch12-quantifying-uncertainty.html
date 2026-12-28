@@ -361,11 +361,11 @@
 
     <section class="card">
       <h2>練習題與解答 <span class="en">· Exercises & Answers</span></h2>
-      <p><strong>練習 12.1（3rd ed 13.1）— 從定義證明 `P(a | b∧a) = 1`。</strong></p>
+      <p><strong>練習 12.1（3rd ed 13.1）— 從定義證明 `P(a | b∧a) = 1`。</strong> 〔社群解 community；本卡解為作者推導〕</p>
       <p>🦞 <strong>解</strong>：照條件機率定義 `P(a|b∧a) = P(a ∧ (b∧a)) / P(b∧a)`。而 `a ∧ b ∧ a ＝ a ∧ b ＝ b ∧ a`（合取冪等＋交換），所以分子＝分母＝`P(b∧a)`，比值＝<strong>1</strong>（前提 `P(b∧a)>0`）。白話：<strong>「已知 b 且 a 成立」的前提裡已經放進 a，再問 a 當然必真。</strong></p>
-      <p><strong>練習 12.2（3rd ed 13.2）— 用機率公理證明：離散隨機變數的機率分布必加總為 1。</strong></p>
+      <p><strong>練習 12.2（3rd ed 13.2）— 用機率公理證明：離散隨機變數的機率分布必加總為 1。</strong> 〔社群解 community；本卡解為作者推導〕</p>
       <p>🦞 <strong>解</strong>：設變數 X 的值域 `{x_1,…,x_n}`，各值<strong>互斥且窮盡</strong>。窮盡 → `x_1∨…∨x_n` 恆真，由公理 `P(真)=1`。互斥 → 由加法公理（`P(A∨B)=P(A)+P(B)` 當 A、B 互斥）推廣，`P(x_1∨…∨x_n)=∑P(x_i)`。兩者合起來：`∑P(x_i)=1`。</p>
-      <p><strong>練習 12.10（3rd ed 13.4）— 分賭本（Pascal, 1654）：擲骰，偶數 E 得分、奇數 O 得分，先到 7 分贏整鍋。賽局在 E 領先 4–2 時中止，該怎麼公平分？通式？</strong></p>
+      <p><strong>練習 12.10（3rd ed 13.10）— 分賭本（Pascal, 1654）：擲骰，偶數 E 得分、奇數 O 得分，先到 7 分贏整鍋。賽局在 E 領先 4–2 時中止，該怎麼公平分？通式？</strong> 〔✅ 官方作者解 authorsanswer，已比對一致（99/128 = 0.7734375）〕</p>
       <p>🦞 <strong>解</strong>：公平分法＝<strong>按「若賽局繼續，各自最終獲勝的機率」分</strong>。E 還差 `r=3` 分、O 還差 `s=5` 分，每回合各 1/2。最多再打 `r+s−1 = 7` 回合必分勝負；<strong>E 獲勝 ⟺ 這 7 回合中 E 至少拿 3 分</strong>（拿到 3 分就先攻頂）。故</p>
       <p>`P(E 贏) = Σ_{k=3}^{7} C(7,k)(1/2)⁷ = (35+35+21+7+1)/128 = 99/128`。</p>
       <p>→ 鍋子按 <strong>E : O ＝ 99 : 29</strong> 分。<strong>通式</strong>：E 差 r、O 差 s 時，`P(E 贏)=Σ_{k=r}^{r+s−1} C(r+s−1, k)(1/2)^{r+s−1}`。</p>
@@ -392,14 +392,14 @@
 </svg>
 <figcaption>↑ 不是按「目前 4:2」分，而是按<strong>「若繼續打，各自最終獲勝的機率」</strong>分。最多再 7 回合、共 128 種等機率結果；E 只要拿 ≥3 分就贏，組合數 35+35+21+7+1＝<strong style="color:#34C759">99</strong>，O 得 <strong style="color:#E74238">29</strong>。這就是 Pascal 與 Fermat 1654 年開創機率論的那道題。<span class="en">Split not by the current 4:2 but by each player's probability of *eventually* winning. Within 7 more rounds (128 equally-likely outcomes), E wins by scoring ≥3: 35+35+21+7+1 = 99, leaving O with 29 — the very problem that launched probability theory (Pascal & Fermat, 1654). Author's figure.</span></figcaption>
 </figure>
-      <p><strong>練習 12.13（3rd ed）— 傳 n 位元訊息，每位元獨立以 ε 機率被翻錯；加 1 個同位元後，若「整條訊息（含同位元）至多 1 位元錯」即可糾正。要讓正確收到的機率 ≥ 1−δ，n 的最大可行值？代入 ε=0.001、δ=0.01。</strong></p>
+      <p><strong>練習 12.13（3rd ed 13.13）— 傳 n 位元訊息，每位元獨立以 ε 機率被翻錯；加 1 個同位元後，若「整條訊息（含同位元）至多 1 位元錯」即可糾正。要讓正確收到的機率 ≥ 1−δ，n 的最大可行值？代入 ε=0.001、δ=0.01。</strong> 〔社群解 community；本卡解為作者推導〕</p>
       <p>🦞 <strong>解</strong>：總共 `m=n+1` 位元。可糾正 ⟺ 錯 0 或 1 位：</p>
       <p>`P(對) = (1−ε)ᵐ + m·ε·(1−ε)^{m−1} = (1−ε)^{m−1}·(1+(m−1)ε)`。</p>
       <p>小 ε 近似：`P(對) ≈ 1 − C(m,2)ε² = 1 − m(m−1)/2·ε²`。要 ≥ 1−δ：</p>
       <p>`m(m−1)/2 · ε² ≤ δ ⟹ m(m−1) ≤ 2δ/ε² = 2(0.01)/(0.001)² = 20000`。</p>
       <p>`m=141 → 141·140 = 19740 ≤ 20000 ✓`；`m=142 → 142·141 = 20022 > 20000 ✗`。故 `m_max=141`，<strong>n_max = m−1 = 140</strong>。（驗算：m=141 時 P≈1−0.00987=0.9901 ≥ 0.99 ✓。）</p>
       <p class="en"><strong>12.1</strong> `P(a|b∧a)=P(a∧b∧a)/P(b∧a)=P(a∧b)/P(a∧b)=1` (since a∧b∧a≡a∧b, assuming P(b∧a)>0). <strong>12.2</strong> The domain values `{x_1..x_n}` are mutually exclusive and exhaustive; exhaustive ⇒ `P(x_1∨…∨x_n)=P(true)=1`; mutually exclusive ⇒ by additivity `P(x_1∨…∨x_n)=∑P(x_i)`; hence `∑P(x_i)=1`. <strong>12.10 (Pascal's problem of points)</strong> Split by each player's probability of eventually winning. E needs r=3, O needs s=5; a winner is decided within r+s−1=7 extra fair rounds, and E wins iff E scores ≥3 of them: `P(E)=Σ_{k=3}^{7} C(7,k)(1/2)⁷=99/128`, so split <strong>E:O = 99:29</strong>. General: `P(E)=Σ_{k=r}^{r+s−1} C(r+s−1,k)(1/2)^{r+s−1}`. <strong>12.13</strong> With m=n+1 bits, correctable ⇔ 0 or 1 errors: `P=(1−ε)^{m−1}(1+(m−1)ε) ≈ 1 − (m choose 2)ε²`; require `m(m−1) ≤ 2δ/ε² = 20000` ⇒ m_max=141 ⇒ <strong>n_max=140</strong> (P≈0.9901 ≥ 0.99).</p>
-      <div class="src">出處 Source：題目 aimacode/aima-exercises（MIT）4e-12 / 3rd-ed ch13 ex_1 / ex_2 / ex_10 / ex_13（2026-12-26 閱覽）；解答為作者原創，依 AIMA 4th ed. §12 推導。Questions © aima-exercises (MIT); answers authored here.</div>
+      <div class="src">出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch13（`13-Quantifying-Uncertainity`）ex_1 / ex_2 / ex_10 / ex_13（＝本卡 12.1 / 12.2 / 12.10 / 12.13；2026-12-26 閱覽，2026-12-28 核對官方解狀態並更正原誤標的 4e-12 引用——4e-12 的 ex_1/ex_2/ex_10 為不同題目）。<strong>ex_10（分賭本）題庫有官方作者解 authorsanswer，本卡 99/128 與官方 w_E(0.5,4,2,7)=0.7734375 一致</strong>（本卡用「打滿 7 回合、E 至少 3 分」等價算法，官方用「按確切比分獲勝」遞迴式，同值）；<strong>ex_1 / ex_2 / ex_13 題庫僅有社群解（無官方）</strong>，本卡解為作者依機率公理推導。本卡屬 4th ed. Ch12（＝3rd ed Ch13 同章改號）。Questions © aima-exercises (MIT); ex_10 matches the official authorsanswer (99/128 = 0.7734375), ex_1/ex_2/ex_13 are community-only (author's own derivations); the earlier 4e-12 citation was corrected as those are different questions.</div>
     </section>
 
     <section class="card">

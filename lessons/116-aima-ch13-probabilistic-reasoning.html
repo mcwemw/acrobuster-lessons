@@ -302,18 +302,18 @@
 
     <section class="card">
       <h2>練習題與解答 <span class="en">· Exercises & Answers</span></h2>
-      <p><strong>練習 13.2（3rd ed 14.2）— 一袋三枚偏差硬幣 a、b、c，正面機率分別 30%、60%、75%。隨機抽一枚（各 1/3）、擲三次，觀察到「兩正一反」。(1) 畫對應的貝氏網路與 CPT；(2) 最可能抽到哪一枚？</strong></p>
+      <p><strong>練習 13.2（3rd ed 14.2）— 一袋三枚偏差硬幣 a、b、c，正面機率分別 30%、60%、75%。隨機抽一枚（各 1/3）、擲三次，觀察到「兩正一反」。(1) 畫對應的貝氏網路與 CPT；(2) 最可能抽到哪一枚？</strong> 〔社群解 community；本卡解為作者推導〕</p>
       <p>🦞 <strong>解</strong>：(1) 網路＝一個根節點 <strong>Coin</strong>（值 a/b/c，各 1/3）指向三個子節點 <strong>X_1, X_2, X_3</strong>（每次擲的結果）；給定 Coin，三次擲彼此條件獨立。CPT：`P(X_i=正|Coin=a)=0.3`、`=b→0.6`、`=c→0.75`。(2) 「兩正一反」對每枚的概似 ∝ `p²(1−p)`（順序因子 C(3,2)=3 三枚共用、可約）：</p>
       <ul>
         <li>a：`0.3²·0.7 = 0.063`　b：`0.6²·0.4 = 0.144`　c：`0.75²·0.25 ≈ 0.1406`</li>
       </ul>
       <p>先驗相等，後驗 ∝ 概似 → 正規化：<strong>P(a)≈0.181、P(b)≈0.414、P(c)≈0.405</strong>。<strong>最可能是 b</strong>（但 c 只差一點點——兩正一反對 60% 與 75% 的硬幣都很典型）。</p>
-      <p><strong>練習 13.5（3rd ed 14.5）— 警報器網路：(1) 沒有任何證據時，竊盜與地震獨立嗎？(2) 觀察到「警報＝真」後呢？</strong></p>
+      <p><strong>練習 13.5（3rd ed 14.5）— 警報器網路：(1) 沒有任何證據時，竊盜與地震獨立嗎？(2) 觀察到「警報＝真」後呢？</strong> 〔✅ 官方作者解 authorsanswer，已比對一致〕</p>
       <p>🦞 <strong>解</strong>：(1) <strong>獨立</strong>。拓撲上竊盜、地震都是根節點，唯一通路 `竊盜→警報←地震` 在<strong>對撞點</strong>警報交會；警報未被觀察 → 對撞點擋住這條路 → d-分離。數值上 `P(竊盜,地震)=P(竊盜)P(地震)`（兩根節點 CPT 本就獨立）。(2) <strong>不再獨立</strong>（條件相依）。觀察到對撞點「警報＝真」→ 通路被打開 → 竊盜與地震透過警報變相關。這就是 <strong>explaining away</strong>：已知警報響，若又得知地震發生，就「解釋掉」了警報，竊盜的後驗下降。可驗證 `P(竊盜|警報,地震) ≠ P(竊盜|警報)`。</p>
-      <p><strong>練習 13.6（3rd ed 14.6）— 某未觀察節點 Y，其馬可夫毯 MB(Y) 全被觀察。(1) 證明把 Y 移除不影響其他未觀察節點的後驗；(2) 對 (i) 拒絕抽樣、(ii) 概似加權，能移除 Y 嗎？</strong></p>
+      <p><strong>練習 13.6（3rd ed 14.6）— 某未觀察節點 Y，其馬可夫毯 MB(Y) 全被觀察。(1) 證明把 Y 移除不影響其他未觀察節點的後驗；(2) 對 (i) 拒絕抽樣、(ii) 概似加權，能移除 Y 嗎？</strong> 〔社群解 community；本卡解為作者推導〕</p>
       <p>🦞 <strong>解</strong>：(1) 馬可夫毯的定義性質：<strong>給定 MB(Y)，Y 與網路其餘所有節點條件獨立</strong>。所以任何其他未觀察節點 Z，`P(Z | 證據)` 只透過 MB(Y) 與 Y 相連；MB(Y) 既已全被觀察，Y 對 Z 的後驗不再提供任何額外資訊——把 Y（與它的 CPT 貢獻，對已觀察的 MB 而言是常數因子）邊際化掉，其他後驗不變。(2) <strong>(i) 拒絕抽樣</strong>：可移除——Y 既與其餘條件獨立，生成樣本時不抽 Y 不影響其他變數的一致性判定。<strong>(ii) 概似加權</strong>：若 Y 有「證據子節點」，Y 的取值會影響那些證據的權重；要安全移除，需先把 Y <strong>邊際化進其子節點的 CPT</strong>（否則權重會漏掉 Y 的影響）。折進去後，兩種抽樣都可在沒有 Y 的縮小網路上正確進行。</p>
       <p class="en"><strong>13.2 (biased coins).</strong> (1) Root <strong>Coin</strong> (a/b/c, each 1/3) → three children <strong>X_1,X_2,X_3</strong>; given Coin, the flips are conditionally independent, with `P(X_i=H|a)=0.3, b→0.6, c→0.75`. (2) Likelihood of two heads, one tail ∝ `p²(1−p)` (the C(3,2)=3 cancels): a→0.063, b→0.144, c→0.1406; equal priors ⇒ posteriors <strong>P(a)≈0.181, P(b)≈0.414, P(c)≈0.405</strong> — most likely <strong>coin b</strong> (c barely behind). <strong>14.5 (burglary).</strong> (1) <strong>Independent</strong> with no evidence: the only path `B→Alarm←E` meets at the collider Alarm; unobserved ⇒ blocked (d-separated); numerically `P(B,E)=P(B)P(E)`. (2) <strong>Not</strong> independent given Alarm=true: observing the collider opens the path — <em>explaining away</em> (learning of an earthquake lowers P(burglary|alarm)); `P(B|alarm,quake) ≠ P(B|alarm)`. <strong>14.6 (Markov blanket).</strong> (1) By the defining property, given MB(Y), Y is conditionally independent of all other nodes; with MB(Y) fully observed, Y adds nothing to any other node's posterior, so marginalizing Y out leaves posteriors unchanged. (2) (i) Rejection sampling: Y can be dropped (conditionally independent given the observed MB). (ii) Likelihood weighting: only if Y is first marginalized into its children's CPTs (otherwise evidence weights would miss Y's influence); then both run correctly on the reduced net.</p>
-      <div class="src">出處 Source：題目 aimacode/aima-exercises（MIT）14-Probabilistic-Reasoning ex_2 / ex_5 / ex_6（2026-12-26 閱覽，對應 4e Ch13）；解答為作者原創，依 AIMA 4th ed. §13 推導。Questions © aima-exercises (MIT); answers authored here.</div>
+      <div class="src">出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch14（`14-Probabilistic-Reasoning`）ex_2 / ex_5 / ex_6（＝本卡 13.2 / 13.5 / 13.6，對應 4e Ch13；2026-12-26 閱覽，2026-12-28 核對官方解狀態）。<strong>ex_5（警報器 B⊥E）題庫有官方作者解 authorsanswer，本卡 (1) 無證據時絕對獨立、(2) 給定警報後因 explaining away 不再獨立，與官方一致</strong>；<strong>ex_2（偏差硬幣）、ex_6（馬可夫毯）題庫僅有社群解（無官方）</strong>，本卡解為作者依 AIMA §13 推導。Questions © aima-exercises (MIT); ex_5 matches the official authorsanswer, ex_2/ex_6 are community-only (author's own derivations).</div>
     </section>
 
     <section class="card">
