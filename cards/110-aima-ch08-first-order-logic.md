@@ -263,15 +263,15 @@ The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels th
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch8；解答為作者依 AIMA §8.1–8.4 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch8。**出處分級**：練習 8.4 / 8.6 / 8.11 / 8.16 題庫目前**僅有社群解 community（無官方作者解 authorsanswer）**，本卡解為作者依 AIMA §8.1–8.4 概念推導；其中 8.6 的模型數公式為 AIMA 標準結果。白話說明、逐類計數表與圖示皆為作者原創教學。
 
-**練習 8.4 — 寫一條邏輯句子，使「每個讓它為真的世界都恰含一個物件」。**
+**練習 8.4 — 寫一條邏輯句子，使「每個讓它為真的世界都恰含一個物件」。** 〔社群解 community；本卡解為作者推導〕
 
 > `∃x ∀y (x = y)`。<br>
 > 讀法：存在一個 x，使得**所有** y 都等於 x——即世界裡每個物件都是 x，故**恰一個**物件。<br>
 > 教學點：這就是用**量詞＋等式**表達**基數（cardinality）**的範式；「恰一個」＝「至少一個（∃）」∧「至多一個（∀都相等）」，一句話同時打包。
 
-**練習 8.6 — 設詞彙含 c 個常數、各元數 k 的 pₖ 個謂詞與 fₖ 個函數（1≤k≤A），論域固定為 D 個元素。推導可能模型數的公式（函數允許部分輸入無值＝不可見物件）。**
+**練習 8.6 — 設詞彙含 c 個常數、各元數 k 的 pₖ 個謂詞與 fₖ 個函數（1≤k≤A），論域固定為 D 個元素。推導可能模型數的公式（函數允許部分輸入無值＝不可見物件）。** 〔社群解 community；本卡解為作者推導，公式為 AIMA 標準結果〕
 
 **白話**：「數模型」＝數「這套詞彙能擺出**幾種不同的可能世界**」。訣竅是——每個符號**怎麼解釋是各自獨立的選擇**，所以用**乘法原理**把各類的方法數全乘起來就是總模型數。逐類數：
 
@@ -355,7 +355,7 @@ The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels th
 
 > **教學點**：D 固定時模型數**有限但天文數字**（才 3 隻蝦＋三個符號就 1536 種）；但論域 D 可**無上限** → **模型無窮多**。這正是一階邏輯**蘊涵只半可判定**的根源：你沒辦法像命題邏輯那樣枚舉完所有模型。**表達力的代價，就寫在這條公式裡。**
 
-**練習 8.11 — 用給定詞彙（`Occupation(p,o)`、`Customer(p1,p2)`、`Boss(p1,p2)`；常數 Doctor/Surgeon/Lawyer/Actor、Emily/Joe）把下列敘述寫成一階邏輯。**
+**練習 8.11 — 用給定詞彙（`Occupation(p,o)`、`Customer(p1,p2)`、`Boss(p1,p2)`；常數 Doctor/Surgeon/Lawyer/Actor、Emily/Joe）把下列敘述寫成一階邏輯。** 〔社群解 community；本卡解為作者推導〕
 
 > 1. Emily 是外科醫師或律師：`Occupation(Emily, Surgeon) ∨ Occupation(Emily, Lawyer)`。<br>
 > 2. Joe 是演員，但還有另一份工作：`Occupation(Joe, Actor) ∧ ∃o (o ≠ Actor ∧ Occupation(Joe, o))`。<br>
@@ -366,7 +366,7 @@ The jsurrea First-Order Logic module (MIT) covers §8.1–8.4 with six panels th
 > 7. 每個外科醫師都有一個律師：`∀p (Occupation(p, Surgeon) ⇒ ∃q (Occupation(q, Lawyer) ∧ Customer(p, q)))`。<br>
 > 教學點：全章最該練到反射的一件事——**∀ 幾乎總是配 ⇒，∃ 幾乎總是配 ∧**。把第 3 句寫成 `∀p (Occupation(p,Surgeon) ∧ …)` 就變成「天下人人都是外科醫師」；把第 5 句寫成 `∃p (Boss(p,Emily) ⇒ …)` 幾乎恆真（隨便找個非老闆讓前件假）。量詞與連接詞的**配對**，決定你說的是不是你想說的。
 
-**練習 8.16 — 踩地雷/wumpus：「方格通風 ⇔ 有相鄰坑」的雙條件。(1) 寫診斷規則並證其合取等價於雙條件；(2) 寫因果規則、說明為何不完整、補上缺的公理。**
+**練習 8.16 — 踩地雷/wumpus：「方格通風 ⇔ 有相鄰坑」的雙條件。(1) 寫診斷規則並證其合取等價於雙條件；(2) 寫因果規則、說明為何不完整、補上缺的公理。** 〔社群解 community；本卡解為作者推導〕
 
 **白話**：wumpus 洞窟裡，**坑（Pit）會讓它四周相鄰的格吹風（Breezy）**。探險者**看不到坑**，只感覺得到風。這題在問：同一條世界規律，你可以從**兩個方向**寫——**因果**（我知道坑在哪 → 推出哪些格會通風，正推）或**診斷**（我感覺到風 → 反推旁邊一定有坑，逆推）。雙條件 `⇔` 厲害在**一次把兩個方向都打包**；若只寫單向，就得小心補上「效果何時**不**出現」那一塊，否則邏輯會漏。
 
@@ -459,7 +459,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch8; answers ar
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch8 ex_4 / ex_6 / ex_11 / ex_16（2026-12-09 閱覽）；解答為作者原創，依 AIMA §8.1–8.4 概念推導。ex_6 模型數公式為 AIMA 標準結果。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch8 ex_4 / ex_6 / ex_11 / ex_16（2026-12-09 閱覽，2026-12-28 核對官方解狀態）；**四題題庫目前僅有社群解 community，無官方作者解 authorsanswer**，本卡解為作者依 AIMA §8.1–8.4 概念推導。ex_6 模型數公式為 AIMA 標準結果。白話說明、逐類計數表與圖示為作者原創教學。Questions © aima-exercises (MIT); all four are community-only (no official authorsanswer), answers are the author's own derivations; the ex_6 model-count formula is the standard AIMA result.
 :::
 
 ## 一句話帶走 · Takeaway

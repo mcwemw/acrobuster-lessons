@@ -662,9 +662,9 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch7；解答為作者依 AIMA §7.4–7.7 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch7。**出處分級**：練習 7.6 / 7.12 / 7.3 題庫均有官方作者解 authorsanswer，本卡解已逐一比對、與官方一致（7.6 聚焦官方 (c)(e) 兩小題）；練習 7.28 題庫僅有社群解（無官方），本卡解為作者依 AIMA §7.4–7.7 概念推導。白話家規例、流程圖與萌蝦分工皆為作者原創教學。
 
-**練習 7.6 — 證明：(3) α⊨β ⟺ (α⇒β) 為有效；(5) α⊨β ⟺ (α∧¬β) 不可滿足。**
+**練習 7.6 — 證明：(3) α⊨β ⟺ (α⇒β) 為有效；(5) α⊨β ⟺ (α∧¬β) 不可滿足。** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > 這兩條是「蘊涵」能被演算法處理的**全部理由**，值得親手推一次。<br>
 > **(3) α⊨β ⟺ (α⇒β) valid。** 定義：α⊨β ＝「每個讓 α 真的模型也讓 β 真」。<br>
@@ -803,7 +803,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 出處 Source：恆真式即 AIMA §7.4 / aima-exercises Ch7（MIT）「Truth Table」示例；以「整句何時為假」反證的逐步推演與真值推演圖為作者原創教學改寫，概念依 R&N §7.4。The tautology is the "Truth Table" example (R&N §7.4 / aima-exercises, MIT); the falsify-attempt walkthrough and the truth-inference figure are the author's pedagogical rendering, concept per R&N §7.4.
 :::
 
-**練習 7.12 — 判定下列句子是 valid／unsatisfiable／兩者皆非（Smoke, Fire, Heat, Big, Dumb）。**
+**練習 7.12 — 判定下列句子是 valid／unsatisfiable／兩者皆非（Smoke, Fire, Heat, Big, Dumb）。** 〔✅ 官方作者解 authorsanswer，七題判定全對〕
 
 🦞 **萌蝦偵探法：不列滿真值表，改「找反例」。**——判一句話屬哪一類，就當偵探問兩個問題：先找「能不能讓它為**假**」，再找「能不能讓它為**真**」。兩個答案就把它釘進三類之一。
 
@@ -869,10 +869,10 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch7 ex_12；判定為作者依 AIMA §7.4 推導，「找反例」流程圖與萌蝦偵探分工為作者原創教學。Question © aima-exercises (MIT); verdicts derived per R&N §7.4; the refutation decision-flow figure and mascot roles are the author's original pedagogy.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch7 ex_12；**題庫有官方作者解 authorsanswer，本卡七題判定（valid/neither/neither/valid/valid/valid/valid）已比對、與官方逐題一致**。「找反例」流程圖與萌蝦偵探分工為作者原創教學。Question © aima-exercises (MIT); all seven verdicts match the official authorsanswer; the refutation decision-flow figure and mascot roles are the author's original pedagogy.
 :::
 
-**練習 7.3 — 寫一個線性時間的遞迴 `PL-TRUE?(s, m)`；並讓它能從「部分模型」判真。**
+**練習 7.3 — 寫一個線性時間的遞迴 `PL-TRUE?(s, m)`；並讓它能從「部分模型」判真。** 〔✅ 官方作者解 authorsanswer，概念一致〕
 
 🦞 **一句話**：`PL-TRUE?` 就是**照句子的「語法樹」由葉往根算真假**——每個節點只做 O(1)、整棵樹走一遍，所以**線性**（O(句子大小)）。碰到「部分模型」（有些符號還沒賦值）時，改回傳三值 `{True, False, Unknown}` 並**短路**：能提早定案就不往下問。
 
@@ -952,7 +952,7 @@ The jsurrea Logical Agents module (MIT) covers §7.1–7.7 with seven panels tha
 > **教學點**：短路版 `PL-TRUE?` **健全但不完備**——它回的 `True`/`False` 一定對（不確定就老實回 `Unknown`、**絕不亂猜**），但「語義上其實已定」的恆真句（`A∨¬A` 在 A 未知時、`B∨¬B`、`A⇔A`、`≡B` 的那題）它**看不穿、會漏**。這正是全章 **sound vs complete** 在一個小遞迴上的縮影：**先求不說謊（健全），完備是奢侈品**——呼應象限表「健全✓ 完備✗」那格與 WalkSAT。<br>
 > 🦞 分工：**5A10** 照語法樹遞迴（挑下一個子式往下算）、**IKARI** 守三值短路規則（不確定一律回 Unknown，不替句子腦補化簡）、**Manten** 讀根節點的值下最終判定。
 
-**練習 7.28 — 踩地雷（Minesweeper）：把「k 顆地雷在 n 個鄰格」寫成 CNF，並說明如何用 DPLL 判某格是否安全。**
+**練習 7.28 — 踩地雷（Minesweeper）：把「k 顆地雷在 n 個鄰格」寫成 CNF，並說明如何用 DPLL 判某格是否安全。** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **一句話**：踩地雷每格數字就是一條**基數約束**（「我周圍恰好 k 顆雷」）。把每格設命題 `X[i,j]`（有雷=真），整盤規則＝一個命題 KB；問「這格安不安全」＝問 **KB 蘊不蘊涵 `¬X[i,j]`**（＝練習 7.6(5) 反證法，用 DPLL 判不可滿足）。它把 Ch7 全套都用上了，是本章最漂亮的收尾。
 
@@ -1087,7 +1087,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers ar
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch7 ex_6 / ex_12 / ex_3 / ex_28（2026-12-09 閱覽）；解答為作者原創，依 AIMA §7.4–7.7 概念推導。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch7 ex_6 / ex_12 / ex_3 / ex_28（2026-12-09 閱覽，2026-12-28 核對官方解狀態）；**ex_6 / ex_12 / ex_3 題庫均有官方作者解 authorsanswer，本卡解已比對、與官方一致**（7.6 聚焦官方 (c)(e)；7.12 七題判定全對；7.3 健全但不完備之概念一致）；**ex_28 題庫僅有社群解（無官方）**，本卡解為作者依 AIMA §7.4–7.7 推導。白話家規例證、各流程圖與萌蝦分工為作者原創教學。Questions © aima-exercises (MIT); ex_6/ex_12/ex_3 match the official authorsanswer, ex_28 is community-only (author's own derivation); figures and mascot roles are the author's original pedagogy.
 :::
 
 ## 一句話帶走 · Takeaway
