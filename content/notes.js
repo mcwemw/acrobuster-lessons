@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-29",
+    "title": "MINE — 靠相關性最大化防堵 RAG 間接注入攻擊",
+    "title_en": "MINE — Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",
+    "source": "Phan, Pham, Nguyen 2026 · preprint · non-CC",
+    "img": "2026-12-29_mine-rag-prompt-injection-defense.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-28",
     "title": "ReCon — Type-Aware RLVR 解 RAG 混合知識衝突失衡",
     "title_en": "ReCon — Balanced Learning under Inter-Context and Context-Memory Conflicts",
