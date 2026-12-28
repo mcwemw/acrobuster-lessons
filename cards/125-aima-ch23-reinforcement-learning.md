@@ -210,12 +210,12 @@ The jsurrea Reinforcement-Learning module (MIT, labeled §23) covers §21.1–21
 題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch21；以下三題**皆有作者官方解答（authorsanswer）**，解法依官方版本重述。
 
 **練習 21.5（官方解）— 寫出 TD 學習在下列效用近似下的參數更新式：**
-$$\hat{U}_\theta(x,y)=\theta_0+\theta_1 x+\theta_2 y+\theta_3\sqrt{(x-x_g)^2+(y-y_g)^2}$$
+\[\hat{U}_\theta(x,y)=\theta_0+\theta_1 x+\theta_2 y+\theta_3\sqrt{(x-x_g)^2+(y-y_g)^2}\]
 
 > 這是章內線性近似 `Ûθ(x,y)=θ₀+θ₁x+θ₂y` 再加一項「到目標 (x_g,y_g) 的歐氏距離」。TD 的通用參數更新式是
-> $$\theta_i \leftarrow \theta_i + \alpha\,[R(s,a,s')+\gamma\hat{U}_\theta(s')-\hat{U}_\theta(s)]\,\frac{\partial \hat{U}_\theta(s)}{\partial \theta_i}$$
+> \[\theta_i \leftarrow \theta_i + \alpha\,[R(s,a,s')+\gamma\hat{U}_\theta(s')-\hat{U}_\theta(s)]\,\frac{\partial \hat{U}_\theta(s)}{\partial \theta_i}\]
 > 令 TD 誤差 `δ = R(s,a,s') + γÛθ(s′) − Ûθ(s)`、`s=(x,y)`。對每個 θᵢ 取偏導（`∂Ûθ/∂θ₀=1`、`∂/∂θ₁=x`、`∂/∂θ₂=y`、`∂/∂θ₃=√((x−x_g)²+(y−y_g)²)`），得：
-> $$\theta_0 \leftarrow \theta_0+\alpha\,\delta,\quad \theta_1 \leftarrow \theta_1+\alpha\,\delta\,x,\quad \theta_2 \leftarrow \theta_2+\alpha\,\delta\,y,\quad \theta_3 \leftarrow \theta_3+\alpha\,\delta\sqrt{(x-x_g)^2+(y-y_g)^2}$$
+> \[\theta_0 \leftarrow \theta_0+\alpha\,\delta,\quad \theta_1 \leftarrow \theta_1+\alpha\,\delta\,x,\quad \theta_2 \leftarrow \theta_2+\alpha\,\delta\,y,\quad \theta_3 \leftarrow \theta_3+\alpha\,\delta\sqrt{(x-x_g)^2+(y-y_g)^2}\]
 > 教學點：**每個參數的更新量 ＝ 共同的 TD 誤差 δ × 該參數對應的特徵值。** δ 是純量「驚訝」訊號，廣播到所有參數；各自乘上自己的特徵（偏導）。前三項與基本線性近似相同，新的 θ₃ 只是多乘它的特徵（到目標的距離）——這就是函數近似讓 RL 擴到大狀態空間的機制：不再逐格記效用，而是學幾個權重。
 
 **練習 21.9（官方解）— 把對弈環境加上獎勵訊號，放兩個 RL 代理對打，用廣義 TD 更新規則更新評估函數（可從簡單線性加權評估函數＋井字棋起步）。**

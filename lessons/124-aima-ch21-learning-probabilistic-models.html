@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIMA Ch21 學習機率模型 — ACROBUSTER 研究講義站</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','annotation','annotation-xml'],ignoreHtmlClass:'no-mathjax'}};
+</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
 <header class="site">
@@ -177,17 +181,17 @@
       <p>---</p>
       <p><strong>練習 ex_9（§20.2 最大似然與結構）— 給一個任意的貝氏網路、一份該網路的完整資料集，以及資料在此網路下的似然。給出一個簡單證明：若在網路中加一條新邊、並重新計算最大似然參數值，資料的似然不會下降。</strong></p>
       <p><strong>解答（依作者官方解）.</strong> 設要在節點 `Y` 上加一個新父節點 `X_{k+1}`（原本的父是 `X₁…X_k`）。考慮這麼一組<strong>新網路的參數</strong>：令</p>
-      <p>$$ P(y \mid x_1,\dots,x_k,x_{k+1}) \;=\; P(y \mid x_1,\dots,x_k)\quad\text{（不論 } x_{k+1} \text{ 取何值）} $$</p>
+      <p>\[ P(y \mid x_1,\dots,x_k,x_{k+1}) \;=\; P(y \mid x_1,\dots,x_k)\quad\text{（不論 } x_{k+1} \text{ 取何值）} \]</p>
       <p>也就是讓新父節點<strong>完全不影響</strong> `Y` 的 CPT——這組參數下，新網路對每筆資料給出的機率與<strong>原網路完全相同</strong>，故<strong>似然不變</strong>。而最大似然是「在所有參數設定裡取似然最大者」，它至少不會比上面這組特定設定差 → <strong>重新最大化只可能讓似然增加或持平，絕不下降</strong>。∎</p>
       <p><strong>這題的深意（接「為什麼重要」）</strong>：既然加邊永不降低訓練似然，<strong>只看訓練似然的結構學習會把網路長成完全圖</strong>（邊越多越好）。所以真正可用的結構學習<strong>必須</strong>配<strong>複雜度懲罰</strong>（BIC／MDL／貝氏模型證據）＝把奧坎剃刀寫成「似然 − 複雜度罰」。這正是「訓練分數變好 ≠ 學到真東西」的教科書級證據。</p>
       <p>---</p>
       <p><strong>練習 ex_7（§20.2 canonical 分布的參數學習）— 考慮發燒的 noisy-OR 模型。說明如何用最大似然學習把此模型的參數擬合到一組完整資料。（提示：對偏導數用連鎖律。）</strong></p>
       <p><strong>解答（依作者官方解，指標變數法）.</strong> 設子節點 `Y` 有父 `X₁…X_k`，各變數值域 `{0,1}`。noisy-OR 參數 `qᵢ = P(Y=0 | Xᵢ=1, 其他父=0)`，模型斷言：</p>
-      <p>$$ P(Y=1 \mid x_1,\dots,x_k) \;=\; 1 - \prod_{i=1}^{k} q_i^{\,x_i}\ . $$</p>
+      <p>\[ P(Y=1 \mid x_1,\dots,x_k) \;=\; 1 - \prod_{i=1}^{k} q_i^{\,x_i}\ . \]</p>
       <p>給 `m` 筆完整資料（第 j 筆的 `Y` 值為 `yⱼ`、各父值為 `x_{ij}`），條件對數似然為</p>
-      <p>$$ L \;=\; \sum_j y_j \log\!\Big(1 - \prod_l q_l^{\,x_{lj}}\Big) \;+\; (1-y_j)\sum_l x_{lj}\log q_l\ . $$</p>
+      <p>\[ L \;=\; \sum_j y_j \log\!\Big(1 - \prod_l q_l^{\,x_{lj}}\Big) \;+\; (1-y_j)\sum_l x_{lj}\log q_l\ . \]</p>
       <p>對每個參數 `qᵢ` 取梯度（用連鎖律）：</p>
-      <p>$$ \frac{\partial L}{\partial q_i} \;=\; \sum_j \frac{x_{ij}\big(1 - y_j - \prod_l q_l^{\,x_{lj}}\big)}{q_i\big(1 - \prod_l q_l^{\,x_{lj}}\big)}\ . $$</p>
+      <p>\[ \frac{\partial L}{\partial q_i} \;=\; \sum_j \frac{x_{ij}\big(1 - y_j - \prod_l q_l^{\,x_{lj}}\big)}{q_i\big(1 - \prod_l q_l^{\,x_{lj}}\big)}\ . \]</p>
       <p>把這些導數設為 0 <strong>一般沒有閉式解</strong>，所以最大似然參數要用<strong>梯度上升</strong>在 `L` 上求、並把每個 `qᵢ` 約束在 `[0,1]`。∎</p>
       <p><strong>重點</strong>：noisy-OR 這種 canonical 分布把 k 個父的 CPT 從 `2^k` 壓成 <strong>k 個參數</strong>（每個父一個 `qᵢ`）——大幅減參；代價是似然不再有數頻率的閉式解、要靠數值最佳化（梯度上升）。這就是「少參數、可學、但要迭代」的典型取捨。</p>
       <p class="en">Both exercises are from aimacode/aima-exercises (MIT, `markdown/20-Learning-Probabilistic-Models`; online at aimacode.github.io/aima-exercises Ch20) and <strong>both ship the authors' official solution</strong>, which the answers below follow. <strong>ex_9 (ML & structure):</strong> to add a new parent `X_{k+1}` to node `Y`, set the new CPT `P(y|x₁…x_k,x_{k+1}) = P(y|x₁…x_k)` for every value of `x_{k+1}` — i.e. let the new parent have no effect; under these parameters the new network gives every datum exactly the same probability as the old one, so the likelihood is <em>unchanged</em>. Since maximum likelihood takes the best over all parameter settings, it is at least as good as this particular setting → re-maximizing can only <em>increase or keep</em> the likelihood, never decrease it. ∎ Depth: since adding a link never lowers training likelihood, <em>structure learning judged on training likelihood alone grows the net into a complete graph</em>, so usable structure learning <em>must</em> add a complexity penalty (BIC/MDL/Bayesian model evidence) = Ockham's razor as 'likelihood − complexity' — textbook proof that 'better training score ≠ learned the real thing.' <strong>ex_7 (parameter learning for a canonical distribution):</strong> indicator-variable method. With child `Y`, parents `X₁…X_k` over `{0,1}` and noisy-OR parameters `qᵢ = P(Y=0 | Xᵢ=1, others 0)`, the model asserts `P(Y=1|x) = 1 − ∏ᵢ qᵢ^{xᵢ}`. For m complete samples the conditional log-likelihood is `L = Σⱼ yⱼ log(1 − ∏_l q_l^{x_{lj}}) + (1−yⱼ) Σ_l x_{lj} log q_l`, with gradient `∂L/∂qᵢ = Σⱼ x_{ij}(1 − yⱼ − ∏_l q_l^{x_{lj}}) / [qᵢ(1 − ∏_l q_l^{x_{lj}})]`. Setting these to zero has <em>no closed form</em> in general, so ML parameters are found by <em>gradient ascent</em> on L, keeping each qᵢ in [0,1]. ∎ Point: a canonical distribution like noisy-OR compresses the k-parent CPT from 2^k down to <em>k parameters</em> (one qᵢ per parent) — a big reduction, at the cost of losing the closed-form count-frequency solution, so it needs numerical optimization.</p>

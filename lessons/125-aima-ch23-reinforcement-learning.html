@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIMA Ch23 強化學習 — ACROBUSTER 研究講義站</title>
 <link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','annotation','annotation-xml'],ignoreHtmlClass:'no-mathjax'}};
+</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
 <header class="site">
@@ -206,8 +210,8 @@
       <h2>練習題與解答 <span class="en">· Exercises & Answers</span></h2>
       <p>題目取自開源題庫 <strong>aimacode/aima-exercises（MIT）</strong> Ch21；以下三題<strong>皆有作者官方解答（authorsanswer）</strong>，解法依官方版本重述。</p>
       <p><strong>練習 21.5（官方解）— 寫出 TD 學習在下列效用近似下的參數更新式：</strong></p>
-      <p>$$\hat{U}_\theta(x,y)=\theta_0+\theta_1 x+\theta_2 y+\theta_3\sqrt{(x-x_g)^2+(y-y_g)^2}$$</p>
-      <blockquote>這是章內線性近似 `Ûθ(x,y)=θ₀+θ₁x+θ₂y` 再加一項「到目標 (x_g,y_g) 的歐氏距離」。TD 的通用參數更新式是<br>$$\theta_i \leftarrow \theta_i + \alpha\,[R(s,a,s')+\gamma\hat{U}_\theta(s')-\hat{U}_\theta(s)]\,\frac{\partial \hat{U}_\theta(s)}{\partial \theta_i}$$<br>令 TD 誤差 `δ = R(s,a,s') + γÛθ(s′) − Ûθ(s)`、`s=(x,y)`。對每個 θᵢ 取偏導（`∂Ûθ/∂θ₀=1`、`∂/∂θ₁=x`、`∂/∂θ₂=y`、`∂/∂θ₃=√((x−x_g)²+(y−y_g)²)`），得：<br>$$\theta_0 \leftarrow \theta_0+\alpha\,\delta,\quad \theta_1 \leftarrow \theta_1+\alpha\,\delta\,x,\quad \theta_2 \leftarrow \theta_2+\alpha\,\delta\,y,\quad \theta_3 \leftarrow \theta_3+\alpha\,\delta\sqrt{(x-x_g)^2+(y-y_g)^2}$$<br>教學點：<strong>每個參數的更新量 ＝ 共同的 TD 誤差 δ × 該參數對應的特徵值。</strong> δ 是純量「驚訝」訊號，廣播到所有參數；各自乘上自己的特徵（偏導）。前三項與基本線性近似相同，新的 θ₃ 只是多乘它的特徵（到目標的距離）——這就是函數近似讓 RL 擴到大狀態空間的機制：不再逐格記效用，而是學幾個權重。</blockquote>
+      <p>\[\hat{U}_\theta(x,y)=\theta_0+\theta_1 x+\theta_2 y+\theta_3\sqrt{(x-x_g)^2+(y-y_g)^2}\]</p>
+      <blockquote>這是章內線性近似 `Ûθ(x,y)=θ₀+θ₁x+θ₂y` 再加一項「到目標 (x_g,y_g) 的歐氏距離」。TD 的通用參數更新式是<br>\[\theta_i \leftarrow \theta_i + \alpha\,[R(s,a,s')+\gamma\hat{U}_\theta(s')-\hat{U}_\theta(s)]\,\frac{\partial \hat{U}_\theta(s)}{\partial \theta_i}\]<br>令 TD 誤差 `δ = R(s,a,s') + γÛθ(s′) − Ûθ(s)`、`s=(x,y)`。對每個 θᵢ 取偏導（`∂Ûθ/∂θ₀=1`、`∂/∂θ₁=x`、`∂/∂θ₂=y`、`∂/∂θ₃=√((x−x_g)²+(y−y_g)²)`），得：<br>\[\theta_0 \leftarrow \theta_0+\alpha\,\delta,\quad \theta_1 \leftarrow \theta_1+\alpha\,\delta\,x,\quad \theta_2 \leftarrow \theta_2+\alpha\,\delta\,y,\quad \theta_3 \leftarrow \theta_3+\alpha\,\delta\sqrt{(x-x_g)^2+(y-y_g)^2}\]<br>教學點：<strong>每個參數的更新量 ＝ 共同的 TD 誤差 δ × 該參數對應的特徵值。</strong> δ 是純量「驚訝」訊號，廣播到所有參數；各自乘上自己的特徵（偏導）。前三項與基本線性近似相同，新的 θ₃ 只是多乘它的特徵（到目標的距離）——這就是函數近似讓 RL 擴到大狀態空間的機制：不再逐格記效用，而是學幾個權重。</blockquote>
       <p><strong>練習 21.9（官方解）— 把對弈環境加上獎勵訊號，放兩個 RL 代理對打，用廣義 TD 更新規則更新評估函數（可從簡單線性加權評估函數＋井字棋起步）。</strong></p>
       <blockquote>官方解：改造的核心是把<strong>對局環境轉換器</strong>（`game→environment`）和 MDP→environment 的要素結合——<strong>獎勵訊號就是勝／和／負的效用，只在對局結束時出現</strong>。每個代理用的評估函數，就是它透過 TD 過程學到的效用函數。關鍵紀律：<strong>要把 TD 學習過程（與「正在下棋」這件事完全無關）和下棋演算法本身分開</strong>。用評估函數配深一點的搜尋通常更好——能靠提升棋力把代理的注意力聚焦到相關的狀態空間；但有取捨：<strong>搜尋越深，每盤訓練對局耗的算力越多</strong>。教學點：這正是 <strong>TD-Gammon 的配方</strong>——自我對弈產生經驗、終局獎勵回傳、TD 把評估函數越磨越準；而「學習模組獨立於遊戲規則」這條分離原則，讓同一套 TD 可以換到任何有終局獎勵的遊戲。</blockquote>
       <p><strong>練習 21.12（官方解）— 探討把強化學習的想法用在人類與動物行為的建模。</strong></p>

@@ -184,7 +184,7 @@ The interactive chapter uses jsurrea's §21.1–21.3 labels; the content maps to
 
 **解答（依作者官方解）.** 設要在節點 `Y` 上加一個新父節點 `X_{k+1}`（原本的父是 `X₁…X_k`）。考慮這麼一組**新網路的參數**：令
 
-$$ P(y \mid x_1,\dots,x_k,x_{k+1}) \;=\; P(y \mid x_1,\dots,x_k)\quad\text{（不論 } x_{k+1} \text{ 取何值）} $$
+\[ P(y \mid x_1,\dots,x_k,x_{k+1}) \;=\; P(y \mid x_1,\dots,x_k)\quad\text{（不論 } x_{k+1} \text{ 取何值）} \]
 
 也就是讓新父節點**完全不影響** `Y` 的 CPT——這組參數下，新網路對每筆資料給出的機率與**原網路完全相同**，故**似然不變**。而最大似然是「在所有參數設定裡取似然最大者」，它至少不會比上面這組特定設定差 → **重新最大化只可能讓似然增加或持平，絕不下降**。∎
 
@@ -196,15 +196,15 @@ $$ P(y \mid x_1,\dots,x_k,x_{k+1}) \;=\; P(y \mid x_1,\dots,x_k)\quad\text{（�
 
 **解答（依作者官方解，指標變數法）.** 設子節點 `Y` 有父 `X₁…X_k`，各變數值域 `{0,1}`。noisy-OR 參數 `qᵢ = P(Y=0 | Xᵢ=1, 其他父=0)`，模型斷言：
 
-$$ P(Y=1 \mid x_1,\dots,x_k) \;=\; 1 - \prod_{i=1}^{k} q_i^{\,x_i}\ . $$
+\[ P(Y=1 \mid x_1,\dots,x_k) \;=\; 1 - \prod_{i=1}^{k} q_i^{\,x_i}\ . \]
 
 給 `m` 筆完整資料（第 j 筆的 `Y` 值為 `yⱼ`、各父值為 `x_{ij}`），條件對數似然為
 
-$$ L \;=\; \sum_j y_j \log\!\Big(1 - \prod_l q_l^{\,x_{lj}}\Big) \;+\; (1-y_j)\sum_l x_{lj}\log q_l\ . $$
+\[ L \;=\; \sum_j y_j \log\!\Big(1 - \prod_l q_l^{\,x_{lj}}\Big) \;+\; (1-y_j)\sum_l x_{lj}\log q_l\ . \]
 
 對每個參數 `qᵢ` 取梯度（用連鎖律）：
 
-$$ \frac{\partial L}{\partial q_i} \;=\; \sum_j \frac{x_{ij}\big(1 - y_j - \prod_l q_l^{\,x_{lj}}\big)}{q_i\big(1 - \prod_l q_l^{\,x_{lj}}\big)}\ . $$
+\[ \frac{\partial L}{\partial q_i} \;=\; \sum_j \frac{x_{ij}\big(1 - y_j - \prod_l q_l^{\,x_{lj}}\big)}{q_i\big(1 - \prod_l q_l^{\,x_{lj}}\big)}\ . \]
 
 把這些導數設為 0 **一般沒有閉式解**，所以最大似然參數要用**梯度上升**在 `L` 上求、並把每個 `qᵢ` 約束在 `[0,1]`。∎
 

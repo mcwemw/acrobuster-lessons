@@ -187,9 +187,9 @@ The jsurrea NLP module (MIT, labeled §24) covers NLP with seven panels. The fir
 
 **練習 22.2（官方解）— 寫一個「無空格斷詞」程式：給一串像 URL 的 `thelongestlistof…`，切回 `["the","longest","list",…]`。可用 unigram／bigram 詞模型＋類似 Viterbi 的動態規劃。**
 
-> 官方解：用 unigram 語言模型時，把字串 $s_{1:N}$ 切成 $k$ 個非空詞 $w_1\dots w_k$ 的機率是 $\prod_{i=1}^{k}P_{lm}(w_i)$。要找**最可能的切法**可用動態規劃：令 $p(i)$ 為 $s_{i:N}$ 任何切法的最大機率，則 $p(N{+}1)=1$，且
-> $$p(i)=\max_{j=i,\dots,N}P_{lm}(s_{i:j})\,p(j{+}1)$$
-> 理由：任何對 $s_{i:N}$ 的切法，都是「開頭一個詞 $s_{i:j}$」＋「對剩下 $s_{j+1:N}$ 的切法」；因為是 **unigram**，後半的最優切法**不依賴前半**（最優子結構成立）。官方 Python（反向填表，`prob_word` 查詞機率）：
+> 官方解：用 unigram 語言模型時，把字串 \(s_{1:N}\) 切成 \(k\) 個非空詞 \(w_1\dots w_k\) 的機率是 \(\prod_{i=1}^{k}P_{lm}(w_i)\)。要找**最可能的切法**可用動態規劃：令 \(p(i)\) 為 \(s_{i:N}\) 任何切法的最大機率，則 \(p(N{+}1)=1\)，且
+> \[p(i)=\max_{j=i,\dots,N}P_{lm}(s_{i:j})\,p(j{+}1)\]
+> 理由：任何對 \(s_{i:N}\) 的切法，都是「開頭一個詞 \(s_{i:j}\)」＋「對剩下 \(s_{j+1:N}\) 的切法」；因為是 **unigram**，後半的最優切法**不依賴前半**（最優子結構成立）。官方 Python（反向填表，`prob_word` 查詞機率）：
 > ```python
 > def segment(text):
 >     length = len(text)
@@ -207,28 +207,28 @@ The jsurrea NLP module (MIT, labeled §24) covers NLP with seven panels. The fir
 > ```
 > **一個關鍵難題：未見詞（unknown word）。** 不能因為某字串沒在語料出現就給機率 0——那樣整句就掛了。但也不能用簡單 Laplace，否則「整個輸入當成一個詞」會跟所有未見詞拿到一樣的機率。官方建議：**讓未見詞的機率隨其長度遞減**（例如對語料的詞長擬合指數分布），長字串當單一未見詞的機率要很低。教學點：**這題就是 §22.1 的 n-gram ＋動態規劃的縮影**——unigram 保證最優子結構讓 DP 成立，而「未見詞怎麼給機率」正是平滑問題的具體化；若改用 bigram，狀態要多記「上一個詞」，就變成和 HMM 的 Viterbi 完全一樣的 (位置, 上一詞) 表。
 
-**練習 22.3（官方解）— 驗證 Zipf 定律：取 ≥20,000 詞語料，數詞頻、降序排名，驗證第 I 名頻率 $f_I\approx\alpha/I$；定義誤差量度、找最佳 α、畫 log–log 圖。**
+**練習 22.3（官方解）— 驗證 Zipf 定律：取 ≥20,000 詞語料，數詞頻、降序排名，驗證第 I 名頻率 \(f_I\approx\alpha/I\)；定義誤差量度、找最佳 α、畫 log–log 圖。**
 
 > 官方解：用一份 Wikipedia 擷取、去掉只出現一次的詞後 **123,612 詞**的語料，以兩種量度選 α：
-> 1. **最小平方**：$\sum_{I=1}^N(\log(\alpha/I)-\log f_I)^2$ → $\alpha=0.0162$
-> 2. **加權最小平方**：$\sum_{I=1}^N(1/I)(\log(\alpha/I)-\log f_I)^2$ → $\alpha=0.0600$
+> 1. **最小平方**：\(\sum_{I=1}^N(\log(\alpha/I)-\log f_I)^2\) → \(\alpha=0.0162\)
+> 2. **加權最小平方**：\(\sum_{I=1}^N(1/I)(\log(\alpha/I)-\log f_I)^2\) → \(\alpha=0.0600\)
 >
-> （$f_I$ 為相對頻率、取自然對數。）純最小平方會被「大量不服從定律的大 I 值」拉歪（為了遷就長尾而扭曲直線）；**加權最小平方給大 I 較低權重**來修正，擬合中段更好。教學點：**Zipf 是 §22.1 反覆出現的經驗律——少數詞超高頻、長尾極重**，這解釋了為何語言模型**必然面對資料稀疏**（大部分詞你幾乎沒看過幾次）、為何平滑是必需而非選配。log–log 圖上 $\alpha/I$ 是一條斜率 −1 的直線，資料在中段貼線、兩端偏離。
+> （\(f_I\) 為相對頻率、取自然對數。）純最小平方會被「大量不服從定律的大 I 值」拉歪（為了遷就長尾而扭曲直線）；**加權最小平方給大 I 較低權重**來修正，擬合中段更好。教學點：**Zipf 是 §22.1 反覆出現的經驗律——少數詞超高頻、長尾極重**，這解釋了為何語言模型**必然面對資料稀疏**（大部分詞你幾乎沒看過幾次）、為何平滑是必需而非選配。log–log 圖上 \(\alpha/I\) 是一條斜率 −1 的直線，資料在中段貼線、兩端偏離。
 
 **練習 22.10（社群解）— 評估一個「回傳排序答案清單」的 IR 系統，其品質量度取決於使用者模型。為以下六種情境各提出一個數值量度。**
 
-> ⚠️ 本題**無作者官方解**，以下依**社群解答（communityanswer）**重述。令 $rel(i)\in\{0,1\}$ 表第 $i$ 篇是否相關、$R$＝文件庫中相關文件總數（跨測試查詢取平均）：
-> 1. **看前 20 篇、要資訊越多越好** → **Precision@20**：$\frac{1}{20}\sum_{i=1}^{20}rel(i)$（前 20 的相關數）。
-> 2. **只要一篇、往下找到第一篇相關就停** → 第一篇相關的**排名 $r$**；跨查詢用**倒數排名 $1/r$**（平均即 **MRR 平均倒數排名**）。
-> 3. **窄查詢、要確保把所有相關都找齊**（如律師找所有判例） → 整份清單的**召回率** $\frac{\text{找到的相關}}{R}$（precision 次要，因為她全看）。
+> ⚠️ 本題**無作者官方解**，以下依**社群解答（communityanswer）**重述。令 \(rel(i)\in\{0,1\}\) 表第 \(i\) 篇是否相關、\(R\)＝文件庫中相關文件總數（跨測試查詢取平均）：
+> 1. **看前 20 篇、要資訊越多越好** → **Precision@20**：\(\frac{1}{20}\sum_{i=1}^{20}rel(i)\)（前 20 的相關數）。
+> 2. **只要一篇、往下找到第一篇相關就停** → 第一篇相關的**排名 \(r\)**；跨查詢用**倒數排名 \(1/r\)**（平均即 **MRR 平均倒數排名**）。
+> 3. **窄查詢、要確保把所有相關都找齊**（如律師找所有判例） → 整份清單的**召回率** \(\frac{\text{找到的相關}}{R}\)（precision 次要，因為她全看）。
 > 4. **只要一篇、助理一小時看 100 篇、不論早晚都收一小時費** → **Success@100**：前 100 篇至少一篇相關記 1，否則 0（排名無關，因為一小時全額收費）。
-> 5. **全看；看一篇成本 \$A、找到相關值 \$B、每漏一篇相關罰 \$C** → 淨值 $V=B\,k-A\,n-C\,(R-k)$（$n$＝清單長度、$k$＝其中相關數；順序無關，因為全看）。
-> 6. **要盡量多相關文件、但需要持續鼓勵；前面大多好才繼續，否則停** → 建模停止規則：設 $m$＝精確率首度跌破門檻 $\tau$ 的排名，量度＝到 $m$ 為止收集到的相關數 $\sum_{i=1}^{m}rel(i)$；平滑版＝**排名偏置精確率 rank-biased precision** $(1-p)\sum_i rel(i)\,p^{i-1}$，讓靠前的相關文件權重大得多。
+> 5. **全看；看一篇成本 `$A`、找到相關值 `$B`、每漏一篇相關罰 `$C`** → 淨值 \(V=B\,k-A\,n-C\,(R-k)\)（\(n\)＝清單長度、\(k\)＝其中相關數；順序無關，因為全看）。
+> 6. **要盡量多相關文件、但需要持續鼓勵；前面大多好才繼續，否則停** → 建模停止規則：設 \(m\)＝精確率首度跌破門檻 \(\tau\) 的排名，量度＝到 \(m\) 為止收集到的相關數 \(\sum_{i=1}^{m}rel(i)\)；平滑版＝**排名偏置精確率 rank-biased precision** \((1-p)\sum_i rel(i)\,p^{i-1}\)，讓靠前的相關文件權重大得多。
 >
 > 教學點：**六種情境 → 六個完全不同的量度，正是〈為什麼重要〉第三條橋的最強證據——「檢索好不好」沒有單一答案，要先問「使用者想幹嘛」再選指標。** 情境 1 只看前段（precision@k）、情境 3 要全找齊（recall）、情境 2/4 看「第一篇相關在哪／前 100 有沒有」、情境 5 直接把成本效益寫成金額、情境 6 把人會「前面不好就放棄」的行為寫進量度。這就是我做 RAG 評測時「先定目的、再選指標」紀律的教科書原型。
 
 ::: en
-Questions from the open-source **aimacode/aima-exercises (MIT)** Ch22. **ex_2 and ex_3 have official author solutions (authorsanswer), restated from the official versions; ex_10 has only a community solution (communityanswer), clearly marked and restated.** **22.2 (official) — word segmentation without spaces:** with a unigram model the probability of segmenting $s_{1:N}$ into words is $\prod P_{lm}(w_i)$; find the most probable segmentation by DP with $p(i)=\max_{j}P_{lm}(s_{i:j})p(j{+}1)$, $p(N{+}1)=1$ — any segmentation of $s_{i:N}$ is a first word $s_{i:j}$ plus a segmentation of the rest, and because the model is unigram the rest's optimum is independent (optimal substructure). The key difficulty is unknown words: don't give them probability 0 (kills the sentence) nor plain Laplace (then the whole input as one word ties with all unknowns) — make the unknown-word probability decrease with length (e.g. fit an exponential to corpus word lengths). A bigram model adds "last word" to the state, becoming exactly the HMM Viterbi (position, last-word) table. **22.3 (official) — verify Zipf's law:** on a 123,612-word Wikipedia corpus (singletons removed), fitting $\alpha$ by least squares gives $\alpha=0.0162$, by weighted least squares (lower weight on large $I$, correcting the heavy tail's distortion) gives $\alpha=0.0600$ ($f_I$ relative frequencies, natural logs); on a log–log plot $\alpha/I$ is a slope-−1 line, data hugging it in the middle and departing at both ends. Zipf explains why language models inevitably face data sparsity and why smoothing is mandatory. **22.10 (community) — IR quality measures for six user models:** with $rel(i)\in\{0,1\}$ and $R$ the total relevant: (1) Precision@20; (2) rank $r$ of the first relevant, averaged as MRR $1/r$; (3) recall of the whole list $\#\text{rel retrieved}/R$; (4) Success@100 (1 if any of the first 100 is relevant); (5) net value $V=Bk-An-C(R-k)$; (6) model the stopping rule — relevant collected up to the rank where precision first drops below $\tau$, or the smooth rank-biased precision $(1-p)\sum_i rel(i)p^{i-1}$. Six scenarios → six different measures: the textbook proof that "good retrieval" has no single answer — ask what the user wants first, then pick the metric (my RAG-evaluation discipline).
+Questions from the open-source **aimacode/aima-exercises (MIT)** Ch22. **ex_2 and ex_3 have official author solutions (authorsanswer), restated from the official versions; ex_10 has only a community solution (communityanswer), clearly marked and restated.** **22.2 (official) — word segmentation without spaces:** with a unigram model the probability of segmenting \(s_{1:N}\) into words is \(\prod P_{lm}(w_i)\); find the most probable segmentation by DP with \(p(i)=\max_{j}P_{lm}(s_{i:j})p(j{+}1)\), \(p(N{+}1)=1\) — any segmentation of \(s_{i:N}\) is a first word \(s_{i:j}\) plus a segmentation of the rest, and because the model is unigram the rest's optimum is independent (optimal substructure). The key difficulty is unknown words: don't give them probability 0 (kills the sentence) nor plain Laplace (then the whole input as one word ties with all unknowns) — make the unknown-word probability decrease with length (e.g. fit an exponential to corpus word lengths). A bigram model adds "last word" to the state, becoming exactly the HMM Viterbi (position, last-word) table. **22.3 (official) — verify Zipf's law:** on a 123,612-word Wikipedia corpus (singletons removed), fitting \(\alpha\) by least squares gives \(\alpha=0.0162\), by weighted least squares (lower weight on large \(I\), correcting the heavy tail's distortion) gives \(\alpha=0.0600\) (\(f_I\) relative frequencies, natural logs); on a log–log plot \(\alpha/I\) is a slope-−1 line, data hugging it in the middle and departing at both ends. Zipf explains why language models inevitably face data sparsity and why smoothing is mandatory. **22.10 (community) — IR quality measures for six user models:** with \(rel(i)\in\{0,1\}\) and \(R\) the total relevant: (1) Precision@20; (2) rank \(r\) of the first relevant, averaged as MRR \(1/r\); (3) recall of the whole list \(\#\text{rel retrieved}/R\); (4) Success@100 (1 if any of the first 100 is relevant); (5) net value \(V=Bk-An-C(R-k)\); (6) model the stopping rule — relevant collected up to the rank where precision first drops below \(\tau\), or the smooth rank-biased precision \((1-p)\sum_i rel(i)p^{i-1}\). Six scenarios → six different measures: the textbook proof that "good retrieval" has no single answer — ask what the user wants first, then pick the metric (my RAG-evaluation discipline).
 :::
 
 ::: src
