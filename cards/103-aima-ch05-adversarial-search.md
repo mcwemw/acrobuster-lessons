@@ -117,23 +117,23 @@ The jsurrea AIMA Visualizations adversarial-search module (MIT) covers §5.1–5
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch5；解答為作者依 AIMA 3rd ed. §5.2–5.4 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** 3rd-ed Ch5（`5-Adversarial-Search`；4th ed. 編為 Ch6，內容相同）。**出處分級**：練習 5.1 / 5.7 題庫有官方作者解 authorsanswer，本卡解已比對、與官方一致（5.1 神諭塌縮成單人搜尋＋負效用成本、5.7 次佳 MIN 歸納＋可剝削陷阱）；5.9 題庫**僅有社群解、無官方作者解**，本卡解為作者推導。
 
-**練習 5.1 — 若有一個神諭 `OM(s)` 能正確預測對手在任一狀態的走步，如何把賽局化成（單人）搜尋問題？求最佳走步的演算法？**
+**練習 5.1 — 若有一個神諭 `OM(s)` 能正確預測對手在任一狀態的走步，如何把賽局化成（單人）搜尋問題？求最佳走步的演算法？** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > **化簡**：有了神諭，MIN 的回應不再是「對手的選擇」，而是一個**確定的函數**。因此可以把「MAX 走一步 → 神諭回覆 MIN 的回應」**合併成單一的複合動作**，整棵賽局樹塌縮成只剩 MAX 做決策的**確定性單人搜尋樹**。<br>
 > **形式化**：狀態＝輪到 MAX 的局面；每個複合動作 `a` 的後繼 ＝ `RESULT(RESULT(s, a), OM(RESULT(s,a)))`；在終端用 `UTILITY(s, MAX)` 當（負）路徑成本。<br>
 > **演算法**：在這棵塌縮樹上做任何最優搜尋即可——因為沒有對手的 min 層，`MINIMAX` 退化成**純粹的 max 搜尋**（等價於在成本＝−UTILITY 的樹上找最大效用路徑，可用 DFS/UCS/A\*）。最佳走步 ＝ 使 MAX 終端效用最大的那條路徑上的**第一個動作**。<br>
 > 教學點：這題點出「對抗」的本質就是那個 min 層；一旦對手行為可預測，對抗搜尋立刻回落成 Ch3 的單人搜尋。
 
-**練習 5.7 — 證明：對任意賽局樹，MAX 用 minimax 對抗「次佳的 MIN」所得效用，永遠不低於對抗「最佳的 MIN」。並問：能否造一棵樹，使 MAX 改用「次佳策略」對抗次佳 MIN 時拿得更高？**
+**練習 5.7 — 證明：對任意賽局樹，MAX 用 minimax 對抗「次佳的 MIN」所得效用，永遠不低於對抗「最佳的 MIN」。並問：能否造一棵樹，使 MAX 改用「次佳策略」對抗次佳 MIN 時拿得更高？** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > **證明（對樹高歸納）**：令 `v(n)` 為 minimax 回傳值。在任一 MIN 節點，最佳 MIN 回傳**子節點的最小值** `min_c v(c)`;次佳 MIN 回傳某個子節點值 `v(c')`，依定義 `v(c') ≥ min_c v(c)`。基底：葉節點兩者相同。歸納：假設各子樹成立,則 MAX 節點取 max、MIN 節點被對手「放水」只會回傳**不小於** minimax 值的數,而 max 對單調不減的輸入也單調不減 → 整棵樹回填到根的實際結果 `≥ v(root)`。故 MAX 對次佳 MIN 的所得 **≥** 對最佳 MIN 的所得。∎<br>
 > **能否更好？能。** minimax 是**最壞情況保證**,它不假設對手會犯哪個特定錯。若 MIN 有可被套路的固定弱點,一個**剝削式(非 minimax)策略**可專挑那條會引 MIN 犯錯的線,拿到比 minimax 更高的分。<br>
 > 小例：根 MAX 有兩手 L、R。L 之下 MIN 無論如何都把 MAX 壓到 +2(minimax 會選它,保證 +2)。R 之下,**若 MIN 完美**會把 MAX 壓到 +1,但這個特定的次佳 MIN 總是選到讓 MAX 得 +5 的那一邊。對這個 MIN,改選 R(非 minimax,因為 minimax 嫌 R 的保證只有 +1)反而拿到 +5 > +2。<br>
 > 教學點：這就是「保證 vs 剝削」——minimax 給你地板,剝削式策略賭對手犯錯去搶天花板,代價是丟掉地板。
 
-**練習 5.9 — 井字遊戲的基本概念（局面計數、minimax 選步、α-β 剪枝）。**
+**練習 5.9 — 井字遊戲的基本概念（局面計數、minimax 選步、α-β 剪枝）。** 〔社群解 community；本卡解為作者推導〕
 
 > **(1) 局面/對局數**：忽略提前獲勝,第一手 9 種、第二手 8 種…上界 `9! = 362,880` 條走步序列;計入提前獲勝與對稱,實際**合法對局約 255,168 局**,不重複**局面約 5,478 個**。<br>
 > **(2)–(3) 深度 2 的樹 + EVAL**：由對稱,第一手只有 **3 類不同走法**(角、邊、中心);對每個深度-2 局面套 `Eval(s) = 3X₂(s) + X₁(s) − (3O₂(s) + O₁(s))`(X₂＝恰兩個 X 且無 O 的線數,餘類推)。<br>
@@ -146,7 +146,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch5; answers ar
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch5 ex_1 / ex_7 / ex_9（2026-12-08 閱覽）；解答為作者原創，依 AIMA 3rd ed. §5.2–5.4 概念推導。對局數 255,168 / 局面 5,478 為井字遊戲標準結果。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch5（`5-Adversarial-Search`）ex_1 / ex_7 / ex_9（2026-12-28 核對官方解狀態）。**ex_1 / ex_7 題庫有官方作者解 authorsanswer，本卡解已比對、與官方一致**：5.1 官方以 P(s) 把對手走步編譯掉、後繼 Result′(s,a)=P(Result(s,a))、終端成本 M−Utility（同本卡「神諭塌縮成單人 max 搜尋＋負效用成本」）；5.7 官方亦以「次佳 MIN 回傳值 ≥ 最佳 → 向根歸納」證之，並同舉「可預測的次佳＝設陷阱剝削」反例。**ex_9 僅社群解、無官方**，本卡解為作者推導；對局數 255,168 / 局面 5,478 為井字遊戲標準結果。Questions © aima-exercises (MIT); ex_1/7 match the authors' official solutions, ex_9 community-only (author-derived).
 :::
 
 ## 一句話帶走 · Takeaway
