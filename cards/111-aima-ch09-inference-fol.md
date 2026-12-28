@@ -387,9 +387,9 @@ The jsurrea Inference-in-FOL module (MIT) covers §9.1–9.5 with five panels th
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch9；解答為作者依 AIMA §9.1–9.5 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch9。**出處分級**：練習 9.3 題庫有官方作者解 authorsanswer，本卡 (a)(b) 與官方一致，惟 **(c) 的判定與官方／社群解不同（見該題內文「官方分歧」註）**；練習 9.4 / 9.6 題庫目前僅有社群解（無官方），本卡解為作者依 AIMA §9.1–9.5 推導。Colonel West KB 為 §9.3 標準範例，萌蝦分工與圖示為作者原創教學。
 
-**練習 9.3 — KB 只含一句 `∃x AsHighAs(x, Everest)`。下列哪些是合法的存在實例化（EI）結果？** (a) `AsHighAs(Everest, Everest)`；(b) `AsHighAs(Kilimanjaro, Everest)`；(c) `AsHighAs(Kilimanjaro, Everest) ∧ AsHighAs(BenNevis, Everest)`。
+**練習 9.3 — KB 只含一句 `∃x AsHighAs(x, Everest)`。下列哪些是合法的存在實例化（EI）結果？** 〔⚠️ (a)(b) 與官方一致；(c) 判定與官方／社群解不同，見下方「官方分歧」註〕 (a) `AsHighAs(Everest, Everest)`；(b) `AsHighAs(Kilimanjaro, Everest)`；(c) `AsHighAs(Kilimanjaro, Everest) ∧ AsHighAs(BenNevis, Everest)`。
 
 > EI 的規則：把 `∃x` 換成**一個全新、KB 中未出現過的 Skolem 常數**，且**只換一次**。<br>
 > • (a) **不合法**——`Everest` 已經出現在 KB 裡，不是新常數（會錯誤斷言「Everest 和自己一樣高且就是那個見證者」）。<br>
@@ -397,7 +397,9 @@ The jsurrea Inference-in-FOL module (MIT) covers §9.1–9.5 with five panels th
 > • (c) **不合法**——一個 `∃` 只能實例化出**一個**見證者；這裡用兩個常數做了兩次斷言，超出 `∃x` 所保證的。<br>
 > 教學點：EI 和 UI 的**非對稱**——UI 可對 `∀` 實例化出**任意多**個 ground 項（都為真）；EI 只能換**一個新常數**（因為「存在一個」不告訴你是誰，只能給它取個沒用過的名字）。這個「新常數」正是 §9.5 **Skolem 化**的種子。
 
-**練習 9.4 — 對下列每對原子句，給出最一般合一子（MGU），若不存在則說明。** (a) `P(A,B,B)` 與 `P(x,y,z)`；(b) `Q(y, G(A,B))` 與 `Q(G(x,x), y)`；(c) `Older(Father(y), y)` 與 `Older(Father(x), John)`；(d) `Knows(Father(y), y)` 與 `Knows(x, x)`。
+> **⚠️ 官方分歧（faithfulness 揭露）**：本卡依「EI 規則**單次套用、只換一個新常數**」的標準教法，把 (c)（兩個常數的**合取**）判為**不合法**——因為它不是一次 EI 規則所能產生的單一結果。但題庫**官方作者解 authorsanswer 與社群解都判 (c) 為 sound（合法但無用）**：由於一階邏輯**不採唯一命名假設**，`Kilimanjaro` 與 `BenNevis` 可指向**同一個**見證者，故此合取並未「過度斷言」，只是冗餘、實務上不會這樣做。兩種判法對應**不同定義**——本卡問「是否為合法的 EI *規則結果*」，官方問「是否為 inferentially *sound* 的結論」。**若以官方為錨，(c) 應視為 sound-but-useless。**<span class="en">⚠️ Divergence from the official answer: this card judges (c) *illegitimate* under the standard teaching that EI applies once with one new constant (a two-constant conjunction isn't a single EI result). The repository's official authorsanswer and community answer both judge (c) *sound (but useless)*: without a unique-names assumption, `Kilimanjaro` and `BenNevis` may denote the same witness, so the conjunction does not over-assert — it is merely redundant. The two verdicts answer different questions (a legitimate EI *rule result* vs an inferentially *sound* conclusion); taking the official as anchor, (c) is sound-but-useless.</span>
+
+**練習 9.4 — 對下列每對原子句，給出最一般合一子（MGU），若不存在則說明。** 〔社群解 community；本卡解為作者推導〕 (a) `P(A,B,B)` 與 `P(x,y,z)`；(b) `Q(y, G(A,B))` 與 `Q(G(x,x), y)`；(c) `Older(Father(y), y)` 與 `Older(Father(x), John)`；(d) `Knows(Father(y), y)` 與 `Knows(x, x)`。
 
 > (a) `θ = {x/A, y/B, z/B}`。逐位合一：x/A、y/B、z 要同時等 B → z/B。成功。<br>
 > (b) **失敗**。首位 `y = G(x,x)`；次位 `G(A,B) = y = G(x,x)` → 要 `x/A` 又要 `x/B`，衝突。無合一子。<br>
@@ -405,7 +407,7 @@ The jsurrea Inference-in-FOL module (MIT) covers §9.1–9.5 with five panels th
 > (d) **失敗（occurs-check）**。`x = Father(y)` 且 `x = y` → `y = Father(y)`，y 出現在要綁給它的項裡 → 無窮項，occurs-check 擋下。<br>
 > 教學點：(b) 是**一致性衝突**（同一變數被迫綁兩個不同項），(d) 是**occurs-check 失敗**（變數綁到含自己的項）——兩種失敗來源不同。少了 occurs-check 的實作（如標準 Prolog 為了速度預設關掉它）會在 (d) 這種情形**悄悄產生無窮結構或錯誤證明**；這是「效率 vs 正確性」的經典取捨。
 
-**練習 9.6（風味版）— 用後向鏈結證「Criminal(West)」（Colonel West 範例）走一遍，說明證明樹怎麼長。** KB：`American(x)∧Weapon(y)∧Sells(x,y,z)∧Hostile(z) ⇒ Criminal(x)`；`Owns(Nono,M₁)`、`Missile(M₁)`；`Missile(x)∧Owns(Nono,x) ⇒ Sells(West,x,Nono)`；`Missile(x) ⇒ Weapon(x)`；`Enemy(x,America) ⇒ Hostile(x)`；`American(West)`、`Enemy(Nono,America)`。
+**練習 9.6（風味版）— 用後向鏈結證「Criminal(West)」（Colonel West 範例）走一遍，說明證明樹怎麼長。** 〔社群解 community；本卡解為作者推導〕 KB：`American(x)∧Weapon(y)∧Sells(x,y,z)∧Hostile(z) ⇒ Criminal(x)`；`Owns(Nono,M₁)`、`Missile(M₁)`；`Missile(x)∧Owns(Nono,x) ⇒ Sells(West,x,Nono)`；`Missile(x) ⇒ Weapon(x)`；`Enemy(x,America) ⇒ Hostile(x)`；`American(West)`、`Enemy(Nono,America)`。
 
 > 從目標 `Criminal(West)` 往回：與結論合一的規則是那條大蘊涵，`θ={x/West}`，於是要證四個前提：<br>
 > &nbsp;&nbsp;1. `American(West)` — **事實**，立刻成立。<br>
@@ -420,7 +422,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch9; answers ar
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch9 ex_3 / ex_4 / ex_6（Colonel West，2026-12-09 閱覽）；解答為作者原創，依 AIMA §9.1–9.5 概念推導。Colonel West KB 為 AIMA §9.3 標準範例。Questions © aima-exercises (MIT); answers authored here. The Colonel West KB is R&N's standard §9.3 example.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch9 ex_3 / ex_4 / ex_6（Colonel West，2026-12-09 閱覽，2026-12-28 核對官方解狀態）；**ex_3 題庫有官方作者解 authorsanswer——本卡 (a)(b) 與官方一致，惟 (c) 判定與官方／社群解不同，已於該題內文揭露「官方分歧」**；**ex_4 / ex_6 題庫目前僅有社群解（無官方）**，本卡解為作者依 AIMA §9.1–9.5 推導。Colonel West KB 為 AIMA §9.3 標準範例。Questions © aima-exercises (MIT); for ex_3 parts (a)(b) match the official authorsanswer while (c) diverges (disclosed in-line); ex_4/ex_6 are community-only (author's own derivations). The Colonel West KB is R&N's standard §9.3 example.
 :::
 
 ## 一句話帶走 · Takeaway
