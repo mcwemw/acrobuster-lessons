@@ -145,9 +145,9 @@ The jsurrea AIMA Visualizations site (chapter-04, MIT) covers §4.1–4.5 with n
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch4；解答為作者依 AIMA §4.1–4.4 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** Ch4。**出處分級**：練習 4.2 題庫有官方作者解 authorsanswer，本卡解已比對、與官方一致（離散組裝＋連續關節角 ±10°、懲罰能量、擾動 move）；4.1 / 4.7 題庫**僅有社群解、無官方作者解**，本卡解為作者依 §4.1–4.4 推導。
 
-**練習 4.1 — 下列每個特例會退化成什麼演算法？**
+**練習 4.1 — 下列每個特例會退化成什麼演算法？** 〔社群解 community；本卡解為作者推導〕
 
 > **(1) 局部束搜尋 k=1**：只維持一個狀態、每輪取其後繼的 top-1 → 就是**爬山（hill-climbing）**。<br>
 > **(2) 局部束搜尋：單一初始狀態、保留狀態數無上限**：不丟任何後繼、整個邊界逐層展開 → 就是**廣度優先搜尋（BFS）**。<br>
@@ -156,7 +156,7 @@ The jsurrea AIMA Visualizations site (chapter-04, MIT) covers §4.1–4.5 with n
 > **(5) 基因演算法族群 N=1**：沒有第二個體可交配，只剩突變作用在單一個體上 → 退化成一種**隨機突變爬山／隨機漫步**（視選擇壓力而定）。<br>
 > 教學點：這題正是「兩個旋鈕」的最佳註腳——把隨機量（T）與平行數（k、N）轉到極端，整個局部搜尋家族就彼此塌陷成對方。
 
-**練習 4.2 — 真實積木鐵軌（容許 ±10° 旋轉誤差）如何形式化成模擬退火可解？**
+**練習 4.2 — 真實積木鐵軌（容許 ±10° 旋轉誤差）如何形式化成模擬退火可解？** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > **狀態**：一個完整的鐵軌佈置＝每段軌道的位置與連接角度（連續變數，每個接點容許 [−10°,+10°]）。<br>
 > **目標函數（要最小化的「能量」）**：把「軌道不閉合／接點對不齊／軌道交疊」量化成懲罰總和——例如各接點實際角度與理想角度的偏差平方和 ＋ 迴圈未閉合的缺口距離。閉合且無衝突＝能量 0。<br>
@@ -164,7 +164,7 @@ The jsurrea AIMA Visualizations site (chapter-04, MIT) covers §4.1–4.5 with n
 > **SA 流程**：以 e^(ΔE/T) 接受讓能量上升的擾動，溫度照排程下降 → 早期容許大幅重排跳出「局部卡死」的佈局，後期鎖定微調使接點收斂到容許誤差內。<br>
 > 教學點：連續容差問題之所以適合 SA，正因為解空間有很多「差一點點就閉合」的局部最佳，需要可控隨機去跨過。
 
-**練習 4.7 — 無感測問題：已知每個物理狀態 s 的真實最優成本 h\*(s)，求 belief state b 的可採納啟發式 h(b) 並證明。**
+**練習 4.7 — 無感測問題：已知每個物理狀態 s 的真實最優成本 h\*(s)，求 belief state b 的可採納啟發式 h(b) 並證明。** 〔社群解 community；本卡解為作者推導〕
 
 > **構造**：令 **h(b) = max₍s∈b₎ h\*(s)**。<br>
 > **為何不是 min 或總和**：無感測問題的「解」是一串動作，必須把 b 裡**每一個**物理狀態都帶到目標。因此真實求解成本 ≥ 其中最難那個狀態單獨求解的成本，即 ≥ max₍s∈b₎ h\*(s)。<br>
@@ -176,7 +176,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch4; answers ar
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch4 ex_1 / ex_2 / ex_7（2026-12-07 閱覽）；解答為作者原創，依 AIMA §4.1–4.4 概念推導。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）Ch4（`4-Beyond-Classical-Search`）ex_1 / ex_2 / ex_7（2026-12-28 核對官方解狀態）。**ex_2 題庫有官方作者解 authorsanswer，本卡解已比對、與官方一致**（官方亦以離散組裝空間＋連續關節角 ±10° 定義狀態、懲罰函數含交疊/缺口/角度偏差、move 為連結/解連結/調角）；**ex_1 / ex_7 僅社群解、無官方**，本卡解為作者依 §4.1–4.4 推導。Questions © aima-exercises (MIT); ex_2 matches the authors' official solution, ex_1/7 community-only (author-derived).
 :::
 
 ## 一句話帶走 · Takeaway
