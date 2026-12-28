@@ -1214,5 +1214,14 @@ const LESSONS = [
     "summary": "我的統整觀點：資料探勘的每個下游任務（分群、k 近鄰、推薦、異常偵測）底層都在問同一件事——「誰跟誰像」。但「像」不是客觀的，它由你選的**距離度量**與**特徵尺度**定義。歐氏距離在乎「大小差多少」，餘弦相似度在乎「方向／比例像不像」；同一份資料換一把尺，最近鄰就可能整個換人。再加上沒做正規化時，數值範圍大的特徵會自動霸佔歐氏距離。所以 fundamentals 的真正重點不是「資料探勘有哪些任務」，而是：**先決定怎麼量相似，才決定了所有結論**——度量選錯，後面再強的演算法都白搭。",
     "summary_en": "My unifying view: every downstream data-mining task (clustering, k-NN, recommendation, anomaly detection) is asking the same thing underneath — who resembles whom. But 'resemblance' is not objective; it is defined by the **distance metric** and the **feature scaling** you choose. Euclidean distance cares about how far apart in magnitude; cosine similarity cares about direction/proportion. Swap the ruler on the same data and the nearest neighbour can flip entirely. Without normalization, the feature with the largest numeric range silently dominates Euclidean distance. So the real point of 'fundamentals' is not 'what tasks exist' but this: **you decide what counts as similar before you decide any conclusion** — pick the wrong ruler and no downstream algorithm can save you.",
     "tag": "資料探勘"
+  },
+  {
+    "id": "136",
+    "slug": "dm-regression",
+    "title": "資料探勘・回歸——那條線不是資料畫的，是你選的損失函數替你選的",
+    "title_en": "Data Mining · Regression — The Line Isn't Drawn by the Data; Your Loss Function Draws It For You",
+    "summary": "我的統整觀點：大家都說回歸是「找一條最能穿過資料的線」，好像那條線是資料自己長出來的。其實不是——**那條線是你挑的損失函數替你挑的**。最小平方（L2）把誤差平方後再加總，等於宣告「大錯要被加倍懲罰」，於是一個離群點就能把整條線拽歪；絕對誤差（L1）／Huber 這類穩健損失則對離群值無感。我會用一個可逐步驗算的例子示範：三隻乖乖工作的蝦給出完美的「工時越多、產出越多」（斜率 +2），只要再加一隻「工時很長卻擺爛」的蝦，最小平方的斜率就直接翻成 −0.1——結論從「正相關」變「負相關」，而資料點一個都沒改，只動了損失函數的選擇。所以回歸真正的決策點不在「跑哪個套件」，而在**你願意被哪一種錯誤懲罰**。",
+    "summary_en": "My unifying view: everyone says regression is 'finding the line that best passes through the data', as if the line grew out of the data itself. It didn't — **the line is chosen by the loss function you pick**. Least squares (L2) squares the errors before summing, which declares 'big mistakes get punished quadratically', so a single outlier can wrench the whole line; absolute error (L1) / Huber losses are indifferent to outliers. I show this with a step-by-step verifiable example: three diligent crayfish give a perfect 'more hours → more output' (slope +2), and adding one 'long hours but slacking' crayfish flips the least-squares slope to −0.1 — the conclusion goes from positive to negative correlation, with not a single data point changed, only the choice of loss. So the real decision in regression is not 'which library to run' but **which kind of error you are willing to be punished for**.",
+    "tag": "資料探勘"
   }
 ];
