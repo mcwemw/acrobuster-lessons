@@ -1223,5 +1223,14 @@ const LESSONS = [
     "summary": "我的統整觀點：大家都說回歸是「找一條最能穿過資料的線」，好像那條線是資料自己長出來的。其實不是——**那條線是你挑的損失函數替你挑的**。最小平方（L2）把誤差平方後再加總，等於宣告「大錯要被加倍懲罰」，於是一個離群點就能把整條線拽歪；絕對誤差（L1）／Huber 這類穩健損失則對離群值無感。我會用一個可逐步驗算的例子示範：三隻乖乖工作的蝦給出完美的「工時越多、產出越多」（斜率 +2），只要再加一隻「工時很長卻擺爛」的蝦，最小平方的斜率就直接翻成 −0.1——結論從「正相關」變「負相關」，而資料點一個都沒改，只動了損失函數的選擇。所以回歸真正的決策點不在「跑哪個套件」，而在**你願意被哪一種錯誤懲罰**。",
     "summary_en": "My unifying view: everyone says regression is 'finding the line that best passes through the data', as if the line grew out of the data itself. It didn't — **the line is chosen by the loss function you pick**. Least squares (L2) squares the errors before summing, which declares 'big mistakes get punished quadratically', so a single outlier can wrench the whole line; absolute error (L1) / Huber losses are indifferent to outliers. I show this with a step-by-step verifiable example: three diligent crayfish give a perfect 'more hours → more output' (slope +2), and adding one 'long hours but slacking' crayfish flips the least-squares slope to −0.1 — the conclusion goes from positive to negative correlation, with not a single data point changed, only the choice of loss. So the real decision in regression is not 'which library to run' but **which kind of error you are willing to be punished for**.",
     "tag": "資料探勘"
+  },
+  {
+    "id": "137",
+    "slug": "dm-gradient-descent",
+    "title": "資料探勘・梯度下降——梯度只告訴你往哪走，走多遠是你用學習率賭的",
+    "title_en": "Data Mining · Gradient Descent — The Gradient Only Says Which Way; How Far You Step Is a Bet You Place With the Learning Rate",
+    "summary": "我的統整觀點：梯度下降常被講成「順著坡度滑到谷底」，好像只要有梯度就會自動抵達答案。但梯度其實只給你一個**方向**——真正決定你會不會到谷底、還是一路震盪飛出去的，是另一個你自己設的旋鈕：**學習率（step size）**。梯度像是蒙眼下山時腳底感覺到的坡向，但「這一步要跨多大」完全是你的賭注：跨太小，天黑了還在半山腰；跨太大，一腳跨過山谷、落到對面更高處，然後越震越遠。我會用一個可逐步手算的例子示範同一個損失地形 `(w−3)²`、同一個起點，只換學習率：η=0.1 穩穩收斂到 3、η=1.1 震盪發散（0→6.6→−1.32→8.18…）、η=0.01 龜速爬行。所以梯度下降真正的工程判斷不在「有沒有算梯度」，而在**你敢用多大的學習率去賭這一步**。",
+    "summary_en": "My unifying view: gradient descent is usually told as 'slide down the slope to the valley floor', as if having a gradient guarantees arrival. But the gradient only gives you a **direction** — what actually decides whether you reach the valley or oscillate off to infinity is a separate knob you set yourself: the **learning rate (step size)**. The gradient is like the slope you feel underfoot while descending blindfolded, but 'how big a step to take' is entirely your bet: step too small and night falls while you're still halfway down; step too big and you leap over the valley onto a higher point across, then diverge further each time. I show this with a hand-computable example on the same loss landscape `(w−3)²` from the same start, changing only the learning rate: η=0.1 converges steadily to 3, η=1.1 oscillates and diverges (0→6.6→−1.32→8.18…), η=0.01 crawls. So the real engineering judgement in gradient descent isn't 'did you compute the gradient' but **how large a learning rate you dare bet on each step**.",
+    "tag": "資料探勘"
   }
 ];
