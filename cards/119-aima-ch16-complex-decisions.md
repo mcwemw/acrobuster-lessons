@@ -270,9 +270,9 @@ The jsurrea Making-Complex-Decisions module (MIT) covers §16.1–16.5 (= R&N 3r
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** 第 17 章（Making Complex Decisions）；解答為作者依 AIMA §17.1–17.3 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** 3rd-ed 第 17 章（Making Complex Decisions）。**出處分級**：練習 17.6 / 17.8 題庫均有官方作者解 authorsanswer，本卡解已比對、與官方一致（17.6 的 √γ 兩步折扣修正、17.8 的收縮性證明皆同官方）。本卡屬 4th ed. Ch16（＝3rd ed Ch17 同章改號）。
 
-**練習 17.6（reward-equivalence）— 獎勵住在哪裡都一樣：(1) 寫出 R(s,a) 與 R(s,a,s′) 兩種形式的 Bellman 方程；(2) 證明 R(s,a,s′) 的 MDP 可轉成 R(s,a) 的 MDP，最優策略不變；(3) 再把 R(s,a) 轉成 R(s)。**
+**練習 17.6（reward-equivalence）— 獎勵住在哪裡都一樣：(1) 寫出 R(s,a) 與 R(s,a,s′) 兩種形式的 Bellman 方程；(2) 證明 R(s,a,s′) 的 MDP 可轉成 R(s,a) 的 MDP，最優策略不變；(3) 再把 R(s,a) 轉成 R(s)。** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > **(1) 兩種 Bellman 方程**（U(s)＝該狀態的最優效用）：<br>
 > &nbsp;&nbsp;依 R(s,a)：　U(s) ＝ max<sub>a</sub> [ R(s,a) ＋ γ Σ<sub>s′</sub> P(s′|s,a) U(s′) ]<br>
@@ -283,7 +283,7 @@ The jsurrea Making-Complex-Decisions module (MIT) covers §16.1–16.5 (= R&N 3r
 > &nbsp;&nbsp;⚠️ **代價**：每個原始步驟被拆成兩步，折扣會被多乘一次 γ；要嚴格對齊價值，可把新 MDP 的折扣設為 **√γ**（兩步 √γ·√γ＝γ，還原原本一步的折扣）。<br>
 > 教學點：**獎勵定義在 s、(s,a)、還是 (s,a,s′)，本質上可互換**——真正重要的是「每個決策點的期望即時獎勵」。這也是為什麼實務上大家常偷懶只寫 R(s) 或 R(s,a)：表達力沒少。
 
-**練習 17.8（vi-contraction）— 證明 Bellman 算子是「收縮映射」（值迭代收斂的根本原因）：(1) 證 |max<sub>a</sub> f(a) − max<sub>a</sub> g(a)| ≤ max<sub>a</sub> |f(a) − g(a)|；(2) 用它證 ‖BU − BU′‖<sub>∞</sub> ≤ γ‖U − U′‖<sub>∞</sub>。**
+**練習 17.8（vi-contraction）— 證明 Bellman 算子是「收縮映射」（值迭代收斂的根本原因）：(1) 證 |max<sub>a</sub> f(a) − max<sub>a</sub> g(a)| ≤ max<sub>a</sub> |f(a) − g(a)|；(2) 用它證 ‖BU − BU′‖<sub>∞</sub> ≤ γ‖U − U′‖<sub>∞</sub>。** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > **(1)** 不失一般性設 max<sub>a</sub> f(a) ≥ max<sub>a</sub> g(a)（否則對調 f、g）。令 a\* ＝ argmax<sub>a</sub> f(a)。則<br>
 > &nbsp;&nbsp;|max f − max g| ＝ f(a\*) − max<sub>a</sub> g(a) ≤ f(a\*) − g(a\*)（因 max<sub>a</sub> g(a) ≥ g(a\*)）<br>
@@ -301,7 +301,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch17; answers a
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch17 ex_6（reward-equivalence）/ ex_8（vi-contraction）；解答為作者原創，依 AIMA §17.1–17.3 概念推導。R(s,a,s′)→R(s,a)→R(s) 轉換（含 √γ 折扣修正）與收縮性證明為標準結果。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch17（`17-Making-Complex-Decision`）ex_6（reward-equivalence）/ ex_8（vi-contraction）（＝本卡 17.6 / 17.8；2026-12-28 核對官方解狀態）。**兩題題庫均有官方作者解 authorsanswer，本卡已比對、與官方一致**：17.6 的 R(s,a,s′)→R(s,a) 用期望獎勵歸約、R(s,a)→R(s) 用中繼狀態 + √γ 折扣修正（同官方 γ′=γ^½ 構造）；17.8 (1) max-lemma、(2) ‖BU−BU′‖≤γ‖U−U′‖ 收縮性證明同官方。Questions © aima-exercises (MIT); both match the official authorsanswer.
 :::
 
 ## 一句話帶走 · Takeaway

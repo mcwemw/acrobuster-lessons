@@ -405,9 +405,9 @@ The jsurrea Making-Simple-Decisions module (MIT) covers §16.1–16.6 with seven
 
 ## 練習題與解答 · Exercises & Answers
 
-題目取自開源題庫 **aimacode/aima-exercises（MIT）** 第 16 章（Making Simple Decisions）；解答為作者依 AIMA §16.1–16.6 概念推導的原創版本。
+題目取自開源題庫 **aimacode/aima-exercises（MIT）** 3rd-ed 第 16 章（Making Simple Decisions）。**出處分級**：練習 16.16 題庫有官方作者解 authorsanswer，本卡凹性歸約與官方一致；練習 16.15 題庫僅有社群解（無官方），本卡解為作者依指數效用推導（R ≈ $152）。本卡屬 4th ed. Ch15（＝3rd ed Ch16 同章改號）。
 
-**練習 16.15 — 指數效用函數 `U(x) = −e^(−x/R)`（R＝風險容忍度，越大越不怕風險）。(1) Mary 的 R＝$400，在「確定拿 $400」與「60% 贏 $5000／40% 得 $0 的賭局」之間怎麼選？(2) 求讓人對「確定 $100」與「50% 贏 $500／50% 得 $0」無差異的 R。**
+**練習 16.15 — 指數效用函數 `U(x) = −e^(−x/R)`（R＝風險容忍度，越大越不怕風險）。(1) Mary 的 R＝$400，在「確定拿 $400」與「60% 贏 $5000／40% 得 $0 的賭局」之間怎麼選？(2) 求讓人對「確定 $100」與「50% 贏 $500／50% 得 $0」無差異的 R。** 〔社群解 community；本卡解為作者推導〕
 
 > **(1) Mary（R＝400）**：<br>
 > &nbsp;&nbsp;確定 $400：U ＝ −e^(−400/400) ＝ −e^(−1) ≈ <strong>−0.368</strong>。<br>
@@ -416,7 +416,7 @@ The jsurrea Making-Simple-Decisions module (MIT) covers §16.1–16.6 with seven
 > **(2) 求無差異的 R**：令 `−e^(−100/R) ＝ 0.5·(−e^(−500/R)) ＋ 0.5·(−1)`。設 `u ＝ e^(−100/R)`，則 `e^(−500/R) ＝ u⁵`，方程變 `u ＝ 0.5u⁵ ＋ 0.5`，即 `u⁵ − 2u ＋ 1 ＝ 0`。u＝1 是一根（對應 R→∞ 的風險中立），因式分解去掉後解 `u⁴+u³+u²+u−1 ＝ 0` 在 (0,1) 的根 ≈ 0.518。由 `−100/R ＝ ln(0.518)` 得 <strong>R ≈ $152</strong>。（R 越小越怕風險；此人比 Mary 更怕風險。）<br>
 > 教學點：**同一筆期望金額，怕不怕風險由效用曲線的凹度（R）決定**；指數效用把「風險態度」濃縮成一個參數 R，R→∞ 趨近風險中立（只看期望金額）。
 
-**練習 16.16 — Alex 二選一：Game 1＝擲一枚公平硬幣，正面得 $100、反面得 $0；Game 2＝擲兩次，每次正面得 $50。若 Alex 偏好 Game 2，證明他在此區間是風險趨避。**
+**練習 16.16 — Alex 二選一：Game 1＝擲一枚公平硬幣，正面得 $100、反面得 $0；Game 2＝擲兩次，每次正面得 $50。若 Alex 偏好 Game 2，證明他在此區間是風險趨避。** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 > **列期望效用**（設 U 單調遞增，U(0) 可設 0）：<br>
 > &nbsp;&nbsp;Game 1：0.5·U(100) ＋ 0.5·U(0)。<br>
@@ -433,7 +433,7 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch16; answers a
 :::
 
 ::: src
-出處 Source：題目 aimacode/aima-exercises（MIT）Ch16 ex_15 / ex_16（Making Simple Decisions）；解答為作者原創，依 AIMA §16.1–16.6 概念推導。16.15 的 R≈$152、16.16 的凹性歸約為標準結果。Questions © aima-exercises (MIT); answers authored here.
+出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch16（`16-Making-Simple-Decisions`）ex_15 / ex_16（＝本卡 16.15 / 16.16；2026-12-28 核對官方解狀態）。**ex_16（Alex 兩賽局）題庫有官方作者解 authorsanswer，本卡凹性歸約 U(50) > ½U(100)+½U(0) → risk averse 與官方一致**；**ex_15（指數效用）題庫僅有社群解（無官方）**，本卡 R ≈ $152（u⁵−2u+1=0 在 (0,1) 的根 ≈ 0.518）為作者自行推導。Questions © aima-exercises (MIT); ex_16 matches the official authorsanswer, ex_15 is community-only (author's own derivation).
 :::
 
 ## 一句話帶走 · Takeaway
