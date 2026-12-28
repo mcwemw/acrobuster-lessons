@@ -12,6 +12,11 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero" style="margin:10px 0">
+<a href="../assets/dm-overview.png" target="_blank" rel="noopener"><img src="../assets/dm-overview.png" alt="資料探勘全圖總覽：20 張卡（134–153）分五群 + 一條主線「先問對問題，再相信答案」" style="width:100%;height:auto;border-radius:12px;display:block"/></a>
+<figcaption>📌 <strong>全圖總覽（單張可分享版）</strong>——20 張卡（134–153）依學習弧分五群，附每張背後「那個要先問清楚的選擇」。<a href="../assets/dm-overview.png" target="_blank" rel="noopener">點開看大圖 ↗</a>。下方是同一張圖的互動分解版。<span class="en">One-image overview of all 20 cards (134–153) in five facets, each with the choice to examine first. <a href="../assets/dm-overview.png" target="_blank" rel="noopener">Open full image ↗</a>. Below is the same map as an interactive breakdown.</span></figcaption>
+</figure>
+
+<figure class="lesson-hero" style="margin:10px 0">
 <svg viewBox="0 0 700 420" width="100%" role="img" aria-label="資料探勘19張卡全圖,分五群:預測基礎(迴歸136梯度137邏輯迴歸138神經網路139)、資料形狀(關聯134相似度135異常140)、序列與注意力(RNN141注意力142自注意力143Transformer144BERT/LLM145)、結構與關係(GNN146推薦147)、可信與問責(可解釋性148資料歸因149AgenticML150 VLM151多模態KG152)。貫穿主線:每張卡背後都先藏一個選擇,先問對問題再相信答案。">
 <rect x="0" y="0" width="700" height="420" rx="16" fill="#0F1535"/>
 <text x="350" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">資料探勘 19 張卡：一張全圖</text>
