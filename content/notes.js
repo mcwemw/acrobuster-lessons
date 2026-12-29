@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-30",
+    "title": "TRACE — 辯論軌跡微調讓 RAG 在知識衝突中選對知識源",
+    "title_en": "TRACE Fine-Tuning for Robust RAG under Knowledge Conflicts",
+    "source": "Huang et al. 2026 · preprint · non-CC",
+    "img": "2026-12-30_trace-rag-knowledge-conflict.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-29",
     "title": "MINE — 靠相關性最大化防堵 RAG 間接注入攻擊",
     "title_en": "MINE — Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",

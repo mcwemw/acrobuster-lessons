@@ -56,6 +56,55 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-trace-rag-knowledge-conflict" class="note" data-tag="RAG" data-search="2026-12-30 trace — 辯論軌跡微調讓 rag 在知識衝突中選對知識源 trace fine-tuning for robust rag under knowledge conflicts huang et al. 2026 · preprint · non-cc rag 核心問題 · question rag 模型遇到 retrieved context 與 parametric knowledge 衝突時為何不可靠？trace 如何靠辯論軌跡微調讓模型學會正確選擇知識源？ 🔴 背景與痛點 · red huang, sun, song, yao, liu, chen, wang (2026-09-24) · preprint · zotero rag evaluation (hgfvecdx) 痛點①：retrieved context 與 parametric knowledge 衝突時，模型盲從錯誤 context 痛點②：或反之——過度依賴 parametric knowledge，忽略可信外部證據 兩類錯誤都源於「知識源選擇」缺乏精細監督信號 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow trace：debate-trace + answer-completeness regularized fine-tuning 多代理辯論軌跡萃取：正確候選、錯誤候選、答案偏移模式 為知識源選擇提供 fine-grained supervision 答案完整性正則化：answer-tail token 強化 + premature termination 抑制 聯合訓練目標：正確答案監督 + 錯誤候選抑制 + 尾部強化 + 中止抑制 🔵 原文依據 · blue (quotes) &quot;when retrieved knowledge conflicts with the model's internal parametric knowledge, the model may either blindly follow misleading context or incorrectly rely on parametric knowledge, leading to unreliable responses&quot;&quot;leverages multi-agent debate traces to extract correct candidates, incorrect candidates, and answer-shift patterns&quot;&quot;providing fine-grained supervision for reliable knowledge-source selection&quot;&quot;answer completeness regularization mechanism to alleviate empty, overly short, and prematurely terminated responses&quot;&quot;resist misleading or irrelevant retrieved content, and fall back to parametric knowledge when retrieved evidence is unreliable&quot;&quot;multi-agent debate traces and answer completeness regularization jointly enhance knowledge-source selection, conflict robustness, and answer quality&quot; 🟠 我的想法 · takeaway 知識衝突是 rag faithfulness 的核心失效場景——trace 把辯論當監督信號 與 judge-pilot 研究呼應：辯論軌跡 = 細粒度對錯標籤的天然來源 答案完整性正則化對應 llm-judge 的 response-level 評估設計 衝突分類（盲從/過度參數）= faithfulness 失效類別 warn/miss 的訓練版本">
+      <div class="id">2026-12-30</div>
+      <h2 style="margin:4px 0 2px">TRACE — 辯論軌跡微調讓 RAG 在知識衝突中選對知識源<span class="en">TRACE Fine-Tuning for Robust RAG under Knowledge Conflicts</span></h2>
+      <div class="src">出處 Source：Huang et al. 2026 · preprint · non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>RAG 模型遇到 retrieved context 與 parametric knowledge 衝突時為何不可靠？TRACE 如何靠辯論軌跡微調讓模型學會正確選擇知識源？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Huang, Sun, Song, Yao, Liu, Chen, Wang (2026-09-24) · preprint · Zotero RAG Evaluation (HGFVECDX)</li>
+        <li>痛點①：retrieved context 與 parametric knowledge 衝突時，模型盲從錯誤 context</li>
+        <li>痛點②：或反之——過度依賴 parametric knowledge，忽略可信外部證據</li>
+        <li>兩類錯誤都源於「知識源選擇」缺乏精細監督信號</li>
+        <li>授權：preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>TRACE：Debate-TRace + Answer-Completeness rEgularized fine-tuning</li>
+        <li>多代理辯論軌跡萃取：正確候選、錯誤候選、答案偏移模式</li>
+        <li>為知識源選擇提供 fine-grained supervision</li>
+        <li>答案完整性正則化：answer-tail token 強化 + premature termination 抑制</li>
+        <li>聯合訓練目標：正確答案監督 + 錯誤候選抑制 + 尾部強化 + 中止抑制</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"when retrieved knowledge conflicts with the model's internal parametric knowledge, the model may either blindly follow misleading context or incorrectly rely on parametric knowledge, leading to unreliable responses"<br>"leverages multi-agent debate traces to extract correct candidates, incorrect candidates, and answer-shift patterns"<br>"providing fine-grained supervision for reliable knowledge-source selection"<br>"answer completeness regularization mechanism to alleviate empty, overly short, and prematurely terminated responses"<br>"resist misleading or irrelevant retrieved content, and fall back to parametric knowledge when retrieved evidence is unreliable"<br>"multi-agent debate traces and answer completeness regularization jointly enhance knowledge-source selection, conflict robustness, and answer quality"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>知識衝突是 RAG faithfulness 的核心失效場景——TRACE 把辯論當監督信號</li>
+        <li>與 judge-pilot 研究呼應：辯論軌跡 = 細粒度對錯標籤的天然來源</li>
+        <li>答案完整性正則化對應 LLM-judge 的 response-level 評估設計</li>
+        <li>衝突分類（盲從/過度參數）= faithfulness 失效類別 WARN/MISS 的訓練版本</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-30_trace-rag-knowledge-conflict_mindmap.png" alt="筆記心智圖 TRACE — 辯論軌跡微調讓 RAG 在知識衝突中選對知識源" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-30_trace-rag-knowledge-conflict.png" alt="TRACE — 辯論軌跡微調讓 RAG 在知識衝突中選對知識源" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-mine-rag-prompt-injection-defense" class="note" data-tag="RAG" data-search="2026-12-29 mine — 靠相關性最大化防堵 rag 間接注入攻擊 mine — training-free defense against indirect prompt injection via mutual information and embedding variance phan, pham, nguyen 2026 · preprint · non-cc rag 核心問題 · question 現有 rag 注入防禦為何不夠？mine 如何靠「最大化相關性」而非「偵測攻擊」來保護 rag 系統？ 🔴 背景與痛點 · red phan, truong; pham, ngoc-quan; nguyen, dat quoc（2026-11-25），preprint 痛點①：現有防禦是 reactive — 提示工程法常被注入指令覆蓋 痛點②：監督式偵測器每遇新攻擊風格就需重新訓練，缺泛化性 兩類方法都在「事後偵測」，而非從源頭消除注入信號 長文本場景（avg 4032 tokens）尤其讓偵測器延遲暴增 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow mine：以 mutual information + embedding variance 為相關性信號 訓練無需、攻擊無關，同時充當 query-conditioned reranker 新 benchmark：lc-inj-squad — 長文本注入，avg 4032 words/context 四資料集評估：inj-squad / inj-triviaqa（短）/ lc-inj-squad（長）/ injecagent（agent tool-call） 結果①：在所有 training-free 防禦中準確率×安全性 trade-off 最優 結果②：唯一可抵禦完全自適應攻擊者且推論延遲在長文最低 🔵 原文依據 · blue (quotes) &quot;existing defenses against indirect prompt injection in rag are inherently reactive&quot; &quot;prompt-engineering methods are often overridden by the injected instructions&quot; &quot;supervised detectors must be retrained for each new attack style&quot; &quot;defend by maximizing relevance, not by detecting attacks&quot; &quot;mine is training-free and attack-agnostic, and it also serves as a query-conditioned reranker&quot; &quot;the only defense that stays usable against a fully adaptive attacker&quot; &quot;generalizes to agent tool-call injection&quot; &quot;achieves the lowest inference latency on long contexts&quot; 🟠 我的想法 · takeaway rag 注入防禦從「偵測」轉向「相關性最大化」是范式轉換 與 faithfulness 研究呼應：注入文件污染 context → 下游忠實度崩壞 mine 作為 reranker 可嵌入 judge-pilot 前置濾鏡，減少噪音 context 進入判官 lc-inj-squad benchmark 設計可類比建立 faithfulness 長文評估集的思路">
       <div class="id">2026-12-29</div>
       <h2 style="margin:4px 0 2px">MINE — 靠相關性最大化防堵 RAG 間接注入攻擊<span class="en">MINE — Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance</span></h2>
