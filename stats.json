@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-29T07:21:55Z",
+"generated_at": "2026-12-29T20:07:35Z",
 "pages": {
 "/acrobuster-lessons/lessons/01-rag-faithfulness.html": 0,
 "/acrobuster-lessons/lessons/02-context-engineering.html": 0,
@@ -23,8 +23,8 @@
 "/acrobuster-lessons/lessons/109-aima-ch07-logical-agents.html": 12,
 "/acrobuster-lessons/lessons/11-ai-is-an-amplifier.html": 0,
 "/acrobuster-lessons/lessons/110-aima-ch08-first-order-logic.html": 6,
-"/acrobuster-lessons/lessons/111-aima-ch09-inference-fol.html": 7,
-"/acrobuster-lessons/lessons/112-aima-ch10-knowledge-representation.html": 3,
+"/acrobuster-lessons/lessons/111-aima-ch09-inference-fol.html": 9,
+"/acrobuster-lessons/lessons/112-aima-ch10-knowledge-representation.html": 4,
 "/acrobuster-lessons/lessons/113-aima-ch11-automated-planning.html": 3,
 "/acrobuster-lessons/lessons/114-competitive-programming-7-pillars.html": 0,
 "/acrobuster-lessons/lessons/115-aima-ch12-quantifying-uncertainty.html": 8,
@@ -48,7 +48,7 @@
 "/acrobuster-lessons/lessons/131-aima-ch28-philosophy-ethics.html": 0,
 "/acrobuster-lessons/lessons/132-aima-ch29-future-of-ai.html": 0,
 "/acrobuster-lessons/lessons/133-aima-ch24b-nl-communication.html": 1,
-"/acrobuster-lessons/lessons/134-dm-association-analysis.html": 0,
+"/acrobuster-lessons/lessons/134-dm-association-analysis.html": 1,
 "/acrobuster-lessons/lessons/135-dm-fundamentals-similarity.html": 0,
 "/acrobuster-lessons/lessons/136-dm-regression.html": 0,
 "/acrobuster-lessons/lessons/137-dm-gradient-descent.html": 0,
