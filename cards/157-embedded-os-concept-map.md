@@ -7,7 +7,7 @@ title_en: "An Embedded-OS Concept Map: The Three Cards Are One Line — 'Cutting
 title_short: 嵌入式OS概念圖
 summary: 我的統整觀點：排程（154）、signal/timer（155）、同步（156）看起來是三個獨立題目，其實被一條主線串起來。主線是這樣——嵌入式系統裡總有東西會「插隊」進你正在跑的程式：排程器的搶佔會打斷任務、硬體中斷會打斷 CPU、signal 的 handler 會插進主程式。只要有插隊，而你的關鍵動作（讀-改-寫）又不是一步完成的，共享狀態就會算錯。三張卡其實都在處理這同一個病的不同面貌，而解藥也只有一種形狀：讓關鍵動作「不可分割」——在變數層叫原子性（sig_atomic_t）、在程式區段層叫互斥（臨界區＋mutex），極端時甚至直接關中斷把插隊整個擋掉（代價是凍結排程器）。這張概念圖把三卡的核心概念畫成一張可點的圖：點任一節點看它的角色與跨卡連結，點中央看主線，並附一張「遇到問題走哪張卡」的導航流程圖。
 summary_en: "My unifying view: scheduling (154), signal/timer (155), and synchronization (156) look like three separate topics, but one line threads them. The line: in an embedded system something is always *cutting into* your running program — the scheduler's preemption interrupts a task, a hardware interrupt interrupts the CPU, a signal's handler cuts into the main program. Whenever there is cutting-in and your critical action (read-modify-write) is not a single step, shared state goes wrong. All three cards treat faces of this one disease, and the cure has only one shape: make the critical action *indivisible* — at the variable level it's atomicity (sig_atomic_t), at the code-region level it's mutual exclusion (critical section + mutex), and in the extreme you disable interrupts to block cutting-in entirely (at the cost of freezing the scheduler). This concept map draws the three cards' core concepts as one clickable graph: click any node for its role and cross-card links, click the center for the spine, plus a 'which card do I go to' navigation flowchart."
-links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 156-embedded-two-kinds-synchronization, 75-kernel-synchronization]
+links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 156-embedded-two-kinds-synchronization, 158-embedded-message-queue, 75-kernel-synchronization]
 ---
 
 ## 是什麼 · What it is
@@ -64,8 +64,8 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
 </div>
 <script>
 (function(){
-  var HREF={"154":"154-embedded-scheduler-preemptive-priority.html","155":"155-embedded-signal-timer.html","156":"156-embedded-two-kinds-synchronization.html"};
-  var CC={"154":"#1E88E5","155":"#F2C14E","156":"#34C759","hub":"#F5F7FC"};
+  var HREF={"154":"154-embedded-scheduler-preemptive-priority.html","155":"155-embedded-signal-timer.html","156":"156-embedded-two-kinds-synchronization.html","158":"158-embedded-message-queue.html"};
+  var CC={"154":"#1E88E5","155":"#F2C14E","156":"#34C759","158":"#A78BFA","hub":"#F5F7FC"};
   var N={
     hub:{x:380,y:248,w:170,card:"hub",lab:"插隊 ↔ 不可分割",role:"全系列主線。嵌入式系統裡總有東西會『插隊』進你正在跑的程式（搶佔、硬體中斷、signal handler）。只要有插隊、而關鍵動作（讀-改-寫）不是一步完成，共享狀態就會算錯。三張卡都在處理這同一個病——解藥只有一種形狀：讓關鍵動作『不可分割』（變數層=原子性 sig_atomic_t，程式區段層=互斥 臨界區+mutex，極端=關中斷擋掉插隊）。"},
     n1:{x:110,y:70,w:150,card:"154",lab:"排程器=協調者",role:"排程器自己不做事，只反覆決定『這一刻 CPU 給誰』。由三個設計決策定義：演算法、搶佔、context switch。"},
@@ -78,7 +78,8 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
     n8:{x:380,y:430,w:104,card:"156",lab:"同步兩類",role:"解同步題的第一刀：怕打架（並行讀寫）=資源同步；怕順序（要等狀態）=活動同步。拿錯工具正是同步 bug 的根因。"},
     n9:{x:214,y:360,w:168,card:"156",lab:"資源同步 臨界區+mutex",role:"把讀-改-寫包進臨界區、一次一人（互斥）。這是『不可分割』在程式區段層的藥，對應 sig_atomic_t 在變數層的角色。"},
     n10:{x:548,y:360,w:168,card:"156",lab:"活動同步 等待+喚醒",role:"不是怕打架而是怕順序：先到的 block 等待，狀態到齊那刻一起喚醒（集合發車 / barrier）。"},
-    n11:{x:120,y:432,w:96,card:"156",lab:"關中斷",role:"單處理器上直接關中斷=擋掉所有插隊來護臨界區。副作用：等於暫時凍結排程器，連高優先任務也上不來——把同步和排程綁在一起。"}
+    n11:{x:120,y:432,w:96,card:"156",lab:"關中斷",role:"單處理器上直接關中斷=擋掉所有插隊來護臨界區。副作用：等於暫時凍結排程器，連高優先任務也上不來——把同步和排程綁在一起。"},
+    n12:{x:646,y:432,w:160,card:"158",lab:"訊息佇列 生產者-消費者",role:"卡158。有界佇列被生產者放、消費者取——同時用到兩類同步的『實例』：緩衝區被雙方同碰=資源同步；滿了送方等位、空了收方等料（兩張等待清單）=活動同步。它是把卡156抽象分類變具體的教材，也是反壓/解耦的骨架。"}
   };
   var E=[
     ["n2","hub","搶佔=打斷的一種"],["n5","hub","handler=插隊"],
@@ -90,7 +91,8 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
     ["n4","n2","中斷是插隊的來源"],
     ["n1","n2",""],["n2","n3",""],
     ["n4","n5",""],["n5","n6",""],["n4","n7",""],
-    ["n8","n9",""],["n8","n10",""],["n9","n11",""]
+    ["n8","n9",""],["n8","n10",""],["n9","n11",""],
+    ["n12","n9","佇列緩衝區→資源同步"],["n12","n10","兩張等待清單→活動同步"],["n12","n8","訊息佇列=兩類同步的實例"]
   ];
   var eG=document.getElementById("cm157-edges");
   var nG=document.getElementById("cm157-nodes");
@@ -120,7 +122,7 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
       var active=!sel||k===sel||(nb&&nb[k]);
       var op2=active?1:0.28;
       var isSel=(k===sel);
-      var fill=(o.card==="hub")?"#2A3357":(o.card==="154"?"#122A44":(o.card==="155"?"#2A2410":"#13341F"));
+      var fill=(o.card==="hub")?"#2A3357":(o.card==="154"?"#122A44":(o.card==="155"?"#2A2410":(o.card==="158"?"#241A3A":"#13341F")));
       nh+='<g style="cursor:pointer" data-id="'+k+'" opacity="'+op2+'">';
       nh+='<rect x="'+(o.x-o.w/2)+'" y="'+(o.y-16)+'" width="'+o.w+'" height="32" rx="9" fill="'+fill+'" stroke="'+c+'" stroke-width="'+(isSel?3:1.8)+'"/>';
       nh+='<text x="'+o.x+'" y="'+(o.y+5)+'" text-anchor="middle" fill="'+(o.card==="hub"?"#F5F7FC":c)+'" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">'+esc(o.lab)+'</text>';
@@ -159,6 +161,7 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
 | 資源同步：臨界區＋mutex | 156 | 怎麼安全存取共享資料？ | **藥**：不可分割（程式區段層） |
 | 活動同步：等待＋喚醒 | 156 | 怎麼等狀態到齊才走？ | 另一類問題（怕順序，非怕打架） |
 | 關中斷 | 156 | 怎麼極端地擋掉插隊？ | 藥的極端版，代價＝凍結排程器 |
+| 訊息佇列 生產者-消費者 | 158 | 兩個 task 怎麼安全又有序地傳資料？ | **實例**：一個結構同時用到兩類同步（緩衝區=資源、兩張等待清單=活動） |
 
 ::: en
 **Concept → which card → the question it answers.** Concepts on the same line each answer a small question: scheduler-as-coordinator (154, "who gets the CPU now?", a source of cutting-in via preemption); preemption (154, "may a more urgent task cut in?", the *disease* — any task can be interrupted mid-run); context switch (154, "how to switch without losing state?", the cost of cutting-in); signal-as-software-interrupt (155, "how to program unpredictable events?", another cutting-in source); handler cut-in (155, "why is async bug-prone?", the *disease*); sig_atomic_t (155, "how not to corrupt a shared variable?", the *cure* at the variable level); resource sync / critical section + mutex (156, "how to access shared data safely?", the *cure* at the code-region level); activity sync / wait + wake (156, "how to wait until a state is ready?", a different class — ordering, not clashing); disabling interrupts (156, "how to block cutting-in in the extreme?", the extreme cure, cost = freezing the scheduler).
