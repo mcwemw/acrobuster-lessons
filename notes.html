@@ -56,6 +56,55 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-sae-kpi-knowledge-conflict" class="note" data-tag="RAG" data-search="2026-12-31 kpi — 以因果路徑取代相關性，精準 sae 轉向解決知識衝突 key path identification for resolving knowledge conflicts via sae-based steering zhang et al. 2026 · preprint · non-cc rag 核心問題 · question sae-based mass steering 為何在知識衝突場景反而失效？kpi 如何以因果路徑取代相關性做到精準轉向？ 🔴 背景與痛點 · red zhang, sun, han, xu (2026-09-08) · preprint · zotero rag evaluation (snxn8a4i) 痛點①：現有 sae-based steering 以相關性篩選大量特徵（mass steering） 痛點②：相關性不精確 + 忽略特徵互動 → 大量冗餘特徵引入噪音、削弱轉向效果 實驗發現：只轉向一小子集即可達相當甚至更好的效果 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow kpi (key path identification)：以因果依賴取代相關性篩選 關鍵特徵定義：與上游及下游特徵同時具強因果依賴 由關鍵特徵構建 key paths，透過更少的特徵修改完成轉向 從「量驅動」→「質導向」：精準轉向 + 可解釋的模型編輯視角 結果：rag 知識衝突任務 +18% accuracy vs. 最佳 mass steering baseline 🔵 原文依據 · blue (quotes) &quot;existing methods usually perform mass steering, which modifies a large batch of sae features identified via correlation-based methods&quot;&quot;due to the inaccurate correlation and the neglected feature interactions, mass steering methods fail to precisely identify the features that play the key roles&quot;&quot;steering only a small subset of the identified features can achieve comparable or even better performance&quot;&quot;kpi identifies key steering features characterized by strong causal dependencies with both upstream and downstream features&quot;&quot;advances sae-based steering from quantity-driven to quality-focused, offering a perspective for more precise and interpretable model editing&quot;&quot;improves the accuracy by 18% on average compared to the best baseline of mass steering&quot; 🟠 我的想法 · takeaway sae feature 路徑 = 知識衝突的可解釋干預點：比黑盒 fine-tune 更透明 與 faithfulness 研究呼應：知識選擇是核心失效點，機制級干預勝於行為級 kpi 的因果路徑概念可移植：判斷模型「選哪個知識源」時的可解釋閘門 與 trace（辯論軌跡）形成互補：trace 是訓練信號，kpi 是推理時精準干預">
+      <div class="id">2026-12-31</div>
+      <h2 style="margin:4px 0 2px">KPI — 以因果路徑取代相關性，精準 SAE 轉向解決知識衝突<span class="en">Key Path Identification for Resolving Knowledge Conflicts via SAE-based Steering</span></h2>
+      <div class="src">出處 Source：Zhang et al. 2026 · preprint · non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>SAE-based mass steering 為何在知識衝突場景反而失效？KPI 如何以因果路徑取代相關性做到精準轉向？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Zhang, Sun, Han, Xu (2026-09-08) · preprint · Zotero RAG Evaluation (SNXN8A4I)</li>
+        <li>痛點①：現有 SAE-based steering 以相關性篩選大量特徵（mass steering）</li>
+        <li>痛點②：相關性不精確 + 忽略特徵互動 → 大量冗餘特徵引入噪音、削弱轉向效果</li>
+        <li>實驗發現：只轉向一小子集即可達相當甚至更好的效果</li>
+        <li>授權：preprint，metadata 未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>KPI (Key Path Identification)：以因果依賴取代相關性篩選</li>
+        <li>關鍵特徵定義：與上游及下游特徵同時具強因果依賴</li>
+        <li>由關鍵特徵構建 key paths，透過更少的特徵修改完成轉向</li>
+        <li>從「量驅動」→「質導向」：精準轉向 + 可解釋的模型編輯視角</li>
+        <li>結果：RAG 知識衝突任務 +18% accuracy vs. 最佳 mass steering baseline</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"existing methods usually perform mass steering, which modifies a large batch of SAE features identified via correlation-based methods"<br>"due to the inaccurate correlation and the neglected feature interactions, mass steering methods fail to precisely identify the features that play the key roles"<br>"steering only a small subset of the identified features can achieve comparable or even better performance"<br>"KPI identifies key steering features characterized by strong causal dependencies with both upstream and downstream features"<br>"advances SAE-based steering from quantity-driven to quality-focused, offering a perspective for more precise and interpretable model editing"<br>"improves the accuracy by 18% on average compared to the best baseline of mass steering"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>SAE feature 路徑 = 知識衝突的可解釋干預點：比黑盒 fine-tune 更透明</li>
+        <li>與 faithfulness 研究呼應：知識選擇是核心失效點，機制級干預勝於行為級</li>
+        <li>KPI 的因果路徑概念可移植：判斷模型「選哪個知識源」時的可解釋閘門</li>
+        <li>與 TRACE（辯論軌跡）形成互補：TRACE 是訓練信號，KPI 是推理時精準干預</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2026-12-31_sae-kpi-knowledge-conflict_mindmap.png" alt="筆記心智圖 KPI — 以因果路徑取代相關性，精準 SAE 轉向解決知識衝突" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2026-12-31_sae-kpi-knowledge-conflict.png" alt="KPI — 以因果路徑取代相關性，精準 SAE 轉向解決知識衝突" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-trace-rag-knowledge-conflict" class="note" data-tag="RAG" data-search="2026-12-30 trace — 辯論軌跡微調讓 rag 在知識衝突中選對知識源 trace fine-tuning for robust rag under knowledge conflicts huang et al. 2026 · preprint · non-cc rag 核心問題 · question rag 模型遇到 retrieved context 與 parametric knowledge 衝突時為何不可靠？trace 如何靠辯論軌跡微調讓模型學會正確選擇知識源？ 🔴 背景與痛點 · red huang, sun, song, yao, liu, chen, wang (2026-09-24) · preprint · zotero rag evaluation (hgfvecdx) 痛點①：retrieved context 與 parametric knowledge 衝突時，模型盲從錯誤 context 痛點②：或反之——過度依賴 parametric knowledge，忽略可信外部證據 兩類錯誤都源於「知識源選擇」缺乏精細監督信號 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow trace：debate-trace + answer-completeness regularized fine-tuning 多代理辯論軌跡萃取：正確候選、錯誤候選、答案偏移模式 為知識源選擇提供 fine-grained supervision 答案完整性正則化：answer-tail token 強化 + premature termination 抑制 聯合訓練目標：正確答案監督 + 錯誤候選抑制 + 尾部強化 + 中止抑制 🔵 原文依據 · blue (quotes) &quot;when retrieved knowledge conflicts with the model's internal parametric knowledge, the model may either blindly follow misleading context or incorrectly rely on parametric knowledge, leading to unreliable responses&quot;&quot;leverages multi-agent debate traces to extract correct candidates, incorrect candidates, and answer-shift patterns&quot;&quot;providing fine-grained supervision for reliable knowledge-source selection&quot;&quot;answer completeness regularization mechanism to alleviate empty, overly short, and prematurely terminated responses&quot;&quot;resist misleading or irrelevant retrieved content, and fall back to parametric knowledge when retrieved evidence is unreliable&quot;&quot;multi-agent debate traces and answer completeness regularization jointly enhance knowledge-source selection, conflict robustness, and answer quality&quot; 🟠 我的想法 · takeaway 知識衝突是 rag faithfulness 的核心失效場景——trace 把辯論當監督信號 與 judge-pilot 研究呼應：辯論軌跡 = 細粒度對錯標籤的天然來源 答案完整性正則化對應 llm-judge 的 response-level 評估設計 衝突分類（盲從/過度參數）= faithfulness 失效類別 warn/miss 的訓練版本">
       <div class="id">2026-12-30</div>
       <h2 style="margin:4px 0 2px">TRACE — 辯論軌跡微調讓 RAG 在知識衝突中選對知識源<span class="en">TRACE Fine-Tuning for Robust RAG under Knowledge Conflicts</span></h2>

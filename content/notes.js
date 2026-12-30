@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2026-12-31",
+    "title": "KPI — 以因果路徑取代相關性，精準 SAE 轉向解決知識衝突",
+    "title_en": "Key Path Identification for Resolving Knowledge Conflicts via SAE-based Steering",
+    "source": "Zhang et al. 2026 · preprint · non-CC",
+    "img": "2026-12-31_sae-kpi-knowledge-conflict.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-30",
     "title": "TRACE — 辯論軌跡微調讓 RAG 在知識衝突中選對知識源",
     "title_en": "TRACE Fine-Tuning for Robust RAG under Knowledge Conflicts",
