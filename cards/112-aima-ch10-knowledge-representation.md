@@ -345,34 +345,50 @@ The jsurrea Knowledge Representation module (MIT) covers §10.1–10.6 with five
 | PK vs PJ | `meets` | 甘迺迪任期結束的**同一刻**詹森任期開始（無縫接替、不重疊） |
 | PK vs LO | `overlaps` | 任期 1961 起、歐巴馬生於 1961-08、任期 1963 止＝**真的重疊一段**（歐巴馬生於甘迺迪任內，最反直覺） |
 
-**流程圖：怎麼判兩區間 A、B 的關係（設 A 起點不晚於 B）**
+**流程圖：怎麼判兩區間 A、B 的關係（完整判定樹，設 A 起點不晚於 B）**
+
+> **三個問題就定關係**：① A 的終點 vs B 的起點（碰不碰得到）→ ② 若重疊，兩段同一刻開始嗎 → ③ 若不同刻開始（A 先開始），再比兩段的終點誰先。每個終點結果都是一個明確的關係，下圖把它們全畫出來（不再只用一行文字帶過）。
 
 <figure class="lesson-hero" style="margin:10px 0">
-<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="Allen分類流程(設A起點≤B起點):A終點<B起點→precedes;A終點=B起點→meets;否則重疊,再看起點:A起=B起→starts(或equals);A起<B起看A終:<B終→overlaps,=B終→finished-by,>B終→contains(during之逆)。">
-<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
-<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">判關係：先比起點，再比終點（設 A 起點 ≤ B 起點）</text>
-<rect x="276" y="40" width="168" height="34" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/><text x="360" y="62" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">A 的終點 vs B 的起點？</text>
+<svg viewBox="0 0 720 384" width="100%" role="img" aria-label="Allen完整判定樹(設A起點≤B起點):問①A終vs B起:A終<B起→precedes(中間有空檔);A終=B起→meets(接觸不重疊);A終>B起→重疊,問②。問②起點同刻嗎:A起=B起→starts(A先結束)或equals(同結束);A起<B起→問③。問③A先開始,比終點:A終<B終→overlaps(錯開重疊,PK與LO);A終=B終→finished-by(尾端對齊,=PK finishes LK的逆);A終>B終→contains(A整個包住B,=LK during LJ的逆)。7基本+6逆向=13種,完備互斥。">
+<rect x="0" y="0" width="720" height="384" rx="16" fill="#0F1535"/>
+<text x="360" y="24" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">完整判定樹：三個問題定出 13 種關係（設 A 起點 ≤ B 起點）</text>
+<!-- Q1 -->
+<rect x="268" y="38" width="184" height="34" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/><text x="360" y="54" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">問①：A 的終點 vs B 的起點？</text><text x="360" y="67" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9">碰不碰得到？</text>
+<!-- Q1 branches -->
+<line x1="300" y1="72" x2="120" y2="96" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="170" y="86" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A終 &lt; B起</text>
+<line x1="360" y1="72" x2="360" y2="96" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="392" y="86" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A終 = B起</text>
+<line x1="420" y1="72" x2="602" y2="96" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="548" y="86" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A終 &gt; B起</text>
 <!-- precedes -->
-<line x1="300" y1="74" x2="150" y2="104" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="196" y="92" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A終 &lt; B起</text>
-<rect x="60" y="104" width="170" height="36" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="145" y="121" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">precedes（p）</text><text x="145" y="134" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">中間有空檔（IK→PK）</text>
+<rect x="20" y="98" width="196" height="44" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="118" y="116" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">precedes（p）</text><text x="118" y="132" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 完全在 B 之前，中間有空檔（IK→PK）</text>
 <!-- meets -->
-<line x1="360" y1="74" x2="360" y2="104" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="392" y="92" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A終 = B起</text>
-<rect x="278" y="104" width="164" height="36" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="360" y="121" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">meets（m）</text><text x="360" y="134" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">接觸不重疊（PK→PJ）</text>
-<!-- overlap region -->
-<line x1="420" y1="74" x2="580" y2="104" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="548" y="92" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A終 &gt; B起（重疊）</text>
-<rect x="470" y="104" width="230" height="36" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="1.5"/><text x="585" y="121" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">重疊 → 再比「起點是否同刻」</text><text x="585" y="134" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A起=B起？</text>
-<!-- starts -->
-<line x1="520" y1="140" x2="430" y2="178" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="452" y="162" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">同刻起</text>
-<rect x="330" y="178" width="200" height="36" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="430" y="195" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">starts（s） / equals</text><text x="430" y="208" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先結束＝starts（IK→LK）；同結束＝equals</text>
-<!-- not same start -> compare ends -->
-<line x1="640" y1="140" x2="640" y2="178" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="672" y="162" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A起&lt;B起</text>
-<rect x="548" y="178" width="164" height="36" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="1.5"/><text x="630" y="195" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">比 A 終 vs B 終</text><text x="630" y="208" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">決定 o / finished-by / contains</text>
-<rect x="60" y="238" width="640" height="46" rx="8" fill="#141A33" stroke="#2A3357" stroke-width="1"/>
-<text x="380" y="258" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">A 終 &lt; B 終 → overlaps（o，PK→LO）；A 終 = B 終 → finished-by（＝PK finishes LK 的逆）；A 終 &gt; B 終 → contains（＝LK during LJ 的逆）</text>
-<text x="380" y="276" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">7 個基本關係（p/m/o/s/d/f/equals）＋ 6 個逆向 ＝ 13 種，完備且互斥</text>
+<rect x="262" y="98" width="196" height="44" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="360" y="116" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">meets（m）</text><text x="360" y="132" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">剛好接上、不重疊（PK→PJ）</text>
+<!-- Q2 -->
+<rect x="504" y="98" width="196" height="44" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="1.5"/><text x="602" y="116" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">重疊 → 問②</text><text x="602" y="132" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">兩段同一刻開始嗎？A起 = B起？</text>
+<!-- Q2 branches -->
+<line x1="560" y1="142" x2="440" y2="166" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="452" y="158" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">同刻起</text>
+<line x1="644" y1="142" x2="644" y2="166" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="648" y="158" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A起 &lt; B起</text>
+<!-- starts/equals -->
+<rect x="336" y="168" width="208" height="44" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="440" y="186" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">starts（s）／ equals</text><text x="440" y="202" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先結束＝starts（IK→LK）；同結束＝equals</text>
+<!-- Q3 -->
+<rect x="556" y="168" width="152" height="44" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="1.5"/><text x="632" y="186" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">問③：比終點</text><text x="632" y="202" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先開始，A終 vs B終？</text>
+<!-- Q3 rail: from Q3 down then fan to 3 leaves -->
+<line x1="632" y1="212" x2="632" y2="228" stroke="#8892b0" stroke-width="2"/>
+<line x1="134" y1="228" x2="632" y2="228" stroke="#8892b0" stroke-width="2"/>
+<line x1="134" y1="228" x2="134" y2="248" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="134" y="242" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A終 &lt; B終</text>
+<line x1="360" y1="228" x2="360" y2="248" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="360" y="242" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A終 = B終</text>
+<line x1="586" y1="228" x2="586" y2="248" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="586" y="242" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A終 &gt; B終</text>
+<!-- overlaps leaf -->
+<rect x="24" y="250" width="220" height="70" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="134" y="268" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">overlaps（o）</text><text x="134" y="285" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先開始也先結束，中間真的交疊</text><text x="134" y="301" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">（像兩段錯開搭接）</text><text x="134" y="315" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="9.5">例：PK→LO（歐巴馬生於甘迺迪任期內）</text>
+<!-- finished-by leaf -->
+<rect x="250" y="250" width="220" height="70" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="360" y="268" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">finished-by（fi）</text><text x="360" y="285" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先開始，但兩段同一刻結束</text><text x="360" y="301" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">（尾端對齊）</text><text x="360" y="315" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="9.5">＝「PK finishes LK」的逆（同在1963結束）</text>
+<!-- contains leaf -->
+<rect x="476" y="250" width="220" height="70" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="586" y="268" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">contains（di）</text><text x="586" y="285" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先開始、也較晚結束 → A 把 B 整個包住</text><text x="586" y="301" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">（B 完全在 A 之內）</text><text x="586" y="315" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="9.5">＝「LK during LJ」的逆（詹森一生包住甘迺迪）</text>
+<!-- footer -->
+<rect x="40" y="334" width="640" height="34" rx="8" fill="#141A33" stroke="#2A3357" stroke-width="1"/><text x="360" y="355" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10.5">7 個基本關係（precedes／meets／overlaps／starts／during／finishes／equals）＋ 6 個逆向 ＝ 13 種，完備且互斥</text>
 <defs><marker id="ar128" markerWidth="8" markerHeight="8" refX="4.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8892b0"/></marker></defs>
 </svg>
-<figcaption>↑ 判關係只需比端點：A 終點在 B 起點之前＝precedes、剛好接上＝meets、超過去（重疊）就再比起點是否同刻、終點誰先。7 基本＋6 逆向＝13 種，完備互斥。<span class="en">Classify by comparing endpoints: A's end before B's start = precedes, exactly touching = meets, past it (overlap) → then compare whether starts coincide and which end is earlier. 7 base + 6 inverse = 13 relations, complete and mutually exclusive.</span></figcaption>
+<figcaption>↑ 完整判定樹：三問到底。① A 終 vs B 起 → precedes（有空檔）／meets（剛接上）／重疊；② 重疊再問「同刻開始嗎」→ starts（A 先結束）或 equals（同結束）；③ 不同刻（A 先開始）再比終點 → **A 終較早＝overlaps（錯開交疊，PK與LO）、同時結束＝finished-by（尾端對齊）、A 終較晚＝contains（A 包住 B）**。7 基本＋6 逆向＝13 種，完備互斥。<span class="en">Complete decision tree, three questions deep. ① A's end vs B's start → precedes (gap) / meets (just touching) / overlap; ② if overlapping, "same start?" → starts (A ends first) or equals (same end); ③ if not (A starts first), compare ends → <b>A ends earlier = overlaps (staggered, PK & LO), same end = finished-by (tails aligned), A ends later = contains (A engulfs B)</b>. 7 base + 6 inverse = 13 relations, complete and mutually exclusive.</span></figcaption>
 </figure>
 
 **萌蝦生活化演練（互動）**：把「排會議/任務時段」當成區間——這正是排程器每天在做的事。點一對，看關係＋迷你圖：
