@@ -45,6 +45,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">全書最後一章：不教新演算法，而是回望——五大 agent 元件湊齊沒、架構對不對、方向對不對。最尖銳的結論：偏好設定（告訴 agent「要什麼」）最落後。這也為整個 AIMA 站收尾，回扣第 1 章的 agent 定義。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/132-aima-ch29-future-of-ai.png?v=1" alt="ACROBUSTER AI·AIMA Ch29 AI 的現在與未來(3rd Ch27) 圖卡。 全書收尾:元件齊了嗎?架構對嗎?方向對嗎?最落後的是「偏好設定」——會優化卻不會說要優化什麼。 五大元件盤點：哪塊最落後?，感測/表示/選擇/學習相對成熟;偏好設定最落後 TRL≈3。 偏好落差：會優化≠會許願，很會造會最佳化的 agent,卻很不會告訴它該最佳化什麼=對齊的工程版。 務實架構：有限算力好好用，隨時演算法交出目前最好/後設推理算該花多少力/即時 AI 硬限內夠好。 有界最佳性：把理性拉回現實，不追完美理性(不切實際),追有限算力下表現最好的程式。 一句話：偏好落差=價值對齊的工程版(補縫=trustworthy AI 本質);有界最佳性=harness/loop engineering 根據。 自我批判收尾=X 驗證套到整個領域。全站 bookend:優化已強,最難是把「要什麼」說清楚並能驗證。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 27 章 AI: The Present and Future**（4th ed. 第 28 章 The Future of AI；本站 viz 採 jsurrea 的 §29 編號，§29.1/§29.2 即 3rd §27.1/§27.2）。
 

@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">前面各章在「乾淨的資訊世界」裡推理／學習／決策；Ch25 機器人學把這一切接上真實物理世界——感測器有噪音、馬達會滑、世界連續高維，核心應對是「維持信念分布、別信單一讀數」。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/128-aima-ch26-robotics.png?v=1" alt="ACROBUSTER AI·AIMA Ch26 機器人學(3rd Ch25) 圖卡。 AI 第一次撞進會出錯的物理世界:感測器騙你、馬達會滑。核心=別信單一讀數,維持信念分布。 感知與定位：我現在到底在哪?，MCL 粒子/EKF 高斯/SLAM;給機率分布不給單一點。 運動規劃：怎麼不撞到?，組態空間把幾何變點的搜尋;RRT/PRM/位能場。 控制與移動：馬達怎麼跟上軌跡?，PID/MPC 閉環;感測→出力→再感測,用現實回授修正。 軟體架構：審議 vs 反應，建圖規劃(慢完備) vs 局部規則(快短視);混合式分層。 一句話：別信單一讀數→維持信念分布(=校準/認知謙遜);閉環 guarded motion=X 驗證的物理化身。 組態空間=挑對表示、難題變搜尋。這章=具身化 faithfulness:可信度從資訊層推到物理層。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 25 章 Robotics**（4th ed. 為第 26 章；本站 viz 採 jsurrea 的 §26 編號，內容即 3rd §25.1–25.8）。
 

@@ -48,6 +48,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">統計 NLP（卡 126）把語言當資料數詞頻；本章把語言當結構（文法、剖析樹、組合語意）。兩種看法互補——都在下一章 NLP 深度學習裡被表示學習吸收。本章與卡 126 共用同一組 jsurrea NLP 互動（CYK／一致性／歧義三面板正屬本章）。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/133-aima-ch24b-nl-communication.png?v=1" alt="ACROBUSTER AI·AIMA Ch24-B 溝通用語言(3rd Ch23) 圖卡。 卡126 把語言當資料數詞頻;本章把語言當結構:文法、剖析樹、組合語意。難在天生歧義。 片語結構文法：規則描述合法句，CFG 改寫規則+詞庫;PCFG 規則配機率,不只合法還「多可能」。 CYK 句法剖析：句子還原成樹，動態規劃(又見 DP!)O(n³)找出所有剖析樹,不必指數枚舉。 增廣文法+語意：一致性+意思，加參數管一致(agent 合法/agents 不合法);語意樹轉邏輯式。 天生歧義：一句多棵樹，the green green 兩棵樹(詞彙+句法歧義);PCFG 機率挑(0.0512&gt;0.024)。 一句話：剖析樹=顯式可檢驗結構(和神經黑箱相反,是 faithfulness 想外掛回神經底座的東西);歧義=反問題。 ex5 Java vs 英文:形式語言有可驗證語意、自然語言沒有=要 LLM「理解」無形式語意之物的根本難處。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 23 章 Natural Language for Communication**，是第 22 章（統計 NLP，本站 Ch24 / 卡 126）的互補章，故編為 **Ch24-B**；兩者共用同一組 jsurrea NLP 互動視覺化（chapter-24-nlp），本章聚焦其 **CYK 剖析／增廣文法一致性／歧義** 三個面板。
 

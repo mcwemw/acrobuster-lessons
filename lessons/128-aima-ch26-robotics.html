@@ -58,6 +58,9 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">前面各章在「乾淨的資訊世界」裡推理／學習／決策；Ch25 機器人學把這一切接上真實物理世界——感測器有噪音、馬達會滑、世界連續高維，核心應對是「維持信念分布、別信單一讀數」。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/128-aima-ch26-robotics.png?v=1" alt="ACROBUSTER AI·AIMA Ch26 機器人學(3rd Ch25) 圖卡。 AI 第一次撞進會出錯的物理世界:感測器騙你、馬達會滑。核心=別信單一讀數,維持信念分布。 感知與定位：我現在到底在哪?，MCL 粒子/EKF 高斯/SLAM;給機率分布不給單一點。 運動規劃：怎麼不撞到?，組態空間把幾何變點的搜尋;RRT/PRM/位能場。 控制與移動：馬達怎麼跟上軌跡?，PID/MPC 閉環;感測→出力→再感測,用現實回授修正。 軟體架構：審議 vs 反應，建圖規劃(慢完備) vs 局部規則(快短視);混合式分層。 一句話：別信單一讀數→維持信念分布(=校準/認知謙遜);閉環 guarded motion=X 驗證的物理化身。 組態空間=挑對表示、難題變搜尋。這章=具身化 faithfulness:可信度從資訊層推到物理層。" />
+</figure>
       <p>本章對應 <strong>R&N 3rd ed. 第 25 章 Robotics</strong>（4th ed. 為第 26 章；本站 viz 採 jsurrea 的 §26 編號，內容即 3rd §25.1–25.8）。</p>
       <blockquote><strong>📐 編號三套對照</strong>：本站 <strong>Ch26</strong>（jsurrea 目錄＝badge 號）｜<strong>3rd-ed</strong> 第 25 章｜<strong>4th-ed 美版</strong> 第 26 章（此章 badge＝4th 美版號恰好相同）。本站號跟 jsurrea 目錄，不必等於正典號。</blockquote>
       <p class="en"><strong>Hi, I'm 5A10.</strong> Every skill from earlier chapters — search, logic, probability, learning, decisions — here has to run against the real, error-prone physical world. Sensors are noisy, motors slip, the world is continuous and high-dimensional, so the core response is to keep a <em>belief distribution</em> rather than trust a single reading. This is R&N 3rd-ed Ch25 (4th-ed Ch26); the on-site viz uses jsurrea's §26 labels.</p>

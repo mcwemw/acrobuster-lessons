@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">前面各章講「怎麼做出來」；這一章退一步問元問題——弱 AI（表現得有智能，已達成）vs 強 AI（真的在想，中文房間之爭），以及最該認真的倫理與安全（偏誤、隱私、問責、價值對齊）。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/131-aima-ch28-philosophy-ethics.png?v=1" alt="ACROBUSTER AI·AIMA Ch28 哲學·倫理·安全(3rd Ch26) 圖卡。 弱 AI(看行為可驗證)vs 強 AI(看內在無法觀測)。真正該認真的不是機器造反,是此刻的偏誤隱私問責。 弱 AI：表現得有智能?，看外在行為、可驗證;四大反對論證(Gödel/Dreyfus/圖靈)已回應、多任務已達成。 強 AI：真的在想?，Searle 中文房間:通過圖靈測試=真懂還是查表?意識/感質無法外部觀測。 現實倫理風險：不是科幻造反，偏誤、隱私、問責、自主武器、對齊、技術性失業——都在發生。 公平不可能定理：三準則不可兼得，人口/機會/校準數學上無法兼得(Kleinberg)→明說取捨。 一句話：可信 AI 整個活在弱 AI 側:在乎行為可查證,不在乎模型懂不懂;中文房間與建可信系統不相關。 公平三準則不可兼得=治理明說取捨非單一數字;價值對齊+問責=驗證閘門與稽核的根據(問責=可信)。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 26 章 Philosophical Foundations**（4th ed. 擴充為第 27 章 Philosophy, Ethics, and Safety of AI；本站 viz 採 jsurrea 的 §28 編號，涵蓋 3rd §26 哲學主幹並納入 4th 大幅擴充的倫理／安全）。
 

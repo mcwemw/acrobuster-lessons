@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">Ch19 的學習器是白紙；Ch20 把「代理已經知道的事」放進學習，三條路線各對應一組蘊涵約束。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/123-aima-ch20-knowledge-in-learning.png?v=1" alt="ACROBUSTER AI·AIMA Ch20 學習中的知識(3rd專屬) 圖卡。 上一章學習器是白紙,從零硬背;這章把代理已知的事放進學習迴路。 EBL 解釋學習：證明一個範例再泛化，背景能推出假設 · 沒學新事實,只學速度(慢推理編快規則)。 RBL 相關性：用決定性(P決定Q)，國籍決定語言→一人就泛化;假設空間從指數砍到少數相關屬性。 ILP/FOIL：一階邏輯學關係規則，從空子句逐步加literal · 新literal須連回已用變數。 為何重要：先備知識=偏置攤在明處，學出符號規則可逐條查,非黑箱權重。 一句話：智慧從「從資料長假設」升級成「用已知的,去約束要學的」。 一例泛化的威力與風險=今天 LLM few-shot 的古老原型;決定性錯就快速學到錯結論。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 19 章 Knowledge in Learning**（4th ed. 已把這些主題拆散併入學習各章，無獨立章——故此章是 3rd-ed 專屬、資格考必須完整涵蓋，獨立成卡）。本站互動 viz 以 jsurrea 的 §20 編號呈現，內容即 3rd §19.1–19.5。
 

@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">統計 NLP 靠人工設計特徵；深度學習 NLP 改讓模型從海量資料自己學「表示」——詞嵌入→RNN→注意力／Transformer→預訓練＋遷移學習，最後引爆「NLP 的 ImageNet 時刻」。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/129-aima-ch25-deep-learning-nlp.png?v=1" alt="ACROBUSTER AI·AIMA Ch25 NLP 深度學習(4th Ch24) 圖卡。 不再手工打造特徵,讓模型自己從資料學「表示」。詞嵌入→RNN→注意力/Transformer→預訓練+遷移。 詞嵌入：把詞變成幾何，word2vec/GloVe 稠密向量;關係變方向 king−man+woman≈queen。 RNN / 注意力：記序列、回看輸入，隱藏狀態吃序列,LSTM 學記與忘;注意力讓輸出回看最相關處。 Transformer：一次看全句，丟掉遞迴,多頭自注意力 Q/K/V+位置編碼;可大規模平行。 預訓練+遷移：NLP 的 ImageNet 時刻，BERT 遮罩/GPT 因果/T5;海量預訓練再微調,不從零訓練。 一句話：嵌入吸進語料偏誤(是語料的鏡子非事實裁判);注意力權重不是解釋(salience≠supporting evidence)。 預訓練優化流暢而非接地=幻覺的機制源頭。這章=現代 LLM 前身,也是「為何需要可信 AI」的證據。" />
+</figure>
 
 本章對應 **R&N 4th ed. 第 24 章 Deep Learning for Natural Language Processing**（3rd ed. 無此章；本站把 4th 新增內容獨立拉出。viz 採 jsurrea 的 §25 編號，內容即 4th §24.1–24.6）。
 

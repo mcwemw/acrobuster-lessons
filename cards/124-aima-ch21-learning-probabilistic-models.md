@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">前面機率章的表都是人給的；Ch21 讓代理從資料把這些參數估出來——齊全資料用 MLE／貝氏，有隱藏變數用 EM。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/124-aima-ch21-learning-probabilistic-models.png?v=1" alt="ACROBUSTER AI·AIMA Ch21 學習機率模型 圖卡。 前面 CPT/轉移/獎勵都是人給的;這章從資料把機率模型的參數估出來。 統計學習三尺度：貝氏/MAP/MLE，全假設加權→最高後驗→只最大化似然;資料多三者趨同。 MLE 資料齊全：θ=count/total，數頻率(對數似然嚴格解);最省但小樣本會崩/過擬合。 貝氏 Beta 共軛：先驗=虛擬計數，Beta(a,b)+資料→Beta(a+c,b+ℓ);a+b 就是你有多固執。 EM 隱藏變數：E 步軟指派/M 步重估，反覆;似然單調不降但只到局部最佳。 一句話：學習從「挑一條規則」深化成「估一整個機率模型」。 先驗=可審計的偏置旋鈕;純最大似然必過擬合(加邊永不降似然→要配複雜度懲罰)。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 20 章 Learning Probabilistic Models**（4th ed. 同為 Ch20，一對一）。本站互動 viz 以 jsurrea 的 §21 編號呈現，內容即 3rd §20.1–20.3。
 

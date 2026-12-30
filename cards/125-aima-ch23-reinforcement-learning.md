@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">Ch17 假設 T、R 都已知，規劃＝把最優策略算出來；Ch21 拿掉這張地圖——代理只有獎勵訊號，得從經驗學。被動 RL 學固定策略的效用，主動 RL 學最優策略。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/125-aima-ch23-reinforcement-learning.png?v=1" alt="ACROBUSTER AI·AIMA Ch23 強化學習(3rd Ch21) 圖卡。 Ch17 給你地圖(T、R 已知)就能規劃;這章拿掉地圖,代理只有獎勵訊號、邊走邊學。 被動 RL 三法：學固定策略的效用，直接估計(慢)/ADP(解 Bellman 最快最貴)/TD(一步差分最省)。 TD 時序差分：用預測誤差擦估計，獎勵+下一格估計−這格估計;免模型法的種子。 主動:探索 vs 利用：Q-learning vs SARSA，Q 大膽學最短(off-policy)/SARSA 謹慎(on-policy)。 擴展大問題：函數近似/策略搜尋，用 TD 梯度擴到大狀態(TD-Gammon);REINFORCE 直接優化策略。 一句話：智慧從「被告知」走到「自己試出來」:沒標準答案,只有一個獎勵訊號。 獎勵=你寫下的規格(reward hacking);TD 從自己的估計學=faithfulness 自我增強的祖先。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 21 章 Reinforcement Learning**（4th ed. 為第 22 章；本站 viz 採 jsurrea 的 §23 編號，內容即 3rd §21.1–21.5）。
 

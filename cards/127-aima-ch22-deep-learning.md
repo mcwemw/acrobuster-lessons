@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">Ch19/20 的學習要你先挑好特徵；Ch21 深度學習把「挑特徵」也自動化——用多層非線性讓網路自己從原始資料學出表示（representation learning），計算圖＋反向傳播是引擎。這是 4th 版才新增的一章。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/127-aima-ch22-deep-learning.png?v=1" alt="ACROBUSTER AI·AIMA Ch22 深度學習(4th Ch21·全新) 圖卡。 Ch19 要你先挑特徵;深度學習連特徵都自動化:多層非線性,自己從資料學出表示。 計算圖+反向傳播：全章唯一引擎，前向算損失;反向用鏈鎖法則把梯度一次回傳=信用分配。 前饋網路+激活：加權和+非線性，ReLU 隱藏層/softmax 輸出;沒有非線性,多層=一層。 CNN / RNN·LSTM：影像用卷積、序列用循環，CNN 共享權重池化(平移不變);RNN/LSTM 沿時間。 泛化(良心題)：學結構 vs 背答案，dropout/權重衰減/早停;隨機標籤還能背到100%=純記憶。 一句話：引擎只有一個:計算圖+反向傳播=沿鏈鎖法則做信用分配,不管網路多深。 泛化缺口=faithfulness 核心:高訓練分數可能純記憶。越強越黑箱→外部驗證更重要。" />
+</figure>
 
 本章對應 **R&N 4th ed. 第 21 章 Deep Learning**（**全新章，3rd ed. 無獨立對應**，3rd 僅在神經網路一節淺談；本站 viz 採 jsurrea 的 §22 編號）。依課程站政策，4th-ed 新增章獨立成卡、完整涵蓋。
 

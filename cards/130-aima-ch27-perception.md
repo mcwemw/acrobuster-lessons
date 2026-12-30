@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">影像成形是 3D→2D 的正向投影；感知是它的反問題——從像素倒推世界。反問題天生歧義，一張 2D 圖對應無限多 3D 場景，必須靠先驗與約束消歧。感知的輸出，正是下一章機器人行動的輸入。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/130-aima-ch27-perception.png?v=1" alt="ACROBUSTER AI·AIMA Ch27 感知/電腦視覺(3rd Ch24) 圖卡。 影像成形是 3D→2D 正向投影;感知是它的反問題,天生歧義,一張 2D 圖對應無限多 3D 場景,靠先驗消歧。 影像成形：3D→2D 正向投影，針孔相機/透視縮短/朗伯著色 I=k·(n·s);先懂正向才能反推。 簡單特徵：邊緣=亮度劇變，高斯平滑+Sobel 梯度+NMS 細化;手工設計特徵的代表作。 分類與偵測：是什麼、在哪，CNN 學階層特徵(邊緣→物體)+邊界框+NMS=表示學習翻版。 三維世界：把深度找回來，立體視差求深度/光流求運動;都靠找對應點(最難一步)。 一句話：反問題=觀測不足以定解、必須靠先驗(=貝氏骨架=RAG 檢索不足別硬答);手工管線可檢驗 vs CNN 黑箱。 高風險視覺:信心≠正確、分布外會崩、對抗樣本能騙→校準與穩健是倫理底線。感知=具身 faithfulness 入口。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 24 章 Perception**（4th ed. 美版第 25 章 Computer Vision；本站 viz 採 jsurrea 的 §27 編號，內容涵蓋 3rd §24 感知主幹並納入 4th 的 CNN／物體偵測）。
 

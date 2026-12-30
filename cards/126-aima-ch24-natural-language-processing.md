@@ -47,6 +47,9 @@ links: []
 </svg>
 <figcaption style="font-size:12px;color:#8892b0;margin-top:4px">Ch21 從獎勵學行為；Ch22 把前面的機率與學習工具第一次全部對準「人類語言」這個又大又髒的真實資料——不先寫精確文法，而是先從語料數出統計規律。下一章 Ch23 再加上文法剖析與機器翻譯。</figcaption>
 </figure>
+<figure class="lesson-hero">
+<img src="../assets/126-aima-ch24-natural-language-processing.png?v=1" alt="ACROBUSTER AI·AIMA Ch24 自然語言處理(3rd Ch22) 圖卡。 不替語言寫精確文法,改從大語料數出統計規律、用機率模型把語言當資料處理。 語言模型 n-gram：馬可夫假設猜下一詞，難題=資料稀疏→平滑;評估用困惑度;經驗律 Zipf。 文本分類：樸素貝氏+n-gram 特徵，判垃圾郵件/作者;便宜強健常當基準。 資訊檢索 IR：從大庫找相關文件，TF-IDF/BM25 打分;精確率/召回率依情境選。 資訊抽取 IE：文字→結構化欄位，抽公司名/關係;正則→HMM/CRF 序列標註。 一句話：選「統計進路」而非手寫文法:承認語言是資料、用機率從語料學。 馬可夫=context 預算;平滑=未見保底;精確率/召回率=檢索忠實度=現代 LLM/RAG 祖先。" />
+</figure>
 
 本章對應 **R&N 3rd ed. 第 22 章 Natural Language Processing**（4th ed. 為第 23 章；本站 viz 採 jsurrea 的 §24 編號，內容涵蓋 3rd §22.1–22.4）。
 
