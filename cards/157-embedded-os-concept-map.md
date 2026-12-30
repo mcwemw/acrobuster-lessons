@@ -183,6 +183,14 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
 | 拆 task＋process/thread | 165 | 怎麼把程式拆成多支 task？選隔離還是共享？ | **設計**：按相依/重疊拆（非按 I/O）；process 隔離 vs thread 共享（thread 共享→接回 156 race）；zombie/orphan |
 | task API 工具組 | 166 | 拆好後怎麼寫出來？ | **實作**：process 組 fork/wait/nice/exec vs thread 組 pthread_create/join/detach/exit（對照 fork↔create·wait↔join）；fork-then-exec＝shell 模型 |
 
+**Lab 實戰卡（動手做，呼應概念卡）**——把概念落到板子上的手感版：
+
+| Lab 實戰 | 卡 | 練什麼 | 呼應概念卡 |
+|---|---|---|---|
+| 開發/燒錄實戰 | 167 | host↔target 怎麼接、建 image、燒錄 | **161**：開發期 NFS vs 部署期 TFTP＋U-Boot；patch＝BSP；uImage＝kernel＋U-Boot 包裝；cross-toolchain |
+| 周邊驅動實戰 | 168 | 一支 driver 控制多周邊 | **162**：menuconfig→.ko→insmod（driver table 多一列）→open/ioctl/close；ioctl command 分流＋為何打包成 struct |
+| 網路 socket 實戰 | 169 | socket client/server | **164**＋165/166：server 被動 bind-listen-accept vs client 主動 connect；單→多 client 用 fork/pthread（manager-worker） |
+
 ::: en
 **Concept → which card → the question it answers.** Concepts on the same line each answer a small question: scheduler-as-coordinator (154, "who gets the CPU now?", a source of cutting-in via preemption); preemption (154, "may a more urgent task cut in?", the *disease* — any task can be interrupted mid-run); context switch (154, "how to switch without losing state?", the cost of cutting-in); signal-as-software-interrupt (155, "how to program unpredictable events?", another cutting-in source); handler cut-in (155, "why is async bug-prone?", the *disease*); sig_atomic_t (155, "how not to corrupt a shared variable?", the *cure* at the variable level); resource sync / critical section + mutex (156, "how to access shared data safely?", the *cure* at the code-region level); activity sync / wait + wake (156, "how to wait until a state is ready?", a different class — ordering, not clashing); disabling interrupts (156, "how to block cutting-in in the extreme?", the extreme cure, cost = freezing the scheduler).
 :::
