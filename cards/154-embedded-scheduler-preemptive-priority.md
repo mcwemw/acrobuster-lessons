@@ -278,6 +278,40 @@ links: [68-posix-threads-mutex, 75-kernel-synchronization, 12-process-is-load-be
 出處 Source：NYCU 嵌入式作業系統 OCW（106・黃育綸）Lec07–08（Task & Scheduler）、Lec18（Synchronization）為形式概念之引據。「協調者／三個設計決策／協調 vs 執行樣式」與搶佔 vs 非搶佔的延遲論證為作者原創統整與教學設計；搶佔式 T1 latency=0、非搶佔式無上界之 worked example 為作者自建、數字可逐步追。Cited for the formal concepts; the "coordinator / three design decisions / coordinate-vs-execute" framing and the latency argument are the author's synthesis and pedagogy, and the worked example is author-constructed with step-traceable numbers.
 :::
 
+## 練習題 · Practice
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz154" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：自己算一題</div>
+<div id="qz154-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz154-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz154-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="單 CPU、優先序搶佔（數字小＝優先高）。T1(p1, 需時3, 到達 t=2)、T2(p2, 需時4, t=0)、T3(p3, 需時2, t=0)。請問 <b>T2 在什麼時刻全部完成</b>？（提示：T2 會被 T1 搶佔、之後再接回來）";
+  var OPT=["t=4","t=6","t=7","t=9"]; var ANS=2;
+  var EXP="【正解】t=7。T2 先跑 t=0→2（用掉 2），t=2 被更高優先的 T1 搶佔；T1 跑 t=2→5；T1 完成後 T2 接回剩下的 2 單位 t=5→7。所以 T2 在 <b>t=7</b> 完成（T3 最後跑 t=7→9）。";
+  var qEl=document.getElementById("qz154-q"), oEl=document.getElementById("qz154-opts"), eEl=document.getElementById("qz154-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px";
+    b.onclick=function(){
+      if(done)return; done=true;
+      var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。算得出 t=7，就代表你真的懂搶佔怎麼把 T2 切成兩段。<span class="en">Click an option for instant feedback and a worked explanation. Getting t=7 means you truly understand how preemption splits T2 into two runs.</span></figcaption>
+</figure>
+
 ## 一句話帶走 · One line to take away
 
 **排程器自己不做事——它是個協調者，只反覆回答「這一刻 CPU 給誰」；一個排程器就由三件事定義：用什麼規則挑（演算法）、挑到能不能插隊（搶佔）、換人怎麼存好現場（context switch）。即時系統選『優先序＋搶佔』，是為了讓最急的事延遲有上界，代價是扛下 context switch 的開銷。**

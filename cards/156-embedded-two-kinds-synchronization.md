@@ -190,6 +190,40 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 7
 出處 Source：NYCU 嵌入式作業系統 OCW（106・黃育綸）Lec18（Synchronization）為概念引據。resource／activity 兩分、critical section、mutex、interrupt locking 之優先序注意事項出自講義；「兩類＝解題第一刀」「保護範圍 vs 即時性的權衡」與跨卡連結為作者論述。Cited for the concepts; the "two kinds = first cut" and "protection-width vs responsiveness trade-off" framings and the cross-card links are the author's.
 :::
 
+## 練習題 · Practice
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz156" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：這是哪一類？會出什麼錯？</div>
+<div id="qz156-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz156-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz156-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="初始 counter=5。兩個任務各做一次 counter++，<b>沒有鎖</b>。最壞情況下，最終 counter 可能是多少？";
+  var OPT=["一定是 7","6","5","8"]; var ANS=1;
+  var EXP="【正解】6。這是<b>資源同步</b>問題（怕讀寫打架）。無鎖最壞情況：兩任務都讀到舊值 5、各加成 6、各寫回 6 → 一次更新被蓋掉（遺失更新）→ 最終只有 6（本該 7）。要保證得到 7，就得把 counter++ 包進臨界區、用 mutex 互斥。";
+  var qEl=document.getElementById("qz156-q"), oEl=document.getElementById("qz156-opts"), eEl=document.getElementById("qz156-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px";
+    b.onclick=function(){
+      if(done)return; done=true;
+      var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。答得出「最壞是 6、因為遺失更新」，就代表你認得資源同步的病根。<span class="en">Click for instant feedback; answering "worst case 6, due to a lost update" means you recognize the root cause in resource synchronization.</span></figcaption>
+</figure>
+
 ## 一句話帶走 · One line to take away
 
 **同步不是一個東西，是兩類：『安全存取共享資源』（怕讀寫打架 → 臨界區＋互斥）和『等某個狀態發生』（怕順序顛倒 → 等待＋喚醒）。拿到同步題先問這一刀：是怕打架，還是怕順序？分清楚，工具就自明——拿錯工具正是同步 bug 的常見根因。**

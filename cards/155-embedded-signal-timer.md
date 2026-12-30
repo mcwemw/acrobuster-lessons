@@ -214,6 +214,40 @@ links: [154-embedded-scheduler-preemptive-priority, 65-interrupt-handlers, 75-ke
 出處 Source：NYCU 嵌入式作業系統 OCW（106・黃育綸）Lec22（Signal and Timer）為機制引據。「signal＝軟體中斷／非同步樣式」「時間不只一種」之統整與跨卡連結（race/atomicity → mutex/spinlock）為作者論述。Cited for mechanisms; the "signal = software interrupt / async pattern" and "time isn't one thing" syntheses, and the cross-card links (race/atomicity → mutex/spinlock), are the author's.
 :::
 
+## 練習題 · Practice
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz155" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：挑對的鐘</div>
+<div id="qz155-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz155-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz155-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="一個任務依序：自己跑 10ms → 等 I/O 被 block 50ms → 自己跑 10ms。若用 <b>ITIMER_VIRTUAL</b> 計時，它會數到多少？";
+  var OPT=["20ms","50ms","60ms","70ms"]; var ANS=0;
+  var EXP="【正解】20ms。VIRTUAL 只算「你自己在 CPU 上跑」的時間＝10＋10＝20ms；等 I/O 被 block 的 50ms 不是你在跑，不算。（對照：ITIMER_REAL 會數到 70ms＝牆上時鐘全算。）";
+  var qEl=document.getElementById("qz155-q"), oEl=document.getElementById("qz155-opts"), eEl=document.getElementById("qz155-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px";
+    b.onclick=function(){
+      if(done)return; done=true;
+      var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。分得出 VIRTUAL（20）和 REAL（70），就代表你抓到「時間不只一種」。<span class="en">Click for instant feedback; telling VIRTUAL (20) from REAL (70) apart means you grasped that "time isn't one thing."</span></figcaption>
+</figure>
+
 ## 一句話帶走 · One line to take away
 
 **Signal 是作業系統的門鈴：你控制不了它何時響，但你能事先登記『響時我做什麼』——登記（sigaction）＋送（kill）＋處理（handler，因會插隊故共享變數要 sig_atomic_t）。Timer 是自動替你按門鈴，而三種鐘量的是三種不同的『時間』（真實／我的 CPU／我＋核心）。**
