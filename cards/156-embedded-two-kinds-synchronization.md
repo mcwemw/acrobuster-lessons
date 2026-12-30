@@ -99,6 +99,43 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 7
 <figcaption>↑ <strong>資源同步（兩任務同做 counter++）</strong>：<strong>無鎖</strong>時 T_A、T_B 可能都讀到 100、各加成 101、各寫回，兩次 ++ 只到 101（應為 102）＝遺失更新。<strong>有鎖</strong>時 <strong>IKARI</strong> 守臨界區一次只放一人：T_A 鎖門做完讀-改-寫（→101）再開門，T_B 搶鎖失敗先去等（block），等 T_A 開門才進來讀 101 寫 102，結果正確。<span class="en">Resource sync (two tasks both do counter++). Without a lock, T_A and T_B may both read 100, both add to 101, both write back — two increments reach only 101 (should be 102), a lost update. With a mutex, IKARI lets one into the critical section at a time: T_A locks, does read-modify-write (→101), unlocks; T_B, failing to acquire, blocks, then enters after T_A unlocks, reading 101 and writing 102 — correct.</span></figcaption>
 </figure>
 
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="rce156" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：兩任務搶改 counter（有鎖 vs 無鎖）</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: step two tasks doing counter++ with / without a lock</div>
+<div style="text-align:center;margin:8px 0"><span style="font-size:12px;color:#8892b0">記憶體裡的 counter</span><br><span id="rce156-mem" style="font-size:40px;font-weight:700;color:#F5F7FC">100</span></div>
+<div id="rce156-read" style="font-size:13px;margin:8px 2px;min-height:40px;text-align:center"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" id="rce156-mode" style="flex:1;min-width:150px;padding:8px;border:none;border-radius:8px;background:#E74238;color:#FFFFFF;font-weight:700;cursor:pointer">模式：無鎖 no lock</button>
+<button type="button" id="rce156-next" style="padding:8px 14px;border:none;border-radius:8px;background:#1E88E5;color:#F5F7FC;font-weight:700;cursor:pointer">下一步 ▶</button>
+<button type="button" id="rce156-reset" style="padding:8px 14px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer">重設</button>
+</div>
+</div>
+<script>
+(function(){
+  var NO=[{d:"初始：counter = 100",m:100},{d:"T_A 讀 counter（讀到 100）",m:100},{d:"T_B 也讀 counter（沒鎖 → 也讀到舊值 100）",m:100},{d:"T_A 在暫存器加 → 101（還沒寫回）",m:100},{d:"T_B 在暫存器加 → 101",m:100},{d:"T_A 寫回 101",m:101},{d:"T_B 寫回 101 → 蓋掉 T_A！兩次 ++ 只到 101（應為 102）＝遺失更新",m:101,bad:true}];
+  var LK=[{d:"初始：counter = 100",m:100},{d:"T_A 鎖門（T_B 之後搶鎖會失敗 → 去等 block）",m:100},{d:"T_A 讀 100",m:100},{d:"T_A 加 → 101",m:100},{d:"T_A 寫回 101",m:101},{d:"T_A 開門（喚醒在等的 T_B）",m:101},{d:"T_B 鎖門、讀 101",m:101},{d:"T_B 加 → 102",m:101},{d:"T_B 寫回 102、開門 → 正確！",m:102,ok:true}];
+  var lock=false, s=0;
+  var mem=document.getElementById("rce156-mem");
+  var read=document.getElementById("rce156-read");
+  var bMode=document.getElementById("rce156-mode");
+  function steps(){return lock?LK:NO;}
+  function draw(){
+    var a=steps(); var st=a[s];
+    mem.textContent=st.m;
+    mem.style.color=st.bad?"#E74238":(st.ok?"#34C759":"#F5F7FC");
+    var tag=st.bad?'<b style="color:#E74238">【錯】</b> ':(st.ok?'<b style="color:#34C759">【對】</b> ':'');
+    read.innerHTML='步 '+s+'／'+(a.length-1)+'　'+tag+st.d+(s<a.length-1?'':'　—— 按「重設」或切模式再比一次');
+  }
+  bMode.onclick=function(){lock=!lock; s=0; bMode.textContent=lock?"模式：有鎖 mutex":"模式：無鎖 no lock"; bMode.style.background=lock?"#34C759":"#E74238"; bMode.style.color=lock?"#0F1535":"#FFFFFF"; draw();};
+  document.getElementById("rce156-next").onclick=function(){if(s<steps().length-1)s++; draw();};
+  document.getElementById("rce156-reset").onclick=function(){s=0; draw();};
+  draw();
+})();
+</script>
+<figcaption>↑ <strong>動手玩的競態步進器</strong>：「無鎖」逐步點下去，會看到 T_A、T_B 讀到同一個舊值、各加各寫，最後 counter 只到 <strong>101</strong>（遺失更新）；切「有鎖」再跑一次，T_B 被擋著等，等 T_A 做完才進，counter 正確到 <strong>102</strong>。親手把兩條路各走一遍，就懂臨界區在保護什麼。<span class="en">Interactive race stepper: step through "no lock" and watch T_A and T_B read the same stale value, each add and write, so counter reaches only 101 (lost update); switch to "mutex" and T_B is held waiting until T_A finishes, so counter correctly reaches 102. Walk both paths and you feel what the critical section protects.</span></figcaption>
+</figure>
+
 > **關中斷也能護臨界區，但要小心（§ interrupt locking）**：在單處理器上，另一種保護臨界區的方法是「進臨界區前關掉中斷」——沒有中斷就沒有搶佔，沒人能插進來。但副作用是：**關中斷等於暫時凍結排程器**，連更高優先序的任務也上不來。所以關中斷只能用在**極短**的臨界區，且要警覺它跟優先序排程的衝突（這正是講義提醒「用 interrupt locking 要注意優先序」的原因）。
 
 ---

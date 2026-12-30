@@ -154,6 +154,58 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 </svg>
 <figcaption>↑ <strong>搶佔 vs 非搶佔（同一組 T1/T2/T3）</strong>。<strong>搶佔式</strong>：t=0 跑最高 ready 的 T2；t=2 最高優先 T1 一到，<strong>5A10</strong> 立刻搶佔、<strong>Manten</strong> 存好 T2 現場（已跑 2、剩 2），T1 上；t=5 T1 跑完，回頭把 T2 剩餘跑完（t=5–7），再跑 T3（t=7–9）。T1 的反應延遲＝<strong>0</strong>。<strong>非搶佔</strong>：T2 一旦開跑就整段跑完（t=0–4），T1 雖然 t=2 就到、也得等到 t=4；延遲＝<strong>2</strong>，而且 T2 若更長，延遲跟著變大、沒有上界。<strong>這就是硬即時系統必須搶佔的理由</strong>——它要保證「最急的事能在有界時間內上場」。<span class="en">Preemptive vs non-preemptive on the same T1/T2/T3. Preemptive: run T2 (highest ready) from t=0; at t=2 the top-priority T1 arrives, 5A10 preempts, Manten saves T2's state (ran 2, 2 left), T1 runs; at t=5 T1 finishes, T2's remainder runs (t=5–7), then T3 (t=7–9). T1's response latency = 0. Non-preemptive: once T2 starts it runs to completion (t=0–4), so T1 — though ready at t=2 — waits until t=4; latency = 2, and it grows unbounded with T2's length. That is why hard-real-time systems must preempt: they must guarantee the most urgent task runs within a bounded time. The cost: more frequent preemption means more context-switch overhead.</span></figcaption>
 </figure>
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="sch154" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：逐拍跑排程（搶佔 vs 非搶佔）</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: step the schedule tick by tick — same T1/T2/T3, flip preemption and watch T1's latency</div>
+<svg viewBox="0 0 660 96" width="100%" role="img" aria-label="互動 Gantt：9 格時間單位，依目前模式與步數上色。">
+<g id="sch154-cells"></g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#8892b0" text-anchor="middle">
+<text x="30" y="88">t=0</text><text x="130" y="88">2</text><text x="230" y="88">4</text><text x="330" y="88">6</text><text x="430" y="88">8</text><text x="475" y="88">9</text>
+</g>
+</svg>
+<div id="sch154-read" style="font-size:13px;margin:8px 2px;min-height:40px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+<button type="button" id="sch154-mode" style="flex:1;min-width:150px;padding:8px;border:none;border-radius:8px;background:#34C759;color:#0F1535;font-weight:700;cursor:pointer">模式：搶佔 preemptive</button>
+<button type="button" id="sch154-prev" style="padding:8px 14px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer">◀ 上一拍</button>
+<button type="button" id="sch154-next" style="padding:8px 14px;border:none;border-radius:8px;background:#1E88E5;color:#F5F7FC;font-weight:700;cursor:pointer">下一拍 ▶</button>
+<button type="button" id="sch154-reset" style="padding:8px 14px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer">重設</button>
+</div>
+</div>
+<script>
+(function(){
+  var COL={T1:"#E74238",T2:"#1E88E5",T3:"#F2C14E"};
+  var P=[{r:"T2",q:"T2, T3"},{r:"T2",q:"T2, T3"},{r:"T1",q:"T1, T2, T3"},{r:"T1",q:"T1, T2, T3"},{r:"T1",q:"T1, T2, T3"},{r:"T2",q:"T2, T3"},{r:"T2",q:"T2, T3"},{r:"T3",q:"T3"},{r:"T3",q:"T3"}];
+  var N=[{r:"T2",q:"T2, T3"},{r:"T2",q:"T2, T3"},{r:"T2",q:"T2, T1, T3"},{r:"T2",q:"T2, T1, T3"},{r:"T1",q:"T1, T3"},{r:"T1",q:"T1, T3"},{r:"T1",q:"T1, T3"},{r:"T3",q:"T3"},{r:"T3",q:"T3"}];
+  var pre=true, t=0;
+  var cells=document.getElementById("sch154-cells");
+  var read=document.getElementById("sch154-read");
+  var bMode=document.getElementById("sch154-mode");
+  function sched(){return pre?P:N;}
+  function draw(){
+    var s=sched(); var h="";
+    for(var i=0;i<9;i++){
+      var x=30+i*50; var fill=(i<t)?COL[s[i].r]:"#1A2140"; var stroke=(i<t)?"#0A0A0F":"#3A4680";
+      h+='<rect x="'+x+'" y="20" width="48" height="40" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.5"/>';
+      if(i<t){h+='<text x="'+(x+24)+'" y="45" fill="#FFFFFF" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">'+s[i].r+'</text>';}
+    }
+    cells.innerHTML=h;
+    var lat=pre?0:2;
+    var msg;
+    if(t===0){msg='時刻 t=0：按「下一拍 ▶」開始跑。';}
+    else{var c=s[t-1];msg='時刻 t='+t+'　剛跑完的單位：<b style="color:'+COL[c.r]+'">'+c.r+'</b>　Ready List（高→低）：<b>'+c.q+'</b>';}
+    msg+='<br>最高優先 <b style="color:#E74238">T1</b> 的反應延遲（到達 t=2 → 實際上場）：<b style="color:'+(lat===0?"#34C759":"#F2C14E")+'">'+lat+'</b>'+(lat===0?'（一到就搶佔上場）':'（得等 T2 整段跑完）');
+    read.innerHTML=msg;
+  }
+  bMode.onclick=function(){pre=!pre; bMode.textContent=pre?"模式：搶佔 preemptive":"模式：非搶佔 non-preemptive"; bMode.style.background=pre?"#34C759":"#E74238"; bMode.style.color=pre?"#0F1535":"#FFFFFF"; draw();};
+  document.getElementById("sch154-next").onclick=function(){if(t<9)t++; draw();};
+  document.getElementById("sch154-prev").onclick=function(){if(t>0)t--; draw();};
+  document.getElementById("sch154-reset").onclick=function(){t=0; draw();};
+  draw();
+})();
+</script>
+<figcaption>↑ <strong>動手玩的逐拍排程器</strong>：按「下一拍」看 CPU 一單位一單位跑；切「搶佔／非搶佔」看同一組 T1/T2/T3 下，最高優先 <strong>T1</strong> 的反應延遲如何從 <strong>0</strong>（搶佔）變成 <strong>2</strong>（非搶佔）。這就是上面靜態圖的互動版。<span class="en">Interactive tick-stepper: press "next" to advance the CPU one unit at a time; toggle preemptive/non-preemptive to watch T1's response latency change from 0 (preemptive) to 2 (non-preemptive) on the same T1/T2/T3 — the live version of the static figure above.</span></figcaption>
+</figure>
       <p>---</p>
       <p><strong>③ Context switch：換人時怎麼不弄丟現場（§ Context Switch）</strong>——搶佔有個隱藏成本：每次換任務，都得把被換下那位的<strong>整組暫存器</strong>（PC 走到哪、SP 堆疊頂、所有通用暫存器、狀態旗標）存起來，再把要上場那位先前存的那組<strong>還原</strong>回 CPU。這組被存起來的東西，就叫 <strong>context</strong>。</p>
       <blockquote><strong>白話</strong>：像你跟 A 同學討論到一半（講到第 3 行），臨時要去處理 B 同學的事——你得先把「A 講到第 3 行」記在便利貼上（存 context），處理完 B（他講到第 5 行也記起來），再撕回 A 的便利貼接著第 3 行講。CPU 的「便利貼」就是那組暫存器。</blockquote>

@@ -157,6 +157,48 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 </svg>
 <figcaption>↑ <strong>三種 timer 量不同的時間（同一個四段任務）</strong>：<strong>REAL</strong> 不管你在不在跑，牆上秒針照走，數 `X1+X2+X3+X4`；<strong>VIRTUAL</strong> 只算「你自己在 CPU 上跑」的 `X1+X4`（閒置 X2、system call X3 都不是你自己在跑，不算）；<strong>PROF</strong> 算「你自己＋核心替你做的」`X1+X3+X4`（把你呼叫的 syscall X3 加回來，但閒置 X2 仍不算）。所以同一任務、三個鐘讀數不同——想量真實流逝用 REAL，想量程式實際吃多少 CPU（做 profiling）用 VIRTUAL/PROF。<span class="en">Three timers, same four-phase task. REAL counts wall-clock regardless of whether you run: X1+X2+X3+X4. VIRTUAL counts only your own on-CPU time: X1+X4 (idle X2 and syscall X3 are not you running). PROF counts your own plus kernel work on your behalf: X1+X3+X4 (adds the syscall X3 back, but idle X2 still doesn't count). Same task, three different readings — use REAL for elapsed time, VIRTUAL/PROF for how much CPU your program actually consumes (profiling).</span></figcaption>
 </figure>
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="tmr155" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：三種 timer 各數到哪幾段？</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: click a timer and see which phases it counts</div>
+<svg viewBox="0 0 660 80" width="100%" role="img" aria-label="互動四段時間軸，依所選 timer 高亮計入的段。">
+<g id="tmr155-segs"></g>
+</svg>
+<div id="tmr155-read" style="font-size:14px;margin:10px 2px;min-height:44px;text-align:center"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" id="tmr155-real" style="flex:1;min-width:90px;padding:8px;border:none;border-radius:8px;background:#34C759;color:#0F1535;font-weight:700;cursor:pointer">ITIMER_REAL</button>
+<button type="button" id="tmr155-virt" style="flex:1;min-width:90px;padding:8px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer">ITIMER_VIRTUAL</button>
+<button type="button" id="tmr155-prof" style="flex:1;min-width:90px;padding:8px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer">ITIMER_PROF</button>
+</div>
+</div>
+<script>
+(function(){
+  var SEG=[{n:"X1 自己跑",c:"#1E88E5",w:150},{n:"X2 閒置",c:"#4A5578",w:120},{n:"X3 syscall",c:"#9C6ADE",w:150},{n:"X4 自己跑",c:"#1E88E5",w:150}];
+  var M={real:{on:[1,1,1,1],sig:"SIGALRM",f:"X1+X2+X3+X4",d:"牆上時鐘：不管你在不在跑，全算"},virt:{on:[1,0,0,1],sig:"SIGVTALRM",f:"X1+X4",d:"只算你自己在 CPU 上跑的；閒置、syscall 都不算"},prof:{on:[1,0,1,1],sig:"SIGPROF",f:"X1+X3+X4",d:"你自己＋核心替你做的 syscall；閒置仍不算"}};
+  var segs=document.getElementById("tmr155-segs");
+  var read=document.getElementById("tmr155-read");
+  var btns={real:document.getElementById("tmr155-real"),virt:document.getElementById("tmr155-virt"),prof:document.getElementById("tmr155-prof")};
+  function draw(k){
+    var m=M[k]; var x=30; var h="";
+    for(var i=0;i<4;i++){
+      var on=m.on[i]===1;
+      h+='<rect x="'+x+'" y="18" width="'+SEG[i].w+'" height="38" fill="'+(on?SEG[i].c:"#141A33")+'" stroke="'+(on?"#0A0A0F":"#2A3357")+'" stroke-width="1.5"/>';
+      h+='<text x="'+(x+SEG[i].w/2)+'" y="42" fill="'+(on?"#FFFFFF":"#55608A")+'" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">'+SEG[i].n+'</text>';
+      if(!on){h+='<text x="'+(x+SEG[i].w/2)+'" y="70" fill="#55608A" font-family="Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle">不算</text>';}
+      x+=SEG[i].w;
+    }
+    segs.innerHTML=h;
+    read.innerHTML='<b>'+k.toUpperCase()+'</b> ＝ <b style="color:#F2C14E">'+m.f+'</b>　送出 <b>'+m.sig+'</b><br><span style="color:#C8D0E8;font-size:12px">'+m.d+'</span>';
+    for(var key in btns){var sel=(key===k); btns[key].style.background=sel?"#34C759":"#2A3357"; btns[key].style.color=sel?"#0F1535":"#F5F7FC";}
+  }
+  btns.real.onclick=function(){draw("real");};
+  btns.virt.onclick=function(){draw("virt");};
+  btns.prof.onclick=function(){draw("prof");};
+  draw("real");
+})();
+</script>
+<figcaption>↑ <strong>動手玩的 timer 計算器</strong>：點 REAL／VIRTUAL／PROF，看同一個四段任務下，各 timer 把哪幾段算進去、公式是什麼、到點送哪個 signal。親手點一輪，「三種時間」的差別就很直覺。<span class="en">Interactive timer calculator: click REAL / VIRTUAL / PROF to see which of the four phases each counts, its formula, and which signal it fires — the three notions of "time" become intuitive once you click through them.</span></figcaption>
+</figure>
     </section>
 
     <section class="card">
