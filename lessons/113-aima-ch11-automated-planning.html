@@ -42,6 +42,110 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <blockquote>我的統整：<strong>規劃與一般搜尋的唯一本質差別，就是「狀態與動作變成可被求解器讀懂的結構」。</strong> Ch3 的求解器只能問「這是目標嗎？」「給我後繼」；Ch11 的求解器能<strong>讀動作的 schema</strong>。看似只是換個資料格式，但這一步解鎖了整章的威力——求解器一旦能看見「動作做了什麼、拆了什麼」，就能<strong>自己算出啟發式、反向回推、發現子問題不獨立</strong>。這是全書反覆出現的那招：<strong>暴露結構，換到自動化的推理</strong>（Ch8 暴露物件與關係、Ch10 暴露範疇階層、這裡暴露動作的前提與效果）。</blockquote>
       <p class="en"><strong>Classical planning & PDDL (§11.1).</strong> The foundation of planning is one representational choice: <em>factor the state</em>. Where Ch3 search uses <em>atomic, black-box</em> states, a black-box successor function, and a black-box goal-test, PDDL uses a <em>set of fluents</em> for the state (e.g. {On(A,B), Clear(C), …}), <em>action schemas</em> (`Precond` → `Effect`, with an add list and a delete list), and an <em>explicit goal description</em> (a set of fluents that must be true). An action applies when its preconditions unify with the current state; applying it sets the add-list true and the delete-list false. My point: <strong>the one essential difference between planning and ordinary search is that states and actions become <em>structure the solver can read</em>.</strong> Ch3's solver can only ask "is this the goal?" and "give me successors"; Ch11's solver can <em>read the action schema</em>. It looks like just a change of data format, but this step unlocks the whole chapter — once the solver can see <em>what an action adds and deletes</em>, it can <em>compute its own heuristics, search backward, and detect that subgoals aren't independent</em>. It's the book's recurring move: <em>expose structure, get automated reasoning in return</em> (Ch8 exposed objects and relations, Ch10 exposed category hierarchy, here it exposes action preconditions and effects).</p>
       <div class="src">出處 Source：Russell & Norvig, <em>AIMA</em> 3rd ed., §10.1（＝4th-ed Ch11，PDDL；states as sets of fluents；action schemas；preconditions/effects；add/delete lists；applicability），作者改寫重述與統整。「規劃=搜尋＋暴露結構」「因子化狀態是全章槓桿的地基」為作者論述。Paraphrased from R&N; the "planning = search + exposing structure" framing is the author's.</div>
+      <h3>🦞 白話演練（萌蝦家族）：「5A10 想把石 A 疊到石 B 上」</h3>
+      <p>上面那張表很抽象。拿一個<strong>小到能手算</strong>的真實情境走一遍，PDDL 的「因子化狀態＋動作 schema」就一清二楚了。</p>
+      <p><strong>題目（白話）</strong>：蝦塘邊有兩顆石頭 `A`、`B`，都躺在桌面上；5A10 的大螯是空的。牠想造窩的第一層——<strong>把石 A 疊到石 B 上</strong>。請用 PDDL 把這個世界寫出來，並一步步走到目標。</p>
+      <p><strong>先把世界「因子化」成 PDDL：</strong></p>
+      <ul>
+        <li><strong>狀態 = 流變量集合</strong>：初始 `On(A,桌) ∧ On(B,桌) ∧ Clear(A) ∧ Clear(B) ∧ 空螯`（列出來為真的事實，其餘都當假）。</li>
+        <li><strong>動作 = schema（前提 → 增／刪清單）</strong>：</li>
+        <li>`夾起(x,from)`：前提 `Clear(x) ∧ On(x,from) ∧ 空螯` → ＋增 `持著(x)`、－刪 `On(x,from)`、`空螯`。</li>
+        <li>`疊上(x,y)`：前提 `持著(x) ∧ Clear(y)` → ＋增 `On(x,y)`、`空螯`、`Clear(x)`、－刪 `持著(x)`、`Clear(y)`。</li>
+        <li><strong>目標 = 明確描述</strong>：`On(A,B)`。</li>
+      </ul>
+      <p><strong>這個演練 ↔ PDDL 四元件（對照表）：</strong></p>
+          <table>
+          <thead>
+          <tr><th>PDDL 元件</th><th>在這個萌蝦演練裡</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="PDDL 元件"><strong>狀態</strong>（流變量集合）</td><td data-label="在這個萌蝦演練裡">`On(A,桌) ∧ On(B,桌) ∧ Clear(A) ∧ Clear(B) ∧ 空螯`</td></tr>
+          <tr><td data-label="PDDL 元件"><strong>動作</strong> schema</td><td data-label="在這個萌蝦演練裡">`夾起(x,from)`、`疊上(x,y)`——各帶前提／增清單／刪清單</td></tr>
+          <tr><td data-label="PDDL 元件"><strong>目標</strong>（明確描述）</td><td data-label="在這個萌蝦演練裡">`On(A,B)`（石 A 在石 B 上）</td></tr>
+          <tr><td data-label="PDDL 元件"><strong>套用一個動作</strong></td><td data-label="在這個萌蝦演練裡">前提能和當前狀態<strong>合一</strong>才「可套用」；套用＝<strong>增清單設真、刪清單設假</strong></td></tr>
+          </tbody>
+          </table>
+      <p><strong>題解（一步步走）：</strong></p>
+      <blockquote><strong>S₀</strong> `On(A,桌)∧On(B,桌)∧Clear(A)∧Clear(B)∧空螯`<br><br>　→ <strong>可套用動作</strong>（前提都合一）：`夾起(A,桌)`、`夾起(B,桌)`。`疊上(…)` 因為「沒持著任何石頭」前提不成立 → <strong>不可套用</strong>。<br><br><strong>① 做 `夾起(A,桌)`</strong>：－刪 `On(A,桌)`、`空螯`（設假）；＋增 `持著(A)`（設真）<br><br>　→ <strong>S₁</strong> `On(B,桌)∧Clear(A)∧Clear(B)∧持著(A)`。可套用：`疊上(A,B)`（`持著(A)✓ Clear(B)✓`）。<br><br><strong>② 做 `疊上(A,B)`</strong>：－刪 `持著(A)`、`Clear(B)`；＋增 `On(A,B)`、`空螯`、`Clear(A)`<br><br>　→ <strong>S₂</strong> `On(B,桌)∧On(A,B)∧Clear(A)∧空螯`。目標 `On(A,B)` 為真 → <strong>達標！2 步計畫：`夾起(A,桌)` → `疊上(A,B)`</strong>。<br><br><strong>教學點</strong>：整段求解器<strong>從頭到尾沒碰石頭的物理</strong>，只在「流變量集合」上<strong>比對前提、設真設假</strong>。這就是因子化的威力——動作「做了什麼、拆了什麼」全寫在 schema 裡、求解器讀得懂，才能算啟發式、反向回推，並看出 `疊上` 必須先 `夾起`（子目標相依，正是後面 Sussman 異常 10.8 的根）。</blockquote>
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="PDDL 圖例。左邊方框是狀態 S0 等於流變量集合,列出 On(A,桌)、On(B,桌)、Clear(A)、Clear(B)、空螯五條流變量。右邊是動作 schema 卡 夾起(x,from),分三條色帶:綠色前提帶寫 Clear(x) 且 On(x,from) 且 空螯;藍色增清單帶寫加 持著(x) 設為真;紅色刪清單帶寫刪 On(x,from)、空螯 設為假。下方一句:套用動作就是把增清單設真、刪清單設假,求解器全程只動集合、不碰物理。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">圖例：狀態＝流變量集合　·　動作＝schema（前提 → 增／刪清單）</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="28" y="56" width="250" height="208" rx="12" fill="#13203f" stroke="#3B6EF2" stroke-width="2"/>
+<text x="153" y="80" text-anchor="middle" fill="#9cc0ff" font-size="13" font-weight="700">狀態 S₀（流變量集合）</text>
+<text x="52" y="112" fill="#c9d2f0" font-size="13">On(A, 桌)</text>
+<text x="52" y="140" fill="#c9d2f0" font-size="13">On(B, 桌)</text>
+<text x="52" y="168" fill="#c9d2f0" font-size="13">Clear(A)</text>
+<text x="52" y="196" fill="#c9d2f0" font-size="13">Clear(B)</text>
+<text x="52" y="224" fill="#c9d2f0" font-size="13">空螯</text>
+<text x="153" y="252" text-anchor="middle" fill="#8892b0" font-size="10">世界＝這些事實為真，其餘為假</text>
+<rect x="320" y="56" width="372" height="208" rx="12" fill="#101838" stroke="#6b76a8"/>
+<text x="506" y="80" text-anchor="middle" fill="#F5F7FC" font-size="13" font-weight="700">動作 schema：夾起(x, from)</text>
+<rect x="338" y="94" width="336" height="44" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="352" y="112" fill="#9fd9b0" font-size="11" font-weight="700">前提 Precond（要成立才可套用）</text>
+<text x="352" y="130" fill="#bfe8c9" font-size="12">Clear(x) ∧ On(x,from) ∧ 空螯</text>
+<rect x="338" y="146" width="336" height="44" rx="8" fill="#13203f" stroke="#3B6EF2" stroke-width="2"/>
+<text x="352" y="164" fill="#9cc0ff" font-size="11" font-weight="700">＋ 增清單 Add（套用後設真）</text>
+<text x="352" y="182" fill="#a9c6f5" font-size="12">持著(x)</text>
+<rect x="338" y="198" width="336" height="44" rx="8" fill="#381c2b" stroke="#E74238" stroke-width="2"/>
+<text x="352" y="216" fill="#efb0ab" font-size="11" font-weight="700">－ 刪清單 Delete（套用後設假）</text>
+<text x="352" y="234" fill="#f0c4c0" font-size="12">On(x,from)、空螯</text>
+</g>
+<rect x="24" y="276" width="672" height="32" rx="8" fill="#101838" stroke="#2A335E"/>
+<text x="40" y="297" fill="#e6cf92" font-family="Helvetica,Arial,sans-serif" font-size="11">套用動作＝把<tspan fill="#9cc0ff" font-weight="700">增清單</tspan>的流變量設真、把<tspan fill="#efb0ab" font-weight="700">刪清單</tspan>的設假——求解器全程只動「集合」，不碰物理。</text>
+</svg>
+<figcaption>↑ <strong>圖例</strong>：PDDL 把世界寫成<strong style="color:#9cc0ff">流變量集合</strong>，把動作寫成一張<strong>讀得懂的 schema 卡</strong>——<strong style="color:#34C759">前提</strong>（要成立才可套用）、<strong style="color:#9cc0ff">＋增清單</strong>（套用後設真）、<strong style="color:#E74238">－刪清單</strong>（套用後設假）。這就是「因子化」：動作「做了什麼、拆了什麼」全攤在明處，求解器讀得懂。<span class="en">Legend: PDDL writes the world as a set of fluents and each action as a readable schema card — preconditions (must hold to apply), +add list (set true on apply), −delete list (set false). That's factoring: what an action adds and deletes is all in the open for the solver to read. Author's original figure.</span></figcaption>
+</figure>
+<figure class="lesson-hero" style="margin:12px 0">
+<svg viewBox="0 0 720 384" width="100%" role="img" aria-label="PDDL 動作套用流程圖。從當前狀態 S 開始,挑一個動作實例 a 等於 schema 加變數代入。第一個菱形判斷 a 的前提能和 S 合一嗎。若否,這個動作不可套用,換下一個 a,箭頭繞回挑動作。若是,套用動作:新狀態 S' 等於 S 減去刪清單再聯集增清單,也就是增清單設真、刪清單設假。接著第二個菱形判斷目標描述是不是 S' 的子集。若是,計畫完成。若否,把 S 更新成 S',繞回繼續挑下一個動作。">
+<rect x="0" y="0" width="720" height="384" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">流程圖：規劃器怎麼走一步（可套用？→ 設真設假 → 到目標了嗎？）</text>
+<defs><marker id="fl16" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker><marker id="flg16" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#34C759"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<rect x="260" y="42" width="200" height="32" rx="8" fill="#13203f" stroke="#3B6EF2" stroke-width="2"/>
+<text x="360" y="63" text-anchor="middle" fill="#9cc0ff" font-size="12" font-weight="700">當前狀態 S（流變量集合）</text>
+<line x1="360" y1="74" x2="360" y2="88" stroke="#8892b0" stroke-width="1.5" marker-end="url(#fl16)"/>
+<rect x="208" y="90" width="304" height="32" rx="8" fill="#101838" stroke="#6b76a8"/>
+<text x="360" y="111" text-anchor="middle" fill="#c9d2f0" font-size="12">挑一個動作實例 a ＝ schema ＋ 變數代入</text>
+<line x1="360" y1="122" x2="360" y2="134" stroke="#8892b0" stroke-width="1.5" marker-end="url(#fl16)"/>
+<polygon points="360,134 520,170 360,206 200,170" fill="#2a2140" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="166" text-anchor="middle" fill="#f0d88a" font-size="11.5" font-weight="700">a 的前提</text>
+<text x="360" y="183" text-anchor="middle" fill="#f0d88a" font-size="11.5" font-weight="700">能和 S 合一嗎？</text>
+<line x1="520" y1="170" x2="556" y2="170" stroke="#8892b0" stroke-width="1.5" marker-end="url(#fl16)"/>
+<text x="536" y="162" text-anchor="middle" fill="#efb0ab" font-size="11" font-weight="700">否</text>
+<rect x="556" y="150" width="150" height="40" rx="8" fill="#381c2b" stroke="#E74238" stroke-width="2"/>
+<text x="631" y="167" text-anchor="middle" fill="#efb0ab" font-size="10.5" font-weight="700">不可套用</text>
+<text x="631" y="182" text-anchor="middle" fill="#f0c4c0" font-size="10">換下一個 a</text>
+<polyline points="631,150 631,106 512,106" fill="none" stroke="#6b76a8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fl16)"/>
+<line x1="360" y1="206" x2="360" y2="222" stroke="#34C759" stroke-width="1.8" marker-end="url(#flg16)"/>
+<text x="374" y="218" fill="#9fd9b0" font-size="11" font-weight="700">是</text>
+<rect x="246" y="224" width="228" height="42" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="360" y="242" text-anchor="middle" fill="#9fd9b0" font-size="11.5" font-weight="700">套用：增清單設真、刪清單設假</text>
+<text x="360" y="258" text-anchor="middle" fill="#bfe8c9" font-size="10.5">S′ = ( S − 刪清單 ) ∪ 增清單</text>
+<line x1="360" y1="266" x2="360" y2="280" stroke="#8892b0" stroke-width="1.5" marker-end="url(#fl16)"/>
+<polygon points="360,280 500,312 360,344 220,312" fill="#2a2140" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="309" text-anchor="middle" fill="#f0d88a" font-size="11.5" font-weight="700">目標描述</text>
+<text x="360" y="326" text-anchor="middle" fill="#f0d88a" font-size="11.5" font-weight="700">⊆ S′ 嗎？</text>
+<line x1="500" y1="312" x2="548" y2="312" stroke="#34C759" stroke-width="1.8" marker-end="url(#flg16)"/>
+<text x="524" y="304" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">是</text>
+<rect x="548" y="292" width="150" height="40" rx="8" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="623" y="309" text-anchor="middle" fill="#9fd9b0" font-size="11.5" font-weight="700">計畫完成 ✓</text>
+<text x="623" y="324" text-anchor="middle" fill="#bfe8c9" font-size="9.5">輸出動作序列</text>
+<line x1="220" y1="312" x2="186" y2="312" stroke="#8892b0" stroke-width="1.5" marker-end="url(#fl16)"/>
+<text x="204" y="304" text-anchor="middle" fill="#efb0ab" font-size="11" font-weight="700">否</text>
+<rect x="60" y="292" width="126" height="40" rx="8" fill="#101838" stroke="#6b76a8"/>
+<text x="123" y="310" text-anchor="middle" fill="#c9d2f0" font-size="11" font-weight="700">S ← S′</text>
+<text x="123" y="325" text-anchor="middle" fill="#8892b0" font-size="9.5">繼續往下走</text>
+<polyline points="123,292 123,106 208,106" fill="none" stroke="#6b76a8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fl16)"/>
+<rect x="24" y="352" width="672" height="26" rx="8" fill="#101838" stroke="#2A335E"/>
+<text x="40" y="369" fill="#e6cf92" font-size="10.5">每走一步只做兩件事：<tspan fill="#f0d88a" font-weight="700">比對前提</tspan>（可不可套用）＋<tspan fill="#9fd9b0" font-weight="700">設真設假</tspan>（套用）；到目標就停——這就是最陽春的前向規劃。</text>
+</g>
+</svg>
+<figcaption>↑ <strong>流程圖</strong>：規劃器走一步就是兩個判斷＋一個更新——<strong style="color:#F2C14E">①前提能和 S 合一嗎</strong>（決定「可不可套用」）、<strong style="color:#34C759">②套用＝增清單設真、刪清單設假</strong>（`S′=(S−刪)∪增`）、<strong style="color:#F2C14E">③目標描述 ⊆ S′ 嗎</strong>（到了就停、沒到就 `S←S′` 繞回）。前面萌蝦演練的 `夾起→疊上` 正是沿這條流程走兩圈。<span class="en">Flowchart: one planner step = two tests plus one update — (1) do a's preconditions unify with S (applicable?), (2) apply = set the add list true and the delete list false (S′=(S−del)∪add), (3) is the goal description ⊆ S′ (stop if yes, else S←S′ and loop). The crayfish trace 夾起→疊上 walks this loop twice. Author's original figure.</span></figcaption>
+</figure>
+      <p class="en"><strong>🦞 Plain-language worked example (crayfish family): "5A10 wants to stack stone A onto stone B."</strong> Two stones `A`, `B` lie on the table; 5A10's claw is empty; it wants to build the first layer of its nest — put `A` on `B`. <em>Factor the world into PDDL:</em> <strong>state = set of fluents</strong> `On(A,Table) ∧ On(B,Table) ∧ Clear(A) ∧ Clear(B) ∧ ClawEmpty`; <strong>actions = schemas</strong> `Pick(x,from)` [precond `Clear(x) ∧ On(x,from) ∧ ClawEmpty` → +add `Holding(x)`, −del `On(x,from)`, `ClawEmpty`] and `Stack(x,y)` [precond `Holding(x) ∧ Clear(y)` → +add `On(x,y)`, `ClawEmpty`, `Clear(x)`, −del `Holding(x)`, `Clear(y)`]; <strong>goal = explicit description</strong> `On(A,B)`. <em>Solution trace:</em> at <strong>S₀</strong> the applicable actions (preconditions unify) are `Pick(A,Table)` and `Pick(B,Table)`; `Stack(…)` is not applicable (nothing held). <strong>① Pick(A,Table)</strong> deletes `On(A,Table)`, `ClawEmpty` and adds `Holding(A)` → <strong>S₁</strong>; now `Stack(A,B)` is applicable. <strong>② Stack(A,B)</strong> deletes `Holding(A)`, `Clear(B)` and adds `On(A,B)`, `ClawEmpty`, `Clear(A)` → <strong>S₂</strong>, where the goal `On(A,B)` holds — a 2-step plan `Pick(A,Table) → Stack(A,B)`. <em>Teaching point:</em> the solver never touches the stones' physics — it only <em>matches preconditions and flips fluents true/false</em> over the fluent set. That is the power of factoring: what an action adds and deletes is written in the schema for the solver to read, which is what lets it compute heuristics, regress backward, and see that `Stack` requires `Pick` first (subgoal dependence — the seed of the Sussman anomaly, Ex 10.8). The legend and flowchart above show the schema card (precond / +add / −delete) and the one-step planner loop (unify preconditions → apply by flipping fluents → is the goal ⊆ S′?).</p>
+      <div class="src">出處 Source：萌蝦演練、圖例與流程圖為<strong>作者原創</strong>教學素材，建立於 R&N <em>AIMA</em> 3rd ed. §10.1（4th-ed Ch11）的 PDDL 積木世界語意（流變量狀態、前提/增刪清單 schema、可套用動作＝前提合一、套用＝增設真刪設假、目標＝明確描述）。石 A/B 疊窩情境與 5A10 角色為作者改寫，演算法骨架忠於 R&N。Author's original worked example/figures built on R&N §10.1 blocks-world PDDL semantics; the crayfish framing is the author's, the algorithm is R&N's.</div>
       <p>---</p>
       <p><strong>演算法與啟發式：鬆弛換免費的啟發式（§11.2–11.3）</strong>——這是全章的槓桿點。</p>
       <ul>
