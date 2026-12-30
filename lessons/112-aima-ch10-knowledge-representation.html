@@ -259,7 +259,158 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <figcaption>↑ 點一個選項即時對錯＋解析。口訣：BunchOf 讓窮盡覆蓋被定義白送，所以 PartPartition 成敗只剩互斥這一條。<span class="en">Click for feedback; the maxim: BunchOf makes exhaustive cover free by definition, so PartPartition hinges only on PartwiseDisjoint.</span></figcaption>
 </figure>
       <p><strong>練習 12.8 — 說出下列每對真實事件之間成立的區間代數關係：LK（甘迺迪的一生）、IK（甘迺迪的嬰兒期）、PK（甘迺迪的總統任期）、LJ（詹森的一生）、PJ（詹森的總統任期）、LO（歐巴馬的一生）。</strong> 〔社群解 community；本卡解為作者推導〕</p>
-      <blockquote>取史實區間：LK 1917–1963、IK 1917–1919（出生即起）、PK 1961–1963（遇刺＝生命終點）、LJ 1908–1973、PJ 1963–1969、LO 1961–（迄今）。擇其最具教學性的幾對：<br><br>• <strong>IK Starts LK</strong>：嬰兒期與生命<strong>同時開始</strong>（出生），但先結束 → `starts`。<br><br>• <strong>PK Finishes LK</strong>：總統任期在生命<strong>同一刻結束</strong>（遇刺），但晚於生命起點開始 → `finishes`。（兩者同終於 1963-11-22，漂亮）<br><br>• <strong>IK Precedes PK</strong>：嬰兒期整段在總統任期前結束 → `precedes`。<br><br>• <strong>LK During LJ</strong>：甘迺迪一生（1917–1963）完全落在詹森一生（1908–1973）之內 → `during`。<br><br>• <strong>PK Meets PJ</strong>：甘迺迪任期在 1963-11-22 結束的<strong>同一刻</strong>，詹森任期開始 → `meets`（經典無縫接替）。<br><br>• <strong>PK Overlaps LO</strong>：甘迺迪任期 1961-01 起、1963-11 止；歐巴馬生於 1961-08 → PK 先開始、PK 結束時 LO 仍進行、且 PK 結束晚於 LO 起點 → `overlaps`。（歐巴馬<strong>出生於甘迺迪總統任內</strong>——最反直覺的一對）<br><br>教學點：13 種關係<strong>完備且互斥</strong>（任兩區間恰落一種），所以「時間推理」可化約成在這張關係表上做約束傳播——這正是排程與時序事件關聯的底層。注意 `meets`（接觸但不重疊）與 `overlaps`（真的重疊）之差，常識上最容易混。</blockquote>
+      <p><strong>白話</strong>：Allen 區間代數說——任意兩個「時間區間」之間，<strong>恰好</strong>成立 13 種關係之一（precedes/meets/overlaps/starts/during/finishes/equals 及其 6 個逆向）。判斷方法就一句：<strong>比兩個區間的「起點」與「終點」誰先誰後、是否重合</strong>。先把史實畫成時間軸：</p>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="時間軸甘特圖:LJ詹森一生1908-1973、LK甘迺迪一生1917-1963、IK嬰兒期1917-1919、PK甘迺迪任期1961-1963、PJ詹森任期1963-1969、LO歐巴馬1961至今。1963-11遇刺那條垂直線上:LK與PK同時結束(finishes)、PJ同刻開始(meets)。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">史實時間軸（甘特圖）：六個區間</text>
+<!-- axis -->
+<line x1="110" y1="258" x2="690" y2="258" stroke="#5B6480" stroke-width="1.5"/>
+<g fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10" text-anchor="middle">
+<line x1="110" y1="254" x2="110" y2="262" stroke="#5B6480"/><text x="110" y="276">1908</text>
+<line x1="154" y1="254" x2="154" y2="262" stroke="#5B6480"/><text x="154" y="276">1917</text>
+<line x1="380" y1="254" x2="380" y2="262" stroke="#5B6480"/><text x="380" y="276">1963</text>
+<line x1="429" y1="254" x2="429" y2="262" stroke="#5B6480"/><text x="429" y="276">1973</text>
+<line x1="690" y1="254" x2="690" y2="262" stroke="#5B6480"/><text x="690" y="276">2026</text>
+</g>
+<!-- 1963-11 pivotal vertical line -->
+<line x1="380" y1="56" x2="380" y2="258" stroke="#F2C14E" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="384" y="52" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700">1963-11 遇刺那一刻</text>
+<!-- bars -->
+<rect x="110" y="64" width="319" height="18" rx="4" fill="#5BC0EB"/><text x="116" y="78" fill="#0F1535" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">LJ 詹森一生 1908–1973</text>
+<rect x="154" y="90" width="226" height="18" rx="4" fill="#80E0A0"/><text x="160" y="104" fill="#0F1535" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">LK 甘迺迪一生 1917–1963</text>
+<rect x="154" y="116" width="12" height="18" rx="3" fill="#A78BFA"/><text x="172" y="130" fill="#C4B5FD" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">IK 嬰兒期 1917–1919</text>
+<rect x="368" y="142" width="12" height="18" rx="3" fill="#F2C14E"/><text x="300" y="156" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="end">PK 甘迺迪任期 1961–1963　</text>
+<rect x="380" y="168" width="30" height="18" rx="4" fill="#FF8A80"/><text x="416" y="182" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">PJ 詹森任期 1963–1969</text>
+<rect x="370" y="194" width="320" height="18" rx="4" fill="#E0A458"/><text x="376" y="208" fill="#0F1535" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">LO 歐巴馬 1961–迄今</text>
+<text x="230" y="232" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">↑ 1963 那條線上：LK 與 PK 同刻結束＝finishes；PJ 同刻起＝meets</text>
+<image href="../assets/acro-5a10.png" x="636" y="60" width="40" height="26"/>
+<image href="../assets/acro-manten.png" x="636" y="190" width="40" height="26"/>
+</svg>
+<figcaption>↑ 把六個事件畫成時間軸：bar 的左端＝起點、右端＝終點。看兩個 bar 的端點對齊關係，就能讀出 Allen 關係。黃色虛線＝1963-11 遇刺那一刻（LK 生命與 PK 任期同刻終、PJ 任期同刻起——一次看到 finishes 與 meets）。<span class="en">Draw the six events as a timeline: a bar's left edge = start, right edge = end. Reading how two bars' endpoints align gives the Allen relation. The yellow dashed line = the 1963 assassination instant (LK's life and PK's term both end, PJ's term begins — finishes and meets in one glance).</span></figcaption>
+</figure>
+      <p><strong>表：六對最具教學性的關係</strong></p>
+          <table>
+          <thead>
+          <tr><th>配對</th><th>關係</th><th>白話理由</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="配對">IK vs LK</td><td data-label="關係">`starts`</td><td data-label="白話理由">嬰兒期與生命<strong>同刻開始</strong>（出生），但 IK 先結束</td></tr>
+          <tr><td data-label="配對">PK vs LK</td><td data-label="關係">`finishes`</td><td data-label="白話理由">任期與生命<strong>同刻結束</strong>（遇刺），但 PK 晚於生命起點才開始</td></tr>
+          <tr><td data-label="配對">IK vs PK</td><td data-label="關係">`precedes`</td><td data-label="白話理由">嬰兒期整段在總統任期開始<strong>之前</strong>就結束（中間有空檔）</td></tr>
+          <tr><td data-label="配對">LK vs LJ</td><td data-label="關係">`during`</td><td data-label="白話理由">甘迺迪一生<strong>完全落在</strong>詹森一生（1908–1973）之內</td></tr>
+          <tr><td data-label="配對">PK vs PJ</td><td data-label="關係">`meets`</td><td data-label="白話理由">甘迺迪任期結束的<strong>同一刻</strong>詹森任期開始（無縫接替、不重疊）</td></tr>
+          <tr><td data-label="配對">PK vs LO</td><td data-label="關係">`overlaps`</td><td data-label="白話理由">任期 1961 起、歐巴馬生於 1961-08、任期 1963 止＝<strong>真的重疊一段</strong>（歐巴馬生於甘迺迪任內，最反直覺）</td></tr>
+          </tbody>
+          </table>
+      <p><strong>流程圖：怎麼判兩區間 A、B 的關係（設 A 起點不晚於 B）</strong></p>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="Allen分類流程(設A起點≤B起點):A終點<B起點→precedes;A終點=B起點→meets;否則重疊,再看起點:A起=B起→starts(或equals);A起<B起看A終:<B終→overlaps,=B終→finished-by,>B終→contains(during之逆)。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">判關係：先比起點，再比終點（設 A 起點 ≤ B 起點）</text>
+<rect x="276" y="40" width="168" height="34" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/><text x="360" y="62" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">A 的終點 vs B 的起點？</text>
+<!-- precedes -->
+<line x1="300" y1="74" x2="150" y2="104" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="196" y="92" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A終 &lt; B起</text>
+<rect x="60" y="104" width="170" height="36" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="145" y="121" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">precedes（p）</text><text x="145" y="134" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">中間有空檔（IK→PK）</text>
+<!-- meets -->
+<line x1="360" y1="74" x2="360" y2="104" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="392" y="92" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A終 = B起</text>
+<rect x="278" y="104" width="164" height="36" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="360" y="121" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">meets（m）</text><text x="360" y="134" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">接觸不重疊（PK→PJ）</text>
+<!-- overlap region -->
+<line x1="420" y1="74" x2="580" y2="104" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="548" y="92" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A終 &gt; B起（重疊）</text>
+<rect x="470" y="104" width="230" height="36" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="1.5"/><text x="585" y="121" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">重疊 → 再比「起點是否同刻」</text><text x="585" y="134" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A起=B起？</text>
+<!-- starts -->
+<line x1="520" y1="140" x2="430" y2="178" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="452" y="162" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">同刻起</text>
+<rect x="330" y="178" width="200" height="36" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="430" y="195" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">starts（s） / equals</text><text x="430" y="208" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">A 先結束＝starts（IK→LK）；同結束＝equals</text>
+<!-- not same start -> compare ends -->
+<line x1="640" y1="140" x2="640" y2="178" stroke="#8892b0" stroke-width="2" marker-end="url(#ar128)"/><text x="672" y="162" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">A起&lt;B起</text>
+<rect x="548" y="178" width="164" height="36" rx="8" fill="#2A2410" stroke="#F2C14E" stroke-width="1.5"/><text x="630" y="195" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">比 A 終 vs B 終</text><text x="630" y="208" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="9.5">決定 o / finished-by / contains</text>
+<rect x="60" y="238" width="640" height="46" rx="8" fill="#141A33" stroke="#2A3357" stroke-width="1"/>
+<text x="380" y="258" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">A 終 &lt; B 終 → overlaps（o，PK→LO）；A 終 = B 終 → finished-by（＝PK finishes LK 的逆）；A 終 &gt; B 終 → contains（＝LK during LJ 的逆）</text>
+<text x="380" y="276" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">7 個基本關係（p/m/o/s/d/f/equals）＋ 6 個逆向 ＝ 13 種，完備且互斥</text>
+<defs><marker id="ar128" markerWidth="8" markerHeight="8" refX="4.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8892b0"/></marker></defs>
+</svg>
+<figcaption>↑ 判關係只需比端點：A 終點在 B 起點之前＝precedes、剛好接上＝meets、超過去（重疊）就再比起點是否同刻、終點誰先。7 基本＋6 逆向＝13 種，完備互斥。<span class="en">Classify by comparing endpoints: A's end before B's start = precedes, exactly touching = meets, past it (overlap) → then compare whether starts coincide and which end is earlier. 7 base + 6 inverse = 13 relations, complete and mutually exclusive.</span></figcaption>
+</figure>
+      <p><strong>萌蝦生活化演練（互動）</strong>：把「排會議/任務時段」當成區間——這正是排程器每天在做的事。點一對，看關係＋迷你圖：</p>
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="t128" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：點一對，讀出 Allen 關係</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: pick a pair, see the interval relation</div>
+<div id="t128-chips" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px"></div>
+<div id="t128-panel" style="background:#1A2140;border-radius:10px;padding:14px;min-height:170px"></div>
+</div>
+<script>
+(function(){
+  // a=[start%,end%], b=[start%,end%] on a 0..100 track
+  var T=[
+    {n:"IK vs LK",rel:"starts",col:"#A78BFA",a:[0,18],b:[0,82],an:"IK 嬰兒期",bn:"LK 一生",note:"兩者同刻『開始』(出生),但 IK 先結束 → starts。生活版:兩個任務同一秒開工,一個先收工。"},
+    {n:"PK vs LK",rel:"finishes",col:"#F2C14E",a:[55,82],b:[0,82],an:"PK 任期",bn:"LK 一生",note:"兩者同刻『結束』(遇刺),但 PK 晚才開始 → finishes。生活版:兩個任務同一秒收工,一個晚點才開工。"},
+    {n:"IK vs PK",rel:"precedes",col:"#34C759",a:[0,18],b:[55,78],an:"IK 嬰兒期",bn:"PK 任期",note:"IK 整段在 PK 開始前就結束,中間有空檔 → precedes。生活版:上午會先散了,下午會還沒開始。"},
+    {n:"LK vs LJ",rel:"during",col:"#5BC0EB",a:[18,78],b:[0,100],an:"LK 一生",bn:"LJ 一生",note:"LK 完全被 LJ 包住(起點晚、終點早) → during。生活版:短會完全落在一場長會的中間。"},
+    {n:"PK vs PJ",rel:"meets",col:"#FF8A80",a:[0,50],b:[50,85],an:"PK 任期",bn:"PJ 任期",note:"PK 結束的同一刻 PJ 開始,接觸但不重疊 → meets。生活版:前一場一結束、下一場立刻接上,中間零秒。"},
+    {n:"PK vs LO",rel:"overlaps",col:"#E0A458",a:[0,50],b:[35,100],an:"PK 任期",bn:"LO 一生",note:"PK 先開始,結束時 LO 仍進行,且重疊一段(35–50) → overlaps。生活版:你的會還沒散,同事的會已經開始了。⚠️ 與 meets 的差別=有沒有真的重疊。"}
+  ];
+  var chips=document.getElementById("t128-chips"), panel=document.getElementById("t128-panel"); var cur=0;
+  function bar(seg,color,label){
+    return '<div style="position:relative;height:22px;margin:4px 0;background:#0F1535;border-radius:5px">'+
+      '<div style="position:absolute;left:'+seg[0]+'%;width:'+(seg[1]-seg[0])+'%;top:0;bottom:0;background:'+color+';border-radius:5px"></div>'+
+      '<span style="position:absolute;left:4px;top:3px;font-size:10px;color:#C8D0E8">'+label+'</span></div>';
+  }
+  function render(){
+    var t=T[cur];
+    panel.innerHTML=
+      '<div style="font-size:15px;font-weight:700">'+t.n+' → <span style="color:'+t.col+'">`'+t.rel+'`</span></div>'+
+      '<div style="margin:10px 0">'+bar(t.a,t.col,t.an)+bar(t.b,"#3A4668",t.bn)+'</div>'+
+      '<div style="font-size:13px;line-height:1.65;color:#E8ECF7">'+t.note+'</div>';
+  }
+  T.forEach(function(t,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=t.n;
+    b.style.cssText="padding:7px 11px;border:2px solid #2A3357;border-radius:16px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-size:11px;font-family:Helvetica,Arial,sans-serif";
+    b.onclick=function(){ cur=i; Array.prototype.forEach.call(chips.children,function(x,j){ x.style.background=(j===i)?T[j].col:"#141A33"; x.style.color=(j===i)?"#0F1535":"#F5F7FC"; }); render(); };
+    chips.appendChild(b);
+  });
+  chips.children[0].style.background=T[0].col; chips.children[0].style.color="#0F1535"; render();
+})();
+</script>
+<figcaption>↑ 點不同配對：上面彩色 bar＝前一個事件、下面灰 bar＝後一個，看兩條的端點對齊就讀出關係。把事件換成「會議/任務時段」，這張表就是排程器的底層邏輯。<span class="en">Click a pair: the colored bar = the first event, the grey bar = the second; read the relation from how their endpoints align. Swap events for meeting/task slots and this table is a scheduler's underlying logic.</span></figcaption>
+</figure>
+      <p><strong>練習（點選即時對錯）：</strong></p>
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz128" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：meets 還是 overlaps？最容易混的一題</div>
+<div id="qz128-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz128-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz128-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="甘迺迪總統任期(PK, 1961-01 ~ 1963-11)與歐巴馬一生(LO, 1961-08 起迄今)之間,成立哪個 Allen 關係？";
+  var OPT=[
+    "overlaps——PK 先開始(1961-01)，歐巴馬 1961-08 出生時 PK 仍進行，而 PK 於 1963-11 結束時 LO 仍continues：兩區間真的『重疊』一段(1961-08~1963-11)，但誰也不包含誰、起訖都不重合",
+    "meets——PK 結束的同一刻 LO 才開始",
+    "precedes——PK 整段在 LO 之前",
+    "during——PK 完全落在 LO 之內"
+  ]; var ANS=0;
+  var EXP="【正解】A overlaps。關鍵在判端點:PK 起 1961-01 早於 LO 起 1961-08(PK 先開始);LO 起 1961-08 又早於 PK 終 1963-11(所以有真正重疊的一段 1961-08~1963-11);PK 終 1963-11 又早於 LO 終(迄今)。起點不重合、終點不重合、但中間有交集→overlaps。B meets 錯:meets 是『A 終點=B 起點、接觸但零重疊』(像 PK→PJ 無縫接替);這裡 LO 在 PK 還沒結束前就開始了,有實際重疊,不是接觸。這正是最常被混的 meets vs overlaps:接觸 vs 真重疊。C precedes 錯:PK 沒有在 LO 開始前結束(反而重疊)。D during 錯:PK 不被 LO 包住(PK 起點 1961-01 早於 LO 起點 1961-08)。有趣史實:歐巴馬生於甘迺迪總統任內。口訣:先看有沒有『真的重疊一段』——有=overlaps,只碰到一點=meets。";
+  var qEl=document.getElementById("qz128-q"), oEl=document.getElementById("qz128-opts"), eEl=document.getElementById("qz128-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。口訣：先看有沒有「真的重疊一段」——有＝overlaps，只碰到一點＝meets。<span class="en">Click for feedback; the maxim: check for a genuine overlap span — if there is one it's overlaps, if they only touch at a point it's meets.</span></figcaption>
+</figure>
+      <blockquote><strong>教學點</strong>：13 種關係<strong>完備且互斥</strong>（任兩區間恰落一種），所以「時間推理」可化約成在這張關係表上做<strong>約束傳播</strong>——這正是排程、時序事件關聯、log 因果分析的底層。最容易混的是 `meets`（接觸但不重疊）與 `overlaps`（真的重疊）之差。〔本題題庫僅社群解、無官方解，本卡解為作者依 AIMA §10.3 推導；史實日期為公開常識。〕</blockquote>
       <p><strong>練習 12.16 — 把下列描述邏輯運算式翻成一階邏輯並評論：</strong> `And(Man, AtLeast(3,Son), AtMost(2,Daughter), All(Son, And(Unemployed, Married, All(Spouse, Doctor))), All(Daughter, And(Professor, Fills(Department, Physics, Math))))`。 〔社群解 community；本卡解為作者推導〕</p>
       <blockquote>這個 DL 概念描述「所有滿足下列條件的 x」，翻成 FOL（以 x 為自由變數的開放式）：<br><br>&nbsp;&nbsp;`Man(x)`<br><br>&nbsp;&nbsp;`∧ ∃s₁,s₂,s₃ (Son(x,s₁)∧Son(x,s₂)∧Son(x,s₃) ∧ s₁≠s₂ ∧ s₁≠s₃ ∧ s₂≠s₃)`　（至少 3 個兒子）<br><br>&nbsp;&nbsp;`∧ ∀d₁,d₂,d₃ (Daughter(x,d₁)∧Daughter(x,d₂)∧Daughter(x,d₃) ⇒ d₁=d₂ ∨ d₁=d₃ ∨ d₂=d₃)`　（至多 2 個女兒）<br><br>&nbsp;&nbsp;`∧ ∀s (Son(x,s) ⇒ (Unemployed(s) ∧ Married(s) ∧ ∀p (Spouse(s,p) ⇒ Doctor(p))))`<br><br>&nbsp;&nbsp;`∧ ∀d (Daughter(x,d) ⇒ (Professor(d) ∧ ∀z (Department(d,z) ⇒ z=Physics ∨ z=Math) ∧ Department(d,Physics) ∧ Department(d,Math)))`<br><br>（`Fills(Department, Physics, Math)` 解讀為「Department 這個角色恰由 Physics 與 Math 充填」＝既含兩者、又僅限兩者。）<br><br><strong>評論</strong>：FOL 版<strong>冗長得多</strong>——DL 一行的 `AtLeast(3,Son)` 到 FOL 要用「3 個相異存在量詞」、`AtMost(2,…)` 要用「任 3 個必有兩個相等」。更關鍵：DL <strong>刻意只准這些受控建構子（⊓、All-role、數量限制、Fills）</strong>，換來的是 <strong>subsumption 可判定</strong>；一旦攤回完整 FOL，就掉回 Ch9 的<strong>只半可判定</strong>。這就是為什麼知識圖譜用 DL／OWL 而非裸 FOL——<strong>可讀性與可判定性，正是限縮語言買到的。</strong></blockquote>
       <p><strong>練習 12.27（natural-stupidity）— 有人主張：語意網中「未框連結 vs 單框連結」的語法區分多此一舉，因為單框連結總是接在範疇上，繼承演算法大可假設「接在範疇上的未框連結＝適用於該範疇所有成員」。證明此論點謬誤，舉出會產生的錯誤。</strong> 〔社群解 community；本卡解為作者推導〕</p>
