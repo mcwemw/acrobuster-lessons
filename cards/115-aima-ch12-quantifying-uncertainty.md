@@ -65,7 +65,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/115-aima-ch12-quantifying-uncertainty.png?v=3" alt="ACROBUSTER AIMA Ch12 圖卡：不確定＝又懶又無知，改用機率當尺；full joint 是萬能地基但 2ⁿ 爆炸，靠獨立性拆因子與貝氏換方向兩把剪刀壓小。四格重點：機率＝信念度＋MEU、full joint 萬能但會爆炸、獨立性拆成小因子相乘、貝氏用證據更新信念（後驗正比先驗×概似，naive Bayes 一條條乘）。一句話：貝氏＝用證據更新信念＝RAG／trustworthy 代理校準信心的祖先。" />
+<img src="../assets/115-aima-ch12-quantifying-uncertainty.png?v=4" alt="ACROBUSTER AIMA Ch12 圖卡：不確定＝又懶又無知，改用機率當尺；full joint 是萬能地基但 2ⁿ 爆炸，靠獨立性拆因子與貝氏換方向兩把剪刀壓小。四格重點：機率＝信念度＋MEU、full joint 萬能但會爆炸、獨立性拆成小因子相乘、貝氏用證據更新信念（後驗正比先驗×概似，naive Bayes 一條條乘）。一句話：貝氏＝用證據更新信念＝RAG／trustworthy 代理校準信心的祖先。" />
 </figure>
 
 <figure class="lesson-hero">
