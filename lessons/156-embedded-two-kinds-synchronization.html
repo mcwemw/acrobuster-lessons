@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兩類同步 — ACROBUSTER 研究講義站</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','annotation','annotation-xml'],ignoreHtmlClass:'no-mathjax'}};
+</script>
+<script defer id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap"><h1><span class="ac">AC</span><span class="ro">ROBUST</span>er 研究講義站 · Research Lessons</h1></div>
+</header>
+<main>
+  <a class="back" href="../index.html">← 回講義列表 Back to lessons</a>
+  <article>
+    <h1>同步有兩種，別搞混：『安全存取共享資源』vs『等某個狀態發生』<span class="en">Two Kinds of Synchronization, Don't Conflate Them: 'Safe Access to a Shared Resource' vs 'Wait Until a State Happens'</span></h1>
+    <p class="summary">我的統整觀點：很多人把「同步」當成一個東西，其實它分兩類、問的問題不同。①資源同步（resource synchronization）：怕的是多個任務同時讀寫同一份資料造成資料落差，要問的是「我現在能不能安全存取？」——答案靠把讀-改-寫包成一個不可分割的臨界區（critical section），用 mutex 或關中斷來保護。②活動同步（activity synchronization）：怕的不是打架，而是「某個狀態到了沒」，要問的是「可以往下走了嗎？」——例如等一團人到齊才發車；沒到齊的先去等（block），到齊的那一刻才一起喚醒。兩類的共同機制是「臨界區＋等待」，但一個在保護資料、一個在協調時序。關中斷雖能護臨界區，卻會干擾優先序排程，要小心用。</p>
+    <p class="summary en">My unifying view: people treat 'synchronization' as one thing, but it splits into two kinds asking different questions. (1) Resource synchronization: the fear is several tasks reading/writing the same data at once causing inconsistency; the question is 'can I access safely right now?' — answered by wrapping read-modify-write into an indivisible critical section, protected by a mutex or by disabling interrupts. (2) Activity synchronization: the fear isn't a clash but 'has a certain state been reached?'; the question is 'may I proceed?' — e.g., a bus departs only when the whole group has arrived; early arrivals block and wait, and all are woken the instant the state is reached. Both share the 'critical section + waiting' machinery, but one protects data while the other coordinates timing. Disabling interrupts guards a critical section but perturbs priority scheduling, so use it with care.</p>
+
+    <section class="card">
+      <h2>是什麼 <span class="en">· What it is</span></h2>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 680 320" width="100%" role="img" aria-label="同步兩類：左邊資源同步，IKARI 守臨界區門（一次一人）、5A10 等鎖、Manten 在臨界區內安全讀改寫；右邊活動同步，等狀態到齊才一起放行。">
+<rect x="0" y="0" width="680" height="320" rx="16" fill="#0F1535"/>
+<text x="340" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700">同步兩類：護資料 vs 等狀態</text>
+<text x="340" y="52" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12">synchronization splits in two: protect data vs wait for a state</text>
+<!-- 左半：資源同步 -->
+<rect x="20" y="66" width="315" height="150" rx="10" fill="#122A44" stroke="#1E88E5" stroke-width="2"/>
+<text x="177" y="88" text-anchor="middle" fill="#1E88E5" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">① 資源同步 resource</text>
+<text x="177" y="108" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">「我能不能安全存取？」怕讀寫打架</text>
+<rect x="120" y="120" width="114" height="34" rx="6" fill="#2A3357" stroke="#F5F7FC"/>
+<text x="177" y="142" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">臨界區 一次一人</text>
+<!-- 右半：活動同步 -->
+<rect x="345" y="66" width="315" height="150" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="502" y="88" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">② 活動同步 activity</text>
+<text x="502" y="108" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">「可以往下走了嗎？」等狀態到齊</text>
+<rect x="445" y="120" width="114" height="34" rx="6" fill="#2A3357" stroke="#F5F7FC"/>
+<text x="502" y="142" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">到齊才一起放行</text>
+<image href="../assets/acro-ikari.png" x="60" y="172" width="80" height="96"/>
+<image href="../assets/acro-5a10.png" x="180" y="172" width="88" height="96"/>
+<image href="../assets/acro-manten.png" x="430" y="172" width="92" height="96"/>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#C8D0E8">
+<text x="100" y="284">IKARI 守門</text>
+<text x="224" y="284">5A10 等鎖</text>
+<text x="476" y="284">Manten 放行</text>
+</g>
+<text x="177" y="306" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">護資料不落差</text>
+<text x="502" y="306" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">協調時序</text>
+</svg>
+<figcaption>↑ 同步分兩類：<strong>資源同步</strong>（左）怕「讀寫打架」，用 <strong>IKARI</strong> 守臨界區（一次一人）、<strong>5A10</strong> 搶不到鎖就去等；<strong>活動同步</strong>（右）怕「狀態還沒到」，由 <strong>Manten</strong> 在狀態到齊那刻一起放行等待的人。兩類共用「臨界區＋等待」機制，但目的不同——一個護資料、一個協調時序。<span class="en">Two kinds: resource sync (left) fears a read/write clash — IKARI guards the critical section (one at a time), 5A10 blocks if it can't get the lock; activity sync (right) fears "the state isn't ready yet" — Manten releases all waiters the instant the state is reached. Both share "critical section + waiting," but one protects data, the other coordinates timing.</span></figcaption>
+</figure>
+      <p><strong>兩類同步，問的問題不同</strong>——</p>
+          <table>
+          <thead>
+          <tr><th></th><th>① 資源同步 Resource</th><th>② 活動同步 Activity</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="">怕什麼</td><td data-label="① 資源同步 Resource">多人同時讀寫 → 資料落差</td><td data-label="② 活動同步 Activity">某個狀態還沒到就往下走</td></tr>
+          <tr><td data-label="">要問</td><td data-label="① 資源同步 Resource">我現在能<strong>安全存取</strong>嗎？</td><td data-label="② 活動同步 Activity">我可以<strong>往下走</strong>了嗎？</td></tr>
+          <tr><td data-label="">典型</td><td data-label="① 資源同步 Resource">兩個任務同改一個計數器／緩衝區</td><td data-label="② 活動同步 Activity">等一團人到齊才發車、生產者等緩衝區有料</td></tr>
+          <tr><td data-label="">機制</td><td data-label="① 資源同步 Resource">臨界區＋互斥（mutex／關中斷）</td><td data-label="② 活動同步 Activity">等待佇列＋喚醒（狀態到就 wake）</td></tr>
+          </tbody>
+          </table>
+      <blockquote>我的統整：這個分類是解同步題的第一刀。拿到題先問「這是怕打架，還是怕順序？」——<strong>怕打架</strong>（同一份資料被並行讀寫）就是資源同步，往 mutex／臨界區想；<strong>怕順序</strong>（A 要等 B 完成某事）就是活動同步，往等待／喚醒想。搞混了就會拿錯工具：用 mutex 去解「等到齊」會卡死，用 flag 旋轉去解「護資料」會漏更新。</blockquote>
+      <p class="en"><strong>Two kinds, different questions.</strong> Resource sync: fear = concurrent read/write → data inconsistency; question = "can I access safely now?"; typical = two tasks updating one counter/buffer; mechanism = critical section + mutual exclusion (mutex / disabling interrupts). Activity sync: fear = proceeding before a state is ready; question = "may I proceed?"; typical = a bus departs only when the group has arrived, a producer waiting for a non-empty buffer; mechanism = wait queue + wakeup. My unifying point: this taxonomy is the first cut when solving a sync problem — ask "is this a clash or an ordering?" A clash (one datum read/written in parallel) is resource sync → think mutex/critical section; an ordering (A must wait for B to finish something) is activity sync → think wait/wake. Conflate them and you grab the wrong tool: a mutex to solve "wait for everyone" deadlocks; a spin flag to "protect data" loses updates.</p>
+      <div class="src">出處 Source：NYCU 嵌入式作業系統 OCW（106・黃育綸）Lec18「Synchronization」為概念引據（resource vs activity synchronization、critical section、mutex、interrupt locking 及其優先序注意事項）。「兩類同步＝解題第一刀」之框架與下方 worked example 為作者統整與教學設計，語意與講義一致。Cited for the concepts; the "two kinds = first cut" framing and the worked examples are the author's synthesis and pedagogy, faithful to the lecture.</div>
+      <p>---</p>
+      <p><strong>① 資源同步：臨界區 ＋ 互斥（§ critical section / mutex）</strong>——問題的根：`counter++` 看起來一步，其實是<strong>讀→改→寫</strong>三步。兩個任務同時做，就可能都讀到舊值、各加一次、各寫回，結果只加了一次（遺失更新）。把這三步包進<strong>臨界區</strong>（一次只准一個任務進去），問題就解了——這就是互斥（mutual exclusion，mutex 的字源）。</p>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 700 300" width="100%" role="img" aria-label="資源同步：左邊無鎖，兩任務同時 counter++ 都讀到100各寫101，遺失更新；右邊有鎖，IKARI 守臨界區一次一人，T_A 讀改寫完101 T_B 才進得來寫102，正確。">
+<rect x="0" y="0" width="700" height="300" rx="16" fill="#0F1535"/>
+<text x="350" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">資源同步：臨界區保護 counter++</text>
+<!-- 無鎖 -->
+<rect x="20" y="48" width="320" height="230" rx="10" fill="#2A1012" stroke="#E74238" stroke-width="2"/>
+<text x="180" y="72" text-anchor="middle" fill="#E74238" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">無鎖 no lock → 遺失更新</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#C8D0E8">
+<text x="36" y="100">T_A 讀 100</text><text x="200" y="100">T_B 讀 100（也讀到舊值）</text>
+<text x="36" y="126">T_A 加→101</text><text x="200" y="126">T_B 加→101</text>
+<text x="36" y="152">T_A 寫 101</text><text x="200" y="152">T_B 寫 101</text>
+</g>
+<rect x="36" y="168" width="268" height="40" rx="6" fill="#3A1518" stroke="#E74238"/>
+<text x="170" y="192" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">兩次 ++ 只加到 101（應為 102）</text>
+<text x="180" y="236" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">讀-改-寫交錯 → 一次更新被蓋掉</text>
+<text x="180" y="258" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">race condition</text>
+<!-- 有鎖 -->
+<rect x="360" y="48" width="320" height="230" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="520" y="72" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">有鎖 mutex → 正確</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#C8D0E8">
+<text x="376" y="100">T_A 鎖門 → 讀100 加 寫101 → 開門</text>
+<text x="376" y="126">T_B 此時搶鎖失敗 → 去等 (block)</text>
+<text x="376" y="152">T_A 開門後，T_B 才進：讀101 寫102</text>
+</g>
+<rect x="376" y="168" width="288" height="40" rx="6" fill="#13341F" stroke="#34C759"/>
+<text x="520" y="192" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">兩次 ++ 正確加到 102</text>
+<image href="../assets/acro-ikari.png" x="372" y="214" width="46" height="56"/>
+<text x="460" y="238" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">IKARI 守臨界區：一次只放一人進</text>
+<text x="460" y="258" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">mutual exclusion</text>
+</svg>
+<figcaption>↑ <strong>資源同步（兩任務同做 counter++）</strong>：<strong>無鎖</strong>時 T_A、T_B 可能都讀到 100、各加成 101、各寫回，兩次 ++ 只到 101（應為 102）＝遺失更新。<strong>有鎖</strong>時 <strong>IKARI</strong> 守臨界區一次只放一人：T_A 鎖門做完讀-改-寫（→101）再開門，T_B 搶鎖失敗先去等（block），等 T_A 開門才進來讀 101 寫 102，結果正確。<span class="en">Resource sync (two tasks both do counter++). Without a lock, T_A and T_B may both read 100, both add to 101, both write back — two increments reach only 101 (should be 102), a lost update. With a mutex, IKARI lets one into the critical section at a time: T_A locks, does read-modify-write (→101), unlocks; T_B, failing to acquire, blocks, then enters after T_A unlocks, reading 101 and writing 102 — correct.</span></figcaption>
+</figure>
+      <blockquote><strong>關中斷也能護臨界區，但要小心（§ interrupt locking）</strong>：在單處理器上，另一種保護臨界區的方法是「進臨界區前關掉中斷」——沒有中斷就沒有搶佔，沒人能插進來。但副作用是：<strong>關中斷等於暫時凍結排程器</strong>，連更高優先序的任務也上不來。所以關中斷只能用在<strong>極短</strong>的臨界區，且要警覺它跟優先序排程的衝突（這正是講義提醒「用 interrupt locking 要注意優先序」的原因）。</blockquote>
+      <p>---</p>
+      <p><strong>② 活動同步：等狀態到齊才放行（§ activity synchronization）</strong>——這裡不是怕打架，而是「<strong>時序</strong>」：某件事得等另一件事先完成。經典例子是<strong>集合發車</strong>——巴士要等一團人<strong>全部到齊</strong>才開；先到的人沒事做，先去等（block），<strong>最後一個到的那一刻</strong>，狀態達成，大家一起被喚醒、一起出發。</p>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 700 280" width="100%" role="img" aria-label="活動同步：集合發車。三名乘客陸續到達並登記、先到的 block 等待，計數到 3 時狀態達成，Manten 一起喚醒全部、發車。">
+<rect x="0" y="0" width="700" height="280" rx="16" fill="#0F1535"/>
+<text x="350" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">活動同步：到齊才發車（barrier）</text>
+<!-- 三步 -->
+<g stroke="#8892b0" stroke-width="2" fill="none"><path d="M212 120 L246 120" marker-end="url(#ab)"/><path d="M450 120 L484 120" marker-end="url(#ab)"/></g>
+<defs><marker id="ab" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="#8892b0"/></marker></defs>
+<!-- 狀態1 -->
+<rect x="30" y="60" width="180" height="120" rx="10" fill="#1A2140" stroke="#3A4680" stroke-width="1.5"/>
+<text x="120" y="84" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">1 人到：登記＋等</text>
+<text x="120" y="110" text-anchor="middle" fill="#F2C14E" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700">1 / 3</text>
+<text x="120" y="140" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">沒到齊 → P1 去等 (block)</text>
+<text x="120" y="162" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">waiting</text>
+<!-- 狀態2 -->
+<rect x="246" y="60" width="180" height="120" rx="10" fill="#1A2140" stroke="#3A4680" stroke-width="1.5"/>
+<text x="336" y="84" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">2 人到：還是等</text>
+<text x="336" y="110" text-anchor="middle" fill="#F2C14E" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700">2 / 3</text>
+<text x="336" y="140" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">P1、P2 都在等佇列</text>
+<text x="336" y="162" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">waiting</text>
+<!-- 狀態3 -->
+<rect x="484" y="60" width="190" height="120" rx="10" fill="#13341F" stroke="#34C759" stroke-width="2.5"/>
+<text x="579" y="84" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">3 人到：狀態達成！</text>
+<text x="579" y="110" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700">3 / 3</text>
+<text x="579" y="140" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">一起喚醒 → 發車</text>
+<text x="579" y="162" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10">wake all · go</text>
+<image href="../assets/acro-manten.png" x="300" y="196" width="60" height="72"/>
+<text x="400" y="228" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">Manten：數到 3（狀態到齊）那刻，一起喚醒所有等待者</text>
+<text x="400" y="250" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">沒到齊沒人空轉——先到的 block，不佔 CPU</text>
+</svg>
+<figcaption>↑ <strong>活動同步（集合發車，到齊＝3 人）</strong>：P1 先到，發現沒到齊 → 登記後去**等（block，不佔 CPU 空轉）**；P2 到，一樣等；P3 到的那一刻計數到 3、**狀態達成**，<strong>Manten</strong> 把等待佇列裡的人**一起喚醒**、發車。重點：先到的人**不是忙等**（不會一直問「到了沒」燒 CPU），而是 block 讓出 CPU，由到齊那刻的喚醒事件把他們叫回來。<span class="en">Activity sync (group departure, threshold = 3). P1 arrives, sees the group isn't complete, registers and blocks (no CPU spin); P2 arrives and also waits; the instant P3 arrives the count hits 3, the state is reached, and Manten wakes all waiters and departs. Key: early arrivals don't busy-wait (no "are we there yet?" burning CPU) — they block, yielding the CPU, and the wakeup event at completion brings them back.</span></figcaption>
+</figure>
+    </section>
+
+    <section class="card">
+      <h2>為什麼重要 <span class="en">· Why it matters</span></h2>
+      <p><strong>「兩類同步」是一把分辨的刀，讓你不拿錯工具。</strong> 同步 bug 往往源於沒先分清楚：這題到底是<strong>怕並行讀寫</strong>（資源），還是<strong>怕順序顛倒</strong>（活動）？分清楚了，工具就自明——資源同步找互斥（mutex／臨界區／短暫關中斷），活動同步找等待＋喚醒（條件變數／semaphore 的計數語意／barrier）。很多初學者用 mutex 硬解「等到齊」而卡死、或用旋轉 flag 護資料而漏更新，根因都是沒先做這一刀分類。</p>
+      <p><strong>它也連到前兩張卡的同一條線。</strong> <code><a href="155-embedded-signal-timer.html">155-embedded-signal-timer</a></code> 的 `sig_atomic_t` 是資源同步的最小案例（handler 插隊 → 保護共享變數）；<code><a href="154-embedded-scheduler-preemptive-priority.html">154-embedded-scheduler-preemptive-priority</a></code> 的搶佔正是臨界區會被打斷的原因（所以要互斥）。而「關中斷護臨界區會凍結排程器」這一點，直接把同步和排程綁在一起：<strong>保護的範圍越大，犧牲的即時性越多</strong>——這是即時系統設計永遠在權衡的那條線。</p>
+      <p><strong>更廣地看，這是並行系統的共同骨架。</strong> 不管嵌入式 RTOS、多執行緒、還是分散式系統，並行協調都逃不出這兩類：保護共享狀態（互斥）與協調事件時序（同步點）。先認得這兩類，之後遇到任何並行機制（mutex、semaphore、condition variable、channel、barrier），你都能問對問題：它在護資料，還是在等狀態？</p>
+      <p class="en"><strong>"Two kinds" is a discerning cut that stops you grabbing the wrong tool.</strong> Sync bugs often come from not first asking: is this a fear of <em>concurrent read/write</em> (resource) or of <em>wrong ordering</em> (activity)? Settle that and the tool is obvious — resource sync → mutual exclusion (mutex / critical section / brief interrupt-off); activity sync → wait + wake (condition variable / counting-semaphore semantics / barrier). Beginners who force a mutex to "wait for everyone" deadlock, or spin a flag to "protect data" and lose updates — both skip this cut. It also connects to the same line as the previous two cards: the `sig_atomic_t` of <code><a href="155-embedded-signal-timer.html">155-embedded-signal-timer</a></code> is the smallest case of resource sync (a handler cutting in → protect a shared variable); the preemption in <code><a href="154-embedded-scheduler-preemptive-priority.html">154-embedded-scheduler-preemptive-priority</a></code> is exactly why a critical section can be interrupted (hence mutual exclusion). And "disabling interrupts to guard a critical section freezes the scheduler" ties sync to scheduling directly: the wider the protected region, the more real-time responsiveness you sacrifice — the eternal trade-off of real-time design. More broadly, this is the skeleton of all concurrency — embedded RTOS, multithreading, or distributed systems: concurrent coordination always reduces to these two, protecting shared state (mutual exclusion) and coordinating event timing (synchronization points). Recognize the two and you can ask the right question of any mechanism (mutex, semaphore, condition variable, channel, barrier): is it protecting data, or waiting for a state?</p>
+      <div class="src">出處 Source：NYCU 嵌入式作業系統 OCW（106・黃育綸）Lec18（Synchronization）為概念引據。resource／activity 兩分、critical section、mutex、interrupt locking 之優先序注意事項出自講義；「兩類＝解題第一刀」「保護範圍 vs 即時性的權衡」與跨卡連結為作者論述。Cited for the concepts; the "two kinds = first cut" and "protection-width vs responsiveness trade-off" framings and the cross-card links are the author's.</div>
+    </section>
+
+    <section class="card">
+      <h2>一句話帶走 <span class="en">· One line to take away</span></h2>
+      <p><strong>同步不是一個東西，是兩類：『安全存取共享資源』（怕讀寫打架 → 臨界區＋互斥）和『等某個狀態發生』（怕順序顛倒 → 等待＋喚醒）。拿到同步題先問這一刀：是怕打架，還是怕順序？分清楚，工具就自明——拿錯工具正是同步 bug 的常見根因。</strong></p>
+      <p class="en"><strong>Synchronization isn't one thing but two: 'safe access to a shared resource' (fear a read/write clash → critical section + mutual exclusion) and 'wait until a state happens' (fear wrong ordering → wait + wake). Make this cut first on any sync problem: a clash, or an ordering? Settle it and the tool is self-evident — grabbing the wrong tool is the common root of sync bugs.</strong></p>
+    </section>
+  </article>
+</main>
+<button id="totop" type="button" aria-label="回到頂端 Back to top" title="回到頂端 Back to top">↑</button>
+<footer class="site">
+  ACROBUSTER · 内容為作者原創 Original content · 言而有據 Grounded
+  <div class="counter" style="margin-top:8px;font-size:.82em;opacity:.7">
+    <span id="busuanzi_container_site_pv">本站總瀏覽 Site views <span id="busuanzi_value_site_pv">…</span></span>
+    　·
+    <span id="busuanzi_container_site_uv">本站訪客 Site visitors <span id="busuanzi_value_site_uv">…</span></span>
+    　·
+    <span id="busuanzi_container_page_pv">本頁瀏覽 Page views <span id="busuanzi_value_page_pv">…</span></span>
+    　·
+    <span>本頁造訪 Page visits <span id="gc_page_visits">—</span></span>
+  </div>
+  <div style="margin-top:4px;font-size:.72em;opacity:.55">
+    前三項=不蒜子;第四項=GoatCounter 累計造訪(8h session 去重、非永久辨識自然人數,與前三項口徑不同;本頁至少計入你這次造訪)<span id="gc_updated"></span>
+  </div>
+</footer>
+<script defer src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<script>window.goatcounter={path:function(){return location.pathname;}};</script>
+<script data-goatcounter="https://mcwemw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#totop{position:fixed;right:18px;bottom:18px;z-index:50;display:none;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:#182046;color:#fff;font-size:1.2em;box-shadow:0 2px 10px rgba(24,32,70,.3)}
+#totop:hover{background:#34C759}
+#totop.show{display:block}
+</style>
+<script>
+(function(){var t=document.getElementById('totop');window.addEventListener('scroll',function(){t.classList.toggle('show',window.scrollY>window.innerHeight);});t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+(function(){
+  fetch('../stats.json?'+Date.now())
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if(!d.generated_at || !d.pages) throw 0;
+      var el=document.getElementById('gc_page_visits');
+      if(el){ var n=d.pages[location.pathname]; el.textContent=(typeof n==='number'&&n>0?n:1); }  // 本頁至少計入本次造訪
+      var u=document.getElementById('gc_updated');
+      if(u&&d.generated_at) u.textContent=' · 更新 '+d.generated_at.slice(0,16).replace('T',' ')+' UTC';
+    })
+    .catch(function(){ var el=document.getElementById('gc_page_visits'); if(el) el.textContent='—'; });
+})();
+</script>
+</body>
+</html>
