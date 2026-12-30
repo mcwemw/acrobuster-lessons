@@ -462,23 +462,296 @@ The jsurrea Knowledge Representation module (MIT) covers §10.1–10.6 with five
 
 **練習 12.16 — 把下列描述邏輯運算式翻成一階邏輯並評論：** `And(Man, AtLeast(3,Son), AtMost(2,Daughter), All(Son, And(Unemployed, Married, All(Spouse, Doctor))), All(Daughter, And(Professor, Fills(Department, Physics, Math))))`。 〔社群解 community；本卡解為作者推導〕
 
-> 這個 DL 概念描述「所有滿足下列條件的 x」，翻成 FOL（以 x 為自由變數的開放式）：<br>
-> &nbsp;&nbsp;`Man(x)`<br>
-> &nbsp;&nbsp;`∧ ∃s₁,s₂,s₃ (Son(x,s₁)∧Son(x,s₂)∧Son(x,s₃) ∧ s₁≠s₂ ∧ s₁≠s₃ ∧ s₂≠s₃)`　（至少 3 個兒子）<br>
-> &nbsp;&nbsp;`∧ ∀d₁,d₂,d₃ (Daughter(x,d₁)∧Daughter(x,d₂)∧Daughter(x,d₃) ⇒ d₁=d₂ ∨ d₁=d₃ ∨ d₂=d₃)`　（至多 2 個女兒）<br>
-> &nbsp;&nbsp;`∧ ∀s (Son(x,s) ⇒ (Unemployed(s) ∧ Married(s) ∧ ∀p (Spouse(s,p) ⇒ Doctor(p))))`<br>
-> &nbsp;&nbsp;`∧ ∀d (Daughter(x,d) ⇒ (Professor(d) ∧ ∀z (Department(d,z) ⇒ z=Physics ∨ z=Math) ∧ Department(d,Physics) ∧ Department(d,Math)))`<br>
-> （`Fills(Department, Physics, Math)` 解讀為「Department 這個角色恰由 Physics 與 Math 充填」＝既含兩者、又僅限兩者。）<br>
-> **評論**：FOL 版**冗長得多**——DL 一行的 `AtLeast(3,Son)` 到 FOL 要用「3 個相異存在量詞」、`AtMost(2,…)` 要用「任 3 個必有兩個相等」。更關鍵：DL **刻意只准這些受控建構子（⊓、All-role、數量限制、Fills）**，換來的是 **subsumption 可判定**；一旦攤回完整 FOL，就掉回 Ch9 的**只半可判定**。這就是為什麼知識圖譜用 DL／OWL 而非裸 FOL——**可讀性與可判定性，正是限縮語言買到的。**
+**白話**：描述邏輯（DL）的一條概念，就像用積木「拼出一種 x 的規格」——`And(…)` 疊條件、`AtLeast(3,Son)` 講數量、`All(Son,…)` 講「所有兒子都要…」。翻成一階邏輯（FOL）不難，但你會發現**同一件事，FOL 寫起來爆長**——因為 DL 的每個簡潔建構子，到 FOL 都要攤成一串量詞。
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 230" width="100%" role="img" aria-label="DL一行vs FOL爆長:DL的AtLeast(3,Son)只要一塊積木,FOL要3個相異存在量詞+3條不等式。DL刻意只准受控建構子換來subsumption可判定(綠);裸FOL表達力全開但只半可判定(紅)。">
+<rect x="0" y="0" width="720" height="230" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">同一件事：DL 一塊積木 ⇄ FOL 一串量詞</text>
+<rect x="28" y="48" width="300" height="80" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="178" y="70" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">DL（受控建構子）</text>
+<text x="178" y="98" text-anchor="middle" fill="#F5F7FC" font-family="ui-monospace,monospace" font-size="13" font-weight="700">AtLeast(3, Son)</text>
+<text x="178" y="117" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">一塊積木、一眼讀懂</text>
+<image href="../assets/acro-5a10.png" x="286" y="100" width="38" height="24"/>
+<line x1="330" y1="88" x2="388" y2="88" stroke="#F2C14E" stroke-width="2" marker-end="url(#ar1216)"/>
+<text x="359" y="80" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10">展開</text>
+<rect x="392" y="48" width="300" height="80" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/>
+<text x="542" y="68" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">FOL（攤成量詞）</text>
+<text x="542" y="90" text-anchor="middle" fill="#F5F7FC" font-family="ui-monospace,monospace" font-size="10.5">∃s₁,s₂,s₃ (Son(x,s₁)∧Son(x,s₂)</text>
+<text x="542" y="105" text-anchor="middle" fill="#F5F7FC" font-family="ui-monospace,monospace" font-size="10.5">∧Son(x,s₃)∧s₁≠s₂∧s₁≠s₃∧s₂≠s₃)</text>
+<text x="542" y="121" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">3 個相異 ∃ ＋ 3 條不等式</text>
+<image href="../assets/acro-manten.png" x="650" y="100" width="38" height="24"/>
+<rect x="28" y="142" width="664" height="68" rx="10" fill="#141A33" stroke="#2A3357" stroke-width="1"/>
+<text x="360" y="164" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">為什麼不乾脆全用更強的 FOL？因為限縮語言買到了「可判定」：</text>
+<rect x="60" y="176" width="280" height="26" rx="13" fill="#16351F" stroke="#34C759" stroke-width="1.5"/><text x="200" y="193" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">DL 受控建構子 → subsumption 可判定 ✓</text>
+<rect x="380" y="176" width="280" height="26" rx="13" fill="#2A1620" stroke="#E74238" stroke-width="1.5"/><text x="520" y="193" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">裸 FOL 表達力全開 → 只半可判定 ✗</text>
+<defs><marker id="ar1216" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#F2C14E"/></marker></defs>
+</svg>
+<figcaption>↑ DL 的 `AtLeast(3,Son)`（左，一塊積木）到 FOL（右）要攤成「3 個相異存在量詞＋3 條不等式」。但 DL 的冗長換來關鍵好處：**刻意只准受控建構子 → subsumption（分類/包攝）可判定**；裸 FOL 表達力全開卻掉回 Ch9 的**只半可判定**。<span class="en">DL's AtLeast(3,Son) (left, one block) unfolds into "3 distinct existentials + 3 inequalities" in FOL (right). But DL's verbosity buys the key win: deliberately allowing only controlled constructors makes subsumption (classification) decidable; full FOL is expressive but falls back to Ch9's semi-decidability.</span></figcaption>
+</figure>
+
+**表：DL 建構子 → FOL 展開**
+
+| DL 建構子 | 白話 | FOL 展開（對 x） |
+|---|---|---|
+| `And(C, D)` ＝ ⊓ | 同時滿足 | `C(x) ∧ D(x)` |
+| `AtLeast(3, Son)` | 至少 3 個兒子 | `∃s₁,s₂,s₃ (…相異的 Son…)` |
+| `AtMost(2, Daughter)` | 至多 2 個女兒 | `∀d₁,d₂,d₃ (…⇒ 必有兩個相等)` |
+| `All(Son, C)` | 所有兒子都是 C | `∀s (Son(x,s) ⇒ C(s))` |
+| `Fills(Department, Physics, Math)` | 角色恰由這兩者充填 | `Dept(x,Phys) ∧ Dept(x,Math) ∧ ∀z(Dept(x,z)⇒z=Phys∨z=Math)` |
+
+**流程圖：這個建模需求，該用 DL 還是裸 FOL？**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 210" width="100%" role="img" aria-label="選型流程:建模需求→只用⊓/All-role/數量限制/Fills這些受控建構子就夠嗎? 夠→DL(subsumption可判定,KG/OWL/語意搜尋跑得動);不夠(要任意n元關係/遞迴/完整一階)→FOL(表達力全開但只半可判定,不保證停機)。">
+<rect x="0" y="0" width="720" height="210" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">選型：DL（限縮換可判定）還是裸 FOL（全表達力）？</text>
+<rect x="210" y="42" width="300" height="42" rx="10" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/><text x="360" y="60" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">只用 ⊓／All-role／數量限制／Fills</text><text x="360" y="77" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">這些受控建構子就夠嗎？</text>
+<line x1="300" y1="84" x2="190" y2="118" stroke="#34C759" stroke-width="2" marker-end="url(#ar1216b)"/><text x="214" y="104" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">夠</text>
+<rect x="40" y="118" width="300" height="70" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/><text x="190" y="140" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">用 DL（如 OWL）</text><text x="190" y="160" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">subsumption/分類 可判定、保證停機</text><text x="190" y="177" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">知識圖譜／語意搜尋跑得動</text>
+<line x1="420" y1="84" x2="530" y2="118" stroke="#E74238" stroke-width="2" marker-end="url(#ar1216b)"/><text x="500" y="104" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">不夠（要任意關係/遞迴）</text>
+<rect x="380" y="118" width="300" height="70" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/><text x="530" y="140" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">用完整 FOL</text><text x="530" y="160" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">表達力全開，但只半可判定</text><text x="530" y="177" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">推理可能不停機（Ch9）</text>
+<defs><marker id="ar1216b" markerWidth="8" markerHeight="8" refX="4.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8892b0"/></marker></defs>
+</svg>
+<figcaption>↑ 選型其實是一條「表達力 ↔ 可判定」的取捨線：需求落在 DL 的受控建構子內 → 用 DL，換到可判定分類（KG/OWL 的基礎）；需要任意關係／遞迴／完整一階 → 用 FOL，表達力全開但掉回半可判定。<span class="en">The choice is a trade line between expressiveness and decidability: if the need fits DL's controlled constructors, use DL for decidable classification (the basis of KGs/OWL); if you need arbitrary relations/recursion/full first-order, use FOL — full expressiveness but back to semi-decidability.</span></figcaption>
+</figure>
+
+**動手玩：點一個 DL 建構子，看它在 FOL 怎麼爆開**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="t1216" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：DL 建構子 → FOL 展開</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: a DL block and its FOL blow-up</div>
+<div id="t1216-chips" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px"></div>
+<div id="t1216-panel" style="background:#1A2140;border-radius:10px;padding:14px;min-height:150px"></div>
+</div>
+<script>
+(function(){
+  var T=[
+    {n:"And(C, D)",dl:"And(C, D)",fol:"C(x) ∧ D(x)",note:"最單純:交集。DL 的 ⊓ 直接對應 FOL 的 ∧。這塊幾乎不膨脹。"},
+    {n:"AtLeast(3, Son)",dl:"AtLeast(3, Son)",fol:"∃s₁,s₂,s₃ (Son(x,s₁)∧Son(x,s₂)∧Son(x,s₃) ∧ s₁≠s₂ ∧ s₁≠s₃ ∧ s₂≠s₃)",note:"數量下限:要 3 個『相異』見證者,所以除了 3 個 ∃,還要 3 條不等式保證兩兩不同。一塊積木→6 個子句。"},
+    {n:"AtMost(2, Daughter)",dl:"AtMost(2, Daughter)",fol:"∀d₁,d₂,d₃ (Daughter(x,d₁)∧Daughter(x,d₂)∧Daughter(x,d₃) ⇒ d₁=d₂ ∨ d₁=d₃ ∨ d₂=d₃)",note:"數量上限最反直覺:『至多 2 個』＝『任取 3 個,必有兩個其實相等』(鴿籠原理)。這是 DL 能一行、FOL 最繞的地方。"},
+    {n:"All(Son, Doctor)",dl:"All(Son, Doctor)",fol:"∀s (Son(x,s) ⇒ Doctor(s))",note:"全稱角色限制:所有兒子都是醫生。乾淨對應 ∀…⇒…。可巢狀(本題 All(Son, All(Spouse, Doctor)))。"},
+    {n:"Fills(Dept, Physics, Math)",dl:"Fills(Department, Physics, Math)",fol:"Dept(x,Phys) ∧ Dept(x,Math) ∧ ∀z (Dept(x,z) ⇒ z=Phys ∨ z=Math)",note:"角色充填:Department 這個角色『恰好』由 Physics 與 Math 充填＝既含兩者(前兩條)、又僅限兩者(第三條封閉)。"}
+  ];
+  var chips=document.getElementById("t1216-chips"), panel=document.getElementById("t1216-panel"); var cur=0;
+  function render(){
+    var t=T[cur];
+    panel.innerHTML=
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;color:#80E0A0;background:#16351F;padding:4px 8px;border-radius:6px">'+t.dl+'</span><span style="color:#F2C14E;font-weight:700">→ FOL →</span></div>'+
+      '<div style="font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.6;color:#F5F7FC;background:#0F1535;border-radius:8px;padding:10px;margin:8px 0;white-space:pre-wrap">'+t.fol+'</div>'+
+      '<div style="font-size:13px;line-height:1.65;color:#C8D0E8">'+t.note+'</div>';
+  }
+  T.forEach(function(t,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=t.n;
+    b.style.cssText="padding:7px 10px;border:2px solid #2A3357;border-radius:16px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-size:10.5px;font-family:ui-monospace,monospace";
+    b.onclick=function(){ cur=i; Array.prototype.forEach.call(chips.children,function(x,j){ x.style.background=(j===i)?"#34C759":"#141A33"; x.style.color=(j===i)?"#0F1535":"#F5F7FC"; }); render(); };
+    chips.appendChild(b);
+  });
+  chips.children[1].style.background="#34C759"; chips.children[1].style.color="#0F1535"; cur=1; render();
+})();
+</script>
+<figcaption>↑ 點不同建構子看 FOL 展開：`And`幾乎不膨脹、`AtLeast/AtMost` 爆成一串量詞與不等式、`Fills` 要「含兩者＋僅限兩者」三條。DL 用這些受控積木換到可判定。<span class="en">Click a constructor to see the FOL blow-up: And barely grows, AtLeast/AtMost explode into quantifiers and inequalities, Fills needs "contains both + only those" in three clauses. DL trades these controlled blocks for decidability.</span></figcaption>
+</figure>
+
+**形式解（精簡）：** 整條概念描述「滿足下列條件的 x」——
+
+> `Man(x)`<br>
+> `∧ ∃s₁,s₂,s₃ (Son(x,s₁)∧Son(x,s₂)∧Son(x,s₃) ∧ s₁≠s₂ ∧ s₁≠s₃ ∧ s₂≠s₃)`　（至少 3 子）<br>
+> `∧ ∀d₁,d₂,d₃ (Daughter(x,d₁)∧Daughter(x,d₂)∧Daughter(x,d₃) ⇒ d₁=d₂ ∨ d₁=d₃ ∨ d₂=d₃)`　（至多 2 女）<br>
+> `∧ ∀s (Son(x,s) ⇒ (Unemployed(s) ∧ Married(s) ∧ ∀p (Spouse(s,p) ⇒ Doctor(p))))`<br>
+> `∧ ∀d (Daughter(x,d) ⇒ (Professor(d) ∧ ∀z (Department(d,z) ⇒ z=Physics ∨ z=Math) ∧ Department(d,Physics) ∧ Department(d,Math)))`<br>
+> **評論**：FOL 版**冗長得多**（`AtLeast(3)`→3 個相異 ∃、`AtMost(2)`→任 3 必有兩同）。關鍵：DL **刻意只准受控建構子**，換來 **subsumption 可判定**；攤回完整 FOL 就掉回 Ch9 的**只半可判定**。這就是知識圖譜用 DL／OWL 而非裸 FOL 的原因——**可讀性與可判定性，正是限縮語言買到的。**
+
+**練習（點選即時對錯）：**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz1216" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：為什麼知識圖譜／OWL 用 DL，而不用表達力更強的裸 FOL？</div>
+<div id="qz1216-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz1216-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz1216-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="DL 的表達力其實比完整 FOL 弱(它是 FOL 的受控片段)。既然 FOL 更強,為什麼 OWL／知識圖譜／語意搜尋反而選 DL？";
+  var OPT=[
+    "因為 DL 刻意限縮到受控建構子(⊓、All-role、數量限制、Fills…),換來 subsumption/分類『可判定且保證停機』;完整 FOL 的蘊涵只『半可判定』,推理可能不終止——對要線上實時分類、必須回得了話的系統是致命的。這就是『限縮語言換回可終止』的設計紀律",
+    "因為 DL 比 FOL 表達力更強，能講 FOL 講不出的東西",
+    "因為 DL 寫起來比 FOL 短，純粹為了省打字",
+    "因為 FOL 不能表達『所有兒子都是醫生』這種全稱句"
+  ]; var ANS=0;
+  var EXP="【正解】A。這題的反直覺點:選 DL 不是因為它強,恰恰因為它『弱得剛剛好』。完整一階邏輯的蘊涵只是半可判定(semi-decidable,Ch9)——真命題保證找得到證明,但假命題可能永遠跑不完、不停機。對一個要『線上把個體分類到概念、即時回答 subsumption』的系統(KG/OWL/語意搜尋),不保證停機是致命的。DL 的作法:刻意只准受控建構子(⊓、All-role、數量限制、Fills…),放棄部分表達力,換回『分類可判定且一定停機』。這正是 §10.5 的核心,也是對 Ch9 半可判定的工程答案:限縮語言換回可終止。B 錯:DL 是 FOL 的『子集/片段』,表達力更弱不是更強。C 錯:短只是副作用,真正買到的是可判定性(本題展開器已顯示 DL 其實對應一串 FOL)。D 錯:FOL 完全能表達全稱句(∀s Son(x,s)⇒Doctor(s)),這不是差別所在。口訣:DL＝為了可判定,主動放棄表達力。";
+  var qEl=document.getElementById("qz1216-q"), oEl=document.getElementById("qz1216-opts"), eEl=document.getElementById("qz1216-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。口訣：DL 是「為了可判定，主動放棄表達力」——限縮語言換回保證停機。<span class="en">Click for feedback; the maxim: DL deliberately gives up expressiveness to regain decidability — restrict the language to guarantee termination.</span></figcaption>
+</figure>
 
 **練習 12.27（natural-stupidity）— 有人主張：語意網中「未框連結 vs 單框連結」的語法區分多此一舉，因為單框連結總是接在範疇上，繼承演算法大可假設「接在範疇上的未框連結＝適用於該範疇所有成員」。證明此論點謬誤，舉出會產生的錯誤。** 〔社群解 community；本卡解為作者推導〕
 
-> 此論點把**三種語意不同**的連結混為一談，一律當「對所有成員為真」會出錯：<br>
-> 1. **關於成員的預設**（未框，確實對成員）：`Dog → Legs:4`（典型狗 4 條腿）。這類可廢止，且本就有**例外**（三條腿的狗）——直接當「所有成員」就錯殺例外。<br>
-> 2. **關於範疇本身的性質**（看似接在範疇、但不是對成員）：`Dog → Population: 4 億`、`Dog → FirstDomesticated: ~15000年前`。若套到每個個體 → 推出「每隻狗的族群數是 4 億」「每隻狗在一萬五千年前被馴化」——**荒謬**。<br>
-> 3. **範疇間的關係**（子集／分類）：`Dog ⊂ Mammal`。若當成「每個成員的性質」→ 推出「每隻狗⊂Mammal（一隻狗是一個集合的子集）」——**型別錯誤**。<br>
-> 結論：語法上**必須**區分「斷言這個成員性質」（未框）與「斷言這個範疇性質／關係」（單框），否則繼承會把**範疇層**的事實錯誤下放到**個體層**。<br>
-> 教學點：這題正是**例外覆寫**（§10.5）與**預設推理**（§10.6）存在的理由——繼承不是無條件的向下複製；「鳥會飛」是對成員的**可廢止**預設（企鵝例外），「鳥有 10000 種」是對**範疇**的性質（不可下放給單一隻鳥）。混淆兩者，就是 Tweety 問題的根。
+**白話**：語意網（semantic network）裡，從一個「範疇節點」拉出去的箭頭，**長得一樣、意思卻不同**。有人想偷懶：「反正都接在範疇上，繼承時一律當『對所有成員成立』就好」。這個偷懶會鬧笑話——因為同樣接在 `蝦` 這個範疇上的三種連結，一旦無腦下放到「每一隻蝦」，有的只是錯殺例外、有的直接荒謬、有的根本型別錯誤。這題標題 **natural stupidity**（自然愚蠢，對 artificial intelligence 的反諷）講的正是：**把語法上的細微區分抹掉，推理就會蠢。**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="三種連結都從蝦範疇拉出,但下放到單一隻蝦旺蝦的後果不同:①成員預設(蝦→10隻腳)下放=錯殺例外(受傷的蝦8隻腳);②範疇性質(蝦→全球約4000種)下放=荒謬(這隻蝦有4000種?);③範疇關係(蝦⊂甲殼類)下放=型別錯誤(一隻蝦變成一個集合的子集)。只有①能有條件下放,②③絕不可下放。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">同樣接在「蝦」範疇上的三種箭頭，下放到「這一隻蝦」結果天差地遠</text>
+<rect x="300" y="44" width="120" height="44" rx="10" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="66" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">範疇：蝦</text>
+<text x="360" y="82" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">Category</text>
+<image href="../assets/acro-family.png" x="332" y="90" width="56" height="34"/>
+<line x1="320" y1="88" x2="150" y2="146" stroke="#34C759" stroke-width="2" marker-end="url(#ar1227)"/>
+<line x1="360" y1="124" x2="360" y2="146" stroke="#E74238" stroke-width="2" marker-end="url(#ar1227)"/>
+<line x1="400" y1="88" x2="570" y2="146" stroke="#E74238" stroke-width="2" marker-end="url(#ar1227)"/>
+<rect x="24" y="148" width="210" height="128" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="129" y="168" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">① 成員的預設（未框）</text>
+<text x="129" y="188" text-anchor="middle" fill="#F5F7FC" font-family="ui-monospace,monospace" font-size="11">蝦 → 10 隻腳</text>
+<text x="129" y="210" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">下放到這隻蝦：大多對</text>
+<text x="129" y="226" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">但可廢止＝有例外</text>
+<text x="129" y="248" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10.5">受傷的蝦只剩 8 隻腳</text>
+<text x="129" y="265" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">✓ 可有條件下放</text>
+<rect x="255" y="148" width="210" height="128" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/>
+<text x="360" y="168" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">② 範疇本身的性質</text>
+<text x="360" y="188" text-anchor="middle" fill="#F5F7FC" font-family="ui-monospace,monospace" font-size="11">蝦 → 全球約 4000 種</text>
+<text x="360" y="210" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">下放到這隻蝦：</text>
+<text x="360" y="230" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10.5">「這一隻蝦有 4000 種？」</text>
+<text x="360" y="265" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">✗ 荒謬，絕不可下放</text>
+<rect x="486" y="148" width="210" height="128" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/>
+<text x="591" y="168" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">③ 範疇間的關係</text>
+<text x="591" y="188" text-anchor="middle" fill="#F5F7FC" font-family="ui-monospace,monospace" font-size="11">蝦 ⊂ 甲殼類</text>
+<text x="591" y="210" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">下放到這隻蝦：</text>
+<text x="591" y="230" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10.5">「一隻蝦 ⊂ 甲殼類」</text>
+<text x="591" y="248" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">個體被當成集合</text>
+<text x="591" y="265" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">✗ 型別錯誤</text>
+<defs><marker id="ar1227" markerWidth="8" markerHeight="8" refX="4.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8892b0"/></marker></defs>
+</svg>
+<figcaption>↑ 三個箭頭都接在「蝦」範疇上，無腦當「對所有成員成立」就出三種錯：① 成員預設可下放但**有例外**（受傷的蝦）；② 範疇性質下放到個體**荒謬**（這隻蝦不會有 4000 種）；③ 範疇關係下放**型別錯誤**（個體不是集合）。<span class="en">All three arrows attach to the "Shrimp" category; blindly treating them as "true of every member" fails three ways: ① a member default is defeasible (an injured shrimp is the exception); ② a category property is absurd per-individual (one shrimp isn't 4000 species); ③ a category relation is a type error (an individual is not a subset).</span></figcaption>
+</figure>
+
+**表：三種連結 → 正確語意 → 無腦下放的後果**
+
+| 連結（都接在範疇上） | 這是什麼 | 錯誤下放會推出 | 可下放嗎？ |
+|---|---|---|---|
+| `蝦 → 10 隻腳`（未框） | 關於**成員**的預設（可廢止） | 大多對，但錯殺例外（受傷的蝦） | ✓ 可，但要容例外（§10.5） |
+| `蝦 → 全球約 4000 種` | 關於**範疇本身**的性質 | 「這一隻蝦有 4000 種」荒謬 | ✗ 絕不可 |
+| `蝦 → 最早出現 ~5 億年前` | 關於**範疇本身**的性質 | 「這隻蝦 5 億歲」荒謬 | ✗ 絕不可 |
+| `蝦 ⊂ 甲殼類` | **範疇間**的子集關係 | 「一隻蝦是一個集合的子集」型別錯誤 | ✗ 絕不可 |
+
+**流程圖：拿到一條接在範疇上的連結，繼承演算法該怎麼辦？**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 230" width="100%" role="img" aria-label="繼承決策:這條連結斷言的是?(a)成員的預設性質→有條件下放給成員,但容許例外覆寫(§10.5);(b)範疇自己的性質(數量/起源/統計)→留在範疇層,絕不下放;(c)範疇間的關係(子集/分類)→是範疇對範疇,下放給個體會型別錯誤。只有(a)繼承。">
+<rect x="0" y="0" width="720" height="230" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">繼承前先問：這條連結到底在斷言什麼？</text>
+<rect x="250" y="40" width="220" height="40" rx="10" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/><text x="360" y="64" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">這條連結斷言的是…？</text>
+<line x1="280" y1="80" x2="140" y2="112" stroke="#34C759" stroke-width="2" marker-end="url(#ar1227b)"/>
+<line x1="360" y1="80" x2="360" y2="112" stroke="#8892b0" stroke-width="2" marker-end="url(#ar1227b)"/>
+<line x1="440" y1="80" x2="580" y2="112" stroke="#8892b0" stroke-width="2" marker-end="url(#ar1227b)"/>
+<rect x="20" y="114" width="220" height="96" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/><text x="130" y="134" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">(a) 成員的預設性質</text><text x="130" y="154" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">蝦有 10 隻腳</text><text x="130" y="176" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="10.5">→ 有條件下放給成員</text><text x="130" y="194" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">但容許例外覆寫 ✓</text>
+<rect x="250" y="114" width="220" height="96" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/><text x="360" y="134" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">(b) 範疇自己的性質</text><text x="360" y="154" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">數量／起源／統計</text><text x="360" y="176" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="10.5">→ 留在範疇層</text><text x="360" y="194" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">絕不下放 ✗</text>
+<rect x="480" y="114" width="220" height="96" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/><text x="590" y="134" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">(c) 範疇間的關係</text><text x="590" y="154" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">子集／分類 蝦⊂甲殼類</text><text x="590" y="176" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="10.5">→ 範疇對範疇</text><text x="590" y="194" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">下放＝型別錯誤 ✗</text>
+<defs><marker id="ar1227b" markerWidth="8" markerHeight="8" refX="4.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8892b0"/></marker></defs>
+</svg>
+<figcaption>↑ 只有 (a) 成員預設能繼承（且要容例外，§10.5）；(b) 範疇性質與 (c) 範疇關係都留在範疇層，下放就出錯。語法上區分「未框／單框」正是為了機器能分辨這三類。<span class="en">Only (a) member defaults inherit (and must allow exceptions, §10.5); (b) category properties and (c) category relations stay at the category level — pushing them down fails. The unboxed/boxed syntactic distinction exists precisely so the machine can tell these three apart.</span></figcaption>
+</figure>
+
+**動手玩：把一句話歸到三類，看它下放到「這一隻蝦」會怎樣**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="t1227" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：這條連結是哪一類？下放會怎樣？</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: classify a link, then see what inheritance does</div>
+<div id="t1227-chips" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px"></div>
+<div id="t1227-panel" style="background:#1A2140;border-radius:10px;padding:14px;min-height:150px"></div>
+</div>
+<script>
+(function(){
+  var T=[
+    {n:"蝦 → 10 隻腳",cls:"① 成員的預設（未框）",color:"#34C759",ok:"✓ 可有條件下放",drop:"下放到旺蝦:『旺蝦有 10 隻腳』——大多成立,但這是可廢止預設。若旺蝦受傷斷了兩隻 → 例外覆寫成 8,繼承不該硬壓。",why:"這是對『典型成員』的預設,屬 §10.5 例外覆寫 / §10.6 預設推理的管轄範圍。"},
+    {n:"蝦 → 全球約 4000 種",cls:"② 範疇本身的性質",color:"#E74238",ok:"✗ 絕不可下放",drop:"下放到旺蝦:『旺蝦有 4000 種』——荒謬。『4000 種』是對『蝦這個範疇』的統計,不是任何一隻蝦的性質。",why:"數量/統計是範疇層事實。個體根本沒有『我有幾種』這個屬性。"},
+    {n:"蝦 → 最早出現 ~5 億年前",cls:"② 範疇本身的性質",color:"#E74238",ok:"✗ 絕不可下放",drop:"下放到旺蝦:『旺蝦 5 億歲』——荒謬。『最早出現時間』講的是物種的演化史,不是個體的年齡。",why:"起源/歷史是範疇層事實,與個體的實例層時間軸是兩回事。"},
+    {n:"蝦 ⊂ 甲殼類",cls:"③ 範疇間的關係",color:"#E74238",ok:"✗ 下放＝型別錯誤",drop:"下放到旺蝦:『旺蝦 ⊂ 甲殼類』——型別錯誤。⊂ 是集合對集合;旺蝦是一個『個體/元素』,應寫『旺蝦 ∈ 蝦』,而非『⊂』。",why:"這是兩個範疇之間的子集關係(subclass),不是任何成員的性質。混用 ∈ 與 ⊂ 正是這題要抓的錯。"},
+    {n:"蝦 → 住在水裡",cls:"① 成員的預設（未框）",color:"#34C759",ok:"✓ 可有條件下放",drop:"下放到旺蝦:『旺蝦住在水裡』——典型成立,但仍是可廢止預設(標本蝦、料理中的蝦就不在水裡)。",why:"對典型成員的棲地預設,可下放但容例外——與『10 隻腳』同類。"}
+  ];
+  var chips=document.getElementById("t1227-chips"), panel=document.getElementById("t1227-panel"); var cur=0;
+  function render(){
+    var t=T[cur];
+    panel.innerHTML=
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;color:#F5F7FC;background:#0F1535;padding:4px 8px;border-radius:6px">'+t.n+'</span><span style="font-weight:700;color:'+t.color+'">'+t.cls+'</span></div>'+
+      '<div style="font-size:14px;font-weight:700;color:'+t.color+';margin-bottom:6px">'+t.ok+'</div>'+
+      '<div style="font-size:13px;line-height:1.65;color:#F5F7FC;margin-bottom:6px"><b>無腦下放會推出：</b>'+t.drop+'</div>'+
+      '<div style="font-size:12.5px;line-height:1.6;color:#C8D0E8"><b>為什麼：</b>'+t.why+'</div>';
+  }
+  T.forEach(function(t,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=t.n;
+    b.style.cssText="padding:7px 10px;border:2px solid #2A3357;border-radius:16px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-size:10.5px;font-family:ui-monospace,monospace";
+    b.onclick=function(){ cur=i; Array.prototype.forEach.call(chips.children,function(x,j){ x.style.background=(j===i)?T[j].color:"#141A33"; x.style.color=(j===i)?"#0F1535":"#F5F7FC"; }); render(); };
+    chips.appendChild(b);
+  });
+  chips.children[0].style.background=T[0].color; chips.children[0].style.color="#0F1535"; cur=0; render();
+})();
+</script>
+<figcaption>↑ 點不同連結，看它屬於三類的哪一類、以及無腦下放到單一隻蝦會推出什麼。只有 ① 成員預設能（有條件）繼承。<span class="en">Click a link to see which of the three classes it belongs to and what blind inheritance to one shrimp would derive. Only ① member defaults can (conditionally) inherit.</span></figcaption>
+</figure>
+
+**形式解（精簡）：** 此論點把**三種語意不同**的連結混為一談，一律當「對所有成員為真」會出錯——
+
+> 1. **關於成員的預設**（未框，確實對成員）：`Dog → Legs:4`。可廢止、本就有**例外**（三條腿的狗）——當「所有成員」就錯殺例外。<br>
+> 2. **關於範疇本身的性質**：`Dog → Population:4 億`、`FirstDomesticated:~15000年前`。套到個體 → 「每隻狗族群數 4 億」「每隻狗一萬五千年前被馴化」——**荒謬**。<br>
+> 3. **範疇間的關係**（子集）：`Dog ⊂ Mammal`。當成員性質 → 「每隻狗 ⊂ Mammal（個體是集合的子集）」——**型別錯誤**。<br>
+> 結論：語法上**必須**區分「斷言成員性質」（未框）與「斷言範疇性質／關係」（單框），否則繼承會把**範疇層**事實錯誤下放到**個體層**。<br>
+> 教學點：這正是**例外覆寫**（§10.5）與**預設推理**（§10.6）存在的理由——繼承不是無條件向下複製；「鳥會飛」是對成員的**可廢止**預設（企鵝例外），「鳥有 10000 種」是對**範疇**的性質（不可下放給單一隻鳥）。混淆兩者，就是 Tweety 問題的根。
+
+**練習（點選即時對錯）：**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz1227" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：下面哪一條連結，繼承演算法「可以」（有條件地）下放給單一個體？</div>
+<div id="qz1227-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz1227-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz1227-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="四條連結都接在『蝦』這個範疇上,語法長得一樣。哪一條『可以』(容許例外地)下放給旺蝦這隻個體,不會鬧笑話?";
+  var OPT=[
+    "蝦 → 10 隻腳：成員的預設性質。可下放給旺蝦(『旺蝦有 10 隻腳』),但它是可廢止預設——若旺蝦受傷少兩隻,例外覆寫成 8,繼承不硬壓。這就是為什麼要保留『未框＝成員預設』的語法標記",
+    "蝦 → 全球約 4000 種：下放成『旺蝦有 4000 種』",
+    "蝦 ⊂ 甲殼類：下放成『旺蝦 ⊂ 甲殼類』",
+    "蝦 → 最早出現 5 億年前：下放成『旺蝦 5 億歲』"
+  ]; var ANS=0;
+  var EXP="【正解】A。只有『成員的預設性質』這一類,語意上本來就是在講『典型成員』,所以可以(有條件地)繼承給個體——但必須容許例外覆寫(§10.5):受傷的蝦可能只剩 8 隻腳。這正是題目要的反證:如果像那個偷懶論點一樣,把所有接在範疇上的未框連結都當『對所有成員為真』,就會錯殺例外(連 8 隻腳的蝦都被硬說成 10 隻)。B、D 錯:『種數』『最早出現時間』是對『蝦這個範疇』的統計/演化事實(範疇層性質),下放到單一個體會荒謬——旺蝦不會『有 4000 種』,也不是『5 億歲』。C 錯:『蝦 ⊂ 甲殼類』是兩個範疇之間的子集關係,下放成『旺蝦 ⊂ 甲殼類』是型別錯誤(個體被當成集合;正確是旺蝦 ∈ 蝦)。口訣:只有『成員預設』能繼承,『範疇性質』與『範疇關係』永遠留在範疇層。";
+  var qEl=document.getElementById("qz1227-q"), oEl=document.getElementById("qz1227-opts"), eEl=document.getElementById("qz1227-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。口訣：只有「成員預設」能（容例外地）繼承，「範疇性質」與「範疇關係」永遠留在範疇層。<span class="en">Click for feedback; the maxim: only member defaults inherit (allowing exceptions); category properties and category relations always stay at the category level.</span></figcaption>
+</figure>
 
 ::: en
 Questions from the open-source **aimacode/aima-exercises (MIT)** Ch12 (= 3rd-ed Ch10). **Provenance:** 12.4 (part decomposition) **has an official author solution (authorsanswer)** — this card's answer has been checked against it and matches (the official counterexample uses a hand and its fingers; here a cake, equivalent); 12.8 / 12.16 / 12.27 have **only community answers (no official)**, so those answers are the author's own derivations from AIMA §10.1–10.6 (labelled as such, not claimed as official). (Note: the bank leaves §10.6 default reasoning as a "to-be-added" placeholder with no formal exercise, so no Nixon/TMS question is fabricated here.) **12.4 (part decomposition):** replace Member/∈ with PartOf. *PartwiseDisjoint(s)* = `∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))`; *ExhaustivePartDecomposition(s,o)* = `∀p (PartOf(p,o) ⇔ ∃o₂ (o₂∈s ∧ PartOf(p,o₂)))`; *PartPartition(s,o)* = both. Is PartPartition(s, BunchOf(s))? BunchOf(s) is by definition the object whose parts are exactly the parts of s's elements, so ExhaustivePartDecomposition always holds — but PartwiseDisjoint need not (two elements may *share* parts). Hence **PartPartition(s, BunchOf(s)) iff PartwiseDisjoint(s)**; counterexample: s = {left-2/3, right-2/3 of a cake}, sharing the middle third. Lesson: the Member and PartOf versions are *isomorphic*; "exhaustive cover" comes free, "disjoint" is the real constraint — identical to category Partition. **12.8 (interval algebra):** with LK 1917–1963, IK 1917–1919, PK 1961–1963 (ended by assassination = end of life), LJ 1908–1973, PJ 1963–1969, LO 1961–present: **IK starts LK** (same birth start, ends earlier); **PK finishes LK** (both end at the same instant, 1963 assassination; PK starts later); **IK precedes PK**; **LK during LJ** (Kennedy's life entirely within Johnson's); **PK meets PJ** (Johnson's presidency begins the instant Kennedy's ends — seamless succession); **PK overlaps LO** (Obama born Aug 1961, *during* Kennedy's presidency — the most counterintuitive pair). Lesson: the 13 relations are *complete and mutually exclusive*, so temporal reasoning reduces to constraint propagation over this table; note meets (touching, no overlap) vs overlaps (真 overlap). **12.16 (DL → FOL):** the concept describes x with Man(x) ∧ (≥3 distinct sons) ∧ (≤2 daughters: any 3 have two equal) ∧ ∀s(Son(x,s) ⇒ Unemployed(s)∧Married(s)∧∀p(Spouse(s,p)⇒Doctor(p))) ∧ ∀d(Daughter(x,d) ⇒ Professor(d) ∧ ∀z(Department(d,z)⇒z=Physics∨z=Math) ∧ Department(d,Physics) ∧ Department(d,Math)). Comment: the FOL is *far more verbose* — AtLeast(3)/AtMost(2) blow up into distinctness quantifiers — and, crucially, DL *deliberately* allows only controlled constructors (⊓, All-role, number restrictions, Fills) to keep *subsumption decidable*; unfold to full FOL and you fall back to Ch9's *semi-decidability*. That's why knowledge graphs use DL/OWL, not raw FOL — readability and decidability are what restricting the language buys. **12.27 (natural stupidity):** the argument conflates three semantically different links. (1) *Defaults about members* (unboxed): `Dog → Legs:4` — defeasible, with exceptions (3-legged dogs). (2) *Properties of the category itself*: `Dog → Population:400M`, `FirstDomesticated:~15000ya` — applying these to each individual yields "every dog's population is 400M" — absurd. (3) *Relations between categories*: `Dog ⊂ Mammal` — treated per-member gives "each dog is a subset of Mammal" — a type error. So the syntactic distinction is *necessary*; otherwise inheritance wrongly pushes *category-level* facts down to the *individual level*. Lesson: this is exactly why exception override (§10.5) and default reasoning (§10.6) exist — "birds fly" is a defeasible default about *members* (penguins excepted), "birds number ~10000 species" is a property of the *category* (not pushed to any one bird); conflating them is the root of the Tweety problem.
