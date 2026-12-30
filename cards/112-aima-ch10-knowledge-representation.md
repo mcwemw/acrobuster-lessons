@@ -126,18 +126,179 @@ The jsurrea Knowledge Representation module (MIT) covers §10.1–10.6 with five
 
 **練習 12.4（part-decomposition）— 仿照 ExhaustiveDecomposition／Partition／Disjoint，定義 ExhaustivePartDecomposition／PartPartition／PartwiseDisjoint。並問：是否 PartPartition(s, BunchOf(s))？** 〔✅ 官方作者解 authorsanswer〕
 
-> 📘 **完整白話圖解版**（同構平移圖＋決策流程圖＋萌蝦分蛋糕反例＋互動判定 widget＋練習題）另開獨立深講卡：<code>[[181-aima-ex124-part-decomposition]]</code>。以下為精簡形式解。<span class="en">A full plain-language illustrated version (isomorphism diagram + decision flowchart + crayfish-cake counterexample + interactive widget + quiz) is a dedicated deep-dive card: <code>[[181-aima-ex124-part-decomposition]]</code>. Below is the terse formal answer.</span>
+**白話**：原本談「一個集合的*成員*怎麼劃分它所屬的範疇」，這題改談「一個東西的*部分*怎麼劃分它整體」。核心動作只有一個——**把「屬於（Member／∈）」整個換成「是部分（PartOf）」**，定義就平移過去了。
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="同構平移:範疇版(成員∈)三件組 Disjoint/ExhaustiveDecomposition/Partition,把∈換成PartOf,得組合版 PartwiseDisjoint/ExhaustivePartDecomposition/PartPartition。結構一樣,只換一個關係。">
+<rect x="0" y="0" width="720" height="250" rx="16" fill="#0F1535"/>
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700">同構平移：只把「∈」換成「PartOf」</text>
+<rect x="28" y="50" width="280" height="170" rx="12" fill="#12243A" stroke="#5BC0EB" stroke-width="2"/>
+<text x="168" y="74" text-anchor="middle" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">範疇版（成員 ∈）</text>
+<g fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12"><text x="46" y="104">Disjoint（兩兩無共同成員）</text><text x="46" y="134">ExhaustiveDecomposition</text><text x="62" y="152">（成員窮盡覆蓋父範疇）</text><text x="46" y="184">Partition ＝ 前兩者</text></g>
+<image href="../assets/acro-5a10.png" x="262" y="188" width="40" height="26"/>
+<line x1="312" y1="135" x2="406" y2="135" stroke="#34C759" stroke-width="3" marker-end="url(#ar124)"/>
+<text x="359" y="124" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">∈ → PartOf</text>
+<text x="359" y="152" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">結構不變</text>
+<rect x="412" y="50" width="280" height="170" rx="12" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="552" y="74" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">組合版（部分 PartOf）</text>
+<g fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12"><text x="430" y="104">PartwiseDisjoint（兩兩無共同部分）</text><text x="430" y="134">ExhaustivePartDecomposition</text><text x="446" y="152">（部分窮盡覆蓋整體）</text><text x="430" y="184">PartPartition ＝ 前兩者</text></g>
+<image href="../assets/acro-manten.png" x="646" y="188" width="40" height="26"/>
+<defs><marker id="ar124" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#34C759"/></marker></defs>
+</svg>
+<figcaption>↑ 範疇版三件組（左，5A10）把「屬於 ∈」整個換成「是部分 PartOf」，就得組合版（右，Manten）。完全同構，只換一個關係。<span class="en">Replace Member/∈ wholesale with PartOf and the category triple (left) becomes the part triple (right) — structurally isomorphic, one relation swapped.</span></figcaption>
+</figure>
+
+**三個定義（白話＋形式）：**
+
+| 名稱 | 白話 | 形式（把 ∈ 換成 PartOf 即得） |
+|---|---|---|
+| **PartwiseDisjoint(s)** | s 裡的東西**兩兩不共享任何部分** | `∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))` |
+| **ExhaustivePartDecomposition(s, o)** | o 的部分**恰好**是 s 各元素部分的**聯集** | `∀p (PartOf(p,o) ⇔ ∃o₂ (o₂∈s ∧ PartOf(p,o₂)))` |
+| **PartPartition(s, o)** | 上面兩個**同時**成立 | `ExhaustivePartDecomposition(s,o) ∧ PartwiseDisjoint(s)` |
+
+**核心問題：是否 PartPartition(s, BunchOf(s))？** `BunchOf(s)` 就是「把 s 中**所有元素的所有部分**都收進來當自己部分」的整體——順定義推：
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="流程圖:問 PartPartition(s, BunchOf(s))? → ①ExhaustivePartDecomposition因BunchOf定義恆成立(免費) → ②PartwiseDisjoint:元素兩兩共享部分嗎? 不共享→是劃分;共享→不是劃分。結論 iff PartwiseDisjoint(s)。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">流程圖：PartPartition(s, BunchOf(s)) 成立嗎？</text>
+<rect x="250" y="44" width="220" height="38" rx="19" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="68" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">問：PartPartition(s, BunchOf(s))?</text>
+<line x1="360" y1="82" x2="360" y2="100" stroke="#8892b0" stroke-width="2" marker-end="url(#ar124b)"/>
+<rect x="160" y="100" width="400" height="48" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="360" y="120" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">① 窮盡覆蓋 ExhaustivePartDecomposition？</text>
+<text x="360" y="138" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">BunchOf 定義上就收齊所有部分 → 恆成立（免費 ✓）</text>
+<line x1="360" y1="148" x2="360" y2="166" stroke="#8892b0" stroke-width="2" marker-end="url(#ar124b)"/>
+<rect x="210" y="166" width="300" height="44" rx="10" fill="#2A2410" stroke="#F2C14E" stroke-width="2"/>
+<text x="360" y="186" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">② 互斥 PartwiseDisjoint？</text>
+<text x="360" y="203" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11">s 的元素兩兩共享部分嗎？（這條才可能壞）</text>
+<line x1="300" y1="210" x2="200" y2="242" stroke="#34C759" stroke-width="2" marker-end="url(#ar124b)"/>
+<text x="214" y="230" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">不共享</text>
+<rect x="70" y="244" width="240" height="44" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="190" y="264" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">✅ 是劃分 PartPartition</text>
+<text x="190" y="281" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">兩條件都成立</text>
+<line x1="420" y1="210" x2="520" y2="242" stroke="#E74238" stroke-width="2" marker-end="url(#ar124b)"/>
+<text x="508" y="230" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">共享</text>
+<rect x="410" y="244" width="240" height="44" rx="10" fill="#2A1620" stroke="#E74238" stroke-width="2"/>
+<text x="530" y="264" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">❌ 不是劃分</text>
+<text x="530" y="281" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10.5">覆蓋✓但重疊，互斥✗</text>
+<defs><marker id="ar124b" markerWidth="8" markerHeight="8" refX="4.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8892b0"/></marker></defs>
+</svg>
+<figcaption>↑ ①窮盡覆蓋因 BunchOf 的定義<strong>恆成立（免費）</strong>；成敗全看 ②互斥——s 的元素<strong>兩兩共享部分嗎</strong>？不共享＝劃分，共享＝只覆蓋不劃分。<span class="en">Exhaustive cover always holds by BunchOf's definition (free); success hinges on disjointness — do s's elements share any part pairwise? No = partition, yes = covers but not a partition.</span></figcaption>
+</figure>
+
+**真實演練：萌蝦分蛋糕**——
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 230" width="100%" role="img" aria-label="蛋糕反例:整塊蛋糕分三段。5A10拿左2/3(左+中),Manten拿右2/3(中+右),中1/3兩人都算=共享部分。合起來=整塊(窮盡✓)但重疊(互斥✗)→不是劃分。">
+<rect x="0" y="0" width="720" height="230" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">s = { 左 2/3 塊、右 2/3 塊 }，是整塊蛋糕的劃分嗎？</text>
+<rect x="160" y="70" width="133" height="70" fill="#6B4226" stroke="#F5F7FC" stroke-width="1.5"/>
+<rect x="293" y="70" width="134" height="70" fill="#A86B3C" stroke="#F5F7FC" stroke-width="1.5"/>
+<rect x="427" y="70" width="133" height="70" fill="#6B4226" stroke="#F5F7FC" stroke-width="1.5"/>
+<text x="226" y="110" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">左 1/3</text>
+<text x="360" y="105" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">中 1/3</text>
+<text x="360" y="122" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10">（被共享）</text>
+<text x="493" y="110" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">右 1/3</text>
+<path d="M160 64 L160 56 L427 56 L427 64" fill="none" stroke="#5BC0EB" stroke-width="2"/>
+<text x="293" y="50" text-anchor="middle" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">5A10 拿「左 2/3」＝左+中</text>
+<image href="../assets/acro-5a10.png" x="120" y="86" width="40" height="26"/>
+<path d="M293 146 L293 154 L560 154 L560 146" fill="none" stroke="#F2C14E" stroke-width="2"/>
+<text x="426" y="170" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">Manten 拿「右 2/3」＝中+右</text>
+<image href="../assets/acro-manten.png" x="562" y="86" width="40" height="26"/>
+<rect x="110" y="186" width="500" height="34" rx="8" fill="#2A1620" stroke="#E74238" stroke-width="1.5"/>
+<text x="360" y="207" text-anchor="middle" fill="#FF8A80" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">合起來＝整塊蛋糕（窮盡 ✓）但中段被兩人共享（互斥 ✗）→ 不是劃分</text>
+<image href="../assets/acro-ikari.png" x="616" y="188" width="46" height="30"/>
+</svg>
+<figcaption>↑ 5A10 宣稱「左 2/3」、Manten 宣稱「右 2/3」，中間 1/3 兩隻都算進自己那塊＝**共享部分**。合起來確實是整塊蛋糕（<code>BunchOf</code> 窮盡 ✓），但因重疊**不是劃分**（互斥 ✗）——IKARI 抓包。這正是官方「手掌被各手指共享」反例的等價版。<span class="en">5A10 claims the left 2/3, Manten the right 2/3; the middle third is counted by both = a shared part. Together the whole cake (exhaustive ✓) but the overlap means not a partition (disjoint ✗) — equivalent to the official "palm shared by the fingers" counterexample.</span></figcaption>
+</figure>
+
+**動手玩：這樣分，是 PartPartition 嗎？**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="pp124" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:16px;font-weight:700;text-align:center;margin-bottom:4px">▶ 動手玩：窮盡常常免費，互斥才是真考點</div>
+<div style="font-size:11px;color:#8892b0;text-align:center;margin-bottom:10px">interactive: exhaustive is free, disjoint is the real test</div>
+<div id="pp124-chips" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px"></div>
+<div id="pp124-panel" style="background:#1A2140;border-radius:10px;padding:14px;min-height:150px"></div>
+</div>
+<script>
+(function(){
+  var T=[
+    {n:"s = { 左 1/2、右 1/2 }（正中一刀）",ok:true,cover:"✓ 窮盡",dis:"✓ 互斥",note:"乾淨對半、不重疊、也沒遺漏→兩條件都過。是 PartPartition。這就是『切一刀』的理想劃分。"},
+    {n:"s = { 左 2/3、右 2/3 }（兩隻都想多拿）",ok:false,cover:"✓ 窮盡",dis:"✗ 共享中段",note:"合起來還是整塊(窮盡✓),但中間 1/3 被兩塊共享(互斥✗)→不是劃分。覆蓋騙過你,互斥才是破綻。(＝本題主反例／官方手指反例)"},
+    {n:"s = { 左 1/3、右 1/3 }（只切兩小塊）",ok:false,cover:"✗ 漏中段",dis:"✓ 互斥",note:"這兩塊不重疊(互斥✓),但中間 1/3 沒被任何一塊收到→對『整塊蛋糕』不窮盡(注意:BunchOf(s)=左+右兩段,對『這個 BunchOf』它其實仍是劃分;窮盡是『相對於哪個整體』)。"},
+    {n:"s = { 上半、下半、左半 }",ok:false,cover:"✓ 窮盡",dis:"✗ 大量重疊",note:"三塊蓋滿整塊(窮盡✓),但左上角同時屬於『上半』『左半』→嚴重共享(互斥✗)。塊數多不等於劃分,重疊才是關鍵。"}
+  ];
+  var chips=document.getElementById("pp124-chips"), panel=document.getElementById("pp124-panel"); var cur=0;
+  function render(){
+    var t=T[cur]; var col=t.ok?"#34C759":"#E74238"; var tag=t.ok?"✅ 是 PartPartition":"❌ 不是 PartPartition";
+    panel.innerHTML=
+      '<div style="font-size:14px;font-weight:700;line-height:1.5">'+t.n+'</div>'+
+      '<div style="margin:10px 0;display:flex;gap:10px;flex-wrap:wrap"><span style="font-size:12px;padding:3px 9px;border-radius:12px;background:#16351F;color:#80E0A0;font-weight:700">窮盡覆蓋 '+t.cover+'</span><span style="font-size:12px;padding:3px 9px;border-radius:12px;background:#2A2410;color:#FFD166;font-weight:700">互斥 '+t.dis+'</span></div>'+
+      '<div style="font-size:17px;font-weight:700;color:'+col+';margin-bottom:6px">'+tag+'</div>'+
+      '<div style="font-size:13px;line-height:1.65;color:#E8ECF7">'+t.note+'</div>';
+  }
+  T.forEach(function(t,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=(i+1); b.title=t.n;
+    b.style.cssText="width:34px;height:34px;border:2px solid #2A3357;border-radius:17px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-size:13px;font-family:Helvetica,Arial,sans-serif";
+    b.onclick=function(){ cur=i; Array.prototype.forEach.call(chips.children,function(x,j){ var c=T[j].ok?"#34C759":"#E74238"; x.style.background=(j===i)?c:"#141A33"; x.style.color=(j===i)?"#0F1535":"#F5F7FC"; }); render(); };
+    chips.appendChild(b);
+  });
+  chips.children[0].style.background="#34C759"; chips.children[0].style.color="#0F1535"; render();
+})();
+</script>
+<figcaption>↑ 點編號 1–4：對半一刀＝劃分；左 2/3+右 2/3＝重疊不劃分；左 1/3+右 1/3＝漏中段；上半+下半+左半＝塊數多但重疊。口訣：窮盡常常免費，互斥才是你要盯的那條。<span class="en">Click 1–4: clean halves = partition; left-2/3 + right-2/3 = overlap; left-1/3 + right-1/3 = misses middle; top+bottom+left = many pieces but overlap. Maxim: exhaustive cover is often free; disjointness is the one to watch.</span></figcaption>
+</figure>
+
+**形式解（精簡）：**
 
 > 把「成員（Member／∈）」換成「部分（PartOf）」即得組合版定義：<br>
-> • **PartwiseDisjoint(s)**：s 的元素兩兩不共享任何部分：<br>
-> &nbsp;&nbsp;`∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))`。<br>
-> • **ExhaustivePartDecomposition(s, o)**：o 的部分恰好是 s 中各元素的部分之聯集：<br>
-> &nbsp;&nbsp;`∀p (PartOf(p,o) ⇔ ∃o₂ (o₂∈s ∧ PartOf(p,o₂)))`。<br>
+> • **PartwiseDisjoint(s)**：`∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))`。<br>
+> • **ExhaustivePartDecomposition(s, o)**：`∀p (PartOf(p,o) ⇔ ∃o₂ (o₂∈s ∧ PartOf(p,o₂)))`。<br>
 > • **PartPartition(s, o)**：＝ ExhaustivePartDecomposition(s,o) ∧ PartwiseDisjoint(s)。<br>
-> **是否 PartPartition(s, BunchOf(s))？** BunchOf(s) 的定義就是「以 s 中元素的所有部分為部分」的物件，故 ExhaustivePartDecomposition(s, BunchOf(s)) **恆成立**。但 PartwiseDisjoint(s) **不一定**成立——s 的兩個元素可能**共享部分**（重疊）。<br>
-> 結論：**PartPartition(s, BunchOf(s)) 當且僅當 PartwiseDisjoint(s)。** 反例：s = { 一塊蛋糕的左 2/3、右 2/3 }，中間 1/3 被兩者共享 → BunchOf 仍是整塊蛋糕，但不是劃分。<br>
-> 教學點：Member 版（範疇）與 PartOf 版（組合）結構**同構**，差別只在「屬於」換成「是部分」；而「窮盡覆蓋」容易成立、「互斥」才是真正的約束——這和範疇 Partition 一模一樣。<br>
-> ✅ **與官方解比對**：三個定義與充分條件 `PartwiseDisjoint(s) ⇒ PartPartition(s, BunchOf(s))` 皆與題庫**官方作者解 authorsanswer 一致**；官方的反例用「手與手指」（手指彼此共享手掌），本卡改用蛋糕左 2/3、右 2/3 共享中段，**等價**。
+> **是否 PartPartition(s, BunchOf(s))？** BunchOf(s) 定義上就「以 s 中元素的所有部分為部分」，故 ExhaustivePartDecomposition(s, BunchOf(s)) **恆成立**；但 PartwiseDisjoint(s) **不一定**（元素可能共享部分）。<br>
+> 結論：**PartPartition(s, BunchOf(s)) 當且僅當 PartwiseDisjoint(s)。** 反例：s = { 蛋糕左 2/3、右 2/3 }，中 1/3 共享 → 是整塊但非劃分。<br>
+> 教學點：Member 版與 PartOf 版結構**同構**（只換「屬於↔是部分」）；「窮盡覆蓋」容易成立、「互斥」才是真正的約束——和範疇 Partition 一模一樣。<br>
+> ✅ **與官方解比對**：三個定義與充分條件 `PartwiseDisjoint(s) ⇒ PartPartition(s, BunchOf(s))` 皆與題庫**官方作者解 authorsanswer 一致**；官方反例用「手與手指」（手指共享手掌），本卡改用蛋糕左 2/3、右 2/3 共享中段，**等價**。
+
+**練習（點選即時對錯）：**
+
+<figure class="lesson-hero" style="margin:10px 0">
+<div id="qz124" style="background:#0F1535;border-radius:16px;padding:16px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif">
+<div style="font-size:15px;font-weight:700;margin-bottom:6px">▶ 練習：為什麼 PartPartition(s, BunchOf(s)) 的成敗只看 PartwiseDisjoint(s)？</div>
+<div id="qz124-q" style="font-size:13px;color:#C8D0E8;margin-bottom:10px;line-height:1.6"></div>
+<div id="qz124-opts" style="display:flex;flex-direction:column;gap:6px"></div>
+<div id="qz124-exp" style="font-size:13px;margin-top:10px;min-height:20px;line-height:1.6"></div>
+</div>
+<script>
+(function(){
+  var Q="BunchOf(s) 的定義是『以 s 中所有元素的所有部分為自己部分』的整體。問:為什麼成敗只取決於互斥、與窮盡覆蓋無關？";
+  var OPT=[
+    "因為 ExhaustivePartDecomposition(s, BunchOf(s)) 依 BunchOf 的定義『恆成立』(BunchOf 就是收齊 s 元素所有部分的整體,故『o 的部分恰好是各元素部分的聯集』自動為真);PartPartition=窮盡∧互斥,窮盡那半被定義白送,剩下唯一可能壞的就是互斥 PartwiseDisjoint",
+    "因為 PartwiseDisjoint 本來就蘊含 ExhaustivePartDecomposition，互斥成立覆蓋就自動成立",
+    "因為 BunchOf(s) 永遠讓 s 的元素互不共享部分，所以兩條件永遠同時成立",
+    "因為窮盡覆蓋根本不是劃分的必要條件，可以直接忽略"
+  ]; var ANS=0;
+  var EXP="【正解】A。關鍵在 BunchOf 的定義:它就是『把 s 裡每個元素的每個部分都收進來』的整體 o。於是 ExhaustivePartDecomposition(s,o) 兩個方向都由定義直接成立(⇐:元素的部分當然是 BunchOf 的部分;⇒:BunchOf 沒多出來的部分)→窮盡那半永遠為真、不花力氣。PartPartition=窮盡∧互斥,前者恆真→整個合取等價於後者→iff PartwiseDisjoint(s)。B 錯:互斥不蘊含窮盡(例:s={左1/3,右1/3}互斥但對整塊不窮盡)。C 錯:BunchOf 完全不保證互斥——反例就是左2/3+右2/3共享中段。D 錯:窮盡是劃分定義的一半,不能忽略;只是此題因 BunchOf 讓它恰好免費成立。口訣:窮盡被定義白送,互斥才是你要戳的那條。";
+  var qEl=document.getElementById("qz124-q"), oEl=document.getElementById("qz124-opts"), eEl=document.getElementById("qz124-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="text-align:left;padding:9px 12px;border:none;border-radius:8px;background:#2A3357;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML='<span style="color:'+(ok?"#34C759":"#F2C14E")+';font-weight:700">'+(ok?"答對了！":"再想想，看解析：")+'</span><br>'+EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+<figcaption>↑ 點一個選項即時對錯＋解析。口訣：BunchOf 讓窮盡覆蓋被定義白送，所以 PartPartition 成敗只剩互斥這一條。<span class="en">Click for feedback; the maxim: BunchOf makes exhaustive cover free by definition, so PartPartition hinges only on PartwiseDisjoint.</span></figcaption>
+</figure>
 
 **練習 12.8 — 說出下列每對真實事件之間成立的區間代數關係：LK（甘迺迪的一生）、IK（甘迺迪的嬰兒期）、PK（甘迺迪的總統任期）、LJ（詹森的一生）、PJ（詹森的總統任期）、LO（歐巴馬的一生）。** 〔社群解 community；本卡解為作者推導〕
 
