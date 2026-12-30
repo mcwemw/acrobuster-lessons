@@ -126,6 +126,8 @@ The jsurrea Knowledge Representation module (MIT) covers §10.1–10.6 with five
 
 **練習 12.4（part-decomposition）— 仿照 ExhaustiveDecomposition／Partition／Disjoint，定義 ExhaustivePartDecomposition／PartPartition／PartwiseDisjoint。並問：是否 PartPartition(s, BunchOf(s))？** 〔✅ 官方作者解 authorsanswer〕
 
+> 📘 **完整白話圖解版**（同構平移圖＋決策流程圖＋萌蝦分蛋糕反例＋互動判定 widget＋練習題）另開獨立深講卡：<code>[[181-aima-ex124-part-decomposition]]</code>。以下為精簡形式解。<span class="en">A full plain-language illustrated version (isomorphism diagram + decision flowchart + crayfish-cake counterexample + interactive widget + quiz) is a dedicated deep-dive card: <code>[[181-aima-ex124-part-decomposition]]</code>. Below is the terse formal answer.</span>
+
 > 把「成員（Member／∈）」換成「部分（PartOf）」即得組合版定義：<br>
 > • **PartwiseDisjoint(s)**：s 的元素兩兩不共享任何部分：<br>
 > &nbsp;&nbsp;`∀o₁,o₂ (o₁∈s ∧ o₂∈s ∧ o₁≠o₂) ⇒ ¬∃p (PartOf(p,o₁) ∧ PartOf(p,o₂))`。<br>
