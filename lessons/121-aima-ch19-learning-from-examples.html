@@ -69,7 +69,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     <section class="card">
       <h2>是什麼 <span class="en">· What it is</span></h2>
 <figure class="lesson-hero">
-<img src="../assets/121-aima-ch19-learning-from-examples.png?v=4" alt="ACROBUSTER AIMA Ch19 圖卡：從範例學習。前面模型都是人給的，這章讓代理從資料學假設。監督式學習＝從輸入輸出範例學會泛化。核心張力偏差變異：太簡單欠擬合、太複雜過擬合，奧坎剃刀挑最簡單。決策樹用資訊增益貪婪選屬性，資訊增益＝切前的熵減切後加權熵。挑模型用交叉驗證、學權重用梯度下降、k近鄰看鄰居投票、集成把弱學習器湊強。一句話：真正的敵人是泛化不是訓練誤差。" />
+<img src="../assets/121-aima-ch19-learning-from-examples.png?v=5" alt="ACROBUSTER AIMA Ch19 圖卡：從範例學習。前面模型都是人給的，這章讓代理從資料學假設。監督式學習＝從輸入輸出範例學會泛化。核心張力偏差變異：太簡單欠擬合、太複雜過擬合，奧坎剃刀挑最簡單。決策樹用資訊增益貪婪選屬性，資訊增益＝切前的熵減切後加權熵。挑模型用交叉驗證、學權重用梯度下降、k近鄰看鄰居投票、集成把弱學習器湊強。一句話：真正的敵人是泛化不是訓練誤差。" />
 </figure>
       <p><strong>監督式學習：從範例學一個會「泛化」的假設；成敗看沒看過的資料，不看背訓練集</strong>。前面整套 AIMA 的模型都是人給的，Ch19 讓代理從一堆 (輸入,輸出) 範例自己學出一個假設 h。關鍵不是「h 在訓練集上多準」，而是「h 對<strong>沒看過</strong>的新資料多準」——這就是<strong>泛化</strong>。而學習最深的張力，是下面這條：</p>
 <figure class="lesson-hero">

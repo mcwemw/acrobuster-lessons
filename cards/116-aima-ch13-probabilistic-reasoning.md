@@ -65,7 +65,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/116-aima-ch13-probabilistic-reasoning.png?v=4" alt="ACROBUSTER AIMA Ch13 圖卡：貝氏網路＝用圖的結構壓掉 full joint 的指數爆炸。四格重點：DAG 箭頭＝直接影響、連乘定理用局部小表還原整張聯合分布（P(x1..xn)=∏P(xi|父母)，警報器 31 個數字壓成 10 個）、d-分離光看圖讀出獨立、推論分精確（列舉／變數消去）與近似（拒絕／概似加權／MCMC）。一句話：貝氏網路＝用結構換算力也換信任，explaining away＝證據互相解釋，是 PGM／因果 AI 祖先。" />
+<img src="../assets/116-aima-ch13-probabilistic-reasoning.png?v=5" alt="ACROBUSTER AIMA Ch13 圖卡：貝氏網路＝用圖的結構壓掉 full joint 的指數爆炸。四格重點：DAG 箭頭＝直接影響、連乘定理用局部小表還原整張聯合分布（P(x1..xn)=∏P(xi|父母)，警報器 31 個數字壓成 10 個）、d-分離光看圖讀出獨立、推論分精確（列舉／變數消去）與近似（拒絕／概似加權／MCMC）。一句話：貝氏網路＝用結構換算力也換信任，explaining away＝證據互相解釋，是 PGM／因果 AI 祖先。" />
 </figure>
 
 <figure class="lesson-hero">
