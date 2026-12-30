@@ -64,7 +64,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/118-aima-ch15-simple-decisions.png?v=1" alt="ACROBUSTER AIMA Ch15 圖卡：做簡單決策。理性＝最大期望效用 MEU：每個行動把結果照機率加權乘效用取期望、選最大。偏好六公理保證效用函數存在。對金錢效用凹＝怕風險，確定等價低於期望金額的差＝風險溢酬。情報價值 VOI＝它讓你改變決定多賺的期望效用，不改變決定則為零。工具＝決策網路(機率節點＋決策節點＋效用節點)。一句話：把信念接到行動的轉軸。" />
+<img src="../assets/118-aima-ch15-simple-decisions.png?v=3" alt="ACROBUSTER AIMA Ch15 圖卡：做簡單決策。理性＝最大期望效用 MEU：每個行動把結果照機率加權乘效用取期望、選最大。偏好六公理保證效用函數存在。對金錢效用凹＝怕風險，確定等價低於期望金額的差＝風險溢酬。情報價值 VOI＝它讓你改變決定多賺的期望效用，不改變決定則為零。工具＝決策網路(機率節點＋決策節點＋效用節點)。一句話：把信念接到行動的轉軸。" />
 </figure>
 
 <figure class="lesson-hero">

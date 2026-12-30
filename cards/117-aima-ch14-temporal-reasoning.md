@@ -64,7 +64,7 @@ links: []
 ## 是什麼 · What it is
 
 <figure class="lesson-hero">
-<img src="../assets/117-aima-ch14-temporal-reasoning.png?v=1" alt="ACROBUSTER AIMA Ch14 圖卡：時序機率推理。讓信念隨時間走：一階馬可夫假設把整段歷史壓成當下狀態、感測器假設讓證據只由當下狀態產生。四個推論任務：filtering 算現在、prediction 算未來、smoothing 回頭修過去、Viterbi 找最可能整段路徑。三種實作：HMM 單一離散狀態＋矩陣、Kalman filter 連續線性高斯(雷達/GPS)、DBN＋粒子濾波近似。一句話：時序推理＝把隨時間更新信念變成一條遞迴，是串流代理與狀態追蹤的祖先。" />
+<img src="../assets/117-aima-ch14-temporal-reasoning.png?v=3" alt="ACROBUSTER AIMA Ch14 圖卡：時序機率推理。讓信念隨時間走：一階馬可夫假設把整段歷史壓成當下狀態、感測器假設讓證據只由當下狀態產生。四個推論任務：filtering 算現在、prediction 算未來、smoothing 回頭修過去、Viterbi 找最可能整段路徑。三種實作：HMM 單一離散狀態＋矩陣、Kalman filter 連續線性高斯(雷達/GPS)、DBN＋粒子濾波近似。一句話：時序推理＝把隨時間更新信念變成一條遞迴，是串流代理與狀態追蹤的祖先。" />
 </figure>
 
 <figure class="lesson-hero">
