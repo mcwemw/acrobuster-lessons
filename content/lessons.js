@@ -1384,7 +1384,7 @@ const LESSONS = [
     "title_en": "The Embedded Scheduler: A Coordinator That Only Decides *Who Runs Next* — Algorithm, Preemption, and Context Switch",
     "summary": "我的統整觀點：嵌入式/即時系統的排程器不是「做事的人」，是「協調者」——它自己不執行任何工作，只反覆回答一個問題：現在這顆 CPU 該給誰？一個排程器由三個設計決策定義：①用什麼規則挑（排程演算法：先到先服務 FCFS／最短工作優先 SJF／優先序 priority-based）②挑到之後能不能插隊（搶佔 preemptive vs 非搶佔 non-preemptive）③被換下的人怎麼保存現場（context switch：存／還原一整組暫存器）。關鍵實證：同一組任務，搶佔式讓最高優先任務的反應延遲=0（一到就上），非搶佔式可能讓它等到前一個任務整段跑完——這就是硬即時系統必須搶佔的理由。",
     "summary_en": "My unifying view: an embedded/real-time scheduler is not a worker but a *coordinator* — it executes nothing itself; it just repeatedly answers one question: who gets the CPU now? A scheduler is defined by three design decisions: (1) the rule for picking (algorithm: FCFS / Shortest-Job-First / priority-based); (2) whether a pick may cut in line (preemptive vs non-preemptive); (3) how a displaced task's state is saved (context switch: save/restore a whole register set). The key evidence: for the same task set, preemptive scheduling gives the highest-priority task a response latency of 0 (it runs the instant it arrives), whereas non-preemptive can make it wait for the running task's whole slice — which is exactly why hard-real-time systems must preempt.",
-    "tag": "作業系統"
+    "tag": "嵌入式作業系統"
   },
   {
     "id": "155",
@@ -1393,7 +1393,7 @@ const LESSONS = [
     "title_en": "A Signal Is the OS Doorbell: You Don't Know When It Rings, but You Can Register What to Do When It Does — Plus Three Kinds of Timer",
     "summary": "我的統整觀點：signal 是一種非同步通知——你無法掌握它何時發生，但你知道它發生時該做什麼。於是處理 signal 就拆成三件事：①登記（用 sigaction 把「某個 signal → 某個 handler 函式」綁起來＝catch）②送（用 kill 把某號 signal 送給某個 process）③處理（signal 一到，handler 被叫起來跑）。因為 handler 會「插」進你正在跑的程式，共享變數的更新必須是原子的（宣告成 sig_atomic_t）。timer 則是「自動替你按門鈴」的機制：setitimer 設一次性＋週期，時間到就自動送 signal；三種計時各量不同的「時間」——ITIMER_REAL 量牆上時鐘（送 SIGALRM）、ITIMER_VIRTUAL 只量你自己在 CPU 上跑的時間（送 SIGVTALRM）、ITIMER_PROF 量你自己＋替你做的核心工作（送 SIGPROF）。",
     "summary_en": "My unifying view: a signal is an asynchronous notification — you cannot control *when* it fires, but you know *what* to do when it does. So handling a signal splits into three things: (1) register (bind 'this signal → this handler' with sigaction = catch); (2) send (deliver signal number N to a process with kill); (3) handle (when the signal arrives, the handler is invoked). Because the handler *cuts into* your running program, shared-variable updates must be atomic (declare them sig_atomic_t). A timer is 'ring the doorbell for you automatically': setitimer sets an initial + interval period and sends a signal when it expires; three timers measure different notions of 'time' — ITIMER_REAL counts wall-clock time (sends SIGALRM), ITIMER_VIRTUAL counts only your own on-CPU user time (SIGVTALRM), ITIMER_PROF counts your own plus kernel work done on your behalf (SIGPROF).",
-    "tag": "作業系統"
+    "tag": "嵌入式作業系統"
   },
   {
     "id": "156",
@@ -1402,6 +1402,6 @@ const LESSONS = [
     "title_en": "Two Kinds of Synchronization, Don't Conflate Them: 'Safe Access to a Shared Resource' vs 'Wait Until a State Happens'",
     "summary": "我的統整觀點：很多人把「同步」當成一個東西，其實它分兩類、問的問題不同。①資源同步（resource synchronization）：怕的是多個任務同時讀寫同一份資料造成資料落差，要問的是「我現在能不能安全存取？」——答案靠把讀-改-寫包成一個不可分割的臨界區（critical section），用 mutex 或關中斷來保護。②活動同步（activity synchronization）：怕的不是打架，而是「某個狀態到了沒」，要問的是「可以往下走了嗎？」——例如等一團人到齊才發車；沒到齊的先去等（block），到齊的那一刻才一起喚醒。兩類的共同機制是「臨界區＋等待」，但一個在保護資料、一個在協調時序。關中斷雖能護臨界區，卻會干擾優先序排程，要小心用。",
     "summary_en": "My unifying view: people treat 'synchronization' as one thing, but it splits into two kinds asking different questions. (1) Resource synchronization: the fear is several tasks reading/writing the same data at once causing inconsistency; the question is 'can I access safely right now?' — answered by wrapping read-modify-write into an indivisible critical section, protected by a mutex or by disabling interrupts. (2) Activity synchronization: the fear isn't a clash but 'has a certain state been reached?'; the question is 'may I proceed?' — e.g., a bus departs only when the whole group has arrived; early arrivals block and wait, and all are woken the instant the state is reached. Both share the 'critical section + waiting' machinery, but one protects data while the other coordinates timing. Disabling interrupts guards a critical section but perturbs priority scheduling, so use it with care.",
-    "tag": "作業系統"
+    "tag": "嵌入式作業系統"
   }
 ];

@@ -1,7 +1,7 @@
 ---
 id: "156"
 slug: embedded-two-kinds-synchronization
-tag: 作業系統
+tag: 嵌入式作業系統
 title: "同步有兩種，別搞混：『安全存取共享資源』vs『等某個狀態發生』"
 title_en: "Two Kinds of Synchronization, Don't Conflate Them: 'Safe Access to a Shared Resource' vs 'Wait Until a State Happens'"
 title_short: 兩類同步

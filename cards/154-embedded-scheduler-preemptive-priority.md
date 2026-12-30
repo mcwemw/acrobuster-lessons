@@ -1,7 +1,7 @@
 ---
 id: "154"
 slug: embedded-scheduler-preemptive-priority
-tag: 作業系統
+tag: 嵌入式作業系統
 title: "嵌入式排程器：協調者只決定『誰上場』——排程演算法、搶佔性、Context Switch 三件事"
 title_en: "The Embedded Scheduler: A Coordinator That Only Decides *Who Runs Next* — Algorithm, Preemption, and Context Switch"
 title_short: 嵌入式搶佔式排程

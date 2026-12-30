@@ -1,7 +1,7 @@
 ---
 id: "155"
 slug: embedded-signal-timer
-tag: 作業系統
+tag: 嵌入式作業系統
 title: "Signal 是作業系統的門鈴：不知道何時響，但能事先登記『響時我做什麼』——兼談三種計時鐘"
 title_en: "A Signal Is the OS Doorbell: You Don't Know When It Rings, but You Can Register What to Do When It Does — Plus Three Kinds of Timer"
 title_short: Signal 與三種 Timer
