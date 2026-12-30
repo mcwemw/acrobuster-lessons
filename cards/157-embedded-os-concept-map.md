@@ -172,6 +172,15 @@ links: [154-embedded-scheduler-preemptive-priority, 155-embedded-signal-timer, 1
 | 共享記憶體 自備同步 | 159 | 要最快、又願意自己扛同步時用什麼？ | **IPC 光譜**最快端：零附贈同步，資源同步整碗還你 |
 | 號誌 semaphore | 160 | 互斥和同步底下共用的那塊積木是什麼？ | **原子**：init=1→鎖(互斥)、init=0→信號(同步)；mutex 加擁有權→避免優先序反轉 |
 
+**基礎／應用卡（刻意不畫進主線圖）**——下面這幾張是嵌入式系統的基礎建設與應用模式。它們**沒有畫成上面那張主線 SVG 的節點**，是刻意的：主線圖只畫「插隊是病／不可分割是藥」這條論述，硬塞進去會稀釋主線、讓圖變成「什麼都連什麼」的雜訊。它們改用交叉連結（`[[ ]]`）接回主線，在這張表裡索引：
+
+| 概念 Concept | 卡 | 它回答的問題 | 與主線的關係 |
+|---|---|---|---|
+| 開發模型＋BSP | 161 | host 開發、target 執行，中間怎麼接？ | **基礎**：把「會變的（綁板子的）」隔離在 BSP；跨編譯／image 組裝 |
+| I/O 子系統 | 162 | 怎麼讓「換裝置、app 不動」？ | **基礎**：抽象層＋三張表；CPU 參與度光譜 programmed→interrupt→DMA 接回 155 |
+| 動態記憶體 | 163 | 「還剩很多」為何還 malloc 失敗？ | **基礎**：破碎（external/internal）；heap＋allocation array 互補；pool 用 counting、metadata 用 mutex（接回 160） |
+| 怎麼「等」communication | 164 | 等的時候 CPU 空不空轉？ | **應用**：busy-wait vs select（接回 155 門鈴）；barrier＝semaphore init-0（接回 160/156）；ISR 只能當 producer |
+
 ::: en
 **Concept → which card → the question it answers.** Concepts on the same line each answer a small question: scheduler-as-coordinator (154, "who gets the CPU now?", a source of cutting-in via preemption); preemption (154, "may a more urgent task cut in?", the *disease* — any task can be interrupted mid-run); context switch (154, "how to switch without losing state?", the cost of cutting-in); signal-as-software-interrupt (155, "how to program unpredictable events?", another cutting-in source); handler cut-in (155, "why is async bug-prone?", the *disease*); sig_atomic_t (155, "how not to corrupt a shared variable?", the *cure* at the variable level); resource sync / critical section + mutex (156, "how to access shared data safely?", the *cure* at the code-region level); activity sync / wait + wake (156, "how to wait until a state is ready?", a different class — ordering, not clashing); disabling interrupts (156, "how to block cutting-in in the extreme?", the extreme cure, cost = freezing the scheduler).
 :::
