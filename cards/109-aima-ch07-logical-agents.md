@@ -1151,6 +1151,32 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers ar
 出處 Source：A–C 全為作者（5A10）原創演練；resolution 反駁完備性、CNF 轉換、DPLL 單元傳播、Horn 定句前向鏈結、健全/完備性質為 R&N 3rd ed. §7.5–7.7 標準內容，本節以原創 KB、步驟、題目重述。無真題、無第三方受版權內容。Author-original walkthroughs; resolution refutation-completeness, CNF, DPLL unit propagation, Horn forward chaining, and soundness/completeness are standard R&N §7.5–7.7, restated via an original KB, steps, and problems. No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 消解推理〔medium〕** KB 子句：\(\{\lnot P\lor Q\},\ \{\lnot Q\lor R\},\ \{P\}\)。用消解法（resolution）證明 \(R\)。
+
+<details><summary>參考解</summary>
+
+證 \(R\)：加入否定目標 \(\lnot R\)。消解：\(\{P\}\) 與 \(\{\lnot P\lor Q\}\) → \(\{Q\}\)；\(\{Q\}\) 與 \(\{\lnot Q\lor R\}\) → \(\{R\}\)；\(\{R\}\) 與 \(\{\lnot R\}\) → **空子句 \(\varnothing\)** → 矛盾 → \(KB\models R\)。∎
+</details>
+
+**練習 2 · 邏輯等價〔easy〕** 把 (a) \(P\to Q\)、(b) \(\lnot(P\land Q)\) 各改寫成只含 \(\lnot,\lor,\land\) 的等價式。
+
+<details><summary>參考解</summary>
+
+(a) \(P\to Q\equiv \lnot P\lor Q\)（蘊含消去）。(b) \(\lnot(P\land Q)\equiv \lnot P\lor\lnot Q\)（De Morgan）。這兩條是把句子轉成 CNF（消解法要用）的基本步驟。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1 (resolution):** KB {¬P∨Q},{¬Q∨R},{P}; add ¬R; resolve P+(¬P∨Q)→Q, Q+(¬Q∨R)→R, R+¬R→∅ ⇒ KB⊨R. **P2 (equivalences):** P→Q ≡ ¬P∨Q (implication elimination); ¬(P∧Q) ≡ ¬P∨¬Q (De Morgan) — the basic CNF-conversion moves.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（命題邏輯消解、邏輯等價/De Morgan，R&N Ch07）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 邏輯代理不是「又一種搜尋」，而是**換了代理的骨架**：把「知道什麼」（宣告式 KB）和「怎麼想」（領域無關推論）拆開，只用 TELL／ASK 互動。全章樞紐是一座橋——語義**蘊涵**（在所有模型都真）與語法**推導**（純符號操作）必須靠 **soundness（不說謊）＋completeness（不遺漏）** 對齊。實作兩路：模型檢查（TT／DPLL／WalkSAT）與定理證明（resolution 反證／Horn 鏈結線性）。選法只問一句「**我的 KB 是什麼子句形狀**」。而最值得帶走的一條：**soundness 就是 faithfulness 的祖先**——只說被蘊涵的話，正是今天 RAG 要生成式模型學會的那條紀律。

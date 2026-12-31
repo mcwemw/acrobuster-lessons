@@ -257,6 +257,25 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch4; answers ar
 出處 Source：本節一維地景、接受機率數值、AND-OR 樹、belief/online 演練與題目均為作者（5A10）原創演練；hill-climbing 局部最佳、SA 接受準則 e^(ΔE/T)、AND-OR 搜尋、belief-state、online/LRTA\* 為 R&N 3rd ed. §4.1–4.5 標準內容。無真題、無第三方受版權內容。Author-original landscape, acceptance-probability values, AND-OR tree, and problems; hill-climbing local optima, the SA acceptance rule e^(ΔE/T), AND-OR search, belief states, and online/LRTA\* are standard R&N §4.1–4.5. No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 四皇后 min-conflicts〔medium〕** 4×4 棋盤、每行放一個皇后（每列一隻）。目前各列皇后的「列號」(1-indexed) 為 \([2,2,4,1]\)（即第1列皇后在第2行…）。用 **min-conflicts** 局部搜尋走一步：(a) 現在有幾對衝突？(b) 挑最受衝突的皇后，移到衝突最少的格，給出新狀態與新衝突數。
+
+<details><summary>參考解</summary>
+
+(a) 衝突對：第1列(r2) 與第2列(r2) **同行**；第1列(r2) 與第3列(r4) **對角**（列差2、行差2）→ 共 **2 對**，第1列皇后涉入兩者=最受衝突。(b) 固定其他、試移第1列皇后：r1→2、r2→2、**r3→1**、r4→2 個衝突 → 移到 **row 3**。新狀態 \([3,2,4,1]\)，衝突數 **1**（第1列 r3 與第2列 r2 仍對角）。教學點：min-conflicts 每步把某變量移到**衝突最少**的值，通常幾步內解開 n-queens，但單步不保證歸零（局部搜尋）。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1 (4-queens min-conflicts):** rows-by-column [2,2,4,1]; (a) 2 conflicting pairs (cols 1&2 same row; cols 1&3 on a diagonal), queen 1 is most-conflicted; (b) moving queen 1 to row 3 gives the fewest conflicts → [3,2,4,1] with 1 pair left. Min-conflicts moves a variable to its least-conflicting value each step; usually solves n-queens in a few steps but a single step need not reach zero (local search).
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（n-queens 局部搜尋 / min-conflicts，R&N Ch04）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 Ch4 不是九個新演算法，是把 Ch3 的兩個假設各拆一個：丟掉「記住整條路徑」→ 局部搜尋（Hill/SA/Beam/GA 是同一套範本轉「隨機量×平行數」兩個旋鈕）；丟掉「可觀察＋確定」→ 狀態變 belief state、解變 AND-OR 條件計畫、離線變 online。拿到問題先問「**哪個假設破了**」，方法自己浮出來。

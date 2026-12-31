@@ -1015,6 +1015,23 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>📝 考古題對齊練習 <span class="en">· Past-Exam-Aligned Practice</span></h2>
+      <blockquote><strong>這是原創改寫練習題。</strong> 核心考點對齊 NYCU AI 博士班資格考歷屆<strong>概念</strong>（真題不公開、此處<strong>非真題重現</strong>）；題目與參考解為本站原創。</blockquote>
+      <p><strong>練習 1 · 消解推理〔medium〕</strong> KB 子句：\(\{\lnot P\lor Q\},\ \{\lnot Q\lor R\},\ \{P\}\)。用消解法（resolution）證明 \(R\)。</p>
+<details><summary>參考解</summary>
+
+證 \(R\)：加入否定目標 \(\lnot R\)。消解：\(\{P\}\) 與 \(\{\lnot P\lor Q\}\) → \(\{Q\}\)；\(\{Q\}\) 與 \(\{\lnot Q\lor R\}\) → \(\{R\}\)；\(\{R\}\) 與 \(\{\lnot R\}\) → **空子句 \(\varnothing\)** → 矛盾 → \(KB\models R\)。∎
+</details>
+      <p><strong>練習 2 · 邏輯等價〔easy〕</strong> 把 (a) \(P\to Q\)、(b) \(\lnot(P\land Q)\) 各改寫成只含 \(\lnot,\lor,\land\) 的等價式。</p>
+<details><summary>參考解</summary>
+
+(a) \(P\to Q\equiv \lnot P\lor Q\)（蘊含消去）。(b) \(\lnot(P\land Q)\equiv \lnot P\lor\lnot Q\)（De Morgan）。這兩條是把句子轉成 CNF（消解法要用）的基本步驟。
+</details>
+      <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1 (resolution):</strong> KB {¬P∨Q},{¬Q∨R},{P}; add ¬R; resolve P+(¬P∨Q)→Q, Q+(¬Q∨R)→R, R+¬R→∅ ⇒ KB⊨R. <strong>P2 (equivalences):</strong> P→Q ≡ ¬P∨Q (implication elimination); ¬(P∧Q) ≡ ¬P∨¬Q (De Morgan) — the basic CNF-conversion moves.</p>
+      <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（命題邏輯消解、邏輯等價/De Morgan，R&N Ch07）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>邏輯代理不是「又一種搜尋」，而是<strong>換了代理的骨架</strong>：把「知道什麼」（宣告式 KB）和「怎麼想」（領域無關推論）拆開，只用 TELL／ASK 互動。全章樞紐是一座橋——語義<strong>蘊涵</strong>（在所有模型都真）與語法<strong>推導</strong>（純符號操作）必須靠 <strong>soundness（不說謊）＋completeness（不遺漏）</strong> 對齊。實作兩路：模型檢查（TT／DPLL／WalkSAT）與定理證明（resolution 反證／Horn 鏈結線性）。選法只問一句「<strong>我的 KB 是什麼子句形狀</strong>」。而最值得帶走的一條：<strong>soundness 就是 faithfulness 的祖先</strong>——只說被蘊涵的話，正是今天 RAG 要生成式模型學會的那條紀律。</p>
       <p class="en">A logical agent isn't "another search" — it's a <em>new agent skeleton</em>: separate <em>what it knows</em> (a declarative KB) from <em>how it reasons</em> (domain-independent inference), interacting only via TELL/ASK. The chapter's hinge is a bridge — semantic <strong>entailment</strong> (true in all models) must align with syntactic <strong>derivation</strong> (symbol manipulation) via <strong>soundness</strong> (never lies) + <strong>completeness</strong> (never misses). Two implementations: model checking (TT / DPLL / WalkSAT) and theorem proving (resolution refutation / linear Horn chaining). To choose, ask only "<strong>what clause shape is my KB?</strong>" And the one to keep: <strong>soundness is the ancestor of faithfulness</strong> — asserting only what is entailed is exactly the discipline RAG now asks of generative models.</p>

@@ -445,6 +445,18 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>📝 考古題對齊練習 <span class="en">· Past-Exam-Aligned Practice</span></h2>
+      <blockquote><strong>這是原創改寫練習題。</strong> 核心考點對齊 NYCU AI 博士班資格考歷屆<strong>概念</strong>（真題不公開、此處<strong>非真題重現</strong>）；題目與參考解為本站原創。</blockquote>
+      <p><strong>練習 1 · 命題邏輯 vs 一階邏輯〔easy〕</strong> 兩者表達力差在哪？為什麼「所有學生都及格」用命題邏輯寫不好、用一階邏輯怎麼寫？</p>
+<details><summary>參考解</summary>
+
+**命題邏輯**只有「整句真/假」的原子命題，無法談物件與關係；要表達「所有學生」得為每個學生各寫一條命題（物件多就爆炸）。**一階邏輯**有**物件、謂詞（關係）、量詞**：\(\forall x\,(Student(x)\to Pass(x))\) 一句就涵蓋所有物件。差別＝FOL 多了 \(\forall/\exists\) 與帶參數的謂詞。
+</details>
+      <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1</strong> Propositional logic only has whole-sentence atoms — "all students pass" needs one proposition per student. FOL adds objects, predicates, and quantifiers: ∀x(Student(x)→Pass(x)) captures all objects in one sentence.</p>
+      <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（命題 vs 一階邏輯表達力，R&N Ch08）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>一階邏輯不是「又一種邏輯」，而是<strong>換了本體論承諾</strong>：從只談「事實真假」，升級到談「物件×關係×函數」，於是能<strong>量化</strong>。一旦能量化，<strong>一條公理替代指數多命題</strong>（代價是蘊涵只半可判定）。推論的核心機械是<strong>合一（找 MGU）</strong>，初學鐵律是<strong>∀配⇒、∃配∧</strong>；而知識工程六步的第 3 步「<strong>先決定詞彙再推理</strong>」最值得帶走——它就是今天 <strong>context／schema engineering</strong> 的祖先，合一則是 <strong>variable binding</strong> 的祖先。拿到領域先問一句「<strong>有沒有可量化的物件與關係</strong>」，有就升一階、用量化換重用。</p>
       <p class="en">First-order logic isn't "another logic" — it's a <em>change of ontological commitment</em>: from facts being true/false to objects × relations × functions, so you can <em>quantify</em>. Once you can, <em>one axiom replaces exponentially many propositions</em> (at the price that entailment is only semi-decidable). The core machinery is <em>unification</em> (find the MGU), the beginner's iron rule is <em>∀ with ⇒, ∃ with ∧</em>, and the one to keep from the six-step knowledge-engineering process is step 3 — <em>decide the vocabulary before you reason</em> — the ancestor of today's context/schema engineering, with unification the ancestor of variable binding. Given a domain, ask "are there quantifiable objects and relations?"; if yes, go first-order and trade quantification for reuse.</p>

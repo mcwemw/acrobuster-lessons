@@ -531,6 +531,25 @@ Ch11 的兩個核心動作——**「因子化換免費啟發式」與「HTN 階
 出處 Source：A–D 全為作者（5A10）原創教學建構；PREP 選法論述、三問決策流程圖、萌蝦開攤 STRIPS 演練、兩題白話題解、agent 橋論述皆為作者原創觀點，演算法與鬆弛啟發式（ignore-preconditions / ignore-delete-lists）、STRIPS/HTN、Sussman 異常為 R&N 3rd ed. §10.2–10.4 與 §11.1–11.4 的標準內容。無真題、無第三方受版權內容。Author-original teaching construction; the PREP method-selection argument, the three-question flowchart, the crayfish STRIPS walkthrough, the two plain-language problems, and the agent bridge are the author's original framing, resting on standard R&N §10.2–10.4 / §11.1–11.4 material (STRIPS/HTN, relaxation heuristics, the Sussman anomaly). No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 問題求解 vs 規劃〔easy〕** 兩者都在找「一串動作」，關鍵異同是什麼？
+
+<details><summary>參考解</summary>
+
+**同**：本質都是在狀態空間中搜尋一條從初始到目標的動作序列。**異**：問題求解用**原子/黑盒狀態**＋每題手刻啟發式、目標是黑盒測試；規劃用**因子化狀態（PDDL 流變量）**＋動作 schema，於是能**自動由鬆弛導出啟發式**、**反向回歸**只追相關動作、看出子目標互動。一句話：**規劃＝問題求解＋把狀態與動作因子化**（暴露結構換來這些紅利）。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1** Both search for an action sequence from initial to goal. Difference: problem-solving uses atomic/black-box states + hand-crafted per-problem heuristics and a black-box goal test; planning uses factored states (PDDL fluents) + action schemas, enabling automatic relaxation-derived heuristics, backward regression, and subgoal-interaction detection. In one line: planning = problem-solving + factoring state and actions.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（問題求解 vs 規劃、因子化，R&N Ch11）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 自動規劃不是「又一種搜尋」，而是搜尋＋**把狀態因子化**：把狀態寫成流變量集合、動作寫成可讀 schema（前提/增/刪）、目標寫成明確描述。這一步一次買到三樣：**①鬆弛 schema → 自動導出領域無關啟發式**（h₁ 忽略前提、h₂ 忽略刪除清單，皆可採納）；**②反向回歸** 只追目標相關動作；**③看得見子問題互動**（Sussman 異常：子目標不獨立，非交錯規劃器解不開）。四條線：**古典規劃與 PDDL**（因子化地基）、**前向/後向搜尋＋鬆弛啟發式**（全章槓桿）、**HTN 階層分解**（HLA→精煉）、**信念狀態規劃＋CPM 排程**（不確定與資源）。最該帶走的橋：**HTN 的「高階動作→精煉到基元」就是今天 plan-and-execute／task-decomposition LLM agent 的祖先；鬆弛啟發式就是 agent「離目標多遠」進度訊號的祖先。** 拿到規劃問題先問三句：**能否因子化、目標明不明確、有無分解知識**，方法自己浮出來——而只要能因子化，**啟發式就讓鬆弛自動生，別手刻。**

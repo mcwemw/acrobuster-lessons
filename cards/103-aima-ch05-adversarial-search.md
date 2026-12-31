@@ -249,6 +249,60 @@ MAX 取 `max(4, 5.2) = 5.2` → **選「賭新餌場」**。教學點：expectim
 出處 Source：A–D 全為作者（5A10）原創教學演練；α-β 剪枝、expectiminimax、`O(b^{m/2})` 最佳情況複雜度為 R&N 3rd ed. §5.3 / §5.5 的標準結果，本節以原創賽局樹、數值與萌蝦對局重述。無真題、無第三方受版權內容。Author-original walkthroughs; α-β pruning, expectiminimax, and the `O(b^{m/2})` best-case bound are standard R&N §5.3/§5.5 results, restated via an original tree, numbers, and crayfish duel. No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創，用來自我檢核同一觀念是否掌握。點開〔參考解〕對答案。
+
+**練習 1 · α-β 剪枝逐步〔medium〕** MAX 為根，三個 MIN 子節點 A、B、C，各有三片葉（由左至右）：A=[5, 2, 7]、B=[3, 8, 6]、C=[1, 4, 9]。由左到右做 α-β，問：根值、最佳走步、被剪掉哪些葉？
+
+<details><summary>參考解</summary>
+
+展開 A：葉 5→2→7，MIN(A)=2，根 α=2。展開 B：葉 3（>α 續）、8、6，MIN(B)=3，根 α=3。展開 C：第一片葉=1，此時 C 的上界 \(\le 1 \le \alpha=3\) → **α-cutoff，剪掉 C 的後兩片葉 4、9**。根值 \(=\max(2,3,1)=3\)，**最佳走步 B**。教學點：剪枝發生在「某 MIN 子節點已不可能超過目前 α」時。
+</details>
+
+**練習 2 · 極大極小〔medium〕** MAX 根 → 三個 MIN 子節點，葉為 A=[6, 4, 8]、B=[7, 3, 5]、C=[9, 2, 10]。求根值與最佳走步（純 minimax，不剪枝）。
+
+<details><summary>參考解</summary>
+
+MIN(A)=4、MIN(B)=3、MIN(C)=2 → 根 \(=\max(4,3,2)=4\)，**走 A**。對照練習 1：同樣的樹若排序夠好，α-β 會少看很多葉。
+</details>
+
+**練習 3 · 移動排序與剪枝效率〔hard〕** 分枝因子 \(b=3\)、深度 \(d=2\)（共 9 片葉）。問：α-β 在**最佳排序**下最少看幾片葉？最差排序呢？
+
+<details><summary>參考解</summary>
+
+最佳排序下 α-β 看 \(b^{\lceil d/2\rceil}+b^{\lfloor d/2\rfloor}-1 = 3^1+3^1-1 = 5\) 片（第一個子節點看滿 3 片定出 α，其餘兩個各第一片就被剪）。最差排序＝無剪枝＝**9 片**。教學點：α-β 本身不改答案，但**好的移動排序**能把有效分枝因子從 \(b\) 壓到約 \(\sqrt{b}\)。
+</details>
+
+**練習 4 · 期望極小極大〔medium〕** 含機會節點。MAX 在兩動作間選：動作 X 確定得 \(+4\)；動作 Y 進入機會節點，50% 得 \(+12\)、50% 得 \(-2\)。該選哪個？
+
+<details><summary>參考解</summary>
+
+\(EV(Y)=0.5\times12+0.5\times(-2)=5\)；\(EV(X)=4\)。\(5>4\) → **選 Y**。教學點：機會節點取**期望值**（不是 max/min），這就是 minimax → expectiminimax 的唯一改動。
+</details>
+
+**練習 5 · 深度截斷、評估函數與地平線效應〔hard〕** 一個對局太深、無法搜到終局，於是用深度 \(d\) 截斷 + 評估函數。問：(a) 為何需要評估函數？(b) 什麼是地平線效應？(c) 舉一個固定深度會被騙的例子，並給一個修法。
+
+<details><summary>參考解</summary>
+
+(a) 非終端狀態沒有真實勝負值，**評估函數估計其效用**，讓截斷處能回傳數值。(b) **地平線效應**：一個無法避免的壞事件被「推」到搜尋深度之外 → agent 看不到、誤以為安全。(c) 例：西洋棋中一步能把「必失后」延後到 \(d+1\) 層，截斷在 \(d\) 的 agent 以為沒事。修法：**靜止搜尋（quiescence search）** 對「不安定」局面延伸搜尋，或**迭代加深**。
+</details>
+
+**練習 6 · 觀念辨析〔medium〕** 用一句話各自講清楚：(a) 搜尋演算法的**完備性**、(b) 推理規則的**正確性（soundness）**、(c) **評估函數**在對抗搜尋裡的作用。
+
+<details><summary>參考解</summary>
+
+(a) **完備性**：只要解存在，演算法保證找得到（對抗搜尋裡＝在搜尋範圍內一定找到最佳走步）。(b) **正確性/soundness**：推理規則只會推出**真的成立**的結論（不會無中生有）——對照**完備性**是「所有成立的都推得出」。(c) **評估函數**：把截斷處的非終端局面映成一個效用估計值，是深度受限對抗搜尋的品質關鍵。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction).** Concepts align with recurring NYCU AI qualifying-exam points; questions/answers are this site's originals. **P1 (α-β trace):** root MAX, MIN children A=[5,2,7],B=[3,8,6],C=[1,4,9]; MIN(A)=2→α=2, MIN(B)=3→α=3, C's first leaf 1 ≤ α ⇒ α-cutoff pruning C's 4,9; root=3, best move B. **P2 (minimax):** A=[6,4,8]→4,B=[7,3,5]→3,C=[9,2,10]→2; root=max=4, move A. **P3 (ordering):** best-ordered α-β on b=3,d=2 examines \(3^1+3^1-1=5\) leaves; worst = 9; good ordering drops effective branching toward \(\sqrt b\). **P4 (expectiminimax):** EV(Y)=0.5·12+0.5·(−2)=5 > EV(X)=4 ⇒ Y; chance nodes take expectation. **P5 (depth cutoff):** (a) eval function estimates utility of non-terminal states at the cutoff; (b) horizon effect = an unavoidable bad event pushed just beyond depth d is invisible; (c) e.g. delaying a forced queen loss to d+1; fix with quiescence search / iterative deepening. **P6 (definitions):** completeness = finds a solution if one exists; soundness = inference derives only true conclusions (vs completeness = derives all true ones); evaluation function = maps a non-terminal cutoff state to a utility estimate.
+:::
+
+::: src
+出處 Source：本節練習題與參考解為作者（5A10）原創，核心概念對齊 NYCU AI 資格考歷屆考點；**真題本身未公開、此處非真題重現**。概念標的由本機模型自真題萃取（抽象概念層，不含真題內容），題目由作者依 R&N Ch05（minimax / α-β / expectiminimax / 深度截斷 + 評估函數 / 完備性 · soundness）原創命製。Author-original practice items; concepts align with recurring NYCU AI qualifying-exam points (the past exams themselves are not published and are not reproduced here). No past-exam text, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 Ch5 不是五個新演算法,是一個遞迴（minimax：MAX 取大、MIN 取小）加上「放寬哪個假設」：算不到底→截斷＋EVAL（改答案、付 horizon effect）、想無損省算→α-β（不改答案）、動作隨機→CHANCE 節點取期望值、看不清對手→belief state 上對期望報酬決策。拿到對抗問題先認出 minimax,再問「**哪個假設破了**」,方法自己浮出來。

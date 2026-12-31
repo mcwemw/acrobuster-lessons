@@ -709,6 +709,39 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch6. **Provenan
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch6 ex_1 / ex_2 / ex_9 / ex_11（2026-12-08 閱覽，2026-12-28 核對官方解狀態）；**四題題庫皆有官方作者解 authorsanswer，本卡解已比對、與官方一致**。澳洲三色 18 組／四色 768／二色 0 為 AIMA 官方結果。Questions © aima-exercises (MIT); all four match official authorsanswer.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · CSP 三要素〔medium〕** 一個約束滿足問題由哪三個部分定義？用「地圖著色」當例子寫出來。
+
+<details><summary>參考解</summary>
+
+**變量 Variables**（各區域）、**值域 Domains**（可用顏色，如 {紅,綠,藍}）、**約束 Constraints**（相鄰區域不同色）。地圖著色＝找一組賦值使所有「相鄰≠同色」約束同時成立。
+</details>
+
+**練習 2 · CSP 啟發式〔medium〕** 說明 MRV、Degree、LCV 三個啟發式各在選什麼、目的為何。
+
+<details><summary>參考解</summary>
+
+**MRV（最少剩餘值）**：選剩合法值最少的**變量**先指派（fail-first，及早偵錯）。**Degree（度）**：平手時選**約束到最多未指派變量**的那個（打破 MRV 平手）。**LCV（最少約束值）**：選**值**時挑對鄰居限制最少的值（保留最多後路）。口訣：**選變量要 fail-first，選值要留後路**。
+</details>
+
+**練習 3 · 前向檢查偵測死路〔medium〕** 變量 \(X,Y,Z\) 值域皆 \(\{1,2,3\}\)，約束 \(X<Y<Z\)。指派 \(X=2\) 後做前向檢查(FC)，再指派 \(Y=3\)，會發生什麼？
+
+<details><summary>參考解</summary>
+
+\(X=2\) → FC 由約束 \(X<Y\) 把 \(Y\) 剪成 \(\{3\}\)。指派 \(Y=3\) → FC 由 \(Y<Z\) 要求 \(Z>3\) → \(Z=\varnothing\) **空值域** → **FC 當場偵測到死路、立即回溯**，不必等到全部指派完才失敗。教學點：前向檢查 = 每次指派後把鄰居值域中不相容的值刪掉，提早剪枝。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1** CSP = variables + domains + constraints (map coloring: regions, colors, adjacent≠same). **P2** MRV picks the variable with fewest legal values (fail-first); Degree breaks ties by most constraints on unassigned vars; LCV picks the value ruling out fewest neighbor options. **P3** domains {1,2,3}, X<Y<Z: X=2 → FC prunes Y to {3}; then Y=3 → Z>3 empties Z → forward checking detects the dead-end immediately and backtracks.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（CSP 定義、MRV/Degree/LCV、前向檢查，R&N Ch06）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 CSP 不是「又一種搜尋」,而是**換了表示法**:把狀態從原子黑箱拆成〈變數＋值域＋約束〉。一旦狀態被打開,就拿到 Ch3 沒有的四件武器——約束傳播(AC-3,搜尋前就刪死路)、聰明排序(MRV fail-first＋LCV succeed-first)＋前向檢查、min-conflicts 區域搜尋、利用結構(樹狀 O(n·d²)、cutset 條件化)。拿到問題先問「**狀態能不能 factor**」,能就讓 inference 與 search 交織,別再盲目搜。

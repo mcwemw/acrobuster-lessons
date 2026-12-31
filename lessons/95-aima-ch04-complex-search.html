@@ -193,6 +193,18 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>📝 考古題對齊練習 <span class="en">· Past-Exam-Aligned Practice</span></h2>
+      <blockquote><strong>這是原創改寫練習題。</strong> 核心考點對齊 NYCU AI 博士班資格考歷屆<strong>概念</strong>（真題不公開、此處<strong>非真題重現</strong>）；題目與參考解為本站原創。</blockquote>
+      <p><strong>練習 1 · 四皇后 min-conflicts〔medium〕</strong> 4×4 棋盤、每行放一個皇后（每列一隻）。目前各列皇后的「列號」(1-indexed) 為 \([2,2,4,1]\)（即第1列皇后在第2行…）。用 <strong>min-conflicts</strong> 局部搜尋走一步：(a) 現在有幾對衝突？(b) 挑最受衝突的皇后，移到衝突最少的格，給出新狀態與新衝突數。</p>
+<details><summary>參考解</summary>
+
+(a) 衝突對：第1列(r2) 與第2列(r2) **同行**；第1列(r2) 與第3列(r4) **對角**（列差2、行差2）→ 共 **2 對**，第1列皇后涉入兩者=最受衝突。(b) 固定其他、試移第1列皇后：r1→2、r2→2、**r3→1**、r4→2 個衝突 → 移到 **row 3**。新狀態 \([3,2,4,1]\)，衝突數 **1**（第1列 r3 與第2列 r2 仍對角）。教學點：min-conflicts 每步把某變量移到**衝突最少**的值，通常幾步內解開 n-queens，但單步不保證歸零（局部搜尋）。
+</details>
+      <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1 (4-queens min-conflicts):</strong> rows-by-column [2,2,4,1]; (a) 2 conflicting pairs (cols 1&2 same row; cols 1&3 on a diagonal), queen 1 is most-conflicted; (b) moving queen 1 to row 3 gives the fewest conflicts → [3,2,4,1] with 1 pair left. Min-conflicts moves a variable to its least-conflicting value each step; usually solves n-queens in a few steps but a single step need not reach zero (local search).</p>
+      <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（n-queens 局部搜尋 / min-conflicts，R&N Ch04）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>Ch4 不是九個新演算法，是把 Ch3 的兩個假設各拆一個：丟掉「記住整條路徑」→ 局部搜尋（Hill/SA/Beam/GA 是同一套範本轉「隨機量×平行數」兩個旋鈕）；丟掉「可觀察＋確定」→ 狀態變 belief state、解變 AND-OR 條件計畫、離線變 online。拿到問題先問「<strong>哪個假設破了</strong>」，方法自己浮出來。</p>
       <p class="en">Ch4 isn't nine new algorithms — it's Chapter 3 minus one of two assumptions each: drop "remember the whole path" → local search (Hill/SA/Beam/GA are one template turned by two knobs: randomness × parallelism); drop "observable + deterministic" → states become belief states, solutions become AND-OR contingency plans, offline becomes online. Given a problem, first ask "<strong>which assumption broke</strong>" and the method surfaces itself.</p>

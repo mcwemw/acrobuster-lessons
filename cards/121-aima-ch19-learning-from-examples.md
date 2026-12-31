@@ -286,6 +286,88 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch18; answers a
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch18 ex_7（information-gain 非負）/ ex_14（leave-one-out 多數分類器）；解答依 AIMA 第 18 章概念推導，並已對照題庫**作者官方解**核對：ex_7 官方以 **Lagrange 乘子**證「除非各子集比例相同否則增益>0」，與此處的 **Jensen 凹性**版本等價（證同一結論）；ex_14 與官方解一致。Questions © aima-exercises (MIT); answers cross-checked against the authors' official solutions (ex_7 proved via Lagrange multipliers there; the Jensen-concavity version here is equivalent).
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。這是本章歷屆最高密度考點，共 10 題。
+
+**練習 1 · 參數 vs 非參數〔medium〕** 兩者差在哪？各舉一個模型。
+
+<details><summary>參考解</summary>
+
+**參數模型**：固定數量參數、學完就丟訓練資料（例：線性迴歸、邏輯迴歸）。**非參數模型**：複雜度隨資料增長、預測時要保留資料（例：k-NN、核方法）。權衡：參數省記憶體但受限於假設族；非參數彈性大但要更多資料與計算。
+</details>
+
+**練習 2 · 前饋 vs 循環神經網路〔easy〕** FNN 與 RNN 結構差在哪？各適合什麼資料？
+
+<details><summary>參考解</summary>
+
+**前饋 FNN**：無環、訊號單向流，適合固定維度輸入（表格/影像）。**循環 RNN**：含回路、有隱藏狀態當記憶，適合**序列**（文字、時間序列）。RNN 能把前面時刻的資訊帶到後面。
+</details>
+
+**練習 3 · 邏輯函數做二元分類〔easy〕** sigmoid \(\sigma(z)=\frac1{1+e^{-z}}\)。(a) \(\sigma(0)=\)？(b) 若 \(z=2\)，輸出與（門檻 0.5）分類結果？
+
+<details><summary>參考解</summary>
+
+(a) \(\sigma(0)=1/(1+1)=0.5\)。(b) \(\sigma(2)=1/(1+e^{-2})\approx0.88>0.5\) → **類別 1**。教學點：sigmoid 把實數壓到 \((0,1)\) 當機率，門檻 0.5 對應 \(z=0\)（決策邊界）。
+</details>
+
+**練習 4 · 梯度下降一步〔medium〕** 平方損失 \(L=(wx-y)^2\)，資料 \(x=2,y=3\)，目前 \(w=1\)，學習率 \(\eta=0.1\)。算一步更新後的 \(w\)。
+
+<details><summary>參考解</summary>
+
+\(\hat y=wx=2\)，\(\dfrac{\partial L}{\partial w}=2(wx-y)x=2(2-3)(2)=-4\)。\(w\leftarrow w-\eta\cdot(-4)=1+0.4=\mathbf{1.4}\)。教學點：梯度指向損失上升方向，往**反方向**走才下降。
+</details>
+
+**練習 5 · 決策樹分裂選擇〔medium〕** 一個節點 4 正 4 負。候選分裂 A 把它切成 \([4^+,0^-]\) 與 \([0^+,4^-]\)。用 Gini 計算此分裂的不純度下降。
+
+<details><summary>參考解</summary>
+
+父節點 Gini \(=1-(0.5^2+0.5^2)=0.5\)。分裂 A 的兩子節點都**純**（Gini=0），加權 Gini=0 → **不純度下降 \(=0.5\)**（最大可能）。所以 A 是完美分裂。教學點：決策樹每步選**不純度下降最大**（= 資訊增益最大）的屬性。
+</details>
+
+**練習 6 · 最小二乘法〔medium〕** 三點 \((0,1),(1,2),(2,2)\)，用最小二乘擬合 \(y=ax+b\)，求 \(a,b\)。
+
+<details><summary>參考解</summary>
+
+\(\bar x=1,\bar y=5/3\)。\(a=\dfrac{\sum(x-\bar x)(y-\bar y)}{\sum(x-\bar x)^2}=\dfrac{1}{2}=0.5\)；\(b=\bar y-a\bar x=5/3-0.5=\mathbf{7/6}\approx1.17\)。擬合線 \(y=0.5x+1.17\)。教學點：最小二乘＝最小化殘差平方和，閉式解就是上面兩式。
+</details>
+
+**練習 7 · 為何用梯度下降求係數〔medium〕** 線性迴歸有閉式解（正規方程），為什麼實務上常改用梯度下降？
+
+<details><summary>參考解</summary>
+
+正規方程要解 \((X^\top X)^{-1}\)，當特徵數很大時**矩陣求逆 \(O(d^3)\) 太貴**、甚至不可逆；資料量巨大時也放不進記憶體。**梯度下降**（尤其 SGD）每步只用一批資料、\(O(d)\)/步，可擴展、也適用無閉式解的模型（如神經網路）。
+</details>
+
+**練習 8 · 正則化〔medium〕** L1 與 L2 正則化各自加什麼懲罰、各有什麼效果？為何能抑制過擬合？
+
+<details><summary>參考解</summary>
+
+**L2（Ridge）**：加 \(\lambda\sum w_i^2\) → 權重整體**縮小**（平滑）。**L1（Lasso）**：加 \(\lambda\sum|w_i|\) → 把部分權重壓成**剛好 0**（稀疏、自動選特徵）。都藉由懲罰大權重**限制模型複雜度** → 降低對訓練雜訊的敏感 → 抑制過擬合。\(\lambda\) 越大正則化越強。
+</details>
+
+**練習 9 · 偏差–方差〔medium〕** 解釋偏差與方差，並說明「欠擬合/過擬合」各對應哪個偏高。
+
+<details><summary>參考解</summary>
+
+**偏差 bias**：模型假設太簡單、系統性偏離真值 → **高偏差＝欠擬合**（訓練/測試都差）。**方差 variance**：模型對訓練資料太敏感、換一組資料就大變 → **高方差＝過擬合**（訓練好、測試差）。總誤差 ≈ 偏差² + 方差 + 不可約雜訊；要在兩者間權衡（模型複雜度的旋鈕）。
+</details>
+
+**練習 10 · 資訊增益 / Gini〔easy〕** 一個節點 3 正 1 負。算它的 (a) Gini 不純度、(b) 熵（entropy, 以 2 為底）。
+
+<details><summary>參考解</summary>
+
+\(p_+=3/4,\ p_-=1/4\)。(a) Gini \(=1-(0.75^2+0.25^2)=1-(0.5625+0.0625)=\mathbf{0.375}\)。(b) 熵 \(=-0.75\log_2 0.75-0.25\log_2 0.25\approx-0.75(-0.415)-0.25(-2)=0.311+0.5=\mathbf{0.811}\) bit。教學點：兩者都在機率 0.5 時最大、純節點時為 0；決策樹用「分裂前後的下降」當屬性選擇準則。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction) — Ch19, 10 items. P1** parametric (fixed params, e.g. linear/logistic regression) vs non-parametric (grows with data, e.g. k-NN). **P2** feedforward (acyclic, fixed-size input) vs recurrent (loops/hidden-state memory, sequences). **P3** σ(0)=0.5; σ(2)≈0.88>0.5→class 1. **P4** L=(wx−y)², x=2,y=3,w=1,η=0.1: ∂L/∂w=2(2−3)(2)=−4, w←1.4. **P5** parent Gini=0.5, split A pure → weighted Gini 0, impurity drop 0.5. **P6** least squares on (0,1),(1,2),(2,2): a=0.5, b=7/6≈1.17. **P7** normal equation needs O(d³) inverse (costly/unstable for large d), GD/SGD is O(d)/step, scalable, works where no closed form (NNs). **P8** L2 shrinks weights, L1 drives some to exactly 0 (sparse/feature-select); both cap complexity → curb overfitting. **P9** high bias=underfit, high variance=overfit; total err≈bias²+variance+noise. **P10** node 3+/1−: Gini=1−(0.5625+0.0625)=0.375; entropy=−0.75log₂0.75−0.25log₂0.25≈0.811 bit.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（參數/非參數、FNN/RNN、logistic、梯度下降、決策樹分裂、最小二乘、正則化、偏差方差、資訊增益/Gini，R&N Ch19–20 學習章）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 從範例學習不是「又一種推理」，而是把 AI 從「**人把知識寫進系統**」翻轉成「**系統自己從資料學出知識**」。三件事最該帶走：①**監督式學習的目標是泛化，不是背訓練集**——在沒碰過的資料上準才算數。②**偏差–變異權衡**是核心張力：太簡單欠擬合（高偏差）、太複雜過擬合（高變異），奧坎剃刀教你「同樣能解釋就選簡單」，交叉驗證幫你在沒碰過的資料上挑複雜度。③**決策樹用資訊增益**（切前熵 − 切後加權熵）貪婪選屬性，增益＞0 保證往更純推進（除非屬性分不開類別）；其餘工具——梯度下降學權重、k-近鄰看鄰居投票、集成/boosting 把弱學習器湊強——都是為同一個目標服務。這章是所有機器學習、深度學習、LLM 的共同起點，而它最該留下的警覺是：**模型是真的學到規律，還是只是背了資料裡的捷徑？** 泛化，才是這門學問真正的敵人。

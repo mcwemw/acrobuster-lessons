@@ -421,6 +421,18 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>📝 考古題對齊練習 <span class="en">· Past-Exam-Aligned Practice</span></h2>
+      <blockquote><strong>這是原創改寫練習題。</strong> 核心考點對齊 NYCU AI 博士班資格考歷屆<strong>概念</strong>（真題不公開、此處<strong>非真題重現</strong>）；題目與參考解為本站原創。</blockquote>
+      <p><strong>練習 1 · 問題求解 vs 規劃〔easy〕</strong> 兩者都在找「一串動作」，關鍵異同是什麼？</p>
+<details><summary>參考解</summary>
+
+**同**：本質都是在狀態空間中搜尋一條從初始到目標的動作序列。**異**：問題求解用**原子/黑盒狀態**＋每題手刻啟發式、目標是黑盒測試；規劃用**因子化狀態（PDDL 流變量）**＋動作 schema，於是能**自動由鬆弛導出啟發式**、**反向回歸**只追相關動作、看出子目標互動。一句話：**規劃＝問題求解＋把狀態與動作因子化**（暴露結構換來這些紅利）。
+</details>
+      <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1</strong> Both search for an action sequence from initial to goal. Difference: problem-solving uses atomic/black-box states + hand-crafted per-problem heuristics and a black-box goal test; planning uses factored states (PDDL fluents) + action schemas, enabling automatic relaxation-derived heuristics, backward regression, and subgoal-interaction detection. In one line: planning = problem-solving + factoring state and actions.</p>
+      <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（問題求解 vs 規劃、因子化，R&N Ch11）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>自動規劃不是「又一種搜尋」，而是搜尋＋<strong>把狀態因子化</strong>：把狀態寫成流變量集合、動作寫成可讀 schema（前提/增/刪）、目標寫成明確描述。這一步一次買到三樣：<strong>①鬆弛 schema → 自動導出領域無關啟發式</strong>（h₁ 忽略前提、h₂ 忽略刪除清單，皆可採納）；<strong>②反向回歸</strong> 只追目標相關動作；<strong>③看得見子問題互動</strong>（Sussman 異常：子目標不獨立，非交錯規劃器解不開）。四條線：<strong>古典規劃與 PDDL</strong>（因子化地基）、<strong>前向/後向搜尋＋鬆弛啟發式</strong>（全章槓桿）、<strong>HTN 階層分解</strong>（HLA→精煉）、<strong>信念狀態規劃＋CPM 排程</strong>（不確定與資源）。最該帶走的橋：<strong>HTN 的「高階動作→精煉到基元」就是今天 plan-and-execute／task-decomposition LLM agent 的祖先；鬆弛啟發式就是 agent「離目標多遠」進度訊號的祖先。</strong> 拿到規劃問題先問三句：<strong>能否因子化、目標明不明確、有無分解知識</strong>，方法自己浮出來——而只要能因子化，<strong>啟發式就讓鬆弛自動生，別手刻。</strong></p>
       <p class="en">Automated planning isn't "another search" — it's search plus <em>factoring the state</em>: write the state as a set of fluents, actions as readable schemas (precond/add/delete), and the goal as an explicit description. That one step buys three things: <em>(1) relax the schema → auto-derive domain-independent heuristics</em> (h₁ ignore-preconditions, h₂ ignore-delete-lists, both admissible); <em>(2) backward regression</em> chasing only goal-relevant actions; <em>(3) visible subgoal interaction</em> (the Sussman anomaly: subgoals aren't independent, and noninterleaved planners can't solve it). Four threads: <em>classical planning & PDDL</em> (the factored foundation), <em>forward/backward search + relaxed heuristics</em> (the chapter's lever), <em>HTN hierarchical decomposition</em> (HLA→refinement), and <em>belief-state planning + CPM scheduling</em> (uncertainty and resources). The bridge to keep: <em>HTN's "high-level action → refine to primitives" is the ancestor of today's plan-and-execute / task-decomposition LLM agents, and relaxed heuristics are the ancestor of an agent's "how far from the goal" progress signal.</em> Given a planning problem, ask three questions — <em>factorable, explicit goal, decomposition knowledge?</em> — and the method surfaces; and whenever you <em>can</em> factor, <em>let relaxation generate the heuristic — don't hand-tune it.</em></p>

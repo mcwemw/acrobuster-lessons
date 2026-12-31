@@ -273,6 +273,38 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>📝 考古題對齊練習 <span class="en">· Past-Exam-Aligned Practice</span></h2>
+      <blockquote><strong>這是原創改寫練習題。</strong> 核心考點對齊 NYCU AI 博士班資格考歷屆<strong>概念</strong>（真題不公開、此處<strong>非真題重現</strong>）；題目與參考解為本站原創。</blockquote>
+      <p><strong>練習 1 · 策略與 Q 函數〔medium〕</strong> 說明 (a) 策略 \(\pi\)、(b) 動作價值 \(Q^\pi(s,a)\) 各是什麼；(c) 最優策略與 \(Q^*\) 的關係式。</p>
+<details><summary>參考解</summary>
+
+(a) **策略 \(\pi\)**：從狀態到動作（或動作機率）的映射 \(\pi(s)\)。(b) **\(Q^\pi(s,a)\)**：在 \(s\) 執行 \(a\)、其後遵循 \(\pi\) 的期望累積（折扣）報酬。(c) **\(\pi^*(s)=\arg\max_a Q^*(s,a)\)**——拿到最優 \(Q^*\) 就能直接貪婪地讀出最優策略。
+</details>
+      <p><strong>練習 2 · 策略的定義〔easy〕</strong> 確定性策略與隨機策略差在哪？各舉一例。</p>
+<details><summary>參考解</summary>
+
+**確定性**：每個狀態對一個固定動作，\(\pi(s)=a\)（例：紅燈就停）。**隨機**：給出動作機率分布，\(\pi(a\mid s)\)（例：ε-greedy 以 \(1-\varepsilon\) 選最佳、\(\varepsilon\) 隨機探索）。探索時需要隨機性。
+</details>
+      <p><strong>練習 3 · Q-learning 更新式〔medium〕</strong> 更新式 \(Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]\)。(a) 解釋 \(\alpha,\gamma,r\) 與中括號內的量；(b) 設 \(\alpha=0.5,\gamma=0.9,Q(s,a)=2,r=1,\max_{a'}Q(s',a')=4\)，算更新後的 \(Q(s,a)\)。</p>
+<details><summary>參考解</summary>
+
+(a) \(\alpha\)=學習率；\(\gamma\)=折扣因子；\(r\)=即時報酬；中括號＝**TD 誤差**（目標 \(r+\gamma\max Q(s',\cdot)\) 減現值）。(b) 目標 \(=1+0.9\times4=4.6\)；TD 誤差 \(=4.6-2=2.6\)；新值 \(=2+0.5\times2.6=\mathbf{3.3}\)。教學點：Q-learning 是 **off-policy**（用 \(\max\)，不管實際怎麼走）。
+</details>
+      <p><strong>練習 4 · 三個定義〔easy〕</strong> 一句話各自定義：監督學習、強化學習、過擬合（overfitting）。</p>
+<details><summary>參考解</summary>
+
+**監督學習**：從「輸入–正確標籤」配對學映射。**強化學習**：靠與環境互動得到的**報酬訊號**學策略（無逐例標籤）。**過擬合**：模型把訓練資料的雜訊也記下來 → 訓練表現好但**泛化差**。
+</details>
+      <p><strong>練習 5 · RL 組件〔easy〕</strong> 列出強化學習問題的基本組件並各一句說明。</p>
+<details><summary>參考解</summary>
+
+**agent**（決策者）、**environment**（互動對象）、**state \(s\)**（處境）、**action \(a\)**（可做的事）、**reward \(r\)**（回饋訊號）、**policy \(\pi\)**（怎麼選動作）、**value/Q 函數**（長期好壞的估計）。常再加 **折扣因子 \(\gamma\)** 權衡近利與遠利。
+</details>
+      <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1:</strong> π = state→action map; Q^π(s,a)=expected discounted return taking a then following π; π<em>(s)=argmax_a Q</em>(s,a). <strong>P2:</strong> deterministic π(s)=a vs stochastic π(a|s) (e.g. ε-greedy). <strong>P3:</strong> α learning rate, γ discount, r immediate reward, bracket = TD error; with α=0.5,γ=0.9,Q=2,r=1,maxQ'=4: target=4.6, new Q=2+0.5·2.6=3.3; Q-learning is off-policy (uses max). <strong>P4:</strong> supervised = learn from input–label pairs; RL = learn a policy from reward via interaction; overfitting = fitting training noise → poor generalization. <strong>P5:</strong> agent, environment, state, action, reward, policy, value/Q function (+ discount γ).</p>
+      <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（策略/Q 函數、Q-learning 更新與 TD 誤差、監督 vs RL、overfitting、RL 組件，R&N Ch23）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>強化學習是全書從「被告知」走到「自己試出來」的一步：Ch17 給你地圖（T、R 已知）就能規劃出最優策略，Ch21 把地圖收走——代理只有一個<strong>獎勵訊號</strong>，得邊走邊學。<strong>被動 RL</strong>（策略固定、學效用 Uᵖ）三法沿「要不要學模型」排開：直接估計（最慢）、ADP（學模型解 Bellman，最快最貴）、<strong>TD</strong>（`δ=R+γU(s′)−U(s)`，model-free、一步後繼，是所有 model-free 法的種子）。<strong>主動 RL</strong>（學最優策略）要面對<strong>探索 vs 利用</strong>：<strong>Q-learning</strong>（off-policy、大膽學最短）vs <strong>SARSA</strong>（on-policy、謹慎含自己的失誤）；再用<strong>函數近似</strong>與<strong>策略搜尋</strong>擴到大問題。最該帶走的三條橋：<strong>獎勵＝你寫下的規格</strong>（reward hacking＝指標設計寫歪，優化越好越危險）、<strong>TD bootstrapping＝從自己的估計學</strong>（和 faithfulness 的自我增強同源，δ 又是多巴胺預測誤差）、<strong>off-policy＝評估一個你沒在跑的策略</strong>（離線評測的雛形）。</p>
       <p class="en">RL is the step from <em>being told</em> to <em>figuring it out</em>: Ch17 gave the map (known T, R) to plan the optimal policy; Ch21 removes it — the agent has only a <em>reward signal</em> and learns as it goes. <em>Passive RL</em> (fixed policy, learn Uᵖ) spans a "learn a model?" spectrum: direct estimation (slowest), ADP (learn a model, solve Bellman — fastest, costliest), and <em>TD</em> (`δ=R+γU(s′)−U(s)`, model-free, one successor — the seed of all model-free methods). <em>Active RL</em> (learn the optimal policy) faces <em>exploration vs exploitation</em>: <em>Q-learning</em> (off-policy, boldly learns the shortest path) vs <em>SARSA</em> (on-policy, cautiously includes its own slips); then <em>function approximation</em> and <em>policy search</em> scale it up. Three bridges to keep: <em>reward = the spec you wrote</em> (reward hacking = a mis-specified metric that's more dangerous the better it's optimized), <em>TD bootstrapping = learning from your own estimate</em> (same family as faithfulness's self-reinforcement; δ is also the dopamine prediction error), and <em>off-policy = evaluating a policy you aren't running</em> (the seed of offline evaluation).</p>

@@ -436,6 +436,25 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch16; answers a
 出處 Source：題目 aimacode/aima-exercises（MIT）3rd-ed Ch16（`16-Making-Simple-Decisions`）ex_15 / ex_16（＝本卡 16.15 / 16.16；2026-12-28 核對官方解狀態）。**ex_16（Alex 兩賽局）題庫有官方作者解 authorsanswer，本卡凹性歸約 U(50) > ½U(100)+½U(0) → risk averse 與官方一致**；**ex_15（指數效用）題庫僅有社群解（無官方）**，本卡 R ≈ $152（u⁵−2u+1=0 在 (0,1) 的根 ≈ 0.518）為作者自行推導。Questions © aima-exercises (MIT); ex_16 matches the official authorsanswer, ex_15 is community-only (author's own derivation).
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 性能度量 vs 效用函數〔easy〕** 兩者差在哪？彼此關係為何？
+
+<details><summary>參考解</summary>
+
+**性能度量 performance measure**：**外部、設計者**用來評斷 agent 行為好壞的客觀標準（例：吸塵器清了幾格）。**效用函數 utility function**：**agent 內部**對結果/狀態的數值偏好，驅動它在不確定下做選擇（**最大化期望效用 EU**）。關係：好的設計要讓 agent 的效用函數**對齊**外部性能度量，agent 追求自己的效用時才會表現好；兩者錯位就是獎勵設計失敗。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1** Performance measure = the designer's external, objective criterion for judging the agent's behavior. Utility function = the agent's internal numeric preference over outcomes, driving choice under uncertainty (expected-utility maximization). They should be aligned: an agent maximizing its utility performs well only if that utility tracks the external performance measure; misalignment is reward-design failure.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（性能度量 vs 效用函數、期望效用，R&N Ch15/決策）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 做決策不是「又一種推理」，而是把前面所有「信念」**接到行動**：理性的定義就是**最大期望效用（MEU）**——機率（世界可能怎樣）乘上效用（我多想要）取期望，選最大的行動。三件事最該帶走：①**效用函數不是硬塞的**，只要偏好自洽（六公理）它就**必然存在**，否則會被 money pump 抽乾；②**對錢的效用凹就是怕風險**，確定等價與期望金額的差＝你願付的風險溢酬，保險與分散投資全建在這；③**情報的價值（VOI）＝它讓你改變決定多賺的期望效用**，不改變決定就一文不值。這把尺——MEU 挑行動、VOI 決定要不要先查——正是今天 RL 獎勵設計、agent 工具選擇、以及「要不要多檢索一次」背後的同一套理性。

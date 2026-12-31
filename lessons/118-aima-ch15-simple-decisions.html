@@ -388,6 +388,18 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>📝 考古題對齊練習 <span class="en">· Past-Exam-Aligned Practice</span></h2>
+      <blockquote><strong>這是原創改寫練習題。</strong> 核心考點對齊 NYCU AI 博士班資格考歷屆<strong>概念</strong>（真題不公開、此處<strong>非真題重現</strong>）；題目與參考解為本站原創。</blockquote>
+      <p><strong>練習 1 · 性能度量 vs 效用函數〔easy〕</strong> 兩者差在哪？彼此關係為何？</p>
+<details><summary>參考解</summary>
+
+**性能度量 performance measure**：**外部、設計者**用來評斷 agent 行為好壞的客觀標準（例：吸塵器清了幾格）。**效用函數 utility function**：**agent 內部**對結果/狀態的數值偏好，驅動它在不確定下做選擇（**最大化期望效用 EU**）。關係：好的設計要讓 agent 的效用函數**對齊**外部性能度量，agent 追求自己的效用時才會表現好；兩者錯位就是獎勵設計失敗。
+</details>
+      <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1</strong> Performance measure = the designer's external, objective criterion for judging the agent's behavior. Utility function = the agent's internal numeric preference over outcomes, driving choice under uncertainty (expected-utility maximization). They should be aligned: an agent maximizing its utility performs well only if that utility tracks the external performance measure; misalignment is reward-design failure.</p>
+      <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（性能度量 vs 效用函數、期望效用，R&N Ch15/決策）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>做決策不是「又一種推理」，而是把前面所有「信念」<strong>接到行動</strong>：理性的定義就是<strong>最大期望效用（MEU）</strong>——機率（世界可能怎樣）乘上效用（我多想要）取期望，選最大的行動。三件事最該帶走：①<strong>效用函數不是硬塞的</strong>，只要偏好自洽（六公理）它就<strong>必然存在</strong>，否則會被 money pump 抽乾；②<strong>對錢的效用凹就是怕風險</strong>，確定等價與期望金額的差＝你願付的風險溢酬，保險與分散投資全建在這；③<strong>情報的價值（VOI）＝它讓你改變決定多賺的期望效用</strong>，不改變決定就一文不值。這把尺——MEU 挑行動、VOI 決定要不要先查——正是今天 RL 獎勵設計、agent 工具選擇、以及「要不要多檢索一次」背後的同一套理性。</p>
       <p class="en">Decision-making isn't "another kind of reasoning" — it <em>wires all prior belief to action</em>: rationality is defined as Maximum Expected Utility (MEU) — probability (how the world might be) times utility (how much I want it), take the expectation, pick the max action. Three things to keep: (1) a utility function isn't imposed — it <em>must exist</em> once preferences are self-consistent (six axioms), else a money pump drains you; (2) concave utility for money <em>is</em> risk aversion, and the gap between the certainty equivalent and the expected amount is the risk premium you'll pay — the basis of insurance and diversification; (3) the Value of Information = the extra expected utility it brings by <em>changing your decision</em>, and info that changes nothing is worthless. This ruler — MEU to pick actions, VOI to decide whether to gather info first — is the same rationality behind today's RL reward design, agent tool choice, and "should I retrieve once more?"</p>

@@ -512,6 +512,25 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch8; answers ar
 出處 Source：A–C 全為作者（5A10）原創演練；FOL 語法/語義、∀配⇒·∃配∧、量詞巢狀順序、unification/MGU、occurs-check 為 R&N 3rd ed. §8.2 標準內容，本節以原創萌蝦句子與題目重述。無真題、無第三方受版權內容。Author-original drills; FOL syntax/semantics, the ∀/⇒ · ∃/∧ pairing, quantifier nesting order, unification/MGU, and the occurs-check are standard R&N §8.2, restated with original crayfish sentences and problems. No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 命題邏輯 vs 一階邏輯〔easy〕** 兩者表達力差在哪？為什麼「所有學生都及格」用命題邏輯寫不好、用一階邏輯怎麼寫？
+
+<details><summary>參考解</summary>
+
+**命題邏輯**只有「整句真/假」的原子命題，無法談物件與關係；要表達「所有學生」得為每個學生各寫一條命題（物件多就爆炸）。**一階邏輯**有**物件、謂詞（關係）、量詞**：\(\forall x\,(Student(x)\to Pass(x))\) 一句就涵蓋所有物件。差別＝FOL 多了 \(\forall/\exists\) 與帶參數的謂詞。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1** Propositional logic only has whole-sentence atoms — "all students pass" needs one proposition per student. FOL adds objects, predicates, and quantifiers: ∀x(Student(x)→Pass(x)) captures all objects in one sentence.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（命題 vs 一階邏輯表達力，R&N Ch08）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 一階邏輯不是「又一種邏輯」，而是**換了本體論承諾**：從只談「事實真假」，升級到談「物件×關係×函數」，於是能**量化**。一旦能量化，**一條公理替代指數多命題**（代價是蘊涵只半可判定）。推論的核心機械是**合一（找 MGU）**，初學鐵律是**∀配⇒、∃配∧**；而知識工程六步的第 3 步「**先決定詞彙再推理**」最值得帶走——它就是今天 **context／schema engineering** 的祖先，合一則是 **variable binding** 的祖先。拿到領域先問一句「**有沒有可量化的物件與關係**」，有就升一階、用量化換重用。

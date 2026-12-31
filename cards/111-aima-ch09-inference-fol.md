@@ -488,6 +488,25 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch9; answers ar
 出處 Source：A–C 全為作者（5A10）原創演練；CNF 轉換、Skolem 化、standardize apart、合一、GMP、resolution 反駁完備、前向鏈結/Datalog、命題化 vs lifting、Herbrand 宇宙為 R&N 3rd ed. §9.2–9.5 標準內容，本節以原創萌蝦 KB、步驟、題目重述。無真題、無第三方受版權內容。Author-original walkthroughs; CNF, Skolemization, standardizing apart, unification, GMP, resolution refutation-completeness, forward chaining/Datalog, and propositionalization-vs-lifting are standard R&N §9.2–9.5, restated via an original crayfish KB, steps, and problems. No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 演繹推理與蘊涵〔medium〕** (a) 什麼叫 \(KB\models\alpha\)（蘊涵）？(b) 用 Modus Ponens 從「所有人都會死」「蘇格拉底是人」推出什麼？(c) 演繹與歸納的關鍵差別？
+
+<details><summary>參考解</summary>
+
+(a) \(KB\models\alpha\)：**在所有使 KB 為真的模型裡 \(\alpha\) 也必為真**（語意蘊涵）。(b) \(\forall x(Human(x)\to Mortal(x))\) 配 \(Human(Socrates)\)，以 \(\{x/Socrates\}\) 合一 + MP → \(Mortal(Socrates)\)。(c) **演繹**：前提真則結論**必然**真（保真）；**歸納**：由例子推一般規律，結論**只是可能**真（可被新例推翻）。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1** (a) KB⊨α means α is true in every model where KB is true (semantic entailment). (b) ∀x(Human(x)→Mortal(x)) + Human(Socrates), unify {x/Socrates}, Modus Ponens ⇒ Mortal(Socrates). (c) Deduction is truth-preserving (premises true ⇒ conclusion necessarily true); induction generalizes from examples (conclusion only probable, defeasible).
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（蘊涵、Modus Ponens/合一、演繹 vs 歸納，R&N Ch09）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 一階推論不是「又學一套規則」，而是解一個**代價**：Ch8 讓你寫出量化知識（`∀`／`∃`），Ch9 面對「`∀x` 其實是無窮多實例」。笨辦法是**命題化**（全攤成命題），但有函數符號就攤不完；全章的鑰匙是**提升（lifting）**——**保留變數、用合一只綁證明需要的那一步**，廣義 Modus Ponens 就是它的一次心跳。由此長出**前向（資料驅動／Datalog）、後向（目標驅動／Prolog）、解消反駁（否定目標→化 CNF→推出空子句 ⊥）** 三台引擎；代價始終在：蘊涵**只半可判定**。最該帶走的兩條橋：**lifting＝lazy／on-demand binding**（別把整個 KB ground 出來，只綁需要的——RAG retrieve-top-k 的祖先），**解消反駁＝「反證找 ⊥」**（別急著確認它對，去找能打死它的矛盾——X-driven 驗證的祖先）。拿到推論任務先問三句：**資料 vs 目標、全部 vs 單一、終止 vs 完備**，引擎自己浮出來。

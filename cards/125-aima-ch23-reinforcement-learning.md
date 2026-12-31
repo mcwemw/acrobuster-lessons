@@ -306,6 +306,53 @@ Q-learning 以機率 1 收斂到 `Q*`，需要兩個條件：
 出處 Source：A/B/C/D 全為作者（5A10）原創教學建構，數值與推導基於 R&N 3rd ed. §21.2–21.4 的標準演算法與結果；potential-based shaping 的政策不變性為 Ng, Harada & Russell (1999) 的標準定理，本卡以原創例題重述。無真題、無第三方受版權內容。Author-original teaching construction; numerics/derivations rest on standard algorithms in R&N §21.2–21.4; the policy-invariance of potential-based shaping is the standard Ng–Harada–Russell (1999) result, restated via an original problem. No past-exam items, no third-party copyrighted content.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · 策略與 Q 函數〔medium〕** 說明 (a) 策略 \(\pi\)、(b) 動作價值 \(Q^\pi(s,a)\) 各是什麼；(c) 最優策略與 \(Q^*\) 的關係式。
+
+<details><summary>參考解</summary>
+
+(a) **策略 \(\pi\)**：從狀態到動作（或動作機率）的映射 \(\pi(s)\)。(b) **\(Q^\pi(s,a)\)**：在 \(s\) 執行 \(a\)、其後遵循 \(\pi\) 的期望累積（折扣）報酬。(c) **\(\pi^*(s)=\arg\max_a Q^*(s,a)\)**——拿到最優 \(Q^*\) 就能直接貪婪地讀出最優策略。
+</details>
+
+**練習 2 · 策略的定義〔easy〕** 確定性策略與隨機策略差在哪？各舉一例。
+
+<details><summary>參考解</summary>
+
+**確定性**：每個狀態對一個固定動作，\(\pi(s)=a\)（例：紅燈就停）。**隨機**：給出動作機率分布，\(\pi(a\mid s)\)（例：ε-greedy 以 \(1-\varepsilon\) 選最佳、\(\varepsilon\) 隨機探索）。探索時需要隨機性。
+</details>
+
+**練習 3 · Q-learning 更新式〔medium〕** 更新式 \(Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]\)。(a) 解釋 \(\alpha,\gamma,r\) 與中括號內的量；(b) 設 \(\alpha=0.5,\gamma=0.9,Q(s,a)=2,r=1,\max_{a'}Q(s',a')=4\)，算更新後的 \(Q(s,a)\)。
+
+<details><summary>參考解</summary>
+
+(a) \(\alpha\)=學習率；\(\gamma\)=折扣因子；\(r\)=即時報酬；中括號＝**TD 誤差**（目標 \(r+\gamma\max Q(s',\cdot)\) 減現值）。(b) 目標 \(=1+0.9\times4=4.6\)；TD 誤差 \(=4.6-2=2.6\)；新值 \(=2+0.5\times2.6=\mathbf{3.3}\)。教學點：Q-learning 是 **off-policy**（用 \(\max\)，不管實際怎麼走）。
+</details>
+
+**練習 4 · 三個定義〔easy〕** 一句話各自定義：監督學習、強化學習、過擬合（overfitting）。
+
+<details><summary>參考解</summary>
+
+**監督學習**：從「輸入–正確標籤」配對學映射。**強化學習**：靠與環境互動得到的**報酬訊號**學策略（無逐例標籤）。**過擬合**：模型把訓練資料的雜訊也記下來 → 訓練表現好但**泛化差**。
+</details>
+
+**練習 5 · RL 組件〔easy〕** 列出強化學習問題的基本組件並各一句說明。
+
+<details><summary>參考解</summary>
+
+**agent**（決策者）、**environment**（互動對象）、**state \(s\)**（處境）、**action \(a\)**（可做的事）、**reward \(r\)**（回饋訊號）、**policy \(\pi\)**（怎麼選動作）、**value/Q 函數**（長期好壞的估計）。常再加 **折扣因子 \(\gamma\)** 權衡近利與遠利。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1:** π = state→action map; Q^π(s,a)=expected discounted return taking a then following π; π*(s)=argmax_a Q*(s,a). **P2:** deterministic π(s)=a vs stochastic π(a|s) (e.g. ε-greedy). **P3:** α learning rate, γ discount, r immediate reward, bracket = TD error; with α=0.5,γ=0.9,Q=2,r=1,maxQ'=4: target=4.6, new Q=2+0.5·2.6=3.3; Q-learning is off-policy (uses max). **P4:** supervised = learn from input–label pairs; RL = learn a policy from reward via interaction; overfitting = fitting training noise → poor generalization. **P5:** agent, environment, state, action, reward, policy, value/Q function (+ discount γ).
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（策略/Q 函數、Q-learning 更新與 TD 誤差、監督 vs RL、overfitting、RL 組件，R&N Ch23）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 強化學習是全書從「被告知」走到「自己試出來」的一步：Ch17 給你地圖（T、R 已知）就能規劃出最優策略，Ch21 把地圖收走——代理只有一個**獎勵訊號**，得邊走邊學。**被動 RL**（策略固定、學效用 Uᵖ）三法沿「要不要學模型」排開：直接估計（最慢）、ADP（學模型解 Bellman，最快最貴）、**TD**（`δ=R+γU(s′)−U(s)`，model-free、一步後繼，是所有 model-free 法的種子）。**主動 RL**（學最優策略）要面對**探索 vs 利用**：**Q-learning**（off-policy、大膽學最短）vs **SARSA**（on-policy、謹慎含自己的失誤）；再用**函數近似**與**策略搜尋**擴到大問題。最該帶走的三條橋：**獎勵＝你寫下的規格**（reward hacking＝指標設計寫歪，優化越好越危險）、**TD bootstrapping＝從自己的估計學**（和 faithfulness 的自我增強同源，δ 又是多巴胺預測誤差）、**off-policy＝評估一個你沒在跑的策略**（離線評測的雛形）。

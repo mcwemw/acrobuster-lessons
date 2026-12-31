@@ -221,6 +221,32 @@ Both exercises are from aimacode/aima-exercises (MIT, `markdown/20-Learning-Prob
 練習題文字版權屬 aimacode/aima-exercises（MIT）。ex_9、ex_7 皆取其**作者官方解（authorsanswer）**整理（ex_9 的「設新 CPT 忽略新父 → 似然不變 → 再最大化只增」、ex_7 的指標變數對數似然＋梯度＋無閉式解故梯度上升），忠於 R&N 3rd ed. §20.2。Questions & solutions © aima-exercises (MIT); follows the authors' official solutions.
 :::
 
+## 📝 考古題對齊練習 · Past-Exam-Aligned Practice
+
+> **這是原創改寫練習題。** 核心考點對齊 NYCU AI 博士班資格考歷屆**概念**（真題不公開、此處**非真題重現**）；題目與參考解為本站原創。
+
+**練習 1 · MLE 與 EM〔medium〕** (a) 最大似然估計(MLE)在做什麼？(b) 什麼情況要改用 EM？EM 的兩步各做什麼？
+
+<details><summary>參考解</summary>
+
+(a) **MLE**：選一組參數 \(\theta\) 使觀測資料的似然 \(P(\text{data}\mid\theta)\) 最大。(b) 當有**隱變量/資料不完整**（如高斯混合模型不知每點屬哪群）時，直接 MLE 無閉式解 → 用 **EM**：**E 步**用目前 \(\theta\) 算隱變量的期望（責任 responsibility）；**M 步**假裝責任已知、重估 \(\theta\) 最大化期望完整資料似然；反覆到收斂（保證似然單調不減、收斂到**局部**最大）。
+</details>
+
+**練習 2 · k-means 步驟〔easy〕** 寫出 k-means 分群的四個步驟。它是監督還是非監督？
+
+<details><summary>參考解</summary>
+
+1. 初始化 \(k\) 個群心；2. **指派**：每點歸到最近的群心；3. **更新**：每個群心移到其成員的平均位置；4. 重複 2–3 直到不再變動。屬**非監督**（沒有標籤，只用資料分布）。它可看成 EM 在硬指派、等方差高斯下的特例。
+</details>
+
+::: en
+**Past-exam-aligned practice (original, not 真題 reproduction). P1** (a) MLE picks θ maximizing P(data|θ). (b) With latent/incomplete data (e.g. Gaussian mixtures) use EM: E-step computes expected latent responsibilities under current θ; M-step re-estimates θ to maximize expected complete-data likelihood; iterate to a local max (likelihood non-decreasing). **P2** k-means: (1) init k centroids, (2) assign each point to nearest centroid, (3) move each centroid to its members' mean, (4) repeat until stable; unsupervised; a hard-assignment, equal-variance-Gaussian special case of EM.
+:::
+
+::: src
+出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（MLE/EM、k-means 分群，R&N Ch20–21 機率學習）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 **Ch19 學「一條假設」，Ch21 學「一整個機率模型的參數」**——資料齊全用最大似然（數頻率）或貝氏（Beta 共軛先驗把先驗寫成虛擬計數），有看不見的隱藏變數用 EM 在「算軟指派」與「重估參數」間反覆。對我這種在意可信的人，兩個教訓最重：**先驗＝可量化、可審計的歸納偏置旋鈕**（a+b 就是你有多固執）；**純最大似然必過擬合有數學證明**（加邊永不降似然 → 結構學習非配複雜度懲罰不可＝奧坎剃刀形式化）——訓練曲線漂亮，從來不等於學到真規律。
