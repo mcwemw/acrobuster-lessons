@@ -402,6 +402,49 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>🔬 深構：NL→FOL 翻譯操練 + unification/MGU 手算 <span class="en">· Deep Dive</span></h2>
+      <blockquote>一階邏輯的資格考兩大手感題：<strong>把白話句子翻成 FOL</strong>（最常考，陷阱全在量詞配對與巢狀順序），以及<strong>手算兩個項的最一般合一子 MGU</strong>（含什麼時候會失敗）。這一節用萌蝦家族把兩者各走一輪。以下句子、題目<strong>全為作者原創演練</strong>，只借 R&N §8.2 的標準規則。</blockquote>
+      <h3>A. NL→FOL 翻譯操練（記死兩條鐵律：∀ 配 ⇒、∃ 配 ∧）</h3>
+          <table>
+          <thead>
+          <tr><th>白話</th><th>FOL</th><th>關鍵</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="白話">所有小龍蝦都愛吃餌</td><td data-label="FOL">`∀x (Crayfish(x) ⇒ LovesBait(x))`</td><td data-label="關鍵"><strong>∀ 配 ⇒</strong>（配 ∧ 會變成「萬物都是愛吃餌的龍蝦」，太強）</td></tr>
+          <tr><td data-label="白話">有一隻小龍蝦在脫殼</td><td data-label="FOL">`∃x (Crayfish(x) ∧ Molting(x))`</td><td data-label="關鍵"><strong>∃ 配 ∧</strong>（配 ⇒ 幾乎恆真、沒內容）</td></tr>
+          <tr><td data-label="白話">每隻小龍蝦都有自己的缸</td><td data-label="FOL">`∀x (Crayfish(x) ⇒ ∃y (Tank(y) ∧ In(x,y)))`</td><td data-label="關鍵"><strong>∀∃</strong>：各有各的缸</td></tr>
+          <tr><td data-label="白話">有一個缸裝了所有小龍蝦</td><td data-label="FOL">`∃y (Tank(y) ∧ ∀x (Crayfish(x) ⇒ In(x,y)))`</td><td data-label="關鍵"><strong>∃∀</strong>：同一個缸——<strong>與上句意思不同！</strong></td></tr>
+          <tr><td data-label="白話">沒有小龍蝦怕水</td><td data-label="FOL">`¬∃x (Crayfish(x) ∧ Fears(x,Water))` ≡ `∀x (Crayfish(x) ⇒ ¬Fears(x,Water))`</td><td data-label="關鍵">否定存在＝全稱否定</td></tr>
+          </tbody>
+          </table>
+      <blockquote><strong>量詞順序是生死線</strong>：`∀x∃y`（每隻龍蝦各有一個缸，缸可不同）≠ `∃y∀x`（存在一個缸，所有龍蝦都在裡面）。前者弱、後者強；後者成立 ⇒ 前者成立，反之不然。這正是語言模型「大致對」時最常滑的地方——它常把「每人都有一個__」錯寫成「有一個__給所有人」。</blockquote>
+      <h3>B. unification／MGU 手算</h3>
+      <p>`UNIFY(p,q)=θ` 找最一般合一子，使 `pθ=qθ`。逐題走：</p>
+          <table>
+          <thead>
+          <tr><th>#</th><th>UNIFY(p, q)</th><th>結果 θ</th><th>說明</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="#">1</td><td data-label="UNIFY(p, q)">`Knows(萌蝦, x)` ， `Knows(y, Mother(y))`</td><td data-label="結果 θ">`{y/萌蝦, x/Mother(萌蝦)}`</td><td data-label="說明">先 `y/萌蝦`，再把 `x` 綁到 `Mother(y)θ=Mother(萌蝦)`</td></tr>
+          <tr><td data-label="#">2</td><td data-label="UNIFY(p, q)">`f(x, g(y))` ， `f(a, g(b))`</td><td data-label="結果 θ">`{x/a, y/b}`</td><td data-label="說明">逐項對齊，成功</td></tr>
+          <tr><td data-label="#">3</td><td data-label="UNIFY(p, q)">`f(x, x)` ， `f(a, b)`</td><td data-label="結果 θ"><strong>失敗</strong></td><td data-label="說明">`x` 不能同時綁 `a` 又綁 `b`（雙重綁定衝突）</td></tr>
+          <tr><td data-label="#">4</td><td data-label="UNIFY(p, q)">`P(x)` ， `P(Father(x))`</td><td data-label="結果 θ"><strong>失敗（occurs-check）</strong></td><td data-label="說明">`x` 出現在要綁給它的項 `Father(x)` 裡 → 會無限展開 `x=Father(Father(…))`</td></tr>
+          </tbody>
+          </table>
+      <blockquote><strong>兩種失敗要分清</strong>：#3 是「同一變數被逼綁兩個不同常數」；#4 是 <strong>occurs-check</strong>（變數出現在自己要綁的項中）。少了 occurs-check，合一會算出假的解並讓證明崩壞——這正是結構化綁定（工具呼叫把參數綁到值）必須做的<strong>環檢查</strong>。</blockquote>
+      <h3>C. 白話題目與題解（原創）</h3>
+      <p><strong>題 1（白話 · 翻譯）</strong>：把「<strong>每隻正在脫殼的小龍蝦都該換大缸，而且確實有一隻小龍蝦正在脫殼</strong>」翻成 FOL，並說明為何兩個子句用不同量詞。</p>
+      <blockquote><strong>解</strong>：`[∀x (Crayfish(x) ∧ Molting(x) ⇒ NeedsBigTank(x))] ∧ [∃x (Crayfish(x) ∧ Molting(x))]`。前半是<strong>全稱規則</strong>（對所有符合條件者都成立）→ <strong>∀ 配 ⇒</strong>；後半是<strong>存在斷言</strong>（至少有一個這樣的個體）→ <strong>∃ 配 ∧</strong>。若把後半寫成 `∃x(Crayfish(x)⇒Molting(x))`，只要存在任何「非龍蝦」個體就恆真（前件為假），根本沒斷言「有龍蝋在脫殼」——這是 ∃ 配 ⇒ 的經典空洞陷阱。</blockquote>
+      <p><strong>題 2（白話 · 合一）</strong>：下列各對能否合一？能則給 MGU，不能則說哪種失敗——(a) `P(x, f(x))` 與 `P(a, f(a))`；(b) `P(x, f(x))` 與 `P(y, y)`；(c) `Q(x, x)` 與 `Q(萌蝦, 滿分蝦)`。</p>
+      <blockquote><strong>解</strong>：(a) <strong>成功</strong> θ=`{x/a}`（`f(x)θ=f(a)` 對齊）。(b) <strong>失敗 occurs-check</strong>：要 `y=x` 又要 `y=f(x)` → `x=f(x)`，`x` 出現在 `f(x)` 內 → 環。(c) <strong>失敗 雙重綁定</strong>：`x` 得同時綁 `萌蝦` 和 `滿分蝦`（兩個不同常數）。教學點：合一只有三種結局——成功給唯一 MGU、雙重綁定衝突、或 occurs-check 環。</blockquote>
+      <p class="en"><strong>Deep dive.</strong> Two FOL exam staples: <em>translate NL→FOL</em> (traps live in quantifier pairing and nesting order) and <em>compute the MGU</em> (and when it fails).
+<strong>(A) Translation drills</strong> (two iron rules: <strong>∀ pairs with ⇒, ∃ pairs with ∧</strong>): "all crayfish love bait" = `∀x(Crayfish(x)⇒LovesBait(x))`; "a crayfish is molting" = `∃x(Crayfish(x)∧Molting(x))`; "every crayfish has its own tank" = `∀x(Crayfish(x)⇒∃y(Tank(y)∧In(x,y)))` (∀∃, tanks may differ) vs "one tank holds all crayfish" = `∃y(Tank(y)∧∀x(Crayfish(x)⇒In(x,y)))` (∃∀, one shared tank — a <em>different</em> meaning); "no crayfish fears water" = `¬∃x(Crayfish(x)∧Fears(x,Water))`. Order `∀x∃y` ≠ `∃y∀x`; the second implies the first, not vice versa — exactly where LLMs slip.
+<strong>(B) Unification/MGU:</strong> `UNIFY(Knows(C,x),Knows(y,Mother(y)))={y/C, x/Mother(C)}`; `UNIFY(f(x,g(y)),f(a,g(b)))={x/a,y/b}`; `UNIFY(f(x,x),f(a,b))` fails (double-bind); `UNIFY(P(x),P(Father(x)))` fails the <em>occurs-check</em> (x appears inside the term bound to it). The occurs-check is the cycle-check structured binding must do.
+<strong>(C) Two original problems:</strong> (1) "every molting crayfish needs a big tank, and some crayfish is molting" = `[∀x(Crayfish(x)∧Molting(x)⇒NeedsBigTank(x))] ∧ [∃x(Crayfish(x)∧Molting(x))]` — ∀ with ⇒ for the rule, ∃ with ∧ for the assertion (∃ with ⇒ is vacuously true). (2) `P(x,f(x))` vs `P(a,f(a))` → `{x/a}`; `P(x,f(x))` vs `P(y,y)` → occurs-check fail (x=f(x)); `Q(x,x)` vs `Q(C₁,C₂)` → double-bind fail. Unification has exactly three outcomes: a unique MGU, a double-bind clash, or an occurs-check cycle.</p>
+      <div class="src">出處 Source：A–C 全為作者（5A10）原創演練；FOL 語法/語義、∀配⇒·∃配∧、量詞巢狀順序、unification/MGU、occurs-check 為 R&N 3rd ed. §8.2 標準內容，本節以原創萌蝦句子與題目重述。無真題、無第三方受版權內容。Author-original drills; FOL syntax/semantics, the ∀/⇒ · ∃/∧ pairing, quantifier nesting order, unification/MGU, and the occurs-check are standard R&N §8.2, restated with original crayfish sentences and problems. No past-exam items, no third-party copyrighted content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>一階邏輯不是「又一種邏輯」，而是<strong>換了本體論承諾</strong>：從只談「事實真假」，升級到談「物件×關係×函數」，於是能<strong>量化</strong>。一旦能量化，<strong>一條公理替代指數多命題</strong>（代價是蘊涵只半可判定）。推論的核心機械是<strong>合一（找 MGU）</strong>，初學鐵律是<strong>∀配⇒、∃配∧</strong>；而知識工程六步的第 3 步「<strong>先決定詞彙再推理</strong>」最值得帶走——它就是今天 <strong>context／schema engineering</strong> 的祖先，合一則是 <strong>variable binding</strong> 的祖先。拿到領域先問一句「<strong>有沒有可量化的物件與關係</strong>」，有就升一階、用量化換重用。</p>
       <p class="en">First-order logic isn't "another logic" — it's a <em>change of ontological commitment</em>: from facts being true/false to objects × relations × functions, so you can <em>quantify</em>. Once you can, <em>one axiom replaces exponentially many propositions</em> (at the price that entailment is only semi-decidable). The core machinery is <em>unification</em> (find the MGU), the beginner's iron rule is <em>∀ with ⇒, ∃ with ∧</em>, and the one to keep from the six-step knowledge-engineering process is step 3 — <em>decide the vocabulary before you reason</em> — the ancestor of today's context/schema engineering, with unification the ancestor of variable binding. Given a domain, ask "are there quantifiable objects and relations?"; if yes, go first-order and trade quantification for reuse.</p>

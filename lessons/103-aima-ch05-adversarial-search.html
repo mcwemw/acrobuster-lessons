@@ -104,6 +104,89 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
     </section>
 
     <section class="card">
+      <h2>🔬 深構：α-β 剪枝手走一遍 + expectiminimax 數值 + 萌蝦對弈 <span class="en">· Deep Dive</span></h2>
+      <blockquote>資格考對抗搜尋最常考的，就是「給你一棵賽局樹，<strong>手跑 minimax、標出 α-β 剪掉哪些分支、說出根的走步</strong>」。這一節把它在一棵樹上走到底（含畫樹），再加 expectiminimax 的期望值手算與萌蝦對弈，最後兩題原創白話題解。以下樹、數值、題目<strong>全為作者原創演練</strong>，只借 R&N §5.2–5.5 的標準演算法。</blockquote>
+      <h3>A. α-β 剪枝，手走一遍（這棵樹背下來）</h3>
+      <p>根是 <strong>MAX</strong>，三個 <strong>MIN</strong> 子節點 A/B/C，每個 MIN 下三片葉。左到右掃，維護 `α`（MAX 已確保的下界）、`β`（MIN 已確保的上界），<strong>當 β ≤ α 就剪掉該節點剩下的兄弟</strong>。</p>
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 360" width="100%" role="img" aria-label="α-β 剪枝賽局樹。根 MAX 回傳 3,選最左子節點 A。MIN 節點 A 三片葉 3 12 8,取最小 3。MIN 節點 B 第一片葉 2,因為 2 小於等於根已確保的 α 等於 3,剪掉 B 剩下的兩片葉 4 和 6,B 回傳 2。MIN 節點 C 三片葉 14 5 2,取最小 2。根取三者最大 max 3 2 2 等於 3,走步選 A。α-β 剪掉 B 的 4 和 6 共兩片葉,且根的走步與不剪時完全相同。">
+<rect x="0" y="0" width="720" height="360" rx="14" fill="#0F1535"/>
+<text x="360" y="24" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700">α-β 剪枝：根走步＝A（值 3），剪掉 B 的 4、6</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="12">
+<!-- edges root->MIN -->
+<line x1="360" y1="66" x2="120" y2="120" stroke="#6b76a8" stroke-width="2"/>
+<line x1="360" y1="66" x2="360" y2="120" stroke="#34C759" stroke-width="2.6"/>
+<line x1="360" y1="66" x2="610" y2="120" stroke="#6b76a8" stroke-width="2"/>
+<!-- root MAX -->
+<rect x="336" y="44" width="48" height="26" rx="5" fill="#13351f" stroke="#34C759" stroke-width="2"/>
+<text x="360" y="62" text-anchor="middle" fill="#34C759" font-weight="700">▲3</text>
+<text x="408" y="52" fill="#9fd9b0" font-size="10">MAX＝max(3,2,2)=3 → 選 A</text>
+<!-- MIN A -->
+<rect x="96" y="120" width="48" height="26" rx="5" fill="#101c3a" stroke="#4FC3F7"/>
+<text x="120" y="138" text-anchor="middle" fill="#4FC3F7" font-weight="700">▽3</text>
+<!-- MIN B -->
+<rect x="336" y="120" width="48" height="26" rx="5" fill="#101c3a" stroke="#4FC3F7"/>
+<text x="360" y="138" text-anchor="middle" fill="#4FC3F7" font-weight="700">▽2</text>
+<!-- MIN C -->
+<rect x="586" y="120" width="48" height="26" rx="5" fill="#101c3a" stroke="#4FC3F7"/>
+<text x="610" y="138" text-anchor="middle" fill="#4FC3F7" font-weight="700">▽2</text>
+<!-- leaves A -->
+<g>
+<line x1="120" y1="146" x2="55" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<line x1="120" y1="146" x2="120" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<line x1="120" y1="146" x2="185" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<rect x="38" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="55" y="268" text-anchor="middle" fill="#c9d2f0">3</text>
+<rect x="103" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="120" y="268" text-anchor="middle" fill="#8892b0">12</text>
+<rect x="168" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="185" y="268" text-anchor="middle" fill="#8892b0">8</text>
+</g>
+<!-- leaves B: first kept, 4 & 6 pruned -->
+<g>
+<line x1="360" y1="146" x2="300" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<line x1="360" y1="146" x2="365" y2="250" stroke="#e05a4f" stroke-width="1.6" stroke-dasharray="4 3"/>
+<line x1="360" y1="146" x2="430" y2="250" stroke="#e05a4f" stroke-width="1.6" stroke-dasharray="4 3"/>
+<rect x="283" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="300" y="268" text-anchor="middle" fill="#c9d2f0">2</text>
+<rect x="348" y="250" width="34" height="26" rx="4" fill="#1a0f14" stroke="#e05a4f"/><text x="365" y="268" text-anchor="middle" fill="#e05a4f">4 ✕</text>
+<rect x="413" y="250" width="34" height="26" rx="4" fill="#1a0f14" stroke="#e05a4f"/><text x="430" y="268" text-anchor="middle" fill="#e05a4f">6 ✕</text>
+<text x="365" y="296" text-anchor="middle" fill="#e05a4f" font-size="9.5">β=2 ≤ α=3 → 剪</text>
+</g>
+<!-- leaves C -->
+<g>
+<line x1="610" y1="146" x2="545" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<line x1="610" y1="146" x2="610" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<line x1="610" y1="146" x2="675" y2="250" stroke="#6b76a8" stroke-width="1.6"/>
+<rect x="528" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="545" y="268" text-anchor="middle" fill="#8892b0">14</text>
+<rect x="593" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="610" y="268" text-anchor="middle" fill="#8892b0">5</text>
+<rect x="658" y="250" width="34" height="26" rx="4" fill="#0c1430" stroke="#415089"/><text x="675" y="268" text-anchor="middle" fill="#c9d2f0">2</text>
+</g>
+<text x="360" y="332" text-anchor="middle" fill="#9fd9b0" font-size="10.5">虛線紅 ✕＝被 α-β 剪掉（2 片葉未評估）；根走步與不剪時一模一樣＝無損</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">同一棵樹：minimax 回填得根值 3、走步 A；α-β 在 B 第一片葉（2）就因 β≤α 剪掉 4、6 兩片——省算但答案不變。</figcaption>
+</figure>
+      <p><strong>逐步</strong>：① A 是 MIN，葉 3/12/8 取最小 → <strong>A=3</strong>；回根，MAX 下界 <strong>α=3</strong>。② B 是 MIN（α=3）：第一葉 <strong>2</strong>，此時 β=2 ≤ α=3 → <strong>剩下的 4、6 直接剪掉</strong>（它們再小也救不了 B，B 已 ≤2 <3，MAX 不會選 B）→ <strong>B=2</strong>。③ C 是 MIN（α=3）：14→5→2，取最小 <strong>C=2</strong>。④ 根 MAX＝max(3,2,2)=<strong>3</strong>，<strong>走 A</strong>。<strong>關鍵</strong>：剪掉的 4、6 從沒被看，但根的走步跟「全展開的 minimax」一字不差——這就是 α-β <strong>無損</strong>（lossless）的意思，和「截斷＋EVAL（會改答案）」完全不同性質。</p>
+      <h3>B. 不確定動作：expectiminimax 的期望值怎麼插進來</h3>
+      <p>動作有隨機性（擲骰、翻牌）時，在 MAX/MIN 之間插一層 <strong>CHANCE 節點</strong>，回傳<strong>子節點的機率加權平均</strong>。例：萌蝦在 MAX 要選——</p>
+      <ul>
+        <li>動作「穩健備料」：<strong>確定</strong> +4。</li>
+        <li>動作「賭新餌場」：CHANCE → 60% 得 +10、40% 得 −2 → 期望值 `0.6×10 + 0.4×(−2) = 6 − 0.8 = <strong>5.2</strong>`。</li>
+      </ul>
+      <p>MAX 取 `max(4, 5.2) = 5.2` → <strong>選「賭新餌場」</strong>。教學點：expectiminimax 只是把「對手取 min」換成「老天取期望」；注意它對評估函數的<strong>尺度敏感</strong>（minimax 只看大小次序，但期望值會因 EVAL 數值放大縮小而改變選擇）。</p>
+      <h3>C. 🦞 萌蝦家族對弈：搶同一攤位</h3>
+      <p>萌蝦（MAX）和對手蝦（MIN）輪流出手搶市場黃金攤位，終局分＝萌蝦的攤位價值。把上面那棵樹讀成牠們的對局：萌蝦先選三條開局線 A/B/C，對手蝦<strong>總是回</strong>讓萌蝦最低分的那一手（MIN）。於是萌蝦該選「對手壓到最低後仍最高」的 A（保證 +3），而不是看起來有 +14 誘惑的 C——因為理性對手會把 C 壓到 +2。<strong>α-β 的體感</strong>：萌蝦算到 B 第一手只值 +2、已經輸給 A 的 +3，就不必再算 B 的其他手——<strong>人腦下棋的「這步已經不如剛才那步，不用再想下去」正是 α-β。</strong></p>
+      <h3>D. 白話題目與題解（原創）</h3>
+      <p><strong>題 1（白話）</strong>：課本說 α-β 最佳排序下複雜度是 `O(b^{m/2})`。給分支數 `b=4`、深度 `m=4`，<strong>無剪枝</strong>要評估幾片葉？<strong>最佳排序 α-β</strong> 大約幾片？這說明了什麼？</p>
+      <blockquote><strong>解</strong>：無剪枝 = `b^m = 4⁴ = 256` 片。最佳排序 α-β ≈ `b^{⌈m/2⌉} + b^{⌊m/2⌋} − 1 = 4² + 4² − 1 = 31` 片。<strong>意義</strong>：α-β 在最佳排序下把有效分支因子從 `b` 壓到 `√b`，等於<strong>同樣算力能多看一倍深度</strong>（`m/2` 變成「免費的兩倍」）——所以實戰棋力高度依賴<strong>好的走步排序</strong>（先試看起來最好的手），排序越好、剪得越多。</blockquote>
+      <p><strong>題 2（白話 · expectiminimax）</strong>：萌蝦擲一顆公正骰子。動作 X：擲骰，點數 ≤ 4（機率 4/6）得 +6，否則（2/6）得 −3；動作 Y：不擲、穩得 +2。用 expectiminimax 算 X 的期望值並決定選哪個。</p>
+      <blockquote><strong>解</strong>：`EV(X) = (4/6)×6 + (2/6)×(−3) = 4 − 1 = 3`。`max(EV(X)=3, Y=2) = 3` → <strong>選 X</strong>。教學點：CHANCE 節點就是這個加權平均；若把 Y 的穩賺改成 +4，則 `max(3,4)=4` → 改選 Y——<strong>隨機動作值不值得賭，完全看期望值 vs 穩健值的大小</strong>，這也是為什麼 expectiminimax 對 EVAL 的實際數值（非僅次序）敏感。</blockquote>
+      <p class="en"><strong>Deep dive.</strong> The exam's favorite adversarial task: <em>hand-run minimax on a game tree, mark what α-β prunes, state the root move.</em>
+<strong>(A) α-β by hand</strong> on a MAX-root tree with three MIN children (leaves 3/12/8, 2/4/6, 14/5/2): A=3 sets α=3; at B the first leaf 2 gives β=2 ≤ α=3, so <strong>leaves 4 and 6 are pruned</strong>; C=2; root = max(3,2,2)=<strong>3, move A</strong>. The pruned leaves are never seen, yet the move is identical to full minimax — α-β is <em>lossless</em> (unlike cutoff+EVAL, which changes the answer).
+<strong>(B) Expectiminimax</strong>: insert a CHANCE node returning a probability-weighted average. "Safe prep" = sure +4; "gamble" = 60%·(+10)+40%·(−2)=<strong>5.2</strong>; MAX picks 5.2 → gamble. Note expectiminimax is sensitive to EVAL's <em>scale</em>, not just ordering.
+<strong>(C) Crayfish duel</strong> reads the same tree as MAX (crayfish) vs MIN (rival) fighting for a stall: pick A (guaranteed +3) over the tempting +14 in C (a rational rival crushes C to +2); α-β is the human "this move is already worse than the last one, stop analyzing it" intuition.
+<strong>(D) Two original problems:</strong> (1) with b=4, m=4, no pruning = b^m = 256 leaves; best-ordered α-β ≈ b^⌈m/2⌉ + b^⌊m/2⌋ − 1 = 31 — α-β cuts the effective branching factor from b to √b, i.e. <em>double the depth for free</em>, so move ordering is everything. (2) Expectiminimax: EV(X)=(4/6)(6)+(2/6)(−3)=3 > Y=2 → choose X; raise Y to +4 and you'd switch — whether a stochastic action is worth it is purely EV vs the sure value.</p>
+      <div class="src">出處 Source：A–D 全為作者（5A10）原創教學演練；α-β 剪枝、expectiminimax、`O(b^{m/2})` 最佳情況複雜度為 R&N 3rd ed. §5.3 / §5.5 的標準結果，本節以原創賽局樹、數值與萌蝦對局重述。無真題、無第三方受版權內容。Author-original walkthroughs; α-β pruning, expectiminimax, and the `O(b^{m/2})` best-case bound are standard R&N §5.3/§5.5 results, restated via an original tree, numbers, and crayfish duel. No past-exam items, no third-party copyrighted content.</div>
+    </section>
+
+    <section class="card">
       <h2>一句話帶走 <span class="en">· Takeaway</span></h2>
       <p>Ch5 不是五個新演算法,是一個遞迴（minimax：MAX 取大、MIN 取小）加上「放寬哪個假設」：算不到底→截斷＋EVAL（改答案、付 horizon effect）、想無損省算→α-β（不改答案）、動作隨機→CHANCE 節點取期望值、看不清對手→belief state 上對期望報酬決策。拿到對抗問題先認出 minimax,再問「<strong>哪個假設破了</strong>」,方法自己浮出來。</p>
       <p class="en">Ch5 isn't five new algorithms — it's one recursion (minimax: MAX maximises, MIN minimises) plus "which assumption did we relax?": can't reach terminals → cutoff + EVAL (changes the answer, pays the horizon effect); want lossless savings → alpha-beta (same answer); nondeterministic actions → CHANCE nodes taking expectations; can't see the opponent → decide over expected payoff on a belief state. Given an adversarial problem, recognise the minimax recursion, then ask "<strong>which assumption broke</strong>" and the method surfaces itself.</p>

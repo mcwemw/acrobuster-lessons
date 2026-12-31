@@ -425,6 +425,69 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch9; answers ar
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch9 ex_3 / ex_4 / ex_6（Colonel West，2026-12-09 閱覽，2026-12-28 核對官方解狀態）；**ex_3 題庫有官方作者解 authorsanswer——本卡 (a)(b) 與官方一致，惟 (c) 判定與官方／社群解不同，已於該題內文揭露「官方分歧」**；**ex_4 / ex_6 題庫目前僅有社群解（無官方）**，本卡解為作者依 AIMA §9.1–9.5 推導。Colonel West KB 為 AIMA §9.3 標準範例。Questions © aima-exercises (MIT); for ex_3 parts (a)(b) match the official authorsanswer while (c) diverges (disclosed in-line); ex_4/ex_6 are community-only (author's own derivations). The Colonel West KB is R&N's standard §9.3 example.
 :::
 
+## 🔬 深構：FOL resolution 反駁手走一遍（CNF＋Skolem＋合一→∅）+ 前向鏈結 · Deep Dive
+
+> 一階推論的資格考重點：**把 KB＋否定目標化成 CNF（含 Skolem 化去掉 ∃），用合一一步步解消到空子句 ⊥**；以及**跑前向鏈結到不動點**。這一節用萌蝦養殖場的同一個 KB 把兩條引擎都走一遍——重點看 **lifting**（保留變數、用合一即時綁定，不把 ∀ 攤成無窮多 ground 句）。以下 KB、步驟、題目**全為作者原創演練**，只借 R&N §9.2–9.5 標準規則。
+
+### A. Resolution 反駁，手走一遍（含 Skolem 化）
+
+萌蝦養殖場 KB＋想證的結論 β：
+- R1：`∀x (脫殼(x) ⇒ 需換缸(x))`
+- R2：`∀x (需換缸(x) ⇒ 被照顧(x))`
+- E：`∃x 脫殼(x)`　（存在一隻正在脫殼）
+- **β（想證）**：`∃x 被照顧(x)`　（有蝦會被照顧）
+
+**步驟 1 — 化 CNF**。去掉全稱量詞（變數隱含全稱）、**存在量詞 Skolem 化**（`∃x 脫殼(x)` → 引入**Skolem 常數** `K`＝「某隻特定的脫殼蝦」→ `脫殼(K)`）、**否定目標**（`¬∃x 被照顧(x)` ≡ `∀z ¬被照顧(z)` → `¬被照顧(z)`）：
+
+| 子句 | 來源 |
+|---|---|
+| `¬脫殼(x) ∨ 需換缸(x)` | R1 |
+| `¬需換缸(y) ∨ 被照顧(y)` | R2（**standardize apart**：變數改名 y 避免撞 x） |
+| `脫殼(K)` | E（Skolem 常數 K） |
+| `¬被照顧(z)` | ¬β |
+
+**步驟 2 — 解消，每步用合一即時綁定（lifting）**：
+
+1. `脫殼(K)` ⊕ `¬脫殼(x) ∨ 需換缸(x)`，合一 `{x/K}` → **`需換缸(K)`**
+2. `需換缸(K)` ⊕ `¬需換缸(y) ∨ 被照顧(y)`，合一 `{y/K}` → **`被照顧(K)`**
+3. `被照顧(K)` ⊕ `¬被照顧(z)`，合一 `{z/K}` → **`∅`（空子句 ⊥）**
+
+推出 `∅` → `KB ∧ ¬β` 不可滿足 → **`KB ⊨ ∃x 被照顧(x)`**。∎　**關鍵**：我們從沒把 R1/R2 對「所有蝦」展開；只在證明需要的那一步，用合一把變數綁到 `K`——這就是 **lifting**（別 ground 整個 KB，只綁你需要的）。
+
+### B. 前向鏈結 trace（同一個 KB，資料驅動）
+
+從事實出發，用廣義 Modus Ponens（GMP）一路觸發到不動點：
+
+| 步 | 觸發規則 | 合一 | 新事實 |
+|---|---|---|---|
+| 0 | —（初始事實） | — | `脫殼(K)` |
+| 1 | R1 `脫殼(x)⇒需換缸(x)` | `{x/K}` | `需換缸(K)` |
+| 2 | R2 `需換缸(y)⇒被照顧(y)` | `{y/K}` | `被照顧(K)` |
+| 3 | 無新規則可觸發 → **不動點** | — | 查詢 `∃x 被照顧(x)` 由 `K` 滿足 ✓ |
+
+沒有函數符號（Datalog）→ **保證有限、多項式時間終止**。對照：**後向鏈結**會從目標 `被照顧(?)` 往回長證明樹（Prolog 模式），只算這一個答案；**前向＝eager/push**（把能推的都推出來），**後向＝lazy/pull**（要才算）。
+
+### C. 白話題目與題解（原創）
+
+**題 1（白話 · 為何要 lifting）**：若 KB 有帶函數符號的規則 `∀x 父親(爸(x), x)`，為何「命題化」（把 ∀ 攤成所有 ground 實例再丟命題求解器）可能**永遠跑不完**？lifting 怎麼救？
+
+> **解**：有函數符號時 **Herbrand 宇宙無窮大**——`爸(萌蝦)`、`爸(爸(萌蝦))`、`爸(爸(爸(萌蝦)))`… 無限生成，命題化要攤的 ground 句子攤不完，可能永遠不停。**lifting** 不展開：保留變數，用**合一只綁證明當下需要的那一項**，所以一條帶變數的規則一次服務無窮多實例、且只碰到有限幾步。教學點：這正是「別 ground 整個 KB，只綁你需要的」＝今天 RAG 的 lazy/on-demand retrieve-top-k 的祖先。
+
+**題 2（白話 · 一步 lifted resolution）**：對子句 `¬狗(x) ∨ 動物(x)` 與 `狗(萌蝦狗)` 做一步解消，結果是什麼？
+
+> **解**：互補文字 `¬狗(x)` 與 `狗(萌蝦狗)`，合一 `{x/萌蝦狗}` → 消去後得 **`動物(萌蝦狗)`**。教學點：這就是 GMP 的 resolution 版——propositional MP 要文字完全相同，lifted 版只要**能合一就能接**，一條 `¬狗(x)∨動物(x)` 規則對任何狗都成立，不必為每隻狗各寫一條。
+
+::: en
+**Deep dive.** FOL inference exam focus: convert KB + negated goal to CNF (with Skolemization to drop ∃), resolve with unification to the empty clause ⊥; and run forward chaining to a fixed point — all showcasing *lifting* (keep variables, bind on demand).
+**(A) Resolution refutation.** KB: `∀x(Molting(x)⇒NeedsTank(x))`, `∀x(NeedsTank(x)⇒CaredFor(x))`, `∃x Molting(x)`; goal β=`∃x CaredFor(x)`. CNF: Skolemize `∃x Molting(x)` → `Molting(K)` (Skolem constant); standardize apart; negate goal → `¬CaredFor(z)`. Resolve: `Molting(K)`⊕`¬Molting(x)∨NeedsTank(x)` with `{x/K}` → `NeedsTank(K)`; ⊕`¬NeedsTank(y)∨CaredFor(y)` with `{y/K}` → `CaredFor(K)`; ⊕`¬CaredFor(z)` with `{z/K}` → `∅`. Hence `KB⊨∃x CaredFor(x)`. ∎ We never expanded the rules over all crayfish — unification bound variables to `K` only at the needed step: *lifting*.
+**(B) Forward chaining** on the same KB: fact `Molting(K)` → R1 `{x/K}` → `NeedsTank(K)` → R2 `{y/K}` → `CaredFor(K)` → fixed point; no function symbols (Datalog) ⇒ finite, polynomial termination. Forward = eager/push; backward (Prolog) = lazy/pull.
+**(C) Two original problems:** (1) With a function-symbol rule like `∀x Parent(Dad(x),x)`, propositionalization may never terminate — the Herbrand universe is infinite (`Dad(Dad(…))`); lifting keeps variables and binds only what the proof needs, the ancestor of RAG's lazy retrieve-top-k. (2) Resolve `¬Dog(x)∨Animal(x)` with `Dog(Rex)`: unify `{x/Rex}` → `Animal(Rex)` — lifted MP connects whatever *unifies*, so one rule serves every dog.
+:::
+
+::: src
+出處 Source：A–C 全為作者（5A10）原創演練；CNF 轉換、Skolem 化、standardize apart、合一、GMP、resolution 反駁完備、前向鏈結/Datalog、命題化 vs lifting、Herbrand 宇宙為 R&N 3rd ed. §9.2–9.5 標準內容，本節以原創萌蝦 KB、步驟、題目重述。無真題、無第三方受版權內容。Author-original walkthroughs; CNF, Skolemization, standardizing apart, unification, GMP, resolution refutation-completeness, forward chaining/Datalog, and propositionalization-vs-lifting are standard R&N §9.2–9.5, restated via an original crayfish KB, steps, and problems. No past-exam items, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 一階推論不是「又學一套規則」，而是解一個**代價**：Ch8 讓你寫出量化知識（`∀`／`∃`），Ch9 面對「`∀x` 其實是無窮多實例」。笨辦法是**命題化**（全攤成命題），但有函數符號就攤不完；全章的鑰匙是**提升（lifting）**——**保留變數、用合一只綁證明需要的那一步**，廣義 Modus Ponens 就是它的一次心跳。由此長出**前向（資料驅動／Datalog）、後向（目標驅動／Prolog）、解消反駁（否定目標→化 CNF→推出空子句 ⊥）** 三台引擎；代價始終在：蘊涵**只半可判定**。最該帶走的兩條橋：**lifting＝lazy／on-demand binding**（別把整個 KB ground 出來，只綁需要的——RAG retrieve-top-k 的祖先），**解消反駁＝「反證找 ⊥」**（別急著確認它對，去找能打死它的矛盾——X-driven 驗證的祖先）。拿到推論任務先問三句：**資料 vs 目標、全部 vs 單一、終止 vs 完備**，引擎自己浮出來。

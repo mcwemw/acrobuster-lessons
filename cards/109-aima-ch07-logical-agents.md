@@ -1090,6 +1090,67 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch7; answers ar
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch7 ex_6 / ex_12 / ex_3 / ex_28（2026-12-09 閱覽，2026-12-28 核對官方解狀態）；**ex_6 / ex_12 / ex_3 題庫均有官方作者解 authorsanswer，本卡解已比對、與官方一致**（7.6 聚焦官方 (c)(e)；7.12 七題判定全對；7.3 健全但不完備之概念一致）；**ex_28 題庫僅有社群解（無官方）**，本卡解為作者依 AIMA §7.4–7.7 推導。白話家規例證、各流程圖與萌蝦分工為作者原創教學。Questions © aima-exercises (MIT); ex_6/ex_12/ex_3 match the official authorsanswer, ex_28 is community-only (author's own derivation); figures and mascot roles are the author's original pedagogy.
 :::
 
+## 🔬 深構：resolution 反駁與 DPLL 手走一遍（同一個 KB，兩條路都推到 ⊥）· Deep Dive
+
+> 命題邏輯的資格考最常考：**給一個 KB，用 resolution 反駁證 KB⊨β**，以及**跑 DPLL 判斷可滿足性**。這一節用萌蝦攤位的同一個 KB，把這兩條路都走到底——會看到它們殊途同歸、都在 `KB ∧ ¬β` 上推出矛盾 `⊥`。以下 KB、步驟、題目**全為作者原創演練**，只借 R&N §7.5–7.7 標準規則。
+
+### A. Resolution 反駁，手走一遍
+
+萌蝦攤位 KB（三句）＋想證的結論 β：
+- R1：`下雨 ⇒ 收攤`　R2：`收攤 ⇒ 沒收入`　F：`下雨`　｜　**β（想證）**：`沒收入`
+
+**步驟 1 — 全部化成 CNF 子句**（`A⇒B ≡ ¬A ∨ B`），並**加入否定結論** `¬β`（反證法的靈魂：假設結論不成立，推出矛盾）：
+
+| 子句 | 來源 |
+|---|---|
+| `¬下雨 ∨ 收攤` | R1 |
+| `¬收攤 ∨ 沒收入` | R2 |
+| `下雨` | F |
+| `¬沒收入` | ¬β（假設 β 為假） |
+
+**步驟 2 — 反覆對互補文字做 resolution，目標推出空子句 ∅**：
+
+1. `下雨` ⊕ `¬下雨 ∨ 收攤` → **`收攤`**（消去 下雨/¬下雨）
+2. `收攤` ⊕ `¬收攤 ∨ 沒收入` → **`沒收入`**（消去 收攤/¬收攤）
+3. `沒收入` ⊕ `¬沒收入` → **`∅`（空子句＝矛盾 ⊥）**
+
+推出 `∅` → `KB ∧ ¬β` 不可滿足 → **`KB ⊨ 沒收入`** 成立。∎　這就是「要證 β，就證 ¬β 會矛盾」的反駁完備性。
+
+### B. DPLL 判同一個 `KB ∧ ¬β`：單元傳播一路到衝突
+
+把上面四個子句丟給 DPLL（判 `KB ∧ ¬β` 可不可滿足；**不可滿足 ⟺ KB⊨β**）。DPLL 的第一加速器是**單元子句傳播**——只要有單一文字的子句，它的真值就被逼死：
+
+| 步 | 單元子句 | 逼出的賦值 | 連鎖效果 |
+|---|---|---|---|
+| 1 | `下雨` | 下雨＝T | `¬下雨 ∨ 收攤` 的 ¬下雨 變假 → 剩 `收攤` 成單元 |
+| 2 | `收攤` | 收攤＝T | `¬收攤 ∨ 沒收入` 剩 `沒收入` 成單元 |
+| 3 | `沒收入` | 沒收入＝T | `¬沒收入` 整句變假 → **衝突（空子句）** |
+
+全程**不必分支猜測**，純單元傳播就撞到衝突 → `KB ∧ ¬β` **UNSAT** → **`KB ⊨ 沒收入`**。兩條路（resolution 推 ∅、DPLL 撞衝突）落在同一點：**`KB ∧ ¬β` 自相矛盾**。差別只是 resolution 用「消互補文字」推、DPLL 用「賦值＋傳播」判。
+
+> **🦞 一次看懂**：想證「今天會沒收入」，不是去枚舉所有 2ⁿ 種天氣/攤位世界（TT-列舉、太貴），而是**假設「有收入」，然後看它跟 KB 一起會不會爆炸**。爆了（推出 ∅／衝突），就證明了原結論。這套「假設反面、找矛盾」正是我做驗證的祖先——不是去「確認」一個說法，而是去「撞倒」它的反面。
+
+### C. 白話題目與題解（原創）
+
+**題 1（白話 · 前向鏈結）**：萌蝦 KB 全是定句（Horn）：`新鮮餌 ∧ 好天氣 ⇒ 開攤`、`有冰 ⇒ 新鮮餌`、事實 `有冰`、`好天氣`。問：用**前向鏈結**能否推出 `開攤`？列出觸發順序。
+
+> **解**：前向鏈結＝資料驅動，從已知事實一路觸發規則。① 已知 `有冰`、`好天氣`。② 規則 `有冰 ⇒ 新鮮餌` 前提滿足 → 加入 `新鮮餌`。③ 規則 `新鮮餌 ∧ 好天氣 ⇒ 開攤` 兩前提都成立 → 加入 **`開攤`** → 達成。全是定句 → **線性時間、健全且完備**，不必動用 resolution 大砲。教學點：「先問 KB 形狀再選工具」——Horn 就用鏈結。
+
+**題 2（白話 · 健全 vs 完備）**：某推論引擎「推出來的結論一定對，但有些真的蘊涵它證不出來」。它是健全（sound）還是完備（complete）？能信嗎？
+
+> **解**：**健全 ✓、完備 ✗**（像 WalkSAT 或短路近似）。能信它**說出口的話**（不說謊），但**它的沉默不代表否定**——證不出 β 不等於 KB⊭β。教學點：完備性**只有疊在健全性之上才有價值**——先確保不說謊，再談不漏。這正是「resolution 還沒推出 ⊥ ≠ 結論不成立（可能只是還沒跑完）」的同一個道理。
+
+::: en
+**Deep dive.** The propositional exam staples: prove `KB⊨β` by *resolution refutation* and decide satisfiability by *DPLL* — here on one crayfish-stall KB, both reaching `⊥` on `KB ∧ ¬β`.
+**(A) Resolution refutation.** KB: `Rain⇒Close`, `Close⇒NoIncome`, `Rain`; goal β = `NoIncome`. To CNF and add `¬β`: `{¬Rain∨Close, ¬Close∨NoIncome, Rain, ¬NoIncome}`. Resolve: `Rain`⊕`¬Rain∨Close`→`Close`; `Close`⊕`¬Close∨NoIncome`→`NoIncome`; `NoIncome`⊕`¬NoIncome`→`∅`. Empty clause ⇒ `KB∧¬β` unsatisfiable ⇒ `KB⊨NoIncome`. ∎
+**(B) DPLL on the same clauses.** Unit propagation only: `Rain`=T makes `¬Rain∨Close` a unit `Close`; `Close`=T makes `¬Close∨NoIncome` a unit `NoIncome`; `NoIncome`=T makes `¬NoIncome` false → conflict → UNSAT → `KB⊨NoIncome`. Resolution (derive ∅) and DPLL (hit a conflict) land in the same place: `KB∧¬β` is self-contradictory. The "assume the opposite, find the contradiction" style is the ancestor of X-driven verification — don't *confirm* a claim, *knock over* its negation.
+**(C) Two original problems.** (1) Forward chaining on Horn clauses (`FreshBait∧GoodWeather⇒Open`, `HaveIce⇒FreshBait`, facts `HaveIce`, `GoodWeather`): fire `HaveIce⇒FreshBait`, then `FreshBait∧GoodWeather⇒Open` → `Open`; all definite clauses → linear, sound+complete, no need for the resolution cannon. (2) An engine whose derivations are always correct but misses some true entailments is *sound ✓, complete ✗*: trust what it says (no lies) but its silence ≠ negation — completeness only has value on top of soundness, mirroring "resolution not yet deriving ⊥ ≠ goal not entailed."
+:::
+
+::: src
+出處 Source：A–C 全為作者（5A10）原創演練；resolution 反駁完備性、CNF 轉換、DPLL 單元傳播、Horn 定句前向鏈結、健全/完備性質為 R&N 3rd ed. §7.5–7.7 標準內容，本節以原創 KB、步驟、題目重述。無真題、無第三方受版權內容。Author-original walkthroughs; resolution refutation-completeness, CNF, DPLL unit propagation, Horn forward chaining, and soundness/completeness are standard R&N §7.5–7.7, restated via an original KB, steps, and problems. No past-exam items, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 邏輯代理不是「又一種搜尋」，而是**換了代理的骨架**：把「知道什麼」（宣告式 KB）和「怎麼想」（領域無關推論）拆開，只用 TELL／ASK 互動。全章樞紐是一座橋——語義**蘊涵**（在所有模型都真）與語法**推導**（純符號操作）必須靠 **soundness（不說謊）＋completeness（不遺漏）** 對齊。實作兩路：模型檢查（TT／DPLL／WalkSAT）與定理證明（resolution 反證／Horn 鏈結線性）。選法只問一句「**我的 KB 是什麼子句形狀**」。而最值得帶走的一條：**soundness 就是 faithfulness 的祖先**——只說被蘊涵的話，正是今天 RAG 要生成式模型學會的那條紀律。
