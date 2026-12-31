@@ -369,42 +369,43 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch3. **Provenan
 小龍蝦 5A10 要從窩 `S` 運貨到市場 `G`。每條水路有划行成本（邊權＝g 增量），每個點到市場的直線估計 `h`（下表，**已驗 consistent**：每條邊都滿足 h(n) ≤ c(n,n′)+h(n′)）。
 
 <figure class="lesson-hero" style="margin:14px 0">
-<svg viewBox="0 0 640 300" width="100%" style="border:3px solid #182046;border-radius:14px;background:#F5F7FC" role="img" aria-label="萌蝦找路加權圖 S到G，最佳路徑 S-A-C-G">
-  <!-- edges -->
+<svg viewBox="0 0 640 320" width="100%" style="border:3px solid #182046;border-radius:14px;background:#F5F7FC" role="img" aria-label="萌蝦找路加權圖 S到G，最佳路徑 S-A-C-G">
+  <!-- gray edges: S-B, A-B, A-D, D-G, and B-G arced below D -->
   <g stroke="#9AA3B2" stroke-width="3" fill="none">
-    <line x1="60" y1="150" x2="200" y2="210"/>
-    <line x1="200" y1="90" x2="200" y2="210"/>
-    <line x1="200" y1="90" x2="380" y2="170"/>
-    <line x1="200" y1="210" x2="560" y2="150"/>
+    <line x1="60" y1="160" x2="200" y2="250"/>
+    <line x1="200" y1="80" x2="200" y2="250"/>
+    <line x1="200" y1="80" x2="390" y2="180"/>
+    <line x1="390" y1="180" x2="570" y2="160"/>
+    <path d="M200 250 Q390 305 570 160"/>
   </g>
   <!-- optimal path S-A-C-G in green -->
   <g stroke="#34C759" stroke-width="6" fill="none" stroke-linecap="round">
-    <line x1="60" y1="150" x2="200" y2="90"/>
-    <line x1="200" y1="90" x2="380" y2="70"/>
-    <line x1="380" y1="70" x2="560" y2="150"/>
+    <line x1="60" y1="160" x2="200" y2="80"/>
+    <line x1="200" y1="80" x2="390" y2="70"/>
+    <line x1="390" y1="70" x2="570" y2="160"/>
   </g>
   <!-- edge weights -->
   <g font-family="Heiti TC, sans-serif" font-size="16" font-weight="bold" fill="#182046">
-    <text x="118" y="112">1</text>
-    <text x="118" y="195">4</text>
-    <text x="285" y="72">2</text>
-    <text x="210" y="155">2</text>
-    <text x="300" y="118">5</text>
-    <text x="375" y="188">5</text>
-    <text x="478" y="100">3</text>
-    <text x="470" y="170">2</text>
+    <text x="120" y="112">1</text>
+    <text x="116" y="214">4</text>
+    <text x="210" y="172">2</text>
+    <text x="286" y="64">2</text>
+    <text x="298" y="120">5</text>
+    <text x="492" y="104">3</text>
+    <text x="474" y="188">2</text>
+    <text x="330" y="298">5</text>
   </g>
   <!-- nodes -->
   <g font-family="Heiti TC, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">
-    <circle cx="60" cy="150" r="22" fill="#182046"/><text x="60" y="155" fill="#F5F7FC">S窩</text>
-    <circle cx="200" cy="90" r="22" fill="#34C759"/><text x="200" y="95" fill="#182046">A</text>
-    <circle cx="200" cy="210" r="22" fill="#F5F7FC" stroke="#9AA3B2" stroke-width="2"/><text x="200" y="215" fill="#182046">B</text>
-    <circle cx="380" cy="70" r="22" fill="#34C759"/><text x="380" y="75" fill="#182046">C</text>
-    <circle cx="380" cy="170" r="22" fill="#E74238"/><text x="380" y="175" fill="#F5F7FC">D</text>
-    <circle cx="560" cy="150" r="24" fill="#182046"/><text x="560" y="155" fill="#F5F7FC">G市場</text>
+    <circle cx="60" cy="160" r="22" fill="#182046"/><text x="60" y="165" fill="#F5F7FC">S窩</text>
+    <circle cx="200" cy="80" r="22" fill="#34C759"/><text x="200" y="85" fill="#182046">A</text>
+    <circle cx="200" cy="250" r="22" fill="#F5F7FC" stroke="#9AA3B2" stroke-width="2"/><text x="200" y="255" fill="#182046">B</text>
+    <circle cx="390" cy="70" r="22" fill="#34C759"/><text x="390" y="75" fill="#182046">C</text>
+    <circle cx="390" cy="180" r="22" fill="#E74238"/><text x="390" y="185" fill="#F5F7FC">D</text>
+    <circle cx="570" cy="160" r="24" fill="#182046"/><text x="570" y="165" fill="#F5F7FC">G市場</text>
   </g>
 </svg>
-<figcaption>↑ 綠線＝A\* 找到的最佳路徑 S→A→C→G（成本 6）。紅點 D 是「直線估計很近（h=1）但划過去很貴（邊 5）」的陷阱點——Greedy 會上當。<span class="en">Green = A\*'s optimal path S→A→C→G (cost 6). Red node D is the trap: low straight-line h=1 but an expensive edge (5) — Greedy takes the bait.</span></figcaption>
+<figcaption>↑ 綠線＝A\* 找到的最佳路徑 S→A→C→G（成本 6）。紅點 D 是陷阱點：它的直線估計 h(D)=1 看起來離市場很近，但從 A 划到 D 的那條邊 **A→D＝5** 其實很貴——只看 h 的 Greedy 會在 A 點被 h(D)=1 騙去走 D。（注意另一個 5 是 B→G，與此陷阱無關。）<span class="en">Green = A\*'s optimal path S→A→C→G (cost 6). Red node D is the trap: its straight-line estimate h(D)=1 looks close to the goal, but the edge from A to D, **A→D = 5**, is actually expensive — Greedy, looking only at h, is lured from A to D by h(D)=1. (The other 5, on B→G, is unrelated to this trap.)</span></figcaption>
 </figure>
 
 啟發式表：
