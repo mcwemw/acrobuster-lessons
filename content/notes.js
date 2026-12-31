@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2027-01-01",
+    "title": "LLM「不信任」脈絡時忠實度幾乎不變——反事實輸入只降 −0.05",
+    "title_en": "Do LLMs Make More Mistakes If They Do Not Believe the Input Data?",
+    "source": "Kochelka et al. 2026 · preprint · non-CC",
+    "img": "2027-01-01_llm-belief-faithfulness-conflict.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2026-12-31",
     "title": "KPI — 以因果路徑取代相關性，精準 SAE 轉向解決知識衝突",
     "title_en": "Key Path Identification for Resolving Knowledge Conflicts via SAE-based Steering",
