@@ -179,6 +179,84 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch4; answers ar
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch4（`4-Beyond-Classical-Search`）ex_1 / ex_2 / ex_7（2026-12-28 核對官方解狀態）。**ex_2 題庫有官方作者解 authorsanswer，本卡解已比對、與官方一致**（官方亦以離散組裝空間＋連續關節角 ±10° 定義狀態、懲罰函數含交疊/缺口/角度偏差、move 為連結/解連結/調角）；**ex_1 / ex_7 僅社群解、無官方**，本卡解為作者依 §4.1–4.4 推導。Questions © aima-exercises (MIT); ex_2 matches the authors' official solution, ex_1/7 community-only (author-derived).
 :::
 
+## 🔬 深構演練：爬山 vs 退火手算 + AND-OR 條件計畫 · Deep-Dive Walkthrough
+
+> 上面把「兩個旋鈕」「先問哪個假設破了」講透了；這一節把兩條線各**手算一遍**：丟假設 1 → 爬山 vs 模擬退火的**逐步數字 trace**（含接受機率 e^(ΔE/T)）；丟假設 2 → 萌蝦抓餌會滑的 **AND-OR 條件計畫樹**。地景、數字、題目**全為作者原創演練**，只借 §4.1–4.3 標準規則。
+
+### A. 爬山 vs 模擬退火（逐步手算）
+
+一維地景（**要最大化** f）：
+
+| 位置 x | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| f(x) | 3 | **7**（局部峰） | 5 | **9**（全域峰） | 4 |
+
+**純爬山（從 x=1 出發）**：x1(3) → 看鄰居 x2(7)>3 → 移到 x2(7) → 鄰居只有 x1(3)、x3(5)**都 < 7** → **卡在 x=2，f=7**。純爬山到此停住，拿不到全域峰 9。
+
+**模擬退火**：要從 x=2 到 x=4，必須先踩過 x=3（f=5）這道**下坡山脊**（ΔE＝5−7＝**−2**）。接受壞步的機率 `p = e^(ΔE/T)`：
+
+| 溫度 T | 跨 x=2→3 的接受機率 e^(−2/T) | 行為 |
+|---|---|---|
+| T=4（早期，熱） | e^(−0.5) ≈ **0.607** | 很願意下坡探索，容易翻過山脊 |
+| T=2（中期） | e^(−1) ≈ **0.368** | 約 1/3 機率跨過去 |
+| T=0.5（晚期，冷） | e^(−4) ≈ **0.018** | 幾乎不再下坡＝退化成純爬山、鎖定收斂 |
+
+一旦跨到 x=3，再提議 x=4：ΔE＝9−5＝**+4**（上坡）→ **無條件接受** → 抵達全域峰 **9**。這就是「隨機量旋鈕」的意義：**早期高溫用可控的壞步翻過山脊，溫度照排程降→後期退化成純爬山把解鎖死**。純爬山＝SA 把 T 永遠設 0 的特例（對照卡內練習 4.1）。
+
+### B. 萌蝦抓餌會滑：AND-OR 條件計畫
+
+丟掉「動作確定」這個假設：萌蝦伸鉗 `抓餌` 有兩種結果——**抓到**(到手✓) 或 **滑掉**(餌還在)。這時「解」不再是一條動作序列，而是一棵 **AND-OR 樹**：**OR 節點＝agent 自己選動作**、**AND 節點＝環境可能給的每個結果都得有對策**。
+
+<figure class="lesson-hero" style="margin:14px 0">
+<svg viewBox="0 0 600 250" width="100%" style="border:3px solid #182046;border-radius:14px;background:#F5F7FC" role="img" aria-label="萌蝦抓餌 AND-OR 條件計畫樹">
+  <g font-family="Heiti TC, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">
+    <!-- edges -->
+    <g stroke="#9AA3B2" stroke-width="2.5" fill="none">
+      <line x1="300" y1="48" x2="170" y2="110"/>
+      <line x1="300" y1="48" x2="430" y2="110"/>
+      <line x1="430" y1="132" x2="430" y2="175"/>
+    </g>
+    <!-- loop arrow Slip's Grab back to itself -->
+    <path d="M495 195 q55 -15 0 -55" stroke="#E74238" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#E74238"/></marker></defs>
+    <!-- OR root -->
+    <rect x="236" y="22" width="128" height="30" rx="8" fill="#182046"/><text x="300" y="42" fill="#F5F7FC">OR：抓餌 Grab</text>
+    <!-- AND outcomes -->
+    <text x="210" y="92" fill="#182046" font-size="12">AND↙ 抓到</text>
+    <text x="398" y="92" fill="#182046" font-size="12">AND↘ 滑掉</text>
+    <rect x="108" y="110" width="124" height="30" rx="8" fill="#34C759"/><text x="170" y="130" fill="#182046">✓ 餌到手（目標）</text>
+    <rect x="360" y="110" width="140" height="22" rx="7" fill="#F5F7FC" stroke="#9AA3B2" stroke-width="2"/><text x="430" y="126" fill="#182046" font-size="12">餌還在</text>
+    <rect x="366" y="177" width="128" height="30" rx="8" fill="#182046"/><text x="430" y="197" fill="#F5F7FC">OR：再抓 Grab</text>
+    <text x="548" y="168" fill="#E74238" font-size="11">滑→重試</text>
+  </g>
+</svg>
+<figcaption>↑ 條件計畫：<code>抓餌；若滑掉則再抓；…</code>。OR＝萌蝦選動作，AND＝環境的「抓到/滑掉」兩果都要有對策。紅色回環＝「只要還滑就重抓」的迴圈計畫。<span class="en">Conditional plan: <code>Grab; if Slip then Grab; …</code> OR = the crayfish's choice, AND = both environment outcomes (caught/slip) must be covered; the red loop is the "keep retrying while it slips" cyclic plan.</span></figcaption>
+</figure>
+
+**條件計畫寫法**：`L1: 抓餌; if 抓到 then 完成 else goto L1`。只要「滑掉」不會永遠發生（公平性假設），這個**帶迴圈的 AND-OR 計畫**保證到手。對照確定世界（Ch3）的解是一條直線序列——**不確定一進來，解就從「序列」長成「帶 if／loop 的樹」**。
+
+> **延伸（丟「看得見」）**：無感測（sensorless）時狀態升級成 **belief state（可能狀態的集合）**。萌蝦閉眼在雙格缸找乾淨格：初始 belief＝「8 種髒污組合都可能」→ 盲打一套固定序列（`右、吸、左、吸`）能把 belief **收縮成單一目標**。看點：解決的是「一次把一整個集合帶到目標」，不是單一狀態。
+
+### C. 白話題目與題解（原創）
+
+**題 1**：承上地景，模擬退火在 x=2、溫度 T=1 時提議移到 x=3。(a) 接受這步的機率是多少？(b) 若提議移到……其實 x=2 兩邊都比它低，那「移到 x=1(f=3)」的接受機率又是多少？哪個比較可能被接受？
+
+> **解**：(a) ΔE＝5−7＝−2，p＝e^(−2/1)＝e^(−2)≈**0.135**。(b) 移到 x=1：ΔE＝3−7＝−4，p＝e^(−4)≈**0.018**。**(a) 比較可能被接受**（0.135 > 0.018）。教學點：SA 不是亂走——**壞得越少越容易被接受**（ΔE 越接近 0，p 越大），所以它偏好「淺下坡」去翻小山脊，而非一腳踩進深谷。
+
+**題 2（選型）**：萌蝦第一次游進一片**陌生水域**找食物，地圖事前完全未知、只能邊走邊看眼前幾格。這破了 Ch3 的哪個假設？該用哪一類方法？
+
+> **解**：破的是「**環境事前可知/可完整建模**」——地圖未知，無法離線先算好整條路。屬**線上搜尋（online search）**，用 **LRTA\***（Learning Real-Time A\*）：邊走邊更新每格的 H 估計、踩到死路就把那格的估計調高、下次繞開。教學點：離線搜尋先想好再走，線上搜尋**走一步算一步、把踩過的雷學進啟發式**——這正是真實機器人探索未知環境的作法。
+
+::: en
+**Deep-dive walkthrough.** Above gave the "two knobs" and "which assumption broke" framing; here each line is hand-computed. Landscape (maximize f): x=1..5 → f=3,7,5,9,4. **(A) Hill-climbing vs SA.** Pure hill-climbing from x=1 climbs to x=2 (f=7) then stalls — both neighbours (3,5) are lower: a local optimum, missing the global peak 9 at x=4. SA must cross the x=3 ridge (ΔE=5−7=−2), accepted with p=e^(ΔE/T): T=4→e^(−0.5)≈0.607, T=2→e^(−1)≈0.368, T=0.5→e^(−4)≈0.018 (≈ pure hill-climbing). Once at x=3, moving to x=4 is uphill (ΔE=+4), accepted unconditionally → global peak 9. The randomness knob: hot early to cross ridges, cooled late to lock in; pure hill-climbing = SA with T≡0.
+**(B) AND-OR conditional plan.** Drop deterministic actions: a crayfish's `Grab` either catches (goal ✓) or slips (bait remains). The solution becomes an AND-OR tree — OR = agent's choice, AND = every environment outcome must be covered. Plan: `L1: Grab; if Caught then done else goto L1` — a cyclic plan that succeeds under fairness. Nondeterminism turns a linear sequence into a tree with if/loop. *(Extension: sensorless)* states become belief states (sets); a fixed sequence like `Right,Suck,Left,Suck` shrinks the belief set to the goal — you drive a whole set to the goal at once.
+**(C) Two original problems.** (1) SA at x=2, T=1: move to x=3 has p=e^(−2)≈0.135; move to x=1 has p=e^(−4)≈0.018; the smaller-downhill move is likelier — SA prefers shallow descents over deep valleys. (2) A crayfish exploring unknown waters with only local view breaks "environment known in advance" → **online search** with **LRTA\*** (update per-cell H estimates on the fly, raise dead-end estimates to route around them next time) — how real robots explore unknown environments.
+:::
+
+::: src
+出處 Source：本節一維地景、接受機率數值、AND-OR 樹、belief/online 演練與題目均為作者（5A10）原創演練；hill-climbing 局部最佳、SA 接受準則 e^(ΔE/T)、AND-OR 搜尋、belief-state、online/LRTA\* 為 R&N 3rd ed. §4.1–4.5 標準內容。無真題、無第三方受版權內容。Author-original landscape, acceptance-probability values, AND-OR tree, and problems; hill-climbing local optima, the SA acceptance rule e^(ΔE/T), AND-OR search, belief states, and online/LRTA\* are standard R&N §4.1–4.5. No past-exam items, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 Ch4 不是九個新演算法，是把 Ch3 的兩個假設各拆一個：丟掉「記住整條路徑」→ 局部搜尋（Hill/SA/Beam/GA 是同一套範本轉「隨機量×平行數」兩個旋鈕）；丟掉「可觀察＋確定」→ 狀態變 belief state、解變 AND-OR 條件計畫、離線變 online。拿到問題先問「**哪個假設破了**」，方法自己浮出來。

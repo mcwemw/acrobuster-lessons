@@ -360,6 +360,102 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch3. **Provenan
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch3：3.1（ex_1，**官方作者解 authorsanswer**）/ 3.3（ex_3，社群解）/ 3.31（ex_31，**官方解**）（2026-12-07 閱覽，2026-12-28 核對官方解狀態）。**3.1／3.31 本卡解已比對官方 authorsanswer、與官方一致**；3.3 題庫無官方解，本卡解為作者依 §3.1–3.6 推導。Questions © aima-exercises (MIT); 3.1/3.31 match official authorsanswer, 3.3 author-derived (community only).
 :::
 
+## 🔬 深構演練：萌蝦找路 A\* 手走一遍 · Deep-Dive Walkthrough
+
+> 上面「考試深構」給的是 pseudo-code 與**證明**；這一節給**一張能自己手畫、手算的具體地圖**，把 frontier 的每一次 pop 走到底，並當場看 **A\* vs UCS vs Greedy** 在同一張圖上的差別。地圖、數字、題目**全為作者原創演練**，只借 §3.3–3.6 標準規則。
+
+### A. 萌蝦找最便宜水路（A\* 逐步 trace）
+
+小龍蝦 5A10 要從窩 `S` 運貨到市場 `G`。每條水路有划行成本（邊權＝g 增量），每個點到市場的直線估計 `h`（下表，**已驗 consistent**：每條邊都滿足 h(n) ≤ c(n,n′)+h(n′)）。
+
+<figure class="lesson-hero" style="margin:14px 0">
+<svg viewBox="0 0 640 300" width="100%" style="border:3px solid #182046;border-radius:14px;background:#F5F7FC" role="img" aria-label="萌蝦找路加權圖 S到G，最佳路徑 S-A-C-G">
+  <!-- edges -->
+  <g stroke="#9AA3B2" stroke-width="3" fill="none">
+    <line x1="60" y1="150" x2="200" y2="210"/>
+    <line x1="200" y1="90" x2="200" y2="210"/>
+    <line x1="200" y1="90" x2="380" y2="170"/>
+    <line x1="200" y1="210" x2="560" y2="150"/>
+  </g>
+  <!-- optimal path S-A-C-G in green -->
+  <g stroke="#34C759" stroke-width="6" fill="none" stroke-linecap="round">
+    <line x1="60" y1="150" x2="200" y2="90"/>
+    <line x1="200" y1="90" x2="380" y2="70"/>
+    <line x1="380" y1="70" x2="560" y2="150"/>
+  </g>
+  <!-- edge weights -->
+  <g font-family="Heiti TC, sans-serif" font-size="16" font-weight="bold" fill="#182046">
+    <text x="118" y="112">1</text>
+    <text x="118" y="195">4</text>
+    <text x="285" y="72">2</text>
+    <text x="210" y="155">2</text>
+    <text x="300" y="118">5</text>
+    <text x="375" y="188">5</text>
+    <text x="478" y="100">3</text>
+    <text x="470" y="170">2</text>
+  </g>
+  <!-- nodes -->
+  <g font-family="Heiti TC, sans-serif" font-size="15" font-weight="bold" text-anchor="middle">
+    <circle cx="60" cy="150" r="22" fill="#182046"/><text x="60" y="155" fill="#F5F7FC">S窩</text>
+    <circle cx="200" cy="90" r="22" fill="#34C759"/><text x="200" y="95" fill="#182046">A</text>
+    <circle cx="200" cy="210" r="22" fill="#F5F7FC" stroke="#9AA3B2" stroke-width="2"/><text x="200" y="215" fill="#182046">B</text>
+    <circle cx="380" cy="70" r="22" fill="#34C759"/><text x="380" y="75" fill="#182046">C</text>
+    <circle cx="380" cy="170" r="22" fill="#E74238"/><text x="380" y="175" fill="#F5F7FC">D</text>
+    <circle cx="560" cy="150" r="24" fill="#182046"/><text x="560" y="155" fill="#F5F7FC">G市場</text>
+  </g>
+</svg>
+<figcaption>↑ 綠線＝A\* 找到的最佳路徑 S→A→C→G（成本 6）。紅點 D 是「直線估計很近（h=1）但划過去很貴（邊 5）」的陷阱點——Greedy 會上當。<span class="en">Green = A\*'s optimal path S→A→C→G (cost 6). Red node D is the trap: low straight-line h=1 but an expensive edge (5) — Greedy takes the bait.</span></figcaption>
+</figure>
+
+啟發式表：
+
+| 節點 | S | A | B | C | D | G |
+|---|---|---|---|---|---|---|
+| h（直線估計） | 5 | 4 | 4 | 2 | 1 | 0 |
+| h\*（真實最短） | 6 | 5 | 5 | 3 | 2 | 0 |
+
+**A\* 逐步**（f＝g+h，目標測試在 **pop 時**）：
+
+| 步 | pop（f最小） | 展開新增 / 更新 frontier | frontier（節點:f） |
+|---|---|---|---|
+| 1 | `S` f=5 | A: g1 f=**5**；B: g4 f=8 | A:5, B:8 |
+| 2 | `A` f=5 | C: g3 f=**5**；B: g3 f=7（g 4→3 **decrease-key**）；D: g6 f=7 | C:5, B:7, D:7 |
+| 3 | `C` f=5 | G: g6 f=**6** | G:6, B:7, D:7 |
+| 4 | `G` f=6 | **pop 時測到目標 → 回傳** `S→A→C→G`，成本 **6** ✓ | — |
+
+三個看點：① **frontier 的 f 排序**讓 A\* 先追 A 這一支、`B` 分支（f=8）從沒被展開；② `B` 在步 2 被 `S–B`(g4) 後又由 `S–A–B`(g3) 刷新＝**decrease-key**；③ `G` 在步 3 以 f=6 被「生成」，但 A\* **不立即回傳**，等到步 4 pop 才回傳——因為若 frontier 裡還有更小 f 的節點，先回傳就可能不是最便宜（這就是「goal-test on pop」）。
+
+### B. 同一張圖，A\* vs UCS vs Greedy
+
+| 演算法 | 排序鍵 | 走的路 | 成本 | 展開節點數 | 結果 |
+|---|---|---|---|---|---|
+| **A\*** | f=g+h | S→A→C→G | **6** | 4（S,A,C,G） | 最優且最省展開 |
+| **UCS** | g | S→A→C→G | 6 | 6（S,A,C,B,D,…再到G） | 最優但多展開（無 h 拉向目標） |
+| **Greedy** | h | S→A→**D**→G | **8** ✗ | 4 | **次佳**——在 A 點貪 h=1 的 D，忽略 A–D 那條貴邊(5) |
+
+一句話：**UCS 只看走過多少（g）→ 保證最優但繞得多；Greedy 只看還差多遠（h）→ 快但會被低 h 的陷阱點騙；A\* 把兩者相加 → 同時拿到最優與效率。** 這就是為何 A\* 是搜尋章的主角。
+
+### C. 白話題目與題解（原創）
+
+**題 1**：承上圖，若把邊 `A–C` 的成本從 2 改成 **6**，A\* 回傳的路與成本變成什麼？
+
+> **解**：新路況下 `S–A–C–G` ＝1+6+3＝10；`S–A–D–G`＝1+5+2＝**8**；`S–A–B–G`＝1+2+5＝8；`S–B–G`＝4+5＝9。最便宜＝8（`S–A–D–G` 或 `S–A–B–G` 並列）。A\* 會回傳其中之一、成本 **8**。教學點：改一條邊權就可能翻轉最優路——A\* 的最優性只擔保「在**給定**邊權與 admissible h 下回傳最便宜」，不擔保路徑不隨權重改變。
+
+**題 2**：有人把 Greedy 的鍵從 h 改成 **f=g+h** 但**仍在「生成時」就測目標、生成到就回傳**，宣稱「這樣就是 A\* 了」。哪裡還是錯的？
+
+> **解**：鍵改對了（g+h），但**在生成時回傳**仍會壞最優性：目標可能以較大 g 先被生成，而 frontier 裡還躺著能通往更便宜目標的節點（f 更小）。必須等它**被 pop**（即 f 最小時）才回傳才安全。教學點：A\* 的最優性是「排序鍵 ✚ pop 時測目標」兩個條件一起成立，缺一不可。
+
+::: en
+**Deep-dive walkthrough.** The "exam deep dive" above gives pseudo-code and proofs; here is one concrete, hand-drawable map with every frontier pop traced, plus A\* vs UCS vs Greedy on the same graph. Map, numbers, and problems are author-original, using only standard §3.3–3.6 rules.
+**(A) A\* trace.** Crayfish 5A10 ships from den S to market G; edge weights = g-increments, h = straight-line estimate (table; verified *consistent*). With f=g+h and goal-test on POP: pop S(f5)→add A(g1,f5),B(g4,f8); pop A(f5)→add C(g3,f5), update B to g3,f7 (**decrease-key**), add D(g6,f7); pop C(f5)→add G(g6,f6); pop G(f6)→goal → return S→A→C→G, cost **6**. Note: f-ordering means the B-branch (f8) is never expanded; G is *generated* at step 3 but A\* returns only when it is *popped* (goal-test on pop).
+**(B) Same graph, three algorithms.** A\*: S→A→C→G, cost 6, 4 nodes (optimal and leanest). UCS (key=g): same cost 6 but expands ~6 nodes (no h pulling toward goal). Greedy (key=h): S→A→**D**→G, cost **8** (suboptimal) — at A it grabs D's low h=1 and ignores the expensive A–D edge (5). UCS sees only how far you've come (g); Greedy only how far remains (h); A\* adds them → optimal *and* efficient.
+**(C) Two original problems.** (1) Change edge A–C from 2 to 6: now cheapest is 8 (`S–A–D–G` or `S–A–B–G`), A\* returns cost 8 — optimality is guaranteed for the *given* weights, not path-invariance under reweighting. (2) Using key f=g+h but returning the goal *on generation* is still wrong: a goal can be generated at higher g while a cheaper-leading node (smaller f) still sits on the frontier; you must wait until it is *popped*. A\* optimality needs both the key *and* goal-test-on-pop.
+:::
+
+::: src
+出處 Source：本節地圖、邊權、啟發式數值、trace、三演算法對照與題目均為作者（5A10）原創演練；A\*／UCS／Greedy 行為、f=g+h、decrease-key、goal-test-on-pop、admissible/consistent 為 R&N 3rd ed. §3.3–3.6 標準內容。無真題、無第三方受版權內容。Author-original map, weights, heuristic values, trace, comparison, and problems; A\*/UCS/Greedy behaviour, f=g+h, decrease-key, and goal-test-on-pop are standard R&N §3.3–3.6. No past-exam items, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 先把問題形式化成五元件，求解就是在搜尋樹上擴展 frontier。別把 BFS/DFS/UCS/Greedy/A\* 當五個演算法背——它們是同一套 GENERAL-SEARCH，差別只在 frontier 的排序鍵（FIFO / LIFO / g / h / g+h）。選演算法＝選排序鍵：有可採納 h 就用 A\*（f=g+h，有方向又最優），沒 h 就看步成本與空間在 UCS／IDS 間選。
