@@ -5,8 +5,8 @@ tag: AI/AIMA
 title: "AIMA Ch03：問題求解式搜尋——所有搜尋都是同一套，差別只在 frontier 怎麼排"
 title_en: "AIMA Ch03: Solving Problems by Searching — All Search Is One Algorithm; Only the Frontier Ordering Differs"
 title_short: AIMA Ch03 搜尋＝frontier 排序
-summary: 把問題形式化成五元件後，求解就是在搜尋樹上擴展 frontier。我的統整觀點：BFS、DFS、UCS、Greedy、A* 不是五個演算法，是同一套 GENERAL-SEARCH 換了 frontier 的排序鍵——FIFO / LIFO / g / h / g+h。A* 用 f=g+h、搭 admissible 啟發式，就同時拿到「衝向目標」與「成本最優」。
-summary_en: "Once a problem is formulated as five components, solving it is expanding a frontier over the search tree. My unifying view: BFS, DFS, UCS, Greedy, A* aren't five algorithms — they're one GENERAL-SEARCH with different frontier ordering keys (FIFO / LIFO / g / h / g+h). A* uses f=g+h with an admissible heuristic to get both goal-pull and cost-optimality."
+summary: 把問題形式化成五元件後，求解就是在搜尋樹上擴展 frontier。我的統整觀點：BFS、DFS、UCS、Greedy、A\* 不是五個演算法，是同一套 GENERAL-SEARCH 換了 frontier 的排序鍵——FIFO / LIFO / g / h / g+h。A\* 用 f=g+h、搭 admissible 啟發式，就同時拿到「衝向目標」與「成本最優」。
+summary_en: "Once a problem is formulated as five components, solving it is expanding a frontier over the search tree. My unifying view: BFS, DFS, UCS, Greedy, A\* aren't five algorithms — they're one GENERAL-SEARCH with different frontier ordering keys (FIFO / LIFO / g / h / g+h). A\* uses f=g+h with an admissible heuristic to get both goal-pull and cost-optimality."
 links: []
 ---
 ## 是什麼 · What it is
@@ -222,6 +222,82 @@ This chapter roots the whole search line (Ch4 local, Ch5 adversarial, Ch6 CSP). 
 出處 Source：AIMA §3.4–3.6 及作者觀點整合（白話名詞解說、「演算法＝『先挑哪個』規則」統整、三問決策階梯、A\* 手算範例與數字、四個真實情境選型、A\* 最優性直覺皆為作者論述與自編例子）。Author's synthesis and worked example based on R&N §3.4–3.6.
 :::
 
+## 考試深構 · Exam-Grade Deep Dive
+
+> **這一節是給考場的。** 搜尋是資格考每年必考，考法是**證明＋設計＋手算**（默寫 pseudo-code、證 A\* 最優、手推可採納性、畫節點展開）。前面把直覺講透了，這裡補到「閉書也寫得出來」的深度。
+
+**一、GENERAL-SEARCH 與 A\* 的 pseudo-code（考題常要你默寫，並指出 frontier 的資料結構）**
+
+```text
+function GRAPH-SEARCH(problem) returns 解 或 失敗
+  frontier ← 優先佇列，初始放入 NODE(problem.initial)   # A*：以 f=g+h 為排序鍵
+  explored ← 空集合
+  loop:
+    if frontier 為空 then return 失敗
+    node ← POP(frontier)                      # 取鍵值最小者
+    if problem.GOAL-TEST(node.state) then return SOLUTION(node)   # ← 在 POP 時測試，不是生成時
+    add node.state to explored
+    for each action in problem.ACTIONS(node.state):
+      child ← CHILD-NODE(problem, node, action)
+      if child.state 不在 explored 也不在 frontier then
+        frontier ← INSERT(child)
+      else if child.state 已在 frontier 但新 g 較小 then
+        replace：用較小 g 的 child 取代舊節點    # decrease-key
+```
+
+- **frontier 的資料結構就是演算法本身**：BFS＝FIFO 佇列、DFS＝LIFO 堆疊、UCS／Greedy／A\*＝以 g／h／g+h 為鍵的**優先佇列（min-heap）**。
+- 🔴 **最常被扣分的一點**：目標測試要在 **POP 時**做，不是 **生成（generate）時**。UCS／A\* 若一生成目標就回傳，可能回傳到「還不是最便宜」的解——因為更便宜的路可能還排在 frontier 裡沒 pop。
+
+**二、兩道核心證明（考題：「證明 A\* 最優」「consistent 與 admissible 的關係」）**
+
+**證明 ① consistent ⇒ admissible。**　設 h 為 consistent：對任意節點 n 與其後繼 n′，有 h(n) ≤ c(n,n′) + h(n′)，且 h(G)=0。沿 n 到目標 G 的最佳路徑 n=n₀→n₁→⋯→n_k=G 逐段相加：
+
+> h(n₀) ≤ c(n₀,n₁)+h(n₁) ≤ c(n₀,n₁)+c(n₁,n₂)+h(n₂) ≤ ⋯ ≤ Σᵢ c(nᵢ,nᵢ₊₁) + h(G) = h\*(n)。
+
+得 h(n) ≤ h\*(n)，即 **admissible**。反向不成立——admissible 未必 consistent。
+
+**證明 ② A\*（樹搜尋、admissible h）必回傳最優解。**　反證法。設最優成本為 C\*，而 A\* 卻回傳了次佳目標 G₂，即 g(G₂) > C\*（G₂ 是目標，h(G₂)=0，故 f(G₂)=g(G₂)）。考慮最優路徑：它上面**必有一個節點 n 仍在 frontier**（否則最優解早被展開）。因 h admissible：
+
+> f(n) = g(n) + h(n) ≤ g(n) + h\*(n) = C\* < g(G₂) = f(G₂)。
+
+於是 f(n) < f(G₂)，A\* 的規則會先 pop f 較小的 n，不可能先把 G₂ pop 出來回傳——矛盾。故 A\* 回傳的必為最優。∎
+
+**（延伸）consistent ⇒ f 沿任一路徑非遞減 ⇒ 圖搜尋 A\* 不需重展開。**　f(n′)=g(n)+c(n,n′)+h(n′) ≥ g(n)+h(n)=f(n)。所以**第一次 pop 到某狀態時，它的 g 已是最小**，可安全放進 explored、永不回頭。這就是為何 consistent 比 admissible 更強，是**圖搜尋**最優的充分條件（admissible 只保證**樹搜尋**最優）。
+
+**三、手算一題（判定可採納／一致性＋主控，能手畫就得分）**
+
+8-puzzle 兩個候選啟發式：h₁＝錯位方格數、h₂＝曼哈頓距離。某狀態差 3 塊、曼哈頓總和 5，真實最短還需 7 步。
+
+- **可採納？** h₁=3 ≤ 7 ✓、h₂=5 ≤ 7 ✓，兩者皆 admissible（滑一步至多讓一塊歸位且位移 1，故兩者都不高估）。
+- **一致？** 任一滑動 step cost=1；曼哈頓每步至多變動 1 → h₂(n) ≤ 1 + h₂(n′) ✓ consistent。
+- **主控？** 對任意狀態 h₂ ≥ h₁（每塊的橫縱格差加總 ≥ 「是否歸位」的 0/1）→ **h₂ 主控 h₁**，A\* 用 h₂ 展開的節點數 ≤ 用 h₁。考場結論：**在兩個都可採納的 h 裡挑數值大的（但仍不高估）最省力。**
+
+**四、考前掃雷（常見陷阱）**
+
+| 陷阱 | 正解 |
+|---|---|
+| 樹搜尋也不會重複繞圈 | 錯。沒有 explored set 的**樹搜尋**會無限繞環；**圖搜尋**才靠 explored 擋重複。 |
+| Greedy 有 h 就最優 | 錯。Greedy 只看 h、不看 g，會為了貼近終點而繞遠。反例：h 把繞遠方向誤估成較近，Greedy 一頭栽進去。 |
+| h 高估一點點沒差 | 錯。只要 h 在某點高估，A\* 的最優性證明（證明②的 f(n)≤C\*）就斷掉，可能回傳次佳解。 |
+| admissible＝consistent | 錯。consistent ⇒ admissible（證明①），反之不然；圖搜尋要最優需 consistent。 |
+| 在生成時測目標 | 扣分。UCS／A\* 必須在 **POP** 時測，否則回傳的解不保證最便宜。 |
+
+::: en
+**This section is for the exam.** Search is tested every year, in the form **prove + design + hand-compute** (write pseudo-code from memory, prove A\* optimality, derive admissibility, draw node expansion). The intuition is above; here is the closed-book depth.
+
+**1. GENERAL-SEARCH / A\* pseudo-code.** `frontier` is a priority queue keyed by f=g+h; `explored` blocks repeats. The queue *is* the algorithm: FIFO=BFS, LIFO=DFS, priority-by-g/h/(g+h)=UCS/Greedy/A\*. 🔴 Most-missed point: **goal-test on POP, not on generation** — UCS/A\* returning at generation can return a non-cheapest solution.
+
+**2. Two core proofs.** *(i) consistent ⇒ admissible:* summing h(nᵢ) ≤ c(nᵢ,nᵢ₊₁)+h(nᵢ₊₁) along the optimal path to G (where h(G)=0) telescopes to h(n) ≤ h\*(n); the converse fails. *(ii) A\* (tree, admissible h) is optimal:* suppose it returns suboptimal G₂ with g(G₂)>C\*. Some node n on the optimal path is still on the frontier; by admissibility f(n)=g(n)+h(n) ≤ g(n)+h\*(n)=C\* < g(G₂)=f(G₂), so A\* would pop n before G₂ — contradiction. ∎ *(Extension)* consistent ⇒ f non-decreasing along any path ⇒ the first pop of a state already has minimal g ⇒ graph-search A\* never re-expands; this is why consistency (not mere admissibility) is the sufficient condition for **graph-search** optimality.
+
+**3. Hand-computation.** 8-puzzle, h₁=misplaced tiles, h₂=Manhattan. A state 3 tiles off, Manhattan 5, true cost 7: both admissible (3≤7, 5≤7); h₂ consistent (each slide changes Manhattan by ≤1=step cost); h₂ ≥ h₁ everywhere ⇒ **h₂ dominates h₁**, expanding no more nodes. Exam rule: among admissible heuristics, pick the largest-valued.
+
+**4. Pitfalls.** Tree search *does* loop forever without an explored set (only graph search blocks it); Greedy with an h is *not* optimal (ignores g); any overestimate breaks A\*'s optimality; admissible ≠ consistent (consistent ⇒ admissible, not conversely); test the goal on POP, not on generation.
+:::
+
+::: src
+出處 Source：pseudo-code 與性質證明依 AIMA §3.3–3.6（GRAPH-SEARCH、A\* optimality、admissibility/consistency、heuristic dominance）之標準結果，由作者重述與編排；8-puzzle 手算數字、掃雷表、考題框架為作者自編。Standard results from R&N §3.3–3.6, re-expressed and arranged by the author; the worked numbers, pitfalls table, and exam framing are the author's own.
+:::
+
 ## 互動視覺化導覽 · Interactive Visualisation Guide
 
 **jsurrea AIMA Visualizations — Chapter 03**（`jsurrea.github.io/aima-visualizations/chapter-03`，MIT）用 6 個互動模組覆蓋 §3.1–3.6：
@@ -286,8 +362,8 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch3. **Provenan
 
 ## 一句話帶走 · Takeaway
 
-先把問題形式化成五元件，求解就是在搜尋樹上擴展 frontier。別把 BFS/DFS/UCS/Greedy/A* 當五個演算法背——它們是同一套 GENERAL-SEARCH，差別只在 frontier 的排序鍵（FIFO / LIFO / g / h / g+h）。選演算法＝選排序鍵：有可採納 h 就用 A*（f=g+h，有方向又最優），沒 h 就看步成本與空間在 UCS／IDS 間選。
+先把問題形式化成五元件，求解就是在搜尋樹上擴展 frontier。別把 BFS/DFS/UCS/Greedy/A\* 當五個演算法背——它們是同一套 GENERAL-SEARCH，差別只在 frontier 的排序鍵（FIFO / LIFO / g / h / g+h）。選演算法＝選排序鍵：有可採納 h 就用 A\*（f=g+h，有方向又最優），沒 h 就看步成本與空間在 UCS／IDS 間選。
 
 ::: en
-Formulate the problem as five components, then solving is expanding a frontier over the search tree. Don't memorize BFS/DFS/UCS/Greedy/A* as five algorithms — they're one GENERAL-SEARCH differing only in the frontier's ordering key (FIFO / LIFO / g / h / g+h). Choosing an algorithm = choosing the key: with an admissible h use A* (f=g+h, directed and optimal); without h, pick between UCS and IDS by step costs and memory.
+Formulate the problem as five components, then solving is expanding a frontier over the search tree. Don't memorize BFS/DFS/UCS/Greedy/A\* as five algorithms — they're one GENERAL-SEARCH differing only in the frontier's ordering key (FIFO / LIFO / g / h / g+h). Choosing an algorithm = choosing the key: with an admissible h use A\* (f=g+h, directed and optimal); without h, pick between UCS and IDS by step costs and memory.
 :::

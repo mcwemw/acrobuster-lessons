@@ -118,8 +118,12 @@ def wikilink(s):
 
 def inline(s):
     s = wikilink(s)
+    # 保護反斜線跳脫的 markdown 標記(\*  \_  \`),避免星號/底線被強調正則吃掉。
+    # 只處理這三個;不碰 \( \[ \\ → 不傷 MathJax(\(\) \[\])。最後還原為字面字元。
+    s = re.sub(r"\\([*_`])", lambda m: "\x00%d\x00" % ord(m.group(1)), s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)   # 先粗體
     s = re.sub(r"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)", r"<em>\1</em>", s)  # 再斜體
+    s = re.sub(r"\x00(\d+)\x00", lambda m: chr(int(m.group(1))), s)  # 還原跳脫字元
     return s   # 其餘(<span>/<br>/<code> 等行內 HTML)原樣穿透
 
 

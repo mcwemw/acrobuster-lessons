@@ -237,6 +237,75 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch21; all three
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch21 ex_5 / ex_9 / ex_12；三題均附官方作者解（`answers/authorsanswer.md`），本卡依官方解重述並加教學註解。Questions © aima-exercises (MIT); all three have official authorsanswer, restated here with teaching notes.
 :::
 
+## 🔬 深構：手算一遍 + 收斂條件 + 考題實戰 · Deep Dive
+
+> Run-1 把 RL 的**地景**講完了；這一節往下鑽到**可手算、可驗證**的層次——資格考最常考的正是「給你一條轉移、手更新一步 Q」「說清楚為什麼會收斂」「Q 和 SARSA 差在哪、用數字證明」。以下例子與考題**全為作者原創**（非真題），只借 R&N §21 的標準結果。
+
+### A. 數值走一遍：Q-learning 真的會爬到 Q\*
+
+取最小確定性走廊：狀態 `S0—S1—S2`，`S2` 是終點。動作只有「右」。踏進 `S2` 得獎勵 `R=1`，其餘每步 `R=0`。折扣 `γ=0.9`、學習率 `α=0.5`、`Q` 全初始化為 0。更新式：
+\[Q(s,a) \leftarrow Q(s,a) + \alpha\,[\,R + \gamma\max_{a'}Q(s',a') - Q(s,a)\,]\]
+
+**先寫下標準答案（best policy 的 Q\*）當對照**：`Q*(S1,右)=1`（直接進終點），`Q*(S0,右)=γ·max Q*(S1,·)=0.9×1=0.9`。現在讓代理從 0 開始、每集從 `S0` 走到終點：
+
+| 集 | 轉移 | TD 誤差 δ = R+γ·maxQ(s′,·)−Q(s,a) | 更新後 |
+|---|---|---|---|
+| 1 | S0→S1 | 0 + 0.9×0 − 0 = **0** | Q(S0,右)=0 |
+| 1 | S1→S2 | 1 + 0 − 0 = **1** | Q(S1,右)=0+0.5×1=**0.5** |
+| 2 | S0→S1 | 0 + 0.9×0.5 − 0 = **0.45** | Q(S0,右)=0+0.5×0.45=**0.225** |
+| 2 | S1→S2 | 1 − 0.5 = **0.5** | Q(S1,右)=0.5+0.5×0.5=**0.75** |
+| 3 | S0→S1 | 0 + 0.9×0.75 − 0.225 = **0.45** | Q(S0,右)=0.225+0.5×0.45=**0.45** |
+| 3 | S1→S2 | 1 − 0.75 = **0.25** | Q(S1,右)=0.75+0.5×0.25=**0.875** |
+
+**看懂三件事**：①`Q(S1,右)` 沿 `0→0.5→0.75→0.875→…` 幾何逼近 `1`（每次把差距砍半，因 α=0.5）；②`Q(S0,右)` 要等 `Q(S1)` 先長起來才學得到東西——這就是 **bootstrapping：S0 的目標裡含著 S1 自己的估計**，訊號從終點「倒灌」回起點；③**第 1 集 S0 的 δ=0**——離獎勵越遠的狀態越晚才收到訊號，這解釋了為何稀疏獎勵下 RL 學得慢（獎勵要一集一集往回傳）。
+
+### B. 為什麼會收斂？把條件寫清楚
+
+Q-learning 以機率 1 收斂到 `Q*`，需要兩個條件：
+
+1. **每個 `(s,a)` 被無限次造訪**（探索要夠：沒踩過的格子永遠學不到）。
+2. **學習率滿足 Robbins–Monro**：\[\sum_t \alpha_t(s,a)=\infty \quad\text{且}\quad \sum_t \alpha_t(s,a)^2<\infty\]
+   直覺：`Σα=∞` 保證「步子加起來夠大，能從任意初值走到真值」；`Σα²<∞` 保證「步子最終夠小，雜訊被平均掉、不會永遠跳動」。典型取 `αₜ=1/t`（符合兩式）；固定 `α`（如本節的 0.5）只會收斂到真值附近的一個波動帶，不會完全靜止。
+
+**off-policy 的關鍵**：Q-learning 更新用 `maxₐ′Q(s′,a′)`——它學的目標策略是「永遠貪婪」，**與實際在跑的探索行為無關**。所以你可以一邊 ε-greedy 亂探索（滿足條件 1），一邊照樣收斂到最優 `Q*`。對照 **SARSA（on-policy）**：它的目標用「實際採取的 `a′`」，學到的是**當前這個探索策略**的 `Qᵖ`；要它收斂到 `Q*`，得額外要求 **GLIE**（Greedy in the Limit with Infinite Exploration，例如 ε-greedy 且 `εₜ=1/t`）——探索無限多、但策略最終退火成貪婪。
+
+### C. Cliff-walking：用更新式證明「Q 貼崖、SARSA 繞遠」
+
+經典崖邊網格：起點到終點沿著崖頂走最短，但掉崖得 `−100`。兩者都用 ε-greedy 探索。**為什麼 Q-learning 學出「貼著崖頂」、SARSA 學出「往上繞一排」？** 看崖頂某格 `s` 的更新目標：
+
+- **SARSA**：目標 `R + γQ(s′,a′)`，`a′` 是**實際下一步**。ε-greedy 下，崖頂格偶爾會隨機踏空掉崖 → `a′` 帶進 `−100` → 崖頂格的 `Qᵖ` 被自己的失誤**拉低** → 學到的策略自動**離崖遠一排**（把「我會手滑」算進去了）。
+- **Q-learning**：目標 `R + γmaxₐ′Q(s′,a′)`，那個 `max` **假裝下一步一定走最優**，看不見「探索時會掉崖」這件事 → 崖頂格估值不受探索失誤汙染 → 學到**緊貼崖頂的最短路**。
+
+**結論（接回驗證紀律）**：Q-learning 學的是「理想中的我」的最優路，SARSA 學的是「真正在跑、會犯錯的我」的安全路。**線上部署看 SARSA、紙上最優看 Q**——這正是〈為什麼重要〉說的 on-policy vs off-policy 之別，在崖邊變成生死差距。
+
+### D. 考題實戰（原創 · 附完整解）
+
+**原創題 1 — 同一條轉移，SARSA 與 Q-learning 更新量差多少？**
+已知 `Q(s,右)=2`、後繼 `s′` 有 `Q(s′,上)=5`、`Q(s′,右)=3`；代理此刻**實際**採取的下一動作是「右」。轉移獎勵 `R=0`、`γ=1`、`α=0.1`。分別算 SARSA 與 Q-learning 對 `Q(s,右)` 的更新。
+
+> **解**：
+> - **SARSA**（用實際 `a′=右`，`Q(s′,右)=3`）：`δ=0+1×3−2=1` → `Q(s,右)←2+0.1×1=2.1`。
+> - **Q-learning**（用 `maxₐ′Q=5`）：`δ=0+1×5−2=3` → `Q(s,右)←2+0.1×3=2.3`。
+> **教學點**：差別只在目標取「實際的 3」還是「最大的 5」。Q-learning 永遠 ≥ SARSA 的目標（`max≥任一`），所以它更「樂觀」、更快貼近最優，但也更容易低估探索時的真實風險。
+
+**原創題 2 — 加一個「塑形獎勵」會不會害代理學歪？**
+你嫌萌蝦學太慢，想加一項引導獎勵：每次從 `s` 走到 `s′`，額外給 `F(s,s') = γΦ(s') − Φ(s)`，其中 `Φ(s)` 是你自訂的「離餵食點多近」分數。問：這會改變最優策略嗎？
+
+> **解**：**不會**（potential-based shaping，Ng–Harada–Russell 1999 的標準結果）。把塑形項沿任一條路徑累加，中間的 `Φ` 兩兩抵銷，整條軌跡只剩 `−Φ(起點)+γᴺΦ(終點)` 這種與「怎麼走」無關的邊界項；等價地，加了 `F` 之後的新最優值滿足 `Q*_new(s,a)=Q*(s,a)−Φ(s)`，**每個動作被減掉同一個 `Φ(s)`，argmax 不變** → 最優策略一字不差。
+> **教學點（接回紅線）**：這是**唯一**被證明「加了也不會改變最優策略」的獎勵改動——形式必須是**位能差** `γΦ(s′)−Φ(s)`。隨手亂加的引導獎勵（例如「每靠近一步 +0.1」若不是位能差形式）就會製造 **reward hacking** 的溫床：代理學會在原地來回刷那 +0.1，而不是去終點。這正是〈為什麼重要〉說的「獎勵＝規格，寫歪了優化越好越危險」的可證明版本。
+
+::: en
+**Deep dive.** Run-1 gave the landscape; this section drills to the *hand-computable, verifiable* layer the qualifying exam loves. All examples/problems are the author's original (not past-exam items), using only standard R&N §21 results.
+**(A) A numeric Q-learning trace** on a 3-state deterministic corridor (`S0–S1–S2`, reward 1 on reaching `S2`, `γ=0.9`, `α=0.5`, Q init 0): `Q(S1,right)` climbs `0→0.5→0.75→0.875→…→1` (halving the gap each time), and `Q(S0,right)` only learns once `Q(S1)` has grown — *bootstrapping*: the signal back-propagates from the goal, and a far-from-reward state's first δ is 0, explaining slow learning under sparse rewards.
+**(B) Convergence** of Q-learning (w.p. 1) needs every `(s,a)` visited infinitely often and Robbins–Monro rates `Σαₜ=∞, Σαₜ²<∞` (e.g. `αₜ=1/t`; fixed α converges only to a band). Off-policy: the `max` target tracks the always-greedy target policy regardless of the exploratory behavior, so ε-greedy exploration still converges to `Q*`. SARSA (on-policy) learns `Qᵖ` of the current policy and needs **GLIE** to reach `Q*`.
+**(C) Cliff-walking**: SARSA's target uses the *actual* next action, so occasional ε-slips off the cliff (`−100`) depress cliff-edge values → it learns the *safe* detour; Q-learning's `max` pretends the next step is optimal, ignores exploration slips → it hugs the cliff edge (shortest). Q = the idealized you; SARSA = the actually-running, mistake-prone you.
+**(D) Two original worked problems**: (1) same transition, SARSA update (uses actual `Q(s′,right)=3`) gives `2.1`, Q-learning (uses `max=5`) gives `2.3` — Q-learning's target is always ≥ SARSA's. (2) Potential-based shaping `F(s,s')=γΦ(s')−Φ(s)` leaves the optimal policy unchanged (`Q*_new=Q*−Φ(s)`, same argmax) — the *only* provably policy-invariant reward edit; any non-potential "guidance" bonus breeds reward hacking (farming the bonus in place), the provable form of "reward = spec, more dangerous the better it's optimized."
+:::
+
+::: src
+出處 Source：A/B/C/D 全為作者（5A10）原創教學建構，數值與推導基於 R&N 3rd ed. §21.2–21.4 的標準演算法與結果；potential-based shaping 的政策不變性為 Ng, Harada & Russell (1999) 的標準定理，本卡以原創例題重述。無真題、無第三方受版權內容。Author-original teaching construction; numerics/derivations rest on standard algorithms in R&N §21.2–21.4; the policy-invariance of potential-based shaping is the standard Ng–Harada–Russell (1999) result, restated via an original problem. No past-exam items, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 強化學習是全書從「被告知」走到「自己試出來」的一步：Ch17 給你地圖（T、R 已知）就能規劃出最優策略，Ch21 把地圖收走——代理只有一個**獎勵訊號**，得邊走邊學。**被動 RL**（策略固定、學效用 Uᵖ）三法沿「要不要學模型」排開：直接估計（最慢）、ADP（學模型解 Bellman，最快最貴）、**TD**（`δ=R+γU(s′)−U(s)`，model-free、一步後繼，是所有 model-free 法的種子）。**主動 RL**（學最優策略）要面對**探索 vs 利用**：**Q-learning**（off-policy、大膽學最短）vs **SARSA**（on-policy、謹慎含自己的失誤）；再用**函數近似**與**策略搜尋**擴到大問題。最該帶走的三條橋：**獎勵＝你寫下的規格**（reward hacking＝指標設計寫歪，優化越好越危險）、**TD bootstrapping＝從自己的估計學**（和 faithfulness 的自我增強同源，δ 又是多巴胺預測誤差）、**off-policy＝評估一個你沒在跑的策略**（離線評測的雛形）。

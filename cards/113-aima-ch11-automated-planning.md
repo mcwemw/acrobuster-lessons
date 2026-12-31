@@ -394,6 +394,143 @@ Questions from the open-source **aimacode/aima-exercises (MIT)** Ch10 Classical 
 出處 Source：題目 aimacode/aima-exercises（MIT）Ch10 Classical Planning：10.0（repo ex_2，**官方作者解 authorsanswer**）/ 10.1 strips-airport（ex_3，**官方解**）/ 10.3 negative-effects（ex_7，社群解）/ 10.8 sussman-anomaly（ex_8，**官方解**）/ 10.11 graphplan-proof（ex_11，社群解）（2026-12-09、2026-12-27 取得，2026-12-28 核對官方解狀態）。**10.0／10.1／10.8 本卡解已比對官方 authorsanswer、與官方一致**；10.3／10.11 題庫無官方解，本卡解為作者依 AIMA §10–11 概念推導。Questions © aima-exercises (MIT); 10.0/10.1/10.8 match official authorsanswer, the rest are author-derived (community only in the bank).
 :::
 
+## 🔬 深構：怎麼選規劃方法 + 萌蝦開攤真實演練 · Deep Dive
+
+> Ch11 是全書從「**表示與推論知識**」轉向「**用知識行動**」的關鍵章，也是從古典 STRIPS 規劃一路到今天 LLM agent「規劃—執行」迴圈的直接源頭。它給一個反覆有用的判準：**規劃難不難，取決於你暴露了多少結構、以及你的分解有多好。** 這一節把「拿到問題後該選哪種規劃器」講成可操作的三問，再用萌蝦開攤走一遍，最後附白話題解。以下論述、流程圖、例子與題目**全為作者原創**，只借 R&N §11 的標準演算法。
+
+### A. 選規劃方法（PREP 論述結構）
+
+**Point（論點）**：拿到一個要「自動想出一串動作」的問題，先問三件事——**①狀態能因子化成流變量嗎？②目標是明確描述還是黑盒？③我有沒有領域分解知識可編碼？** 答案直接選出方法。
+
+**Reason（理由）**：各法買到的東西不同、代價也不同。
+
+| 方法 | 買到什麼 | 代價 | 什麼時候用 |
+|---|---|---|---|
+| **前向搜尋**（progression） | 簡單直覺、有好啟發式可用 | 可能探索大量無關狀態 | 有乾淨 schema、鬆弛啟發式夠力時 |
+| **後向／回歸**（regression） | 聚焦目標相關、剪掉無關動作 | 目標描述可能膨脹、啟發式較難算 | 目標明確、無關動作很多時 |
+| **HTN**（階層任務網路） | 用領域知識換**巨幅剪枝**＋**可解釋**計畫 | 要仔細設計階層，設計不好就不完備 | 有自然階層分解的真實任務 |
+| **SAT 式**（SATPLAN） | 求解器強大、適合短計畫 | 編碼隨視界（horizon）增長而爆 | 短視界、要最佳化或平行推理 |
+| **信念狀態規劃** | 能處理看不見的世界 | 狀態空間變成「集合的集合」 | 部分可觀察、無感測 |
+| **CPM 排程** | 處理工期與資源競爭 | 要先有動作時長/資源模型 | 有時間與資源約束的計畫 |
+
+> **而啟發式幾乎總是從鬆弛自動來**——忽略前提（h₁）或忽略刪除清單（h₂），就讓一個領域無關的「離目標多遠」估計自動長出來。這是**因子化表示的紅利**：不要手刻啟發式。
+
+**Example（例證）**：積木世界、物流這類有乾淨 schema 的 → **前向＋鬆弛啟發式**（FF/LAMA）；目標明確、無關動作多的 → **後向回歸**；有自然階層分解的真實任務（旅行規劃、任務機器人、LLM agent 工作流）→ **HTN**；短視界、要最佳化或平行推理的 → **SAT 式**；部分可觀察、無感測的 → **信念狀態規劃**；有工期與資源競爭的 → **CPM 排程**。
+
+**Point（結論）**：把「用哪種規劃器」換成「**可否因子化、目標明不明確、有無分解知識**」三問，方法自己浮出來；而只要能因子化，啟發式就該**讓鬆弛去自動生，不要手刻**。
+
+<figure style="margin:14px 0">
+<svg viewBox="0 0 720 540" width="100%" role="img" aria-label="選規劃方法三問決策流程圖。問題:自動想出一串動作。第一問:狀態能因子化成流變量嗎?否則退回一般狀態空間搜尋 Ch3;是則往下。第二問:目標是明確描述還是黑盒?黑盒走前向搜尋加鬆弛啟發式 FF LAMA;明確往下。第三問:有領域分解知識嗎?有階層走 HTN,換巨幅剪枝與可解釋;沒有則:短視界或要最佳化走 SATPLAN、無關動作多走後向回歸。旁註:部分可觀察走信念狀態規劃,有工期資源競爭走 CPM 排程。">
+<rect x="0" y="0" width="720" height="540" rx="14" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">選規劃方法：三問讓方法自己浮出來</text>
+<g font-family="Helvetica,Arial,sans-serif">
+<defs><marker id="amk" markerWidth="12" markerHeight="12" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8892b0"/></marker></defs>
+<!-- problem -->
+<rect x="285" y="40" width="150" height="34" rx="8" fill="#13351f" stroke="#34C759" stroke-width="1.5"/>
+<text x="360" y="61" text-anchor="middle" fill="#9fd9b0" font-size="11" font-weight="700">問題：自動想出一串動作</text>
+<line x1="360" y1="74" x2="360" y2="92" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<!-- Q1 -->
+<polygon points="360,96 470,126 360,156 250,126" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="360" y="123" text-anchor="middle" fill="#4FC3F7" font-size="10.5" font-weight="700">① 狀態能因子化</text>
+<text x="360" y="137" text-anchor="middle" fill="#4FC3F7" font-size="10.5" font-weight="700">成流變量嗎？</text>
+<text x="486" y="120" fill="#e39a95" font-size="9" font-weight="700">否</text>
+<line x1="470" y1="126" x2="560" y2="126" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<rect x="560" y="106" width="150" height="40" rx="8" fill="#0c1430" stroke="#6b76a8"/>
+<text x="635" y="124" text-anchor="middle" fill="#c9d2f0" font-size="9.5">退回一般狀態空間</text>
+<text x="635" y="138" text-anchor="middle" fill="#8892b0" font-size="9.5">搜尋（Ch3）</text>
+<text x="372" y="172" fill="#7ee0a0" font-size="9" font-weight="700">是</text>
+<line x1="360" y1="156" x2="360" y2="178" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<!-- Q2 -->
+<polygon points="360,182 470,212 360,242 250,212" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="360" y="209" text-anchor="middle" fill="#4FC3F7" font-size="10.5" font-weight="700">② 目標：明確描述</text>
+<text x="360" y="223" text-anchor="middle" fill="#4FC3F7" font-size="10.5" font-weight="700">還是黑盒？</text>
+<text x="486" y="206" fill="#e6cf92" font-size="9" font-weight="700">黑盒</text>
+<line x1="470" y1="212" x2="560" y2="212" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<rect x="560" y="190" width="150" height="44" rx="8" fill="#0c1430" stroke="#34C759"/>
+<text x="635" y="207" text-anchor="middle" fill="#9fd9b0" font-size="9.5" font-weight="700">前向搜尋</text>
+<text x="635" y="221" text-anchor="middle" fill="#8892b0" font-size="9">＋鬆弛啟發式 FF/LAMA</text>
+<text x="372" y="258" fill="#7ee0a0" font-size="9" font-weight="700">明確</text>
+<line x1="360" y1="242" x2="360" y2="264" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<!-- Q3 -->
+<polygon points="360,268 470,298 360,328 250,298" fill="#101c3a" stroke="#4FC3F7" stroke-width="1.5"/>
+<text x="360" y="295" text-anchor="middle" fill="#4FC3F7" font-size="10.5" font-weight="700">③ 有領域</text>
+<text x="360" y="309" text-anchor="middle" fill="#4FC3F7" font-size="10.5" font-weight="700">分解知識嗎？</text>
+<text x="486" y="292" fill="#7ee0a0" font-size="9" font-weight="700">有階層</text>
+<line x1="470" y1="298" x2="560" y2="298" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<rect x="560" y="276" width="150" height="44" rx="8" fill="#13351f" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="635" y="293" text-anchor="middle" fill="#F2C14E" font-size="10" font-weight="700">HTN</text>
+<text x="635" y="307" text-anchor="middle" fill="#cfe8d6" font-size="8.5">巨幅剪枝＋可解釋</text>
+<text x="372" y="344" fill="#e39a95" font-size="9" font-weight="700">沒有</text>
+<line x1="360" y1="328" x2="360" y2="350" stroke="#8892b0" stroke-width="2" marker-end="url(#amk)"/>
+<!-- no-decomposition split -->
+<rect x="150" y="352" width="200" height="46" rx="8" fill="#0c1430" stroke="#6b76a8"/>
+<text x="250" y="369" text-anchor="middle" fill="#c9d2f0" font-size="9.5" font-weight="700">短視界／要最佳化</text>
+<text x="250" y="384" text-anchor="middle" fill="#8892b0" font-size="9">→ SATPLAN</text>
+<rect x="370" y="352" width="200" height="46" rx="8" fill="#0c1430" stroke="#6b76a8"/>
+<text x="470" y="369" text-anchor="middle" fill="#c9d2f0" font-size="9.5" font-weight="700">無關動作多</text>
+<text x="470" y="384" text-anchor="middle" fill="#8892b0" font-size="9">→ 後向回歸</text>
+<line x1="330" y1="350" x2="270" y2="352" stroke="#8892b0" stroke-width="1.6" marker-end="url(#amk)"/>
+<line x1="390" y1="350" x2="450" y2="352" stroke="#8892b0" stroke-width="1.6" marker-end="url(#amk)"/>
+<!-- side notes -->
+<rect x="16" y="426" width="688" height="96" rx="10" fill="#131a3d" stroke="#2A335E"/>
+<text x="360" y="447" text-anchor="middle" fill="#F2C14E" font-size="10.5" font-weight="700">兩條旁支（與上面三問正交）</text>
+<text x="360" y="469" text-anchor="middle" fill="#cfe8d6" font-size="9.5">世界看不見（部分可觀察／無感測）→ 信念狀態規劃（狀態＝集合的集合）</text>
+<text x="360" y="489" text-anchor="middle" fill="#cfe8d6" font-size="9.5">有工期與資源競爭 → CPM 排程（先建動作時長／資源模型）</text>
+<text x="360" y="511" text-anchor="middle" fill="#9fd9b0" font-size="9.5">共同底線：能因子化，啟發式就讓鬆弛自動生，不要手刻</text>
+</g>
+</svg>
+<figcaption style="font-size:12px;color:#8892b0;margin-top:4px">三問決策流程：能否因子化 → 目標明不明確 → 有無分解知識，方法自己浮出來；部分可觀察與資源約束是兩條正交旁支。</figcaption>
+</figure>
+
+### B. 🦞 萌蝦家族真實演練：規劃「今天開攤」
+
+萌蝦要自動排出「從睡醒到開攤賣餌」的動作串。先**因子化狀態**成幾個流變量（真/假）：`在廚房`、`在市場`、`有生餌`、`餌煮好`、`攤子開了`。**初始**：`在廚房 ∧ 有生餌`；**目標**：`攤子開了 ∧ 餌煮好`。動作寫成 **STRIPS schema**（前提 → 增刪）：
+
+| 動作 | 前提 | 增（add） | 刪（del） |
+|---|---|---|---|
+| `煮餌` | 在廚房 ∧ 有生餌 | 餌煮好 | —— |
+| `去市場` | 在廚房 | 在市場 | 在廚房 |
+| `開攤` | 在市場 ∧ 餌煮好 | 攤子開了 | —— |
+
+**（一）鬆弛換免費啟發式。** 在初始狀態估「離目標多遠」：
+- **h₁ 忽略前提**：假裝每個動作隨時能做，只數「還差幾個目標流變量」。目標 2 個（`攤子開了`、`餌煮好`）都還沒成立 → **h₁ = 2**。
+- **h₂ 忽略刪除清單**：解一個「動作永不收回效果」的鬆弛問題。`煮餌`（得餌煮好）＋`去市場`＋`開攤`（得攤子開了）→ **h₂ = 3** 步。h₂ 更貼近真實最優（本題真實最優正是 3 步），因為它尊重了「開攤要先到市場且餌煮好」的因果順序。
+
+**（二）為什麼順序重要（子目標互動）。** 若萌蝦先 `去市場` 再想 `煮餌`——糟了，`煮餌` 的前提是 `在廚房`，但 `去市場` 把 `在廚房` 刪掉了。這就是**子目標互動**：達成一個子目標（到市場）破壞了另一個子目標的前提（在廚房煮餌）。正解是先 `煮餌` 再 `去市場` 再 `開攤`——**先把會被破壞的事做完**。這正是 Sussman 異常的生活版。
+
+**（三）HTN 分解。** 把專家知識寫成高階動作：`開一天攤 → {備餌, 擺攤}`，`備餌 → {煮餌}`，`擺攤 → {去市場, 開攤}`。HTN 不去盲目搜所有動作組合，而是**照人寫好的階層往下精煉**——一下就剪掉「先去市場再回頭煮餌」這類蠢排列。代價：階層得設計對；若漏寫「備餌必須在擺攤前」的排序約束，HTN 也會生出壞計畫（不完備）。
+
+> **🦞 一次看懂**：因子化（把狀態拆成流變量 + schema）讓萌蝦**免費拿到「離開攤多遠」的估計**；HTN 讓牠**照大廚寫好的 SOP 分解**、不必從零亂試。這兩招——**暴露結構換免費啟發式、好分解換剪枝**——就是下面那座橋。
+
+### C. 白話題目與題解（原創）
+
+**題 1（白話）**：萌蝦新增一個動作 `買生餌`（前提：`在市場`；增：`有生餌`）。如果初始狀態改成 `在廚房`（手上**沒有**生餌），目標仍是 `攤子開了 ∧ 餌煮好`，用 **h₂（忽略刪除清單）** 估初始的啟發值是多少？
+
+> **解**：鬆弛問題裡動作不收回效果，但**前提仍要滿足**。要 `餌煮好` 需先 `有生餌`，而 `買生餌` 要 `在市場`，`去市場` 要 `在廚房`（初始成立）。一條可行鬆弛計畫：`去市場`→`買生餌`→`煮餌`(此時鬆弛下「在廚房」未被刪、前提仍可同時成立)→`開攤`＝ **h₂ = 4**。教學點：h₂ 會因「取得資源」的因果鏈變長而上升——它比 h₁（永遠只數未達成目標數 = 2）更靈敏，這就是為何忽略刪除清單通常是更強（更貼近真實）的可採納近似。
+
+**題 2（白話 · 選方法）**：下列情境各該選哪種規劃器，用三問說明——(a) 幫一間工廠排「20 道工序、有機台數量與工時限制」的生產排程；(b) 讓家用機器人完成「準備早餐」這種有明顯子任務階層的任務；(c) 一個格子世界，動作乾淨、目標是「到達某格」，但地圖很大、無關岔路多。
+
+> **解**：
+> (a) → **CPM 排程**：核心是工期與資源競爭，不是「找不找得到動作串」，所以走排程旁支。
+> (b) → **HTN**：有自然階層分解（早餐 → {煮蛋, 烤吐司, 倒牛奶}），用領域知識換巨幅剪枝與可解釋計畫。
+> (c) → **前向搜尋＋鬆弛啟發式**：狀態可因子化、schema 乾淨，鬆弛啟發式（如忽略刪除）能自動估「離目標多遠」把搜尋導向目標，壓掉無關岔路；若無關動作極多且目標很明確，也可考慮後向回歸。
+
+### D. 一條我想接起來的橋 · The bridge I want to draw
+
+Ch11 的兩個核心動作——**「因子化換免費啟發式」與「HTN 階層分解」**——正好是我做可靠 agent 的兩根支柱。現代 LLM agent 最常見的失敗，不是模型不夠聰明，而是**沒有好的分解**（把大目標一次丟給模型硬做）或**沒有可算的進度訊號**（不知道離目標多遠）。Ch11 在 1970–2000 年代就把這兩件事做成機制：**HTN** 用人手寫的精煉庫保證分解可控、可解釋；**鬆弛啟發式**用因子化結構自動生出「離目標多遠」的估計。生成式時代，我們改用 LLM 即時生成分解、用自我評估近似進度訊號——但該學的教訓完全一樣：**暴露結構、好好分解、讓進度可估。** 這條線是我把古典規劃接回「可信、可稽核的 agent」研究的主軸，也解釋了為什麼「plan-and-execute」「task decomposition」不是 2023 年的新發明，而是 **HTN 的現代轉世**。
+
+::: en
+**Deep dive.** Ch11 is the book's turn from *representing/inferring* knowledge to *acting* on it, and the direct ancestor of today's LLM-agent plan-and-execute loop. Its reusable criterion: *planning is hard or easy depending on how much structure you expose and how good your decomposition is.*
+**(A) Choosing a planner (PREP):** ask three questions — ① can the state be *factored* into fluents? ② is the goal an *explicit description* or a black box? ③ do you have *domain decomposition knowledge*? The table weighs forward search (simple, good heuristics, may explore irrelevant states), backward/regression (goal-focused, prunes irrelevant actions, but goals can blow up), HTN (domain knowledge buys huge pruning + explainable plans, but a bad hierarchy is incomplete), SATPLAN (strong solver, short plans, encoding grows with horizon), belief-state planning (partial observability), and CPM scheduling (durations/resources). And *heuristics almost always come free from relaxation* (ignore-preconditions h₁, ignore-delete-lists h₂) — the dividend of a factored representation. The flowchart turns "which planner?" into the three questions, with belief-state and scheduling as two orthogonal side-branches.
+**(B) Crayfish worked example — "open the stall today":** factor the state into fluents (`in-kitchen`, `in-market`, `have-raw-bait`, `bait-cooked`, `stall-open`); STRIPS schemas for `cook-bait`, `go-to-market`, `open-stall`. Heuristics at the start: h₁ (ignore preconditions) = 2 unmet goal fluents; h₂ (ignore delete lists) = 3 steps (closer to the true optimum because it respects the causal order). Subgoal interaction: going to market first deletes `in-kitchen`, breaking `cook-bait`'s precondition — the Sussman anomaly in daily life; do the fragile subgoal first. HTN: a hierarchy `open-a-day → {prep-bait, run-stall}` prunes silly orderings, but a missing ordering constraint makes it incomplete.
+**(C) Plain-language problems (original) with solutions:** (1) adding a `buy-bait` action and starting without bait, h₂ = 4 (the resource-acquisition chain lengthens the relaxed plan — h₂ is more sensitive than h₁'s constant 2). (2) Pick a planner via the three questions: (a) factory schedule with machines/hours → CPM scheduling; (b) breakfast robot with a clear subtask hierarchy → HTN; (c) large clean grid-world to reach a cell → forward search + relaxation heuristic (or backward regression if goals are explicit and irrelevant actions abound).
+**(D) The bridge:** Ch11's two moves — *factoring for free heuristics* and *HTN hierarchical decomposition* — are the two pillars of reliable agents. Most LLM-agent failures aren't a dumb model; they're *bad decomposition* (dumping the whole goal on the model) or *no computable progress signal* (not knowing how far the goal is). Ch11 built both as mechanisms decades ago: HTN's hand-written refinement library keeps decomposition controlled and explainable; relaxation heuristics auto-generate a distance-to-goal estimate from factored structure. The generative era swaps in LLM-generated decomposition and self-evaluation as an approximate progress signal — but the lesson is identical: *expose structure, decompose well, keep progress estimable.* This is why "plan-and-execute" and "task decomposition" aren't 2023 inventions — they're the **modern reincarnation of HTN**.
+:::
+
+::: src
+出處 Source：A–D 全為作者（5A10）原創教學建構；PREP 選法論述、三問決策流程圖、萌蝦開攤 STRIPS 演練、兩題白話題解、agent 橋論述皆為作者原創觀點，演算法與鬆弛啟發式（ignore-preconditions / ignore-delete-lists）、STRIPS/HTN、Sussman 異常為 R&N 3rd ed. §10.2–10.4 與 §11.1–11.4 的標準內容。無真題、無第三方受版權內容。Author-original teaching construction; the PREP method-selection argument, the three-question flowchart, the crayfish STRIPS walkthrough, the two plain-language problems, and the agent bridge are the author's original framing, resting on standard R&N §10.2–10.4 / §11.1–11.4 material (STRIPS/HTN, relaxation heuristics, the Sussman anomaly). No past-exam items, no third-party copyrighted content.
+:::
+
 ## 一句話帶走 · Takeaway
 
 自動規劃不是「又一種搜尋」，而是搜尋＋**把狀態因子化**：把狀態寫成流變量集合、動作寫成可讀 schema（前提/增/刪）、目標寫成明確描述。這一步一次買到三樣：**①鬆弛 schema → 自動導出領域無關啟發式**（h₁ 忽略前提、h₂ 忽略刪除清單，皆可採納）；**②反向回歸** 只追目標相關動作；**③看得見子問題互動**（Sussman 異常：子目標不獨立，非交錯規劃器解不開）。四條線：**古典規劃與 PDDL**（因子化地基）、**前向/後向搜尋＋鬆弛啟發式**（全章槓桿）、**HTN 階層分解**（HLA→精煉）、**信念狀態規劃＋CPM 排程**（不確定與資源）。最該帶走的橋：**HTN 的「高階動作→精煉到基元」就是今天 plan-and-execute／task-decomposition LLM agent 的祖先；鬆弛啟發式就是 agent「離目標多遠」進度訊號的祖先。** 拿到規劃問題先問三句：**能否因子化、目標明不明確、有無分解知識**，方法自己浮出來——而只要能因子化，**啟發式就讓鬆弛自動生，別手刻。**

@@ -842,8 +842,8 @@ const LESSONS = [
     "slug": "aima-ch03-search",
     "title": "AIMA Ch03：問題求解式搜尋——所有搜尋都是同一套，差別只在 frontier 怎麼排",
     "title_en": "AIMA Ch03: Solving Problems by Searching — All Search Is One Algorithm; Only the Frontier Ordering Differs",
-    "summary": "把問題形式化成五元件後，求解就是在搜尋樹上擴展 frontier。我的統整觀點：BFS、DFS、UCS、Greedy、A* 不是五個演算法，是同一套 GENERAL-SEARCH 換了 frontier 的排序鍵——FIFO / LIFO / g / h / g+h。A* 用 f=g+h、搭 admissible 啟發式，就同時拿到「衝向目標」與「成本最優」。",
-    "summary_en": "Once a problem is formulated as five components, solving it is expanding a frontier over the search tree. My unifying view: BFS, DFS, UCS, Greedy, A* aren't five algorithms — they're one GENERAL-SEARCH with different frontier ordering keys (FIFO / LIFO / g / h / g+h). A* uses f=g+h with an admissible heuristic to get both goal-pull and cost-optimality.",
+    "summary": "把問題形式化成五元件後，求解就是在搜尋樹上擴展 frontier。我的統整觀點：BFS、DFS、UCS、Greedy、A\\* 不是五個演算法，是同一套 GENERAL-SEARCH 換了 frontier 的排序鍵——FIFO / LIFO / g / h / g+h。A\\* 用 f=g+h、搭 admissible 啟發式，就同時拿到「衝向目標」與「成本最優」。",
+    "summary_en": "Once a problem is formulated as five components, solving it is expanding a frontier over the search tree. My unifying view: BFS, DFS, UCS, Greedy, A\\* aren't five algorithms — they're one GENERAL-SEARCH with different frontier ordering keys (FIFO / LIFO / g / h / g+h). A\\* uses f=g+h with an admissible heuristic to get both goal-pull and cost-optimality.",
     "tag": "AI/AIMA"
   },
   {
