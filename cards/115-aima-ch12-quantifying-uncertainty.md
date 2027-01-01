@@ -374,6 +374,17 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 <figcaption>↑ <strong>萌蝦家族一次貝氏更新</strong>：<strong>IKARI</strong> 拿到證據（偵測器響了，但它會誤報）→ <strong>5A10</strong> 套貝氏（先驗 P(火) × 概似 P(響|火)，對照誤響率）→ <strong>Manten</strong> 正規化得後驗 <strong style="color:#34C759">P(火|響)≈0.019</strong>。響了卻只有 ~2%，因為<strong>先驗（base rate）太低</strong>——這就是 base-rate 忽略。<span class="en">One Bayes update by the crayfish family: IKARI brings the evidence (the alarm beeped, but it false-alarms) → 5A10 applies Bayes (prior × likelihood, against the false-alarm rate) → Manten normalizes to the posterior P(fire|beep) ≈ 0.019. It beeped yet is only ~2%, because the base rate is tiny — the classic base-rate neglect. Author's original mascot figure of R&N 4e §12.5.</span></figcaption>
 </figure>
 
+<figure class="lesson-hero" style="margin:12px 0">
+<div style="background:#0F1535;border-radius:14px;padding:18px 20px;font-family:'SFMono-Regular',Menlo,Consolas,monospace;line-height:1.85">
+<div style="color:#8892b0;font-size:12px;margin-bottom:10px;font-family:Helvetica,Arial,sans-serif;font-weight:700">0.019 是怎麼算出來的（貝氏正規化明算式）</div>
+<div style="color:#F2C14E">分子 ＝ P(響|火)·P(火)　＝ 0.99 × 0.001　＝ <strong>0.00099</strong>　<span style="color:#8892b0">（真失火且響）</span></div>
+<div style="color:#5BC0EB">分母 ＝ P(響) ＝ 0.00099 ＋ (0.05 × 0.999)　＝ 0.00099 ＋ 0.04995　＝ <strong>0.05094</strong>　<span style="color:#8892b0">（真失火響 ＋ 沒火誤響）</span></div>
+<div style="color:#34C759">相除 ＝ P(火|響) ＝ 0.00099 ÷ 0.05094　≈ <strong>0.0194 ≈ 0.019</strong></div>
+<div style="color:#F4A6A0;margin-top:12px;font-family:Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:700">50 倍誤報直覺：分母兩條路一比，「沒火卻誤響」0.04995 是「真失火」0.00099 的 <strong>約 50 倍</strong>（0.04995 ÷ 0.00099 ≈ 50.5）。響鈴幾乎全來自誤報 → 真失火只占 1⁄51 ≈ 2%。偵測器很準（真火時 99% 會響）也救不了它，因為先驗 0.001 太稀。</div>
+</div>
+<figcaption>↑ 把 <strong>P(火|響)</strong> 拆成三行：<strong style="color:#F2C14E">分子</strong>＝唯一「真失火且響」那條路；<strong style="color:#5BC0EB">分母</strong>＝全機率＝「真失火響 ＋ 沒火誤響」兩條路相加（就是正規化常數 P(響)）；<strong style="color:#34C759">相除</strong>得後驗 ≈0.019。關鍵在分母：誤報路是真失火路的 <strong>約 50 倍</strong>，把後驗稀釋到 ~2%。<span class="en">Splitting P(fire|beep) into three lines: numerator = the single "real fire & beep" path; denominator = total probability = "fire-beep + no-fire-false-alarm" (the normalizing constant P(beep)); divide to get the posterior ≈ 0.019. The denominator is the crux — the false-alarm path is ~50× the true-fire path, diluting the posterior to ~2%. Author's worked arithmetic of R&N 4e §12.5.</span></figcaption>
+</figure>
+
 
 - **先驗（prior）**：家裡此刻真失火很罕見，`P(火)=0.001`。
 - **概似（likelihood）**：偵測器不完美——真失火時它響 `P(響|火)=0.99`；沒失火但煮菜油煙也會誤響 `P(響|沒火)=0.05`。
