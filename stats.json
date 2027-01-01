@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-31T06:45:46Z",
+"generated_at": "2027-01-01T07:12:03Z",
 "pages": {
 "/acrobuster-lessons/lessons/01-rag-faithfulness.html": 0,
 "/acrobuster-lessons/lessons/02-context-engineering.html": 2,
@@ -25,9 +25,9 @@
 "/acrobuster-lessons/lessons/110-aima-ch08-first-order-logic.html": 6,
 "/acrobuster-lessons/lessons/111-aima-ch09-inference-fol.html": 10,
 "/acrobuster-lessons/lessons/112-aima-ch10-knowledge-representation.html": 8,
-"/acrobuster-lessons/lessons/113-aima-ch11-automated-planning.html": 7,
+"/acrobuster-lessons/lessons/113-aima-ch11-automated-planning.html": 10,
 "/acrobuster-lessons/lessons/114-competitive-programming-7-pillars.html": 0,
-"/acrobuster-lessons/lessons/115-aima-ch12-quantifying-uncertainty.html": 9,
+"/acrobuster-lessons/lessons/115-aima-ch12-quantifying-uncertainty.html": 10,
 "/acrobuster-lessons/lessons/116-aima-ch13-probabilistic-reasoning.html": 1,
 "/acrobuster-lessons/lessons/117-aima-ch14-temporal-reasoning.html": 1,
 "/acrobuster-lessons/lessons/118-aima-ch15-simple-decisions.html": 1,
@@ -175,7 +175,7 @@
 "/acrobuster-lessons/lessons/91-decompose-into-verification-gates.html": 0,
 "/acrobuster-lessons/lessons/92-generation-is-sampling-a-latent.html": 0,
 "/acrobuster-lessons/lessons/93-chatbot-draws-image-tokens.html": 0,
-"/acrobuster-lessons/lessons/94-aima-ch03-search.html": 2,
+"/acrobuster-lessons/lessons/94-aima-ch03-search.html": 4,
 "/acrobuster-lessons/lessons/95-aima-ch04-complex-search.html": 1,
 "/acrobuster-lessons/lessons/96-root-of-trust-needs-a-root.html": 0,
 "/acrobuster-lessons/lessons/97-weakest-link-decides-the-ceiling.html": 0,
