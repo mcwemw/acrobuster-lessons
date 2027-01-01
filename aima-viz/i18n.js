@@ -127,7 +127,26 @@
     document.body.appendChild(btn);
   }
 
+  // Vendored KaTeX display formulas (and the joint-distribution table) have a
+  // fixed intrinsic width and, on narrow/phone viewports, overflow their card and
+  // push the whole page wider than the screen (horizontal "跑版"). KaTeX never
+  // line-wraps math, so the fix is to let each formula / table scroll inside its
+  // own box instead of stretching the layout. Injected here so every chapter gets
+  // it without touching the upstream React bundle.
+  function injectResponsiveCss() {
+    if (document.getElementById("aima-viz-responsive-css")) return;
+    var css =
+      ".katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}" +
+      ".katex-display>.katex{white-space:nowrap}" +
+      "#root table{display:block;overflow-x:auto;max-width:100%}";
+    var s = document.createElement("style");
+    s.id = "aima-viz-responsive-css";
+    s.textContent = css;
+    document.head.appendChild(s);
+  }
+
   function boot() {
+    injectResponsiveCss();
     makeToggle();
     observe();
     // initial pass (React may still be mounting; schedule a few retries)
