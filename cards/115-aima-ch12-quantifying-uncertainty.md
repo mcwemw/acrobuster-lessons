@@ -433,9 +433,71 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 
 🦞 **解**：照條件機率定義 `P(a|b∧a) = P(a ∧ (b∧a)) / P(b∧a)`。而 `a ∧ b ∧ a ＝ a ∧ b ＝ b ∧ a`（合取冪等＋交換），所以分子＝分母＝`P(b∧a)`，比值＝**1**（前提 `P(b∧a)>0`）。白話：**「已知 b 且 a 成立」的前提裡已經放進 a，再問 a 當然必真。**
 
+**🗣️ 白話題目**：條件機率 `P(a|條件)` 問的是「**在條件那塊世界裡**，a 有多常成立」。這題的條件是 `b∧a`——**條件本身就已經把 a 寫進去了**。那在「a 一定成立」的世界裡再問 a 的機率，當然是 **100%**。整題是條件機率定義的一個「廢話但嚴謹」的邊界檢查。
+
+| 步驟 | 式子 | 依據 |
+|---|---|---|
+| ① 套定義 | `P(a\|b∧a) = P(a ∧ b ∧ a) / P(b∧a)` | 條件機率定義 |
+| ② 化簡分子 | `a ∧ b ∧ a ＝ a ∧ b ＝ b ∧ a` | 合取**冪等**（a∧a=a）＋**交換** |
+| ③ 相除 | 分子 `P(b∧a)` ÷ 分母 `P(b∧a)` ＝ **1** | 前提 `P(b∧a)>0` |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 260" width="100%" role="img" aria-label="條件機率的世界縮放示意:整個樣本空間裡 a 是一塊圓,條件 b∧a 是落在 a 內部的一小塊。把世界縮到『條件 b∧a』那塊後,這整塊都在 a 裡面,所以 a 佔 100%,故 P(a 給定 b∧a)=1。">
+<rect x="0" y="0" width="720" height="260" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">條件機率＝把世界縮到「條件」那塊，再看 a 佔多少</text>
+<!-- whole space -->
+<rect x="40" y="52" width="300" height="180" rx="8" fill="#101838" stroke="#2A335E"/>
+<text x="190" y="72" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">整個世界 Ω</text>
+<circle cx="165" cy="150" r="62" fill="#1b2a4a" stroke="#5BC0EB" stroke-width="2"/>
+<text x="150" y="120" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">a</text>
+<ellipse cx="185" cy="160" rx="30" ry="24" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="185" y="164" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700">b∧a</text>
+<text x="190" y="214" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">b∧a 整塊都躺在 a 裡面</text>
+<text x="360" y="150" text-anchor="middle" fill="#F2C14E" font-size="24" font-weight="700">→</text>
+<!-- zoomed to condition -->
+<rect x="392" y="52" width="288" height="180" rx="8" fill="#101838" stroke="#34C759" stroke-width="2"/>
+<text x="536" y="72" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">把世界縮到條件 b∧a</text>
+<rect x="430" y="92" width="212" height="110" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="536" y="140" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">這整塊都在 a 之內</text>
+<text x="536" y="164" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="12">a 佔滿 → P(a|b∧a)=1</text>
+<image href="../assets/acro-5a10.png" x="628" y="204" width="46" height="30"/>
+</svg>
+<figcaption>↑ <strong>條件機率</strong>就是「把整個世界縮到<strong>條件成立</strong>的那塊，再量 a 佔多少」。這裡條件 `b∧a` 整塊都躺在 `a` 內部，縮進去後 a <strong>佔滿 100%</strong>，所以 `P(a|b∧a)=1`。<span class="en">Conditioning = shrink the whole world to the slice where the condition holds, then measure a's share. Here the condition `b∧a` lies entirely inside `a`, so once you zoom in a fills 100% → `P(a|b∧a)=1`. Author's original figure of R&N §12.4.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練**（作者原創生活化示例）：問 5A10——「**已知『今晚下雨、而且 IKARI 在值班』，那 IKARI 在值班的機率是多少**？」5A10 秒答：**1**。因為問題的前提裡**已經講明 IKARI 在值班**了，你只是把一個已知條件再問一次。這就是 `P(a|b∧a)=1` 的日常版：**條件裡塞了 a，答案就鎖死在 100%**。延伸直覺——若條件只有 `b`（今晚下雨）沒有 a，那 `P(a|b)` 就不一定是 1 了（下雨不保證 IKARI 值班）；差別全在「**條件有沒有把 a 包進去**」。
+
 **練習 12.2（3rd ed 13.2）— 用機率公理證明：離散隨機變數的機率分布必加總為 1。** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **解**：設變數 X 的值域 `{x_1,…,x_n}`，各值**互斥且窮盡**。窮盡 → `x_1∨…∨x_n` 恆真，由公理 `P(真)=1`。互斥 → 由加法公理（`P(A∨B)=P(A)+P(B)` 當 A、B 互斥）推廣，`P(x_1∨…∨x_n)=∑P(x_i)`。兩者合起來：`∑P(x_i)=1`。
+
+**🗣️ 白話題目**：一個隨機變數（比如「明天天氣」）把所有可能結果列出來，每個結果給一個機率。為什麼這些機率**加起來非得剛好是 1**？靠兩個「顯而易見卻是公理」的性質:**窮盡**（這些值把所有可能都蓋完了，一定會中一個）＋**互斥**（不會同時中兩個）。窮盡保證「全體為真、機率＝1」，互斥保證「算聯集可以直接把機率相加」——兩句一夾，總和就被釘死在 1。
+
+| 性質 | 白話 | 推出 |
+|---|---|---|
+| **窮盡** exhaustive | 一定會發生其中一個 | `x_1∨…∨x_n` 恆真 → `P(…)=P(真)=1` |
+| **互斥** mutually exclusive | 不會同時中兩個 | 加法公理 → `P(x_1∨…∨x_n)=∑P(x_i)` |
+| 兩者合併 | — | `∑P(x_i)=1` ∎ |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 260" width="100%" role="img" aria-label="離散分布加總為一示意:一條長度代表機率 1 的總條,被切成互斥的幾段(開心 0.5、普通 0.3、暴躁 0.2),各段不重疊(互斥)、合起來填滿整條不留空隙(窮盡),所以三段機率加起來等於 1。">
+<rect x="0" y="0" width="720" height="260" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">互斥（不重疊）＋窮盡（填滿）→ 總機率恰好 1</text>
+<text x="60" y="66" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="12">「明天小龍蝦心情」三種互斥且窮盡的結果：</text>
+<!-- the full bar = prob 1 -->
+<rect x="60" y="86" width="600" height="60" rx="6" fill="none" stroke="#5B6480" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="60" y="86" width="300" height="60" fill="#34C759"/><text x="210" y="122" text-anchor="middle" fill="#0F1535" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">開心 0.5</text>
+<rect x="360" y="86" width="180" height="60" fill="#5BC0EB"/><text x="450" y="122" text-anchor="middle" fill="#0F1535" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">普通 0.3</text>
+<rect x="540" y="86" width="120" height="60" fill="#F2C14E"/><text x="600" y="122" text-anchor="middle" fill="#0F1535" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">暴躁 0.2</text>
+<text x="360" y="176" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12">段與段不重疊（互斥）＋ 填滿整條不留縫（窮盡）</text>
+<text x="360" y="206" text-anchor="middle" fill="#34C759" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">0.5 ＋ 0.3 ＋ 0.2 ＝ 1.0　←　整條長度＝P(真)=1</text>
+<text x="360" y="232" text-anchor="middle" fill="#F4A6A0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">若加總 ≠ 1：要嘛漏了結果（不窮盡）、要嘛結果會重疊（不互斥）</text>
+<image href="../assets/acro-manten.png" x="622" y="196" width="44" height="44"/>
+</svg>
+<figcaption>↑ 把「總機率 1」想成<strong>一整條長條</strong>，被切成互不重疊（<strong>互斥</strong>）且填滿無縫（<strong>窮盡</strong>）的幾段。互斥 ⇒ 聯集機率可直接<strong>相加</strong>；窮盡 ⇒ 這些段<strong>填滿整條</strong>＝`P(真)=1`。兩者一夾，`∑P(xᵢ)=1`。加總若不等於 1，必然是漏了值或值會重疊。<span class="en">Picture the total probability 1 as one bar, sliced into non-overlapping (mutually exclusive) pieces that fill it with no gaps (exhaustive). Exclusive ⇒ the union's probability is a plain sum; exhaustive ⇒ the pieces fill the whole bar = P(true)=1. Together, ∑P(xᵢ)=1. A sum ≠ 1 means a missing value or overlapping values. Author's original figure of R&N §12.2.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練**（作者原創生活化示例）：Manten 幫「明天小龍蝦的心情」建一個隨機變數，值域 `{開心, 普通, 暴躁}`——這三種**不會同時發生**（互斥）、而且**明天一定是其中一種**（窮盡）。牠填 `P(開心)=0.5`、`P(普通)=0.3`、`P(暴躁)=0.2`，加起來 **0.5+0.3+0.2=1.0** ✔。假如 Manten 只填了前兩個忘了「暴躁」，加總變 0.8——那不是「機率比較小」，而是**模型漏掉了一個結果（不窮盡），根本不是合法分布**。這條「所有可能加起來＝1」就是後面**正規化**（把任意比例調到加總為 1）和 softmax 輸出層的地基：模型吐出的那排分數，為什麼要除以總和？就是為了逼它變成一個合法的、加總為 1 的機率分布。
 
 **練習 12.10（3rd ed 13.10）— 分賭本（Pascal, 1654）：擲骰，偶數 E 得分、奇數 O 得分，先到 7 分贏整鍋。賽局在 E 領先 4–2 時中止，該怎麼公平分？通式？** 〔✅ 官方作者解 authorsanswer，已比對一致（99/128 = 0.7734375）〕
 
