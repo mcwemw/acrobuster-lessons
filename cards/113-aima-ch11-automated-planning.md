@@ -539,11 +539,109 @@ The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven pane
 > 兩種次序都失敗 → 這就是「異常」。**根因：兩個子目標不獨立**——「清 A」這步邏輯上屬於 On(A,B) 子目標，卻**必須在 On(B,C) 完成之前**做；唯有**交錯**兩個子目標的步驟才解得開。<br>
 > 教學點：Sussman 異常是「規劃 ≠ 分別解子目標再串接」的經典反例，也是 1970 年代非交錯規劃器的墳墓。它正面呼應我在「為什麼重要」講的：**壞的分解會讓你不完備**；好的規劃器必須容許子目標交錯——這也是 HTN 精煉與現代 agent 任務分解都得小心處理子任務相依的原因。
 
+**🗣️ 白話說**：目標有兩半——`On(A,B)`（A 疊 B）和 `On(B,C)`（B 疊 C）。直覺以為「一個一個做完再接起來」就好,但這兩半**搶同一塊積木的身體**:B 既要當 A 的底座、又要當 C 的帽子。**任何一種「先整段做完一個、再做另一個」的排法都會卡死**——先做好 `On(A,B)`,A 就壓在 B 頭上,回頭要 `On(B,C)` 得先把 A 搬走(推翻剛做的);先做好 `On(B,C)`,C 被 B 壓住、C 又壓在 A 上,回頭要 `On(A,B)` 根本挪不動 C 來清 A。**唯一出路是把兩半的步驟「交錯」**:清 A → 先上 `On(B,C)` → 再上 `On(A,B)`。這就是 **Sussman 異常**,跟前面萌蝦「**出門會刪掉在家,所以得先拿鑰匙再出門**」是同一個病:**子目標不獨立,誰先誰後有講究**。
+
+| 非交錯排法 | 做完第一半後的桌面 | 第二半為何卡死 |
+|---|---|---|
+| 先做完 `On(A,B)` | A 疊在 B 上（B 被壓） | `On(B,C)` 要 B 乾淨 → 得搬走 A → **推翻 G₁** |
+| 先做完 `On(B,C)` | B 疊在 C 上、C 原本壓在 A 上 | `On(A,B)` 要 A 乾淨 → 得搬 C，但 C 上有 B、下黏 A → **動不了 → 除非推翻 G₂** |
+| ✅ **交錯**（正解） | 清 A → `On(B,C)` → `On(A,B)` | 穿插兩半的步驟 → 3 步達標 |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 340" width="100%" role="img" aria-label="Sussman 異常:初始 C 疊在 A 上、B 在桌上;目標塔 A 疊 B、B 疊 C。非交錯先做 On(A,B) 會讓 B 被 A 壓住、做不了 On(B,C);先做 On(B,C) 會讓 C 卡在 B 下、清不了 A。正解要交錯:先把 C 移到桌上清出 A,再 On(B,C),最後 On(A,B)。">
+<rect x="0" y="0" width="720" height="340" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">Sussman 異常：兩個子目標搶同一塊 B，分開做必卡</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+<!-- initial -->
+<text x="110" y="58" fill="#C8D0E8">初始</text>
+<rect x="74" y="150" width="72" height="34" rx="4" fill="#5BC0EB"/><text x="110" y="173" fill="#0F1535">A</text>
+<rect x="74" y="114" width="72" height="34" rx="4" fill="#F2C14E"/><text x="110" y="137" fill="#0F1535">C</text>
+<rect x="158" y="150" width="72" height="34" rx="4" fill="#E07A5F"/><text x="194" y="173" fill="#0F1535">B</text>
+<line x1="60" y1="186" x2="244" y2="186" stroke="#5B6480" stroke-width="2"/>
+<!-- goal -->
+<text x="360" y="58" fill="#80E0A0">目標塔</text>
+<rect x="324" y="150" width="72" height="34" rx="4" fill="#F2C14E"/><text x="360" y="173" fill="#0F1535">C</text>
+<rect x="324" y="114" width="72" height="34" rx="4" fill="#E07A5F"/><text x="360" y="137" fill="#0F1535">B</text>
+<rect x="324" y="78" width="72" height="34" rx="4" fill="#5BC0EB"/><text x="360" y="101" fill="#0F1535">A</text>
+<line x1="310" y1="186" x2="410" y2="186" stroke="#5B6480" stroke-width="2"/>
+<!-- interleaved solution -->
+<text x="575" y="58" fill="#80E0A0">交錯正解（3 步）</text>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#C8D0E8">
+<text x="460" y="96">① MoveToTable(C,A)　清出 A</text>
+<text x="460" y="120">② Move(B,Table,C)　達成 On(B,C)</text>
+<text x="460" y="144">③ Move(A,Table,B)　達成 On(A,B)</text>
+</g>
+<!-- deadlock banners -->
+<rect x="60" y="214" width="600" height="40" rx="8" fill="#3A1A1A" stroke="#E74238" stroke-width="1.5"/>
+<text x="360" y="239" text-anchor="middle" fill="#F4A6A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">先做完 On(A,B)：A 壓住 B → 要 On(B,C) 得搬開 A → 推翻剛做的 ✗</text>
+<rect x="60" y="262" width="600" height="40" rx="8" fill="#3A1A1A" stroke="#E74238" stroke-width="1.5"/>
+<text x="360" y="287" text-anchor="middle" fill="#F4A6A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">先做完 On(B,C)：C 卡在 B 下、黏在 A 上 → 清不了 A → 推翻剛做的 ✗</text>
+<text x="360" y="324" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12.5" font-weight="700">兩種「分開做」都死 → 必須交錯子目標的步驟</text>
+<image href="../assets/acro-5a10.png" x="628" y="300" width="46" height="30"/>
+</svg>
+<figcaption>↑ 初始 `C` 壓在 `A` 上、`B` 在桌上；目標要疊成 `A`/`B`/`C` 塔。<strong>先做完任一半子目標都會把另一半鎖死</strong>（紅條）：`On(A,B)` 先做 → A 壓 B，回頭清不出 B 給 C；`On(B,C)` 先做 → C 夾在 B 下又黏 A，回頭清不出 A。只有把兩半的步驟<strong>交錯</strong>（先 `MoveToTable(C,A)` 清 A → `On(B,C)` → `On(A,B)`）才 3 步達標。<span class="en">Initial: `C` on `A`, `B` on the table; goal: the tower `A`/`B`/`C`. Finishing either subgoal in full locks the other (red bars): do `On(A,B)` first and A pins B, so you can't clear B for C; do `On(B,C)` first and C is wedged under B and glued to A, so you can't clear A. Only interleaving the two subgoals' steps (`MoveToTable(C,A)` to clear A → `On(B,C)` → `On(A,B)`) solves it in 3.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練——厲害小龍蝦疊窩塔**（作者原創生活化示例，非官方題目內容）：
+
+小龍蝦撿了三顆殼 `A`、`B`、`C` 要疊成窩塔。現在桌面：殼 `C` 正壓在殼 `A` 上、殼 `B` 單獨放著。牠許了**兩個願望**：`On(A,B)`（A 疊 B）＋ `On(B,C)`（B 疊 C）。
+
+小龍蝦天真地想「一個願望做完再做下一個」——結果**兩種順序都撞牆**，跟牠早上「出門會把『在家』刪掉、所以得先拿鑰匙」是**同一種互卡**：
+
+- **先圓 `On(A,B)`**：把 A 疊上 B。糟了——現在要 `On(B,C)` 得讓 B 頭頂乾淨，可 A 正坐在 B 頭上 → 只好把剛疊的 A 搬下來（**白做**）。
+- **先圓 `On(B,C)`**：把 B 疊上 C。糟了——現在要 `On(A,B)` 得清出 A，可 A 上壓著 C、C 上又壓著 B → C 動不了 → A 清不出（**死局**）。
+
+**頓悟**：兩個願望**共用 B 這塊身體**，不是各做各的。正解是**交錯**：① 先把 `C` 從 `A` 搬到桌上（清出 A，這步邏輯上屬於 `On(A,B)`，卻得**最先**做）→ ② `On(B,C)` → ③ `On(A,B)`。**教學實感**：壞的分解（硬把子目標切開順做）讓你**不完備**——明明有解卻找不到；好的規劃器必須**允許子目標的步驟穿插**。這正是 HTN 任務精煉、和現代 agent「把大任務拆小任務」時,**非得小心子任務相依**的同一課——拆錯順序,agent 也會像非交錯規劃器一樣,在有解的問題上卡死。
+
 **練習 10.11（graphplan-proof）— 證明規劃圖的兩個性質：(1) 沒出現在圖最終（穩定）層的文字，不可能被達成；(2) 序列圖（serial graph）裡一個文字的 level cost，不大於達成它的最佳計畫的實際成本。** 〔社群解 community；本卡解為作者推導〕
 
 > **(1) 不在最終層 ⇒ 不可達**：規劃圖是**樂觀的鬆弛**——它記錄「到第 k 層為止*可能*被達成」的所有文字（忽略了部分刪除與跨步互斥交互），所以第 k 層文字集合是「長度 k 真計畫可達成文字」的**超集**。圖 level off 後，文字集不再增長＝可達文字的上限。某文字若連這個最終層都沒出現 → 任何長度的真計畫都達不成它。∎<br>
 > **(2) level cost ≤ 真實最佳成本**：level cost ＝文字首次出現的層數。因為圖是樂觀近似，一個文字在圖裡「冒出來」的時間**不會晚於**它在真實世界被達成的時間（真計畫的每一步都對應圖裡一層的推進，但圖還額外允許被鬆弛掉的平行性）→ 故 level cost ≤ 真實達成所需步數。序列圖每層只准一個動作、層數＝動作數，所以 level cost 是**可採納的下界**。∎<br>
 > 教學點：規劃圖是「鬆弛換啟發式」的另一個化身——把問題攤成分層結構後，**level cost 這個下界自動浮現**，不必手刻。這正是 §10.3 GRAPHPLAN 與 max-level／set-level 啟發式的根；也呼應前面 h₂（忽略刪除清單）：兩者都用「樂觀鬆弛的解永遠不比原問題難」換到可採納性。
+
+**🗣️ 白話說**：規劃圖把問題**一層一層攤開**:第 0 層＝初始有的文字,第 1 層＝「做一步之內**樂觀估計**可能冒出來的所有文字」,第 2 層＝兩步內…依此類推（它**故意忽略**某些互斥與刪除,所以是**寬鬆的高估**——只會把「可能達成」算多、不會算少）。一個文字**第一次冒出來的層數**就叫它的 **level cost**。兩個性質白話講:**(1) 連最後那個「不再長大」的穩定層都沒出現的文字 → 真的做不到**（因為圖是「可能達成」的**上限**,上限都沒有了,真計畫更不可能）;**(2) 一個文字的 level cost ≤ 真實要幾步**（因為圖樂觀,文字在圖裡**只會更早冒出**,不會更晚;序列圖一層一動作,層數就是步數）→ 所以 level cost 是個**不會高估的下界 → 可採納**。跟 10.3 的 h₂ 是**同一招**:都靠「樂觀鬆弛的解永遠不比真實難」白拿可採納性。
+
+| | 真實世界 | 規劃圖（樂觀鬆弛） |
+|---|---|---|
+| 記什麼 | 真計畫真能達成的文字 | 「到第 k 層**可能**達成」的文字（忽略部分互斥/刪除） |
+| 大小關係 | 真可達集合 | **超集**（⊇ 真可達，是上限） |
+| 穩定層沒出現 | — | ⇒ **任何長度真計畫都達不成** |
+| level cost（首次出現層） | 真實步數 h* | **≤ h***（冒出只會更早 → 可採納下界） |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="規劃圖分層:S0 初始文字,每層樂觀加入可能達成的新文字,集合單調變大直到 level off 穩定層。文字首次出現的層數=level cost,因為圖樂觀所以 level cost 不晚於真實達成步數,是可採納下界;連穩定層都沒有的文字真計畫達不成。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">規劃圖：樂觀分層 → level cost 這個下界自動浮現</text>
+<!-- levels -->
+<g font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+<rect x="40" y="70" width="120" height="150" rx="8" fill="#141A33" stroke="#5B6480"/><text x="100" y="60" fill="#C8D0E8">S₀</text>
+<rect x="200" y="70" width="120" height="150" rx="8" fill="#141A33" stroke="#5B6480"/><text x="260" y="60" fill="#C8D0E8">S₁</text>
+<rect x="360" y="70" width="120" height="150" rx="8" fill="#141A33" stroke="#5B6480"/><text x="420" y="60" fill="#C8D0E8">S₂</text>
+<rect x="520" y="70" width="160" height="150" rx="8" fill="#16351F" stroke="#34C759" stroke-width="2"/><text x="600" y="60" fill="#80E0A0">S₃ ＝ S₄（level off 穩定）</text>
+</g>
+<!-- literals appearing -->
+<g font-family="Helvetica,Arial,sans-serif" font-size="11" text-anchor="middle">
+<text x="100" y="100" fill="#8FD3F4">p</text><text x="100" y="122" fill="#8FD3F4">q</text>
+<text x="260" y="100" fill="#8FD3F4">p</text><text x="260" y="122" fill="#8FD3F4">q</text><text x="260" y="148" fill="#FFD166" font-weight="700">r ← 首現</text>
+<text x="420" y="100" fill="#8FD3F4">p</text><text x="420" y="122" fill="#8FD3F4">q</text><text x="420" y="148" fill="#8FD3F4">r</text><text x="420" y="174" fill="#FFD166" font-weight="700">g ← 首現</text>
+<text x="600" y="100" fill="#8FD3F4">p</text><text x="600" y="122" fill="#8FD3F4">q</text><text x="600" y="148" fill="#8FD3F4">r</text><text x="600" y="174" fill="#8FD3F4">g</text><text x="600" y="200" fill="#F4A6A0" font-weight="700">z 不在 → 永不可達</text>
+</g>
+<text x="360" y="244" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">r 的 level cost＝1、g 的 level cost＝2（首次出現層）≤ 真實步數</text>
+<text x="360" y="268" text-anchor="middle" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="11">集合單調變大（樂觀超集）→ 穩定層＝可達上限；不在其中的 z，任何真計畫都達不成</text>
+<image href="../assets/acro-5a10.png" x="44" y="232" width="44" height="30"/>
+</svg>
+<figcaption>↑ 規劃圖逐層樂觀擴張：文字只進不出，單調長到<strong>穩定層</strong>（S₃＝S₄）為止。一個文字<strong>首次出現的層數</strong>就是它的 <strong>level cost</strong>（r＝1、g＝2）；因為圖是樂觀超集，文字在圖裡冒出**不會晚於**真實達成，故 level cost <strong>≤ 真實步數，是可採納下界</strong>。反過來，連穩定層都沒出現的 `z`，<strong>任何長度的真計畫都達不成</strong>。<span class="en">The planning graph expands optimistically layer by layer: literals only enter, never leave, growing monotonically to the <strong>leveled-off layer</strong> (S₃=S₄). A literal's <strong>first-appearance level</strong> is its <strong>level cost</strong> (r=1, g=2); since the graph is an optimistic superset, a literal surfaces no later than it is truly achievable, so level cost <strong>≤ the real step count — an admissible lower bound</strong>. Conversely, a literal like `z` absent even from the leveled-off layer is achievable by no plan of any length.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練——小龍蝦的「還差幾步」估價表**（作者原創生活化示例，非官方題目內容）：
+
+小龍蝦規劃「開攤」時想快速估「離目標還差幾步」,但**不想真的把每條路都走一遍**（太貴）。牠改用**樂觀分層表**:第 0 層寫下現在手上有的事實,每往下一層就問「**再做一步,樂觀看還可能多出哪些事實**」——而且**假裝動作之間不會互相擋**（故意寬鬆）。於是:
+
+- 目標事實 `攤位開了` **第一次出現在第 3 層** → 牠的 level cost＝3 → 小龍蝦知道「**至少要 3 步**,絕不會更少」。因為這張表是樂觀高估的,真實只會**一樣多或更多步**,所以「3」拿來當估價**永遠不高估**——正是 A* 想要的可採納啟發式。
+- 反過來,若某個事實（例如 `攤位在月球開張`）**連表長到不再變大都沒冒出來** → 小龍蝦立刻斷定「**這願望根本達不成**」,省下白找的力氣。
+
+**實感**:level cost 這個下界**不必小龍蝦手刻**,只要把問題攤成分層圖,它**自動浮現**——這就是 GRAPHPLAN 和 max-level／set-level 啟發式的根,和 10.3 的 h₂ 是同一招:**樂觀鬆弛的解永遠不比真實難,於是白拿到可採納性**。
 
 ::: en
 Questions from the open-source **aimacode/aima-exercises (MIT)** Ch10 Classical Planning (= 3rd-ed Ch10 / 4th-ed Ch11). **Provenance (checked 2026-12-28):** 10.0, 10.1, 10.8 **have official author solutions (authorsanswer)** and this card's answers were checked against them and **match**; 10.3 and 10.11 have **only community answers (no official)**, so those are the author's own derivations from AIMA §10–11 (labelled as such). **10.0 (problem solving vs planning):** *Similar* — both search for an action sequence from initial state to goal, both suffer from state-space size and branching, both admit heuristic search. *Different (the key is representation)* — states: atomic/black-box vs *factored* (sets of fluents); actions/goals: black-box successor + goal-test vs *readable schemas* (precond/add/delete) + *explicit goal description*; heuristics: *hand-tuned per problem* vs *auto-derived from relaxation* (ignore-preconditions / ignore-delete); search direction: an explicit goal lets planning run *backward regression* over goal-relevant actions and detect *subgoal interaction*. Lesson: planning = problem solving + *factoring states and actions*; that step doesn't change the "find an action sequence" essence but hands *structure* to the solver, unlocking heuristics, backward search, and subgoal analysis — which is why planning earns its own chapter. **10.1 (airport):** `Fly(p,from,to)` has precondition `At(p,from) ∧ Plane(p) ∧ Airport(from) ∧ Airport(to)`. Unifying with the state: `p∈{P₁,P₂}`, `from` = p's current airport, `to` = any airport → **Fly(P₁,JFK,JFK), Fly(P₁,JFK,SFO), Fly(P₂,SFO,JFK), Fly(P₂,SFO,SFO)** — 4 syntactically applicable. But `Fly(P₁,JFK,JFK)` and `Fly(P₂,SFO,SFO)` (from=to) are *degenerate* — the effect `¬At(p,from) ∧ At(p,to)` is self-contradictory. So if the schema lacks `from≠to`, there are 4 formally but **only 2 meaningful**: `Fly(P₁,JFK,SFO)`, `Fly(P₂,SFO,JFK)`. Lesson: "applicable actions" = all concrete substitutions whose preconditions unify with the current state — exactly what §11.1's "APPLICABLE ACTIONS" list computes; and schemas often need a `from≠to` inequality to exclude degenerate actions. **10.3 (negative effects → relaxed, the basis of h₂ ignore-delete-lists):** let R empty every action's delete list (add-only). Claim: any solution to the original also solves R (so R's optimal cost ≤ original → admissible). *(1) Monotonicity:* in R a fluent once true stays true. *(2) Superset invariant (induction):* with `sᵢ` the original state and `s'ᵢ` the R state after step i, base `s'₀=s₀`; if `s'ᵢ ⊇ sᵢ`, the next action a is applicable in the original (positive preconditions true in sᵢ) → true in the superset `s'ᵢ` → applicable in R, and `s'ᵢ₊₁ = s'ᵢ ∪ add(a) ⊇ (sᵢ∖del(a)) ∪ add(a) = sᵢ₊₁`. *(3) Goal preservation:* the goal is positive literals, true in `s_n` → true in `s'_n ⊇ s_n`. Hence the original solution still reaches the goal in R and R is no harder → **h₂ ≤ h\***, admissible. Lesson: this is the formal skeleton of "relaxation for free heuristics." The *positive-literals* premise is essential — otherwise deleting a fluent may be *required* to achieve a negative goal, and dropping delete lists is no longer a relaxation; this is why modern planners prefer positive-literal encodings. **10.8 (Sussman anomaly):** *Problem:* initial `On(C,A) ∧ On(A,Table) ∧ On(B,Table) ∧ Clear(C) ∧ Clear(B)`; goal `On(A,B) ∧ On(B,C)`. *Correct interleaved solution (3 steps):* MoveToTable(C,A) → Clear(A); Move(B,Table,C) → On(B,C); Move(A,Table,B) → On(A,B). *Can a noninterleaved planner solve it? No.* Noninterleaved = do all of G₁ then all of G₂ (or vice versa), no interleaving. If On(A,B) first, then On(B,C) needs B clear but A is on B → must undo G₁. If On(B,C) first, then On(A,B) needs A clear but C (on A) is pinned under B → can't move C → can't clear A without undoing On(B,C). Both orders fail — the "anomaly." *Root cause: the subgoals aren't independent* — "clear A" logically belongs to the On(A,B) subgoal yet must happen *before* On(B,C) completes; only *interleaving* the subgoals' steps solves it. Lesson: the Sussman anomaly is the classic counterexample to "planning = solve subgoals separately then concatenate," and the graveyard of 1970s noninterleaved planners. It directly echoes the "why it matters" point: *bad decomposition makes you incomplete*; a good planner must allow subgoal interleaving — the same reason HTN refinement and modern agent task-decomposition must handle sub-task dependencies carefully. **10.11 (graphplan-proof):** (1) *Not in the final (leveled-off) layer ⇒ unachievable*: a planning graph is an *optimistic relaxation* — it records every literal that *could possibly* be achieved by level k (ignoring some deletes and cross-step mutex interactions), so level-k literals are a *superset* of those a real length-k plan can achieve; once leveled off the set is the maximum, and a literal absent even there is achievable by no plan. ∎ (2) *level cost ≤ true optimal cost*: level cost = the literal's first-appearance level; since the graph is optimistic, a literal cannot "appear" later in the graph than it is truly achievable → level cost ≤ real steps needed; in a serial graph (one action per level) level count = action count, so level cost is an *admissible* lower bound. ∎ Lesson: the planning graph is another incarnation of "relaxation for free heuristics" — unrolling into layers makes the level-cost lower bound surface automatically (the root of GRAPHPLAN and the max-level/set-level heuristics), echoing h₂ (ignore-delete): both buy admissibility from "an optimistic relaxation is never harder than the original."
