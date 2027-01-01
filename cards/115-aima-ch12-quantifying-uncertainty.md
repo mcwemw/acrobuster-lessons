@@ -340,6 +340,39 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 **🦞 真實演練：IKARI 的煙霧偵測器響了——家裡失火了嗎？（貝氏一次更新）**　把 §12.5 跑成一個生活場景，看「用證據更新信念」實際怎麼算——
 
 <figure class="lesson-hero" style="margin:12px 0">
+<div id="pg115fire-box" style="background:#101a38;border:2px solid #F2C14E;border-radius:14px;padding:16px 18px">
+<div style="color:#F2C14E;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">🔮 先猜一猜（不用算，憑直覺）</div>
+<div id="pg115fire-q" style="color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6"></div>
+<div id="pg115fire-opts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+<div id="pg115fire-exp" style="margin-top:10px;font-family:Helvetica,Arial,sans-serif;font-size:12.5px;line-height:1.6;color:#C8D0E8"></div>
+</div>
+<figcaption>↑ 先押一個直覺答案，再往下看算式——「先猜」會逼出你的 base-rate 盲點，比直接讀答案印象深。<span class="en">Guess first, then read the math below — committing to a hunch surfaces your base-rate blind spot and makes the answer stick. Predict-then-verify.</span></figcaption>
+</figure>
+
+<script>
+(function(){
+  var Q="偵測器很準（真失火時 99% 會響），而且它剛剛<strong>響了</strong>。你覺得「家裡真的失火」的機率最接近？";
+  var OPT=["約 99%（它那麼準）","約 77%","約 50%（響了就一半一半吧）","約 2%"];
+  var ANS=3;
+  var EXP="【先記住你的直覺】正解是 <strong style='color:#34C759'>約 2%</strong>——是不是跟你猜的差很多？這就是 base-rate 盲點：偵測器再準，也擋不住「真失火太罕見（先驗 0.001）＋ 誤報太多」。<strong>往下看算式，看 2% 怎麼跑出來的。</strong>";
+  var qEl=document.getElementById("pg115fire-q"), oEl=document.getElementById("pg115fire-opts"), eEl=document.getElementById("pg115fire-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="padding:8px 12px;border:2px solid #2A3357;border-radius:18px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:12.5px";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML=EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+
+<figure class="lesson-hero" style="margin:12px 0">
 <svg viewBox="0 0 720 340" width="100%" role="img" aria-label="萌蝦家族跑一次貝氏更新:IKARI 聽到煙霧偵測器響了,這是證據,但偵測器不完美,煮菜油煙也會誤響。5A10 套貝氏規則:先驗 P(火)等於 0.001,乘上概似 P(響給定火)等於 0.99,並對照沒失火的誤響率 0.05。Manten 做正規化,得到後驗 P(火給定響)約 0.019,也就是響了但真失火仍只有約百分之二。底部教訓是 base-rate 忽略:先驗太低時就算偵測器很準,後驗仍很低,要更確定就再乘一條獨立證據。">
 <rect x="0" y="0" width="720" height="340" rx="16" fill="#0F1535"/>
 <text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">萌蝦家族跑一次貝氏：偵測器響了，真失火嗎？</text>
@@ -392,6 +425,25 @@ Ch12 is the book's threshold from logic to probability and the direct prelude to
 - **5A10 套貝氏**：`P(火|響) ∝ P(響|火)·P(火) = 0.99×0.001 = 0.00099`；`P(沒火|響) ∝ 0.05×0.999 = 0.04995`。
 - **Manten 正規化**：`P(火|響) = 0.00099 ÷ (0.00099+0.04995) ≈ 0.019`。**響了，但真失火仍只有約 2%**——因為先驗太低、誤報太多。
 - **教學點**：這就是有名的 **base-rate 忽略**——別被「偵測器準不準（概似）」騙了，**先驗（base rate）** 一樣決定後驗。要更確定？**再加一個條件獨立證據**（例如 5A10 的溫度感測器也報高溫），用 naive Bayes 把第二條概似乘進去，後驗就會被推高——這正是「多證據聚合」。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<div style="background:#13240f;border:2px solid #34C759;border-radius:14px;padding:16px 18px">
+<div style="color:#80E0A0;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">🐚 教回小龍蝦（用自己的話講一遍，學得最牢）</div>
+<div style="color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.65">IKARI 還是想不通：「偵測器 99% 準，響了怎麼才 2%？」<strong>用一兩句話教牠</strong>——寫在下面框框，寫完再按「看 5A10 怎麼說」對照。</div>
+<textarea id="tb115-in" rows="3" placeholder="（在這裡用你自己的話解釋給 IKARI 聽…）" style="width:100%;box-sizing:border-box;margin-top:10px;background:#0b1626;border:1px solid #2A3357;border-radius:8px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:13px;padding:8px;line-height:1.5"></textarea>
+<button id="tb115-btn" type="button" style="margin-top:8px;padding:8px 14px;border:none;border-radius:8px;background:#34C759;color:#0F1535;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px">看 5A10 怎麼說</button>
+<div id="tb115-model" style="margin-top:10px;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.65;color:#C8D0E8;display:none"></div>
+</div>
+<figcaption>↑ <strong>教回（teach-back）</strong>：能把一個概念「教給別人」才算真懂——寫出來會逼你抓出自己沒想通的地方。這是 learning-by-teaching。<span class="en">Teaching a concept back is the real test of understanding — writing it out forces you to find the gaps. Learning-by-teaching.</span></figcaption>
+</figure>
+
+<script>
+(function(){
+  var M="<strong style='color:#80E0A0'>5A10 的版本：</strong>「準不準是在『真的失火時』它會不會響（99%）；但失火本身超罕見（1000 次裡才 1 次）。所以響鈴裡，絕大多數其實是『沒失火的誤報』——誤報那條路是真失火的約 50 倍。偵測器很準救不了一個太稀的先驗。」<br><span style='color:#8892b0'>對照你寫的：有講到「先驗太低／誤報佔多數」就抓到重點了。</span>";
+  var btn=document.getElementById("tb115-btn"), mdl=document.getElementById("tb115-model");
+  btn.onclick=function(){ mdl.innerHTML=M; mdl.style.display="block"; btn.style.display="none"; };
+})();
+</script>
 
 ::: en
 **🦞 Worked example: IKARI's smoke alarm goes off — is the house on fire? (one Bayes update).** *Prior*: a real fire right now is rare, `P(fire)=0.001`. *Likelihood*: the alarm is imperfect — `P(beep|fire)=0.99`, but cooking fumes also trip it `P(beep|no-fire)=0.05`. *Evidence*: IKARI hears the alarm *beep*; find `P(fire|beep)`. 5A10 applies Bayes: `P(fire|beep) ∝ 0.99×0.001 = 0.00099`; `P(no-fire|beep) ∝ 0.05×0.999 = 0.04995`. Manten normalizes: `P(fire|beep) ≈ 0.00099/(0.00099+0.04995) ≈ 0.019`. It beeped, yet a real fire is still only ~2% — because the prior is tiny and false alarms are common. The lesson is the classic *base-rate neglect*: don't be fooled by how accurate the detector is (the likelihood); the base rate governs the posterior too. Want more certainty? Multiply in a second conditionally-independent piece of evidence (say 5A10's heat sensor also reads high) via naive Bayes, and the posterior climbs — this is multi-evidence aggregation.
