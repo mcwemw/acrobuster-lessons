@@ -256,27 +256,27 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p><strong>練習 1 · 參數 vs 非參數〔medium〕</strong> 兩者差在哪？各舉一個模型。</p>
 <details><summary>參考解</summary>
 
-**參數模型**：固定數量參數、學完就丟訓練資料（例：線性迴歸、邏輯迴歸）。**非參數模型**：複雜度隨資料增長、預測時要保留資料（例：k-NN、核方法）。權衡：參數省記憶體但受限於假設族；非參數彈性大但要更多資料與計算。
+<strong>參數模型</strong>：固定數量參數、學完就丟訓練資料（例：線性迴歸、邏輯迴歸）。<strong>非參數模型</strong>：複雜度隨資料增長、預測時要保留資料（例：k-NN、核方法）。權衡：參數省記憶體但受限於假設族；非參數彈性大但要更多資料與計算。
 </details>
       <p><strong>練習 2 · 前饋 vs 循環神經網路〔easy〕</strong> FNN 與 RNN 結構差在哪？各適合什麼資料？</p>
 <details><summary>參考解</summary>
 
-**前饋 FNN**：無環、訊號單向流，適合固定維度輸入（表格/影像）。**循環 RNN**：含回路、有隱藏狀態當記憶，適合**序列**（文字、時間序列）。RNN 能把前面時刻的資訊帶到後面。
+<strong>前饋 FNN</strong>：無環、訊號單向流，適合固定維度輸入（表格/影像）。<strong>循環 RNN</strong>：含回路、有隱藏狀態當記憶，適合<strong>序列</strong>（文字、時間序列）。RNN 能把前面時刻的資訊帶到後面。
 </details>
       <p><strong>練習 3 · 邏輯函數做二元分類〔easy〕</strong> sigmoid \(\sigma(z)=\frac1{1+e^{-z}}\)。(a) \(\sigma(0)=\)？(b) 若 \(z=2\)，輸出與（門檻 0.5）分類結果？</p>
 <details><summary>參考解</summary>
 
-(a) \(\sigma(0)=1/(1+1)=0.5\)。(b) \(\sigma(2)=1/(1+e^{-2})\approx0.88>0.5\) → **類別 1**。教學點：sigmoid 把實數壓到 \((0,1)\) 當機率，門檻 0.5 對應 \(z=0\)（決策邊界）。
+(a) \(\sigma(0)=1/(1+1)=0.5\)。(b) \(\sigma(2)=1/(1+e^{-2})\approx0.88>0.5\) → <strong>類別 1</strong>。教學點：sigmoid 把實數壓到 \((0,1)\) 當機率，門檻 0.5 對應 \(z=0\)（決策邊界）。
 </details>
       <p><strong>練習 4 · 梯度下降一步〔medium〕</strong> 平方損失 \(L=(wx-y)^2\)，資料 \(x=2,y=3\)，目前 \(w=1\)，學習率 \(\eta=0.1\)。算一步更新後的 \(w\)。</p>
 <details><summary>參考解</summary>
 
-\(\hat y=wx=2\)，\(\dfrac{\partial L}{\partial w}=2(wx-y)x=2(2-3)(2)=-4\)。\(w\leftarrow w-\eta\cdot(-4)=1+0.4=\mathbf{1.4}\)。教學點：梯度指向損失上升方向，往**反方向**走才下降。
+\(\hat y=wx=2\)，\(\dfrac{\partial L}{\partial w}=2(wx-y)x=2(2-3)(2)=-4\)。\(w\leftarrow w-\eta\cdot(-4)=1+0.4=\mathbf{1.4}\)。教學點：梯度指向損失上升方向，往<strong>反方向</strong>走才下降。
 </details>
       <p><strong>練習 5 · 決策樹分裂選擇〔medium〕</strong> 一個節點 4 正 4 負。候選分裂 A 把它切成 \([4^+,0^-]\) 與 \([0^+,4^-]\)。用 Gini 計算此分裂的不純度下降。</p>
 <details><summary>參考解</summary>
 
-父節點 Gini \(=1-(0.5^2+0.5^2)=0.5\)。分裂 A 的兩子節點都**純**（Gini=0），加權 Gini=0 → **不純度下降 \(=0.5\)**（最大可能）。所以 A 是完美分裂。教學點：決策樹每步選**不純度下降最大**（= 資訊增益最大）的屬性。
+父節點 Gini \(=1-(0.5^2+0.5^2)=0.5\)。分裂 A 的兩子節點都<strong>純</strong>（Gini=0），加權 Gini=0 → <strong>不純度下降 \(=0.5\)</strong>（最大可能）。所以 A 是完美分裂。教學點：決策樹每步選<strong>不純度下降最大</strong>（= 資訊增益最大）的屬性。
 </details>
       <p><strong>練習 6 · 最小二乘法〔medium〕</strong> 三點 \((0,1),(1,2),(2,2)\)，用最小二乘擬合 \(y=ax+b\)，求 \(a,b\)。</p>
 <details><summary>參考解</summary>
@@ -286,17 +286,17 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p><strong>練習 7 · 為何用梯度下降求係數〔medium〕</strong> 線性迴歸有閉式解（正規方程），為什麼實務上常改用梯度下降？</p>
 <details><summary>參考解</summary>
 
-正規方程要解 \((X^\top X)^{-1}\)，當特徵數很大時**矩陣求逆 \(O(d^3)\) 太貴**、甚至不可逆；資料量巨大時也放不進記憶體。**梯度下降**（尤其 SGD）每步只用一批資料、\(O(d)\)/步，可擴展、也適用無閉式解的模型（如神經網路）。
+正規方程要解 \((X^\top X)^{-1}\)，當特徵數很大時<strong>矩陣求逆 \(O(d^3)\) 太貴</strong>、甚至不可逆；資料量巨大時也放不進記憶體。<strong>梯度下降</strong>（尤其 SGD）每步只用一批資料、\(O(d)\)/步，可擴展、也適用無閉式解的模型（如神經網路）。
 </details>
       <p><strong>練習 8 · 正則化〔medium〕</strong> L1 與 L2 正則化各自加什麼懲罰、各有什麼效果？為何能抑制過擬合？</p>
 <details><summary>參考解</summary>
 
-**L2（Ridge）**：加 \(\lambda\sum w_i^2\) → 權重整體**縮小**（平滑）。**L1（Lasso）**：加 \(\lambda\sum|w_i|\) → 把部分權重壓成**剛好 0**（稀疏、自動選特徵）。都藉由懲罰大權重**限制模型複雜度** → 降低對訓練雜訊的敏感 → 抑制過擬合。\(\lambda\) 越大正則化越強。
+<strong>L2（Ridge）</strong>：加 \(\lambda\sum w_i^2\) → 權重整體<strong>縮小</strong>（平滑）。<strong>L1（Lasso）</strong>：加 \(\lambda\sum|w_i|\) → 把部分權重壓成<strong>剛好 0</strong>（稀疏、自動選特徵）。都藉由懲罰大權重<strong>限制模型複雜度</strong> → 降低對訓練雜訊的敏感 → 抑制過擬合。\(\lambda\) 越大正則化越強。
 </details>
       <p><strong>練習 9 · 偏差–方差〔medium〕</strong> 解釋偏差與方差，並說明「欠擬合/過擬合」各對應哪個偏高。</p>
 <details><summary>參考解</summary>
 
-**偏差 bias**：模型假設太簡單、系統性偏離真值 → **高偏差＝欠擬合**（訓練/測試都差）。**方差 variance**：模型對訓練資料太敏感、換一組資料就大變 → **高方差＝過擬合**（訓練好、測試差）。總誤差 ≈ 偏差² + 方差 + 不可約雜訊；要在兩者間權衡（模型複雜度的旋鈕）。
+<strong>偏差 bias</strong>：模型假設太簡單、系統性偏離真值 → <strong>高偏差＝欠擬合</strong>（訓練/測試都差）。<strong>方差 variance</strong>：模型對訓練資料太敏感、換一組資料就大變 → <strong>高方差＝過擬合</strong>（訓練好、測試差）。總誤差 ≈ 偏差² + 方差 + 不可約雜訊；要在兩者間權衡（模型複雜度的旋鈕）。
 </details>
       <p><strong>練習 10 · 資訊增益 / Gini〔easy〕</strong> 一個節點 3 正 1 負。算它的 (a) Gini 不純度、(b) 熵（entropy, 以 2 為底）。</p>
 <details><summary>參考解</summary>

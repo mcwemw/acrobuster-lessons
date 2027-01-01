@@ -238,6 +238,14 @@ def render_blocks(text):
                 buf.append(lines[i]); i += 1
             if i < len(lines):
                 buf.append(lines[i]); i += 1        # 收尾行
+            # <details> 摺疊區塊:內文行跑 inline()(粗體/斜體/wikilink),
+            # HTML 標籤行(<details>/<summary>/</details>)與空行原樣保留。
+            # 修正:原本整塊只穿透 wikilink,導致 **粗體** 字面輸出。
+            if tag == "details":
+                out.append("\n".join(
+                    b if (not b.strip() or b.lstrip().startswith("<")) else inline(b)
+                    for b in buf
+                )); continue
             out.append(wl("\n".join(buf))); continue
         # markdown 無序清單(連續 - / * 開頭)→ <ul><li>
         if re.match(r"^[-*]\s+", line.strip()):

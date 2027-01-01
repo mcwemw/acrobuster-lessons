@@ -627,17 +627,17 @@ Why MRV and LCV point in opposite directions yet are both right: choose the <em>
       <p><strong>練習 1 · CSP 三要素〔medium〕</strong> 一個約束滿足問題由哪三個部分定義？用「地圖著色」當例子寫出來。</p>
 <details><summary>參考解</summary>
 
-**變量 Variables**（各區域）、**值域 Domains**（可用顏色，如 {紅,綠,藍}）、**約束 Constraints**（相鄰區域不同色）。地圖著色＝找一組賦值使所有「相鄰≠同色」約束同時成立。
+<strong>變量 Variables</strong>（各區域）、<strong>值域 Domains</strong>（可用顏色，如 {紅,綠,藍}）、<strong>約束 Constraints</strong>（相鄰區域不同色）。地圖著色＝找一組賦值使所有「相鄰≠同色」約束同時成立。
 </details>
       <p><strong>練習 2 · CSP 啟發式〔medium〕</strong> 說明 MRV、Degree、LCV 三個啟發式各在選什麼、目的為何。</p>
 <details><summary>參考解</summary>
 
-**MRV（最少剩餘值）**：選剩合法值最少的**變量**先指派（fail-first，及早偵錯）。**Degree（度）**：平手時選**約束到最多未指派變量**的那個（打破 MRV 平手）。**LCV（最少約束值）**：選**值**時挑對鄰居限制最少的值（保留最多後路）。口訣：**選變量要 fail-first，選值要留後路**。
+<strong>MRV（最少剩餘值）</strong>：選剩合法值最少的<strong>變量</strong>先指派（fail-first，及早偵錯）。<strong>Degree（度）</strong>：平手時選<strong>約束到最多未指派變量</strong>的那個（打破 MRV 平手）。<strong>LCV（最少約束值）</strong>：選<strong>值</strong>時挑對鄰居限制最少的值（保留最多後路）。口訣：<strong>選變量要 fail-first，選值要留後路</strong>。
 </details>
       <p><strong>練習 3 · 前向檢查偵測死路〔medium〕</strong> 變量 \(X,Y,Z\) 值域皆 \(\{1,2,3\}\)，約束 \(X<Y<Z\)。指派 \(X=2\) 後做前向檢查(FC)，再指派 \(Y=3\)，會發生什麼？</p>
 <details><summary>參考解</summary>
 
-\(X=2\) → FC 由約束 \(X<Y\) 把 \(Y\) 剪成 \(\{3\}\)。指派 \(Y=3\) → FC 由 \(Y<Z\) 要求 \(Z>3\) → \(Z=\varnothing\) **空值域** → **FC 當場偵測到死路、立即回溯**，不必等到全部指派完才失敗。教學點：前向檢查 = 每次指派後把鄰居值域中不相容的值刪掉，提早剪枝。
+\(X=2\) → FC 由約束 \(X<Y\) 把 \(Y\) 剪成 \(\{3\}\)。指派 \(Y=3\) → FC 由 \(Y<Z\) 要求 \(Z>3\) → \(Z=\varnothing\) <strong>空值域</strong> → <strong>FC 當場偵測到死路、立即回溯</strong>，不必等到全部指派完才失敗。教學點：前向檢查 = 每次指派後把鄰居值域中不相容的值刪掉，提早剪枝。
 </details>
       <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1</strong> CSP = variables + domains + constraints (map coloring: regions, colors, adjacent≠same). <strong>P2</strong> MRV picks the variable with fewest legal values (fail-first); Degree breaks ties by most constraints on unassigned vars; LCV picks the value ruling out fewest neighbor options. <strong>P3</strong> domains {1,2,3}, X<Y<Z: X=2 → FC prunes Y to {3}; then Y=3 → Z>3 empties Z → forward checking detects the dead-end immediately and backtracks.</p>
       <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（CSP 定義、MRV/Degree/LCV、前向檢查，R&N Ch06）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>

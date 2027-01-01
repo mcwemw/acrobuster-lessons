@@ -426,7 +426,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p><strong>練習 1 · 問題求解 vs 規劃〔easy〕</strong> 兩者都在找「一串動作」，關鍵異同是什麼？</p>
 <details><summary>參考解</summary>
 
-**同**：本質都是在狀態空間中搜尋一條從初始到目標的動作序列。**異**：問題求解用**原子/黑盒狀態**＋每題手刻啟發式、目標是黑盒測試；規劃用**因子化狀態（PDDL 流變量）**＋動作 schema，於是能**自動由鬆弛導出啟發式**、**反向回歸**只追相關動作、看出子目標互動。一句話：**規劃＝問題求解＋把狀態與動作因子化**（暴露結構換來這些紅利）。
+<strong>同</strong>：本質都是在狀態空間中搜尋一條從初始到目標的動作序列。<strong>異</strong>：問題求解用<strong>原子/黑盒狀態</strong>＋每題手刻啟發式、目標是黑盒測試；規劃用<strong>因子化狀態（PDDL 流變量）</strong>＋動作 schema，於是能<strong>自動由鬆弛導出啟發式</strong>、<strong>反向回歸</strong>只追相關動作、看出子目標互動。一句話：<strong>規劃＝問題求解＋把狀態與動作因子化</strong>（暴露結構換來這些紅利）。
 </details>
       <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1</strong> Both search for an action sequence from initial to goal. Difference: problem-solving uses atomic/black-box states + hand-crafted per-problem heuristics and a black-box goal test; planning uses factored states (PDDL fluents) + action schemas, enabling automatic relaxation-derived heuristics, backward regression, and subgoal-interaction detection. In one line: planning = problem-solving + factoring state and actions.</p>
       <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（問題求解 vs 規劃、因子化，R&N Ch11）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>

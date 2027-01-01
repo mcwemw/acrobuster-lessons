@@ -31,7 +31,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p>
         <strong>切塊 ＋ Embedding。</strong>把文件切成小塊、轉成特徵向量。怎麼切、切多大、要不要留 metadata，已經會影響結果。<br>
         <strong>檢索。</strong>用向量相似度找相關片段。但<strong>找得到 ≠ 找得準</strong>：語意相近不代表真的回答了問題，排序前幾名也可能都離題。<br>
-        <strong>忠實（難點）。</strong>就算檢索對了，模型仍可能**拿著你的脈絡、卻講脈絡外的話**——把它的預訓練記憶混進來、或超出證據下結論。<br>
+        <strong>忠實（難點）。</strong>就算檢索對了，模型仍可能<strong>拿著你的脈絡、卻講脈絡外的話</strong>——把它的預訓練記憶混進來、或超出證據下結論。<br>
         <strong>可查。</strong>每個主張要能追回它依據的那一段來源。這是護城河，不是裝飾。
       </p>
       <p>我的解讀：這正是我研究的核心——RAG 的瓶頸從「檢索」移到了 <a href="01-rag-faithfulness.html">忠實度（faithfulness）</a>。「看懂你的世界」不是把資料倒進去就會發生；資料進了視窗只是讓它「看得到」，不保證「用對」。而且就算是很好的做法——像把知識整理成一座 <a href="85-research-tools.html">可被 LLM 讀寫的 Wiki</a>（Karpathy 的 LLM Wiki 構想）——護城河仍在那條 Lint：<strong>每條主張能不能追回原始來源</strong>。能塞進去是基本功，能忠實地用、而且可查證，才是門檻。</p>

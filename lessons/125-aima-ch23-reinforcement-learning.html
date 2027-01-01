@@ -278,27 +278,27 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p><strong>練習 1 · 策略與 Q 函數〔medium〕</strong> 說明 (a) 策略 \(\pi\)、(b) 動作價值 \(Q^\pi(s,a)\) 各是什麼；(c) 最優策略與 \(Q^*\) 的關係式。</p>
 <details><summary>參考解</summary>
 
-(a) **策略 \(\pi\)**：從狀態到動作（或動作機率）的映射 \(\pi(s)\)。(b) **\(Q^\pi(s,a)\)**：在 \(s\) 執行 \(a\)、其後遵循 \(\pi\) 的期望累積（折扣）報酬。(c) **\(\pi^*(s)=\arg\max_a Q^*(s,a)\)**——拿到最優 \(Q^*\) 就能直接貪婪地讀出最優策略。
+(a) <strong>策略 \(\pi\)</strong>：從狀態到動作（或動作機率）的映射 \(\pi(s)\)。(b) <strong>\(Q^\pi(s,a)\)</strong>：在 \(s\) 執行 \(a\)、其後遵循 \(\pi\) 的期望累積（折扣）報酬。(c) <strong>\(\pi^<em>(s)=\arg\max_a Q^</em>(s,a)\)</strong>——拿到最優 \(Q^*\) 就能直接貪婪地讀出最優策略。
 </details>
       <p><strong>練習 2 · 策略的定義〔easy〕</strong> 確定性策略與隨機策略差在哪？各舉一例。</p>
 <details><summary>參考解</summary>
 
-**確定性**：每個狀態對一個固定動作，\(\pi(s)=a\)（例：紅燈就停）。**隨機**：給出動作機率分布，\(\pi(a\mid s)\)（例：ε-greedy 以 \(1-\varepsilon\) 選最佳、\(\varepsilon\) 隨機探索）。探索時需要隨機性。
+<strong>確定性</strong>：每個狀態對一個固定動作，\(\pi(s)=a\)（例：紅燈就停）。<strong>隨機</strong>：給出動作機率分布，\(\pi(a\mid s)\)（例：ε-greedy 以 \(1-\varepsilon\) 選最佳、\(\varepsilon\) 隨機探索）。探索時需要隨機性。
 </details>
       <p><strong>練習 3 · Q-learning 更新式〔medium〕</strong> 更新式 \(Q(s,a)\leftarrow Q(s,a)+\alpha\big[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\big]\)。(a) 解釋 \(\alpha,\gamma,r\) 與中括號內的量；(b) 設 \(\alpha=0.5,\gamma=0.9,Q(s,a)=2,r=1,\max_{a'}Q(s',a')=4\)，算更新後的 \(Q(s,a)\)。</p>
 <details><summary>參考解</summary>
 
-(a) \(\alpha\)=學習率；\(\gamma\)=折扣因子；\(r\)=即時報酬；中括號＝**TD 誤差**（目標 \(r+\gamma\max Q(s',\cdot)\) 減現值）。(b) 目標 \(=1+0.9\times4=4.6\)；TD 誤差 \(=4.6-2=2.6\)；新值 \(=2+0.5\times2.6=\mathbf{3.3}\)。教學點：Q-learning 是 **off-policy**（用 \(\max\)，不管實際怎麼走）。
+(a) \(\alpha\)=學習率；\(\gamma\)=折扣因子；\(r\)=即時報酬；中括號＝<strong>TD 誤差</strong>（目標 \(r+\gamma\max Q(s',\cdot)\) 減現值）。(b) 目標 \(=1+0.9\times4=4.6\)；TD 誤差 \(=4.6-2=2.6\)；新值 \(=2+0.5\times2.6=\mathbf{3.3}\)。教學點：Q-learning 是 <strong>off-policy</strong>（用 \(\max\)，不管實際怎麼走）。
 </details>
       <p><strong>練習 4 · 三個定義〔easy〕</strong> 一句話各自定義：監督學習、強化學習、過擬合（overfitting）。</p>
 <details><summary>參考解</summary>
 
-**監督學習**：從「輸入–正確標籤」配對學映射。**強化學習**：靠與環境互動得到的**報酬訊號**學策略（無逐例標籤）。**過擬合**：模型把訓練資料的雜訊也記下來 → 訓練表現好但**泛化差**。
+<strong>監督學習</strong>：從「輸入–正確標籤」配對學映射。<strong>強化學習</strong>：靠與環境互動得到的<strong>報酬訊號</strong>學策略（無逐例標籤）。<strong>過擬合</strong>：模型把訓練資料的雜訊也記下來 → 訓練表現好但<strong>泛化差</strong>。
 </details>
       <p><strong>練習 5 · RL 組件〔easy〕</strong> 列出強化學習問題的基本組件並各一句說明。</p>
 <details><summary>參考解</summary>
 
-**agent**（決策者）、**environment**（互動對象）、**state \(s\)**（處境）、**action \(a\)**（可做的事）、**reward \(r\)**（回饋訊號）、**policy \(\pi\)**（怎麼選動作）、**value/Q 函數**（長期好壞的估計）。常再加 **折扣因子 \(\gamma\)** 權衡近利與遠利。
+<strong>agent</strong>（決策者）、<strong>environment</strong>（互動對象）、<strong>state \(s\)</strong>（處境）、<strong>action \(a\)</strong>（可做的事）、<strong>reward \(r\)</strong>（回饋訊號）、<strong>policy \(\pi\)</strong>（怎麼選動作）、<strong>value/Q 函數</strong>（長期好壞的估計）。常再加 <strong>折扣因子 \(\gamma\)</strong> 權衡近利與遠利。
 </details>
       <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction). P1:</strong> π = state→action map; Q^π(s,a)=expected discounted return taking a then following π; π<em>(s)=argmax_a Q</em>(s,a). <strong>P2:</strong> deterministic π(s)=a vs stochastic π(a|s) (e.g. ε-greedy). <strong>P3:</strong> α learning rate, γ discount, r immediate reward, bracket = TD error; with α=0.5,γ=0.9,Q=2,r=1,maxQ'=4: target=4.6, new Q=2+0.5·2.6=3.3; Q-learning is off-policy (uses max). <strong>P4:</strong> supervised = learn from input–label pairs; RL = learn a policy from reward via interaction; overfitting = fitting training noise → poor generalization. <strong>P5:</strong> agent, environment, state, action, reward, policy, value/Q function (+ discount γ).</p>
       <div class="src">出處 Source：作者（5A10）原創練習，核心概念對齊 NYCU AI 資格考歷屆考點（策略/Q 函數、Q-learning 更新與 TD 誤差、監督 vs RL、overfitting、RL 組件，R&N Ch23）；真題未公開、非真題重現。Author-original; no past-exam text or third-party content.</div>

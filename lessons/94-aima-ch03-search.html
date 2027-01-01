@@ -369,32 +369,32 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p><strong>練習 1 · 無資訊搜尋比較〔medium〕</strong> 加權圖：\(S\text{–}A=1,\ S\text{–}B=4,\ A\text{–}G=5,\ B\text{–}G=1\)。問：(a) UCS 回傳的路徑與成本？(b) BFS 在此圖是否成本最優？</p>
 <details><summary>參考解</summary>
 
-路徑成本：\(S\text{-}A\text{-}G=6\)、\(S\text{-}B\text{-}G=5\)。(a) UCS 以 \(g\) 排序 → **\(S\text{-}B\text{-}G\)，成本 5**。(b) BFS 只看邊數（兩條都 2 條邊），可能先回傳 \(S\text{-}A\text{-}G=6\) → **非成本最優**；BFS 只在「每步成本相等」時才最優。
+路徑成本：\(S\text{-}A\text{-}G=6\)、\(S\text{-}B\text{-}G=5\)。(a) UCS 以 \(g\) 排序 → <strong>\(S\text{-}B\text{-}G\)，成本 5</strong>。(b) BFS 只看邊數（兩條都 2 條邊），可能先回傳 \(S\text{-}A\text{-}G=6\) → <strong>非成本最優</strong>；BFS 只在「每步成本相等」時才最優。
 </details>
       <p><strong>練習 2 · 回溯的變量順序（MRV）〔medium〕</strong> 三個變量 \(X_1,X_2,X_3\) 初始值域大小為 4、4、4。指派 \(X_1\) 後，約束把 \(X_2\) 的合法值剩 1 個、\(X_3\) 剩 3 個。MRV（最少剩餘值）啟發式下一個選誰？為什麼？</p>
 <details><summary>參考解</summary>
 
-MRV 選**剩餘合法值最少**的變量 → **選 \(X_2\)（剩 1）**。理由：最受限的變量最可能失敗，先指派它能**及早偵測死路、剪掉大片搜尋**（fail-first）。
+MRV 選<strong>剩餘合法值最少</strong>的變量 → <strong>選 \(X_2\)（剩 1）</strong>。理由：最受限的變量最可能失敗，先指派它能<strong>及早偵測死路、剪掉大片搜尋</strong>（fail-first）。
 </details>
       <p><strong>練習 3 · 可採納與主控〔medium〕</strong> 某狀態到目標真實成本 \(h^*=8\)。兩個啟發式 \(h_1=6,\ h_2=7\)。(a) 哪些可採納？(b) 哪個較好、為什麼？</p>
 <details><summary>參考解</summary>
 
-(a) 可採納 \(\iff h\le h^*\)：\(6\le8\)、\(7\le8\)，**兩者皆可採納**。(b) 在都可採納的前提下，**數值大的 \(h_2=7\) 較好**（較接近 \(h^*\)、主控 \(h_1\)）→ A\* 展開的節點較少。前提是仍不可高估。
+(a) 可採納 \(\iff h\le h^<em>\)：\(6\le8\)、\(7\le8\)，<strong>兩者皆可採納</strong>。(b) 在都可採納的前提下，<strong>數值大的 \(h_2=7\) 較好</strong>（較接近 \(h^</em>\)、主控 \(h_1\)）→ A* 展開的節點較少。前提是仍不可高估。
 </details>
       <p><strong>練習 4 · 狀態空間形式化〔medium〕</strong> 把「兩個水壺（4L、3L），要量出剛好 2L」形式化成搜尋問題：寫出狀態、初始狀態、動作、目標測試。</p>
 <details><summary>參考解</summary>
 
-**狀態**：\((x,y)\)，\(x\in[0,4],y\in[0,3]\) 為兩壺水量。**初始**：\((0,0)\)。**動作**：裝滿任一壺、倒空任一壺、把一壺倒入另一壺（到滿或倒完為止）。**目標測試**：\(x=2\) 或 \(y=2\)。**成本**：每動作 1。教學點：把物理情境抽象成「狀態＋動作＋目標測試」就是 Ch3 求解的第一步。
+<strong>狀態</strong>：\((x,y)\)，\(x\in[0,4],y\in[0,3]\) 為兩壺水量。<strong>初始</strong>：\((0,0)\)。<strong>動作</strong>：裝滿任一壺、倒空任一壺、把一壺倒入另一壺（到滿或倒完為止）。<strong>目標測試</strong>：\(x=2\) 或 \(y=2\)。<strong>成本</strong>：每動作 1。教學點：把物理情境抽象成「狀態＋動作＋目標測試」就是 Ch3 求解的第一步。
 </details>
       <p><strong>練習 5 · 迭代加深的開銷〔medium〕</strong> 分枝因子 \(b=10\)、深度 \(d=3\)。IDS 總共產生的節點數相對於一次 BFS 到深度 3 多多少？值得嗎？</p>
 <details><summary>參考解</summary>
 
-BFS 到深度 3：\(1+10+100+1000=1111\)。IDS 重複展開淺層：\(1+11+111+1111=1234\)。開銷比 \(1234/1111\approx1.11\approx b/(b-1)\)。**只多約 11%**，卻換到 **\(O(bd)\) 線性記憶體** 與完備/（單位成本）最優 → **值得**。教學點：重複展開的成本被指數成長的最深層稀釋掉了。
+BFS 到深度 3：\(1+10+100+1000=1111\)。IDS 重複展開淺層：\(1+11+111+1111=1234\)。開銷比 \(1234/1111\approx1.11\approx b/(b-1)\)。<strong>只多約 11%</strong>，卻換到 <strong>\(O(bd)\) 線性記憶體</strong> 與完備/（單位成本）最優 → <strong>值得</strong>。教學點：重複展開的成本被指數成長的最深層稀釋掉了。
 </details>
       <p><strong>練習 6 · A* 搜尋樹〔medium〕</strong> 圖：\(S\text{–}A=2,\ S\text{–}B=1,\ A\text{–}G=2,\ B\text{–}G=5\)；啟發式 \(h(S)=3,h(A)=2,h(B)=4,h(G)=0\)（已知可採納）。用 A*（在 pop 時測目標）求路徑，並列出節點的 \(f\) 值與 pop 順序。</p>
 <details><summary>參考解</summary>
 
-\(f=g+h\)。起始 frontier：\(S(f{=}3)\)。pop \(S\) → \(A:g2,f{=}4\)；\(B:g1,f{=}5\)。pop \(A(f4)\) → \(G:g4,f{=}4\)。frontier：\(G(4),B(5)\)。pop \(G(f4)\) → 目標，回傳 **\(S\text{-}A\text{-}G\)，成本 4**。pop 順序 \(S,A,G\)；\(B\) 未展開（\(f{=}5>4\)）。教學點：\(h(B)=4\) 偏高使 \(B\) 的 \(f\) 大，A\* 的 \(f\) 排序自動避開它。
+\(f=g+h\)。起始 frontier：\(S(f{=}3)\)。pop \(S\) → \(A:g2,f{=}4\)；\(B:g1,f{=}5\)。pop \(A(f4)\) → \(G:g4,f{=}4\)。frontier：\(G(4),B(5)\)。pop \(G(f4)\) → 目標，回傳 <strong>\(S\text{-}A\text{-}G\)，成本 4</strong>。pop 順序 \(S,A,G\)；\(B\) 未展開（\(f{=}5>4\)）。教學點：\(h(B)=4\) 偏高使 \(B\) 的 \(f\) 大，A* 的 \(f\) 排序自動避開它。
 </details>
       <p class="en"><strong>Past-exam-aligned practice (original, not 真題 reproduction).</strong> <strong>P1 (uninformed):</strong> graph S–A=1,S–B=4,A–G=5,B–G=1; UCS → S-B-G cost 5; BFS counts edges (both 2) so may return S-A-G=6 — not cost-optimal unless step costs equal. <strong>P2 (MRV):</strong> after X1, remaining legal values X2=1,X3=3 ⇒ MRV picks X2 (fail-first pruning). <strong>P3 (admissibility):</strong> h<em>=8, h1=6,h2=7 both admissible (≤8); h2 better (dominates, closer) ⇒ fewer A</em> expansions. <strong>P4 (formulation):</strong> two jugs (4L,3L) measure 2L — state (x,y), init (0,0), actions fill/empty/pour, goal x=2 or y=2. <strong>P5 (IDS overhead):</strong> b=10,d=3: BFS=1111, IDS=1234, ratio≈1.11≈b/(b−1) — ~11% more for O(bd) memory, worth it. <strong>P6 (A*):</strong> S–A=2,S–B=1,A–G=2,B–G=5; h(S,A,B,G)=3,2,4,0; pop S(3)→A(4),B(5); pop A(4)→G(4); pop G(4) returns S-A-G cost 4; B never expanded (f=5>4).</p>
       <div class="src">出處 Source：本節練習題與參考解為作者（5A10）原創，核心概念對齊 NYCU AI 資格考歷屆考點（UCS/BFS 最優性、MRV 變量排序、可採納/主控、狀態空間形式化、IDS 開銷、A* 搜尋樹，R&N Ch03）；<strong>真題未公開、此處非真題重現</strong>。概念標的由本機模型自真題萃取（抽象層），題目由作者原創命製。Author-original items aligned to recurring exam concepts; no past-exam text or third-party content.</div>

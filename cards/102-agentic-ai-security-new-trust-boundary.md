@@ -19,7 +19,7 @@ links: [root-of-trust-needs-a-root, weakest-link-decides-the-ceiling, trust-must
 一個 **AI agent** ＝ LLM ＋ 工具（tools）＋ 記憶（memory）＋ 自主迴圈（它自己決定下一步）。當 AI 從「回答你」變成「替你行動」，它能呼叫 API、寫檔、送信、花錢——攻擊面也跟著從「生成壞內容」升級成「執行壞動作」。幾個已被盤點的核心威脅：
 
       <p>
-        <span class="tag-fail">Prompt Injection（LLM01）</span>　攻擊者用精心設計的輸入操控模型；最危險的是**間接注入**——agent 讀進一段它以為是資料的外部內容，裡面藏了指令。<br>
+        <span class="tag-fail">Prompt Injection（LLM01）</span>　攻擊者用精心設計的輸入操控模型；最危險的是<strong>間接注入</strong>——agent 讀進一段它以為是資料的外部內容，裡面藏了指令。<br>
         <span class="tag-fail">Excessive Agency（LLM06）</span>　過多功能 / 過多權限 / 過多自主：給的工具與權限超過任務所需，一次失誤就放大成真實損害。<br>
         <span class="tag-fail">Agent Goal Hijack / Tool Misuse / Identity & Privilege Abuse（ASI01–03）</span>　目標被劫持、工具被濫用、身分與權限被盜用；還有記憶投毒（memory poisoning）。
       </p>
