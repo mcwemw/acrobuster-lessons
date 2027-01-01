@@ -415,6 +415,61 @@ The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven pane
 > 結論：若 schema 不含 `from≠to`，形式上有 4 個；**有意義的只有 2 個**：`Fly(P₁,JFK,SFO)`、`Fly(P₂,SFO,JFK)`。<br>
 > 教學點：這題示範 PDDL「可套用動作」就是**前提對當前狀態合一的所有具體代入**——這正是 §11.1 互動裡「APPLICABLE ACTIONS」清單在做的事；也提醒實務上 schema 常要補 `from≠to` 這類不等式約束來排掉退化動作。
 
+**🗣️ 白話說**：一條 `Fly(p,from,to)` schema 帶三個**空格**（變數 p、from、to）。問「現在能做哪些事」＝把空格**一格一格填進當前世界真的有的東西**，只要**前提整串都成真**，這個填法就是一個「可套用的具體動作」。填 `p`：飛機只有 P₁、P₂；填 `from`：必須是那架飛機**此刻所在**的機場（前提 `At(p,from)` 卡住你，不能亂填）；填 `to`：任何機場都行（前提只要求它是機場）。2 架 × 1 個合法 from × 2 個 to ＝ **4 種填法語法上成立**。但「從 JFK 飛到 JFK」這種 `from=to` 的填法**效果自相矛盾**（同一瞬間要把 `At` 又刪又加），是**退化動作**，真正有意義的只剩 **2 個**。
+
+| 填 p | 填 from（受 `At(p,·)` 限制） | 填 to | 前提全真？ | 退化？ | 結果 |
+|---|---|---|---|---|---|
+| P₁ | JFK | JFK | ✅ | ⚠️ from=to | 丟棄 |
+| P₁ | JFK | SFO | ✅ | — | **✔ Fly(P₁,JFK,SFO)** |
+| P₂ | SFO | JFK | ✅ | — | **✔ Fly(P₂,SFO,JFK)** |
+| P₂ | SFO | SFO | ✅ | ⚠️ from=to | 丟棄 |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="一條 Fly(p,from,to) schema 有三個空格,填進當前狀態裡的常數,前提 At(p,from) 把 from 卡死成飛機現在的機場,篩出 4 種,其中 from=to 兩種退化劃掉,剩 2 種真正可套用。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">「可套用動作」＝把 schema 的空格填進當前世界</text>
+<!-- schema with blanks -->
+<rect x="210" y="46" width="300" height="46" rx="10" fill="#141A33" stroke="#F2C14E" stroke-width="1.6"/>
+<text x="360" y="68" text-anchor="middle" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">Fly( p , from , to )</text>
+<text x="360" y="85" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">前提 At(p,from) ∧ Plane(p) ∧ Airport(from) ∧ Airport(to)</text>
+<!-- binding note -->
+<text x="360" y="112" text-anchor="middle" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">p∈{P₁,P₂}　from＝該機現所在（被 At 卡死）　to＝任一機場</text>
+<!-- four candidates -->
+<g font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">
+<rect x="48" y="138" width="290" height="34" rx="8" fill="#3A1A1A" stroke="#E74238" stroke-width="1.5"/>
+<text x="193" y="160" text-anchor="middle" fill="#F4A6A0">Fly(P₁,JFK,JFK)　from=to ✗</text>
+<rect x="382" y="138" width="290" height="34" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.8"/>
+<text x="527" y="160" text-anchor="middle" fill="#80E0A0">Fly(P₁,JFK,SFO)　✔</text>
+<rect x="382" y="182" width="290" height="34" rx="8" fill="#16351F" stroke="#34C759" stroke-width="1.8"/>
+<text x="527" y="204" text-anchor="middle" fill="#80E0A0">Fly(P₂,SFO,JFK)　✔</text>
+<rect x="48" y="182" width="290" height="34" rx="8" fill="#3A1A1A" stroke="#E74238" stroke-width="1.5"/>
+<text x="193" y="204" text-anchor="middle" fill="#F4A6A0">Fly(P₂,SFO,SFO)　from=to ✗</text>
+</g>
+<line x1="60" y1="155" x2="326" y2="155" stroke="#E74238" stroke-width="2"/>
+<line x1="60" y1="199" x2="326" y2="199" stroke="#E74238" stroke-width="2"/>
+<text x="193" y="240" text-anchor="middle" fill="#F4A6A0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">退化：效果 ¬At 又 At 自相矛盾 → 劃掉</text>
+<text x="527" y="240" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">真正可套用：2 個</text>
+<text x="360" y="280" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">4 種語法成立　→　補 from≠to 約束　→　剩 2 種有意義</text>
+<image href="../assets/acro-5a10.png" x="630" y="282" width="46" height="30"/>
+</svg>
+<figcaption>↑ 一條 schema 帶三個空格；「可套用動作」就是把空格填進當前狀態的常數、且**前提整串成真**的每一種填法。前提 `At(p,from)` 把 `from` 卡死成飛機此刻的機場，於是 2×1×2＝4 種；其中 `from=to`（原地飛）效果自相矛盾，是退化動作，補上 `from≠to` 後只剩 **2 個**真正有意義的。<span class="en">One schema has three blanks; an "applicable action" is every way to fill the blanks with current-state constants so the whole precondition holds. `At(p,from)` pins `from` to the plane's current airport → 2×1×2 = 4; the two `from=to` fills are degenerate (self-contradictory effect), so a `from≠to` constraint leaves only 2 meaningful actions.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練——厲害小龍蝦的兩台攤車**（作者原創生活化示例，非官方題目內容）：
+
+把「飛機/機場」換成「攤車/夜市」。現在狀態：攤車 `C₁` 在饒河夜市、`C₂` 在逢甲夜市，兩個都是合法夜市 `Market(饒河) ∧ Market(逢甲)`。動作 `移攤(c,from,to)`，前提 `At(c,from) ∧ Cart(c) ∧ Market(from) ∧ Market(to)`，效果 `＋At(c,to) −At(c,from)`。問：**現在能下哪些「移攤」指令**？
+
+把空格填進當前世界——`c∈{C₁,C₂}`，`from` 被 `At(c,from)` 卡死成攤車現在那個夜市，`to` 任選：
+
+| 填 c | from（被卡死） | to | 退化？ | 結果 |
+|---|---|---|---|---|
+| C₁ | 饒河 | 饒河 | ⚠️ 原地沒動 | 丟棄 |
+| C₁ | 饒河 | 逢甲 | — | **✔ 移攤(C₁,饒河,逢甲)** |
+| C₂ | 逢甲 | 饒河 | — | **✔ 移攤(C₂,逢甲,饒河)** |
+| C₂ | 逢甲 | 逢甲 | ⚠️ 原地沒動 | 丟棄 |
+
+**實感**：「現在能做哪些事」不是憑空想像，而是**機械地把 schema 空格對當前事實合一**——`At(c,from)` 這條前提自動幫你排掉「讓不在饒河的攤車從饒河出發」這種不可能；剩下的 `from=to`（饒河→饒河）雖然前提成真，但**效果把 `At(C₁,饒河)` 同時刪又加**、等於沒動，所以實務 schema 要補一條 `from≠to` 把它剔除。這正是 §11.1 互動裡「APPLICABLE ACTIONS」每一步在幕後做的事：**枚舉所有前提成真的具體代入，就是規劃器的「分支」**。
+
 **練習 10.3（negative-effects）— 證明：只要前提與目標只含正文字（positive literals），把每個動作 schema 的「負效果（刪除清單）」丟掉，就得到一個鬆弛問題。**（這正是 h₂「忽略刪除清單」啟發式的依據。） 〔社群解 community；本卡解為作者推導〕
 
 > 設鬆弛問題 R＝把原問題每個動作的刪除清單清空（動作只增不刪）。要證：**原問題的任何解也是 R 的解**（故 R 的最佳成本 ≤ 原問題，啟發式可採納）。<br>
