@@ -356,13 +356,131 @@ The jsurrea Probabilistic Reasoning module (MIT) covers §13.1–13.5 with panel
 
 先驗相等，後驗 ∝ 概似 → 正規化：**P(a)≈0.181、P(b)≈0.414、P(c)≈0.405**。**最可能是 b**（但 c 只差一點點——兩正一反對 60% 與 75% 的硬幣都很典型）。
 
+**📖 白話題目** — 一個袋子裝三枚「作弊硬幣」：a 偏反面（正面只 30%）、b 偏正（60%）、c 很偏正（75%）。你**閉著眼**抽一枚（每枚機會均等）、連丟三次，結果是「**兩正一反**」。問的不是「正面率多少」，而是反過來——**光看這筆結果，最可能抽到的是哪一枚？**
+
+**🔍 白話題解** — 這是「**從結果倒推看不見的原因**」，一個迷你貝氏分類器。把「抽到哪枚」當**看不見的根節點 Coin**，三次擲是它生出的三個**子節點**；給定 Coin，三擲彼此獨立（硬幣不記得上一次）。看到資料後，算每枚「**生出這筆結果的可能性**」＝概似 `p²(1−p)`（順序因子 C(3,2)=3 三枚共用、可約）。先驗都 1/3 → **後驗 ∝ 概似**，概似最大者最可能。
+
+| 硬幣 | 正面率 p | p²（兩正） | 1−p（一反） | 概似 ∝ p²(1−p) | 正規化後驗 |
+|---|---|---|---|---|---|
+| a | 0.30 | 0.09 | 0.70 | 0.063 | 0.181 |
+| b | 0.60 | 0.36 | 0.40 | **0.144** | **0.414** |
+| c | 0.75 | 0.5625 | 0.25 | 0.1406 | 0.405 |
+| 合計 | — | — | — | 0.3476 | 1.000 |
+
+<figure>
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="練習13.2 偏差硬幣的貝氏網路與概似比較。左邊:看不見的根節點 Coin(值a/b/c各三分之一)指向三個子節點X1 X2 X3,代表連擲三次的結果,給定Coin三擲獨立。右邊:觀察到兩正一反後,三枚硬幣的概似長條,a最低b最高c幾乎追平b,正規化後b是最可能抽到的硬幣。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="30" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">偏差硬幣：從「兩正一反」倒推抽到哪枚</text>
+<defs><marker id="arc2a" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="180" y="62" text-anchor="middle" fill="#8892b0" font-size="11">貝氏網路（Coin ＝ 隱藏原因）</text>
+<circle cx="180" cy="102" r="34" fill="#2e2a12" stroke="#F2C14E" stroke-width="2"/><text x="180" y="98" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">Coin</text><text x="180" y="114" text-anchor="middle" fill="#8892b0" font-size="9">a/b/c 各⅓</text>
+<circle cx="90" cy="222" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="90" y="226" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">X₁</text>
+<circle cx="180" cy="222" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="180" y="226" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">X₂</text>
+<circle cx="270" cy="222" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="270" y="226" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">X₃</text>
+<path d="M158,126 L104,198" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc2a)"/>
+<path d="M180,138 L180,194" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc2a)"/>
+<path d="M202,126 L256,198" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc2a)"/>
+<text x="180" y="272" text-anchor="middle" fill="#8892b0" font-size="9">給定 Coin，三擲條件獨立</text>
+<text x="180" y="288" text-anchor="middle" fill="#9fd9b0" font-size="9">觀察＝正、正、反</text>
+<text x="530" y="62" text-anchor="middle" fill="#8892b0" font-size="11">概似 p²(1−p)（兩正一反）</text>
+<line x1="430" y1="252" x2="690" y2="252" stroke="#2A335E" stroke-width="1"/>
+<rect x="450" y="186" width="50" height="66" fill="#E74238" opacity="0.85"/><text x="475" y="177" text-anchor="middle" fill="#F5F7FC" font-size="10">0.063</text><text x="475" y="268" text-anchor="middle" fill="#8892b0" font-size="10">a 30%</text>
+<rect x="535" y="102" width="50" height="150" fill="#34C759"/><text x="560" y="93" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">0.144</text><text x="560" y="268" text-anchor="middle" fill="#9fd9b0" font-size="10" font-weight="700">b 60%</text>
+<rect x="620" y="106" width="50" height="146" fill="#5BC0EB"/><text x="645" y="97" text-anchor="middle" fill="#F5F7FC" font-size="10">0.141</text><text x="645" y="268" text-anchor="middle" fill="#8892b0" font-size="10">c 75%</text>
+<text x="560" y="302" text-anchor="middle" fill="#9fd9b0" font-size="10">→ 後驗最高：抽到 b 最可能（c 僅差一點）</text>
+</g>
+</svg>
+<figcaption>↑ <strong>左</strong>：貝氏網路＝看不見的 <strong style="color:#F2C14E">Coin</strong>（根，a/b/c 各 ⅓）生出三次擲 <strong style="color:#34C759">X₁X₂X₃</strong>，給定 Coin 三擲獨立。<strong>右</strong>：觀察「兩正一反」後，各枚的概似 p²(1−p)——<strong style="color:#E74238">a</strong> 最低、<strong style="color:#34C759">b</strong> 最高、<strong style="color:#5BC0EB">c</strong> 幾乎追平 b。先驗相等 → 後驗 ∝ 概似 → <strong>最可能是 b</strong>。<span class="en">Left: the Bayes net — a hidden Coin (root, a/b/c each ⅓) generates three flips X₁X₂X₃, conditionally independent given Coin. Right: after observing two heads one tail, each coin's likelihood p²(1−p) — a lowest, b highest, c a hair behind. Equal priors ⇒ posterior ∝ likelihood ⇒ most likely b. Author's worked figure of AIMA ex 13.2.</span></figcaption>
+</figure>
+
+**🦞 真實演練：萌蝦家族抽幸運幣** — Manten 收藏三枚作弊幸運幣（a 偏反、b 偏正、c 超偏正），全丟進同一個罐子。5A10 閉眼抽一枚、連擲三次，報出「正、正、反」。沒人告訴牠抽到哪枚——但牠不用拆開看：把「兩正一反」往三枚的脾氣上套，a 太偏反（概似只 0.063）、b 最對味（0.144）、c 也很像（0.141）。5A10 的結論是「**十之四是 b**」（後驗 41%），順帶補一句「別太篤定，c 緊追在後」。這正是貝氏分類的精神——**先別拆硬幣，先讓資料把信念推向最合理的原因**。
+
 **練習 13.5（3rd ed 14.5）— 警報器網路：(1) 沒有任何證據時，竊盜與地震獨立嗎？(2) 觀察到「警報＝真」後呢？** 〔✅ 官方作者解 authorsanswer，已比對一致〕
 
 🦞 **解**：(1) **獨立**。拓撲上竊盜、地震都是根節點，唯一通路 `竊盜→警報←地震` 在**對撞點**警報交會；警報未被觀察 → 對撞點擋住這條路 → d-分離。數值上 `P(竊盜,地震)=P(竊盜)P(地震)`（兩根節點 CPT 本就獨立）。(2) **不再獨立**（條件相依）。觀察到對撞點「警報＝真」→ 通路被打開 → 竊盜與地震透過警報變相關。這就是 **explaining away**：已知警報響，若又得知地震發生，就「解釋掉」了警報，竊盜的後驗下降。可驗證 `P(竊盜|警報,地震) ≠ P(竊盜|警報)`。
 
+**📖 白話題目** — 竊盜、地震都可能觸發警報。(1) 在你**還沒聽到**警報時，「有沒有竊盜」和「有沒有地震」有關聯嗎？(2) **聽到警報響了**之後，這兩件事還無關嗎？
+
+**🔍 白話題解** — 關鍵在結構：`竊盜 → 警報 ← 地震` 是一個 **V 字對撞點（collider）**，規則很反直覺——**對撞點沒被觀察時，路「擋住」**（兩因獨立）；**一旦觀察到對撞點，路就「打開」**（兩因相關）。(1) 沒證據 → 對撞點警報沒被看到 → d-分離 → 竊盜、地震獨立。(2) 看到「警報＝真」→ 對撞點打開 → 兩因透過警報相關，即 **explaining away**：再得知地震發生 → 地震「解釋掉」警報 → 竊盜嫌疑**反而下降**。
+
+| 狀態 | 對撞點警報 | 通路 竊盜→警報←地震 | 竊盜 vs 地震 |
+|---|---|---|---|
+| (1) 沒有任何證據 | 沒觀察 | **擋住**（collider 關） | **獨立** |
+| (2) 觀察到警報＝真 | 已觀察 | **打開**（collider 開） | **相依**（explaining away） |
+
+<figure>
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="練習13.5 對撞點開關。左圖:竊盜和地震都指向警報,警報沒被觀察,對撞點擋住通路,竊盜與地震獨立。右圖:觀察到警報為真,對撞點打開通路,竊盜與地震變成相依,這就是explaining away,得知地震會解釋掉警報讓竊盜嫌疑下降。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">對撞點開關：看到警報，才讓兩個原因相關</text>
+<defs><marker id="arc5a" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<line x1="360" y1="48" x2="360" y2="288" stroke="#2A335E" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="180" y="66" text-anchor="middle" fill="#8892b0" font-size="12" font-weight="700">(1) 沒看到警報 → 獨立</text>
+<circle cx="110" cy="115" r="28" fill="#101838" stroke="#E74238" stroke-width="2"/><text x="110" y="119" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">竊盜</text>
+<circle cx="250" cy="115" r="28" fill="#101838" stroke="#E74238" stroke-width="2"/><text x="250" y="119" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">地震</text>
+<circle cx="180" cy="205" r="28" fill="#101838" stroke="#6b76a8" stroke-width="2" stroke-dasharray="4 3"/><text x="180" y="201" text-anchor="middle" fill="#8892b0" font-size="10" font-weight="700">警報</text><text x="180" y="215" text-anchor="middle" fill="#6b76a8" font-size="8">未觀察</text>
+<path d="M128,136 L160,182" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc5a)"/>
+<path d="M232,136 L200,182" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc5a)"/>
+<path d="M140,115 L220,115" fill="none" stroke="#E74238" stroke-width="2" stroke-dasharray="3 5" opacity="0.5"/>
+<text x="180" y="100" text-anchor="middle" fill="#9fd9b0" font-size="10">路被擋 ✦ d-分離</text>
+<text x="540" y="66" text-anchor="middle" fill="#8892b0" font-size="12" font-weight="700">(2) 看到警報＝真 → 相依</text>
+<circle cx="470" cy="115" r="28" fill="#101838" stroke="#E74238" stroke-width="2"/><text x="470" y="119" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">竊盜</text>
+<circle cx="610" cy="115" r="28" fill="#101838" stroke="#E74238" stroke-width="2"/><text x="610" y="119" text-anchor="middle" fill="#F5F7FC" font-size="11" font-weight="700">地震</text>
+<circle cx="540" cy="205" r="30" fill="#13351f" stroke="#34C759" stroke-width="3"/><text x="540" y="201" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">警報</text><text x="540" y="215" text-anchor="middle" fill="#9fd9b0" font-size="8">＝真(觀察)</text>
+<path d="M488,136 L520,182" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc5a)"/>
+<path d="M592,136 L560,182" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc5a)"/>
+<path d="M498,115 L582,115" fill="none" stroke="#34C759" stroke-width="2" marker-end="url(#arc5a)"/>
+<text x="540" y="100" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">路打開 ✦ explaining away</text>
+<text x="540" y="262" text-anchor="middle" fill="#9fd9b0" font-size="9">得知地震 → 解釋掉警報 → 竊盜嫌疑↓</text>
+</g>
+</svg>
+<figcaption>↑ 同一個 V 字 竊盜→警報←地震，差別只在<strong>有沒有觀察對撞點警報</strong>。<strong>左</strong>：警報<strong style="color:#6b76a8">未觀察</strong> → 對撞點擋路 → 兩因 <strong>獨立</strong>（d-分離）。<strong>右</strong>：警報被<strong style="color:#34C759">觀察為真</strong> → 路打開 → 兩因 <strong>相依</strong>；再得知地震就「<strong style="color:#34C759">解釋掉</strong>」警報，竊盜嫌疑反而下降（explaining away）。<span class="en">Same V-structure Burglary→Alarm←Earthquake; the only difference is whether the collider Alarm is observed. Left: Alarm unobserved ⇒ collider blocks the path ⇒ the two causes are independent (d-separated). Right: Alarm observed true ⇒ path opens ⇒ causes become dependent; then learning of an earthquake explains away the alarm and lowers suspicion of burglary. Author's figure of AIMA ex 13.5.</span></figcaption>
+</figure>
+
+**🦞 真實演練：萌蝦家族「蝦餅不見了」** — 罐子裡的蝦餅少了一塊。兩個**本來不相干**的原因都可能：**IKARI 嘴饞偷吃**、或 **Manten 收桌子時掃掉**。平常這兩件事毫無關聯（IKARI 饞不饞，跟 Manten 手滑不手滑沒關係）。可是**一旦發現「蝦餅真的少了」**（對撞點被觀察），兩者就被綁在一起：5A10 本來各懷疑一半，這時若 Manten 招認「剛剛掃到一塊掉地上」——**這條線索解釋掉了蝦餅消失**，IKARI 的嫌疑立刻下降。沒少蝦餅時誰都不相關；蝦餅一少，線索就開始互相「搶著解釋」。這就是 explaining away 的日常版。
+
 **練習 13.6（3rd ed 14.6）— 某未觀察節點 Y，其馬可夫毯 MB(Y) 全被觀察。(1) 證明把 Y 移除不影響其他未觀察節點的後驗；(2) 對 (i) 拒絕抽樣、(ii) 概似加權，能移除 Y 嗎？** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **解**：(1) 馬可夫毯的定義性質：**給定 MB(Y)，Y 與網路其餘所有節點條件獨立**。所以任何其他未觀察節點 Z，`P(Z | 證據)` 只透過 MB(Y) 與 Y 相連；MB(Y) 既已全被觀察，Y 對 Z 的後驗不再提供任何額外資訊——把 Y（與它的 CPT 貢獻，對已觀察的 MB 而言是常數因子）邊際化掉，其他後驗不變。(2) **(i) 拒絕抽樣**：可移除——Y 既與其餘條件獨立，生成樣本時不抽 Y 不影響其他變數的一致性判定。**(ii) 概似加權**：若 Y 有「證據子節點」，Y 的取值會影響那些證據的權重；要安全移除，需先把 Y **邊際化進其子節點的 CPT**（否則權重會漏掉 Y 的影響）。折進去後，兩種抽樣都可在沒有 Y 的縮小網路上正確進行。
+
+**📖 白話題目** — 網路裡有個**沒被觀察**的節點 Y，但它的**馬可夫毯 MB(Y)**（父節點＋子節點＋子節點的其他父節點）**已經全被觀察**。(1) 證明：把 Y 整個拿掉，不會改變其他未觀察節點的後驗。(2) 對 (i) 拒絕抽樣、(ii) 概似加權，能不能直接把 Y 拿掉？
+
+**🔍 白話題解** — 馬可夫毯＝一個節點的「**資訊防火牆**」：**給定 MB(Y)，Y 就和網路其他所有節點條件獨立**。(1) 毯既然全被看到，Y 對任何其他未觀察節點 Z 就「透不出任何新資訊」——把 Y 邊際化掉（對已觀察的毯而言它只是常數因子），其他後驗原封不動。(2) **(i) 拒絕抽樣可直接丟** Y（與其餘條件獨立，不抽不影響一致性判定）；**(ii) 概似加權要小心**——Y 若有證據子節點，它的取值會影響那些證據的**權重**，得先把 Y **邊際化進子節點 CPT** 再移除，否則權重漏算 Y 的貢獻。
+
+| 抽樣法 | 能直接移除 Y 嗎 | 為什麼 / 條件 |
+|---|---|---|
+| (i) 拒絕抽樣 | **可以** | Y 與其餘條件獨立，不抽不影響樣本一致性 |
+| (ii) 概似加權 | **要先折進子 CPT** | Y 會影響證據子節點的權重，先邊際化進其 CPT 才安全 |
+
+<figure>
+<svg viewBox="0 0 720 320" width="100%" role="img" aria-label="練習13.6 馬可夫毯示意。中心是未觀察的節點Y,它的父節點、子節點、以及子節點的其他父節點(配偶)組成馬可夫毯,全部已被觀察。毯像防火牆把Y和外面的其他未觀察節點Z隔開;毯全被觀察時Y對Z不再提供資訊,可以把Y移除。">
+<rect x="0" y="0" width="720" height="320" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">馬可夫毯：把 Y 和外界隔開的「資訊防火牆」</text>
+<defs><marker id="arc6a" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#6b76a8"/></marker></defs>
+<g font-family="Helvetica,Arial,sans-serif">
+<ellipse cx="400" cy="180" rx="210" ry="116" fill="#0c2417" stroke="#34C759" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.9"/>
+<text x="400" y="304" text-anchor="middle" fill="#9fd9b0" font-size="10">馬可夫毯 MB(Y)：父 ＋ 子 ＋ 子的其他父（全已觀察）</text>
+<circle cx="320" cy="95" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="320" y="99" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">父</text>
+<circle cx="480" cy="95" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="480" y="99" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">父</text>
+<circle cx="400" cy="180" r="30" fill="#2e2a12" stroke="#F2C14E" stroke-width="2" stroke-dasharray="4 3"/><text x="400" y="178" text-anchor="middle" fill="#F2C14E" font-size="12" font-weight="700">Y</text><text x="400" y="193" text-anchor="middle" fill="#8892b0" font-size="8">未觀察</text>
+<circle cx="320" cy="260" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="320" y="264" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">子</text>
+<circle cx="480" cy="260" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="480" y="264" text-anchor="middle" fill="#34C759" font-size="11" font-weight="700">子</text>
+<circle cx="575" cy="200" r="26" fill="#13351f" stroke="#34C759" stroke-width="2"/><text x="575" y="197" text-anchor="middle" fill="#34C759" font-size="10" font-weight="700">配偶</text><text x="575" y="211" text-anchor="middle" fill="#9fd9b0" font-size="7">子的另一父</text>
+<path d="M334,116 L384,158" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc6a)"/>
+<path d="M466,116 L416,158" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc6a)"/>
+<path d="M384,202 L334,240" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc6a)"/>
+<path d="M416,202 L466,240" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc6a)"/>
+<path d="M560,223 L496,250" fill="none" stroke="#6b76a8" stroke-width="2" marker-end="url(#arc6a)"/>
+<circle cx="95" cy="180" r="28" fill="#101838" stroke="#6b76a8" stroke-width="2"/><text x="95" y="177" text-anchor="middle" fill="#8892b0" font-size="11" font-weight="700">Z</text><text x="95" y="191" text-anchor="middle" fill="#6b76a8" font-size="8">其他未觀察</text>
+<text x="150" y="150" text-anchor="middle" fill="#9fd9b0" font-size="9">毯一關好</text>
+<text x="150" y="235" text-anchor="middle" fill="#9fd9b0" font-size="9">Y 對 Z 無新資訊</text>
+</g>
+</svg>
+<figcaption>↑ <strong style="color:#F2C14E">Y</strong> 的馬可夫毯＝它的<strong style="color:#34C759">父＋子＋子的其他父（配偶）</strong>。一旦這圈<strong style="color:#34C759">全被觀察</strong>，毯就像防火牆——<strong>給定毯，Y 與外面的 <span style="color:#8892b0">Z</span> 條件獨立</strong>，Y 對 Z 的後驗不再提供任何新資訊，可安全邊際化移除。抽樣時：拒絕抽樣可直接丟 Y；概似加權需先把 Y 折進子節點 CPT（否則漏算 Y 對證據權重的影響）。<span class="en">Y's Markov blanket = its parents + children + children's other parents (co-parents). Once that ring is fully observed, the blanket acts as a firewall — given it, Y is conditionally independent of the outside node Z, so Y adds nothing to Z's posterior and can be marginalized out. For sampling: rejection sampling can drop Y directly; likelihood weighting must first fold Y into its children's CPTs (else it misses Y's effect on the evidence weights). Author's figure of AIMA ex 13.6.</span></figcaption>
+</figure>
+
+**🦞 真實演練：只看 Manten 的「毯」就夠** — 想知道 Manten 今天**累不累**（Y，沒直接問）。牠的馬可夫毯是：**昨晚睡幾小時（父）**、**今天寫了幾張卡（子）**、還有**今天喝幾杯咖啡（子的另一個父＝配偶，咖啡也影響產出）**。只要這三件事 5A10 全知道了，再想推測「家裡其他沒觀察的事」（比如 IKARI 的心情 Z），**Manten 累不累已經幫不上忙**——牠被自己的毯完全包住了。所以要嘛直接略過 Y（拒絕抽樣），要嘛先把「累不累」折算進「寫幾張卡」的機率表（概似加權），縮小的網路照樣算得準。
 
 ::: en
 **13.2 (biased coins).** (1) Root **Coin** (a/b/c, each 1/3) → three children **X_1,X_2,X_3**; given Coin, the flips are conditionally independent, with `P(X_i=H|a)=0.3, b→0.6, c→0.75`. (2) Likelihood of two heads, one tail ∝ `p²(1−p)` (the C(3,2)=3 cancels): a→0.063, b→0.144, c→0.1406; equal priors ⇒ posteriors **P(a)≈0.181, P(b)≈0.414, P(c)≈0.405** — most likely **coin b** (c barely behind). **14.5 (burglary).** (1) **Independent** with no evidence: the only path `B→Alarm←E` meets at the collider Alarm; unobserved ⇒ blocked (d-separated); numerically `P(B,E)=P(B)P(E)`. (2) **Not** independent given Alarm=true: observing the collider opens the path — *explaining away* (learning of an earthquake lowers P(burglary|alarm)); `P(B|alarm,quake) ≠ P(B|alarm)`. **14.6 (Markov blanket).** (1) By the defining property, given MB(Y), Y is conditionally independent of all other nodes; with MB(Y) fully observed, Y adds nothing to any other node's posterior, so marginalizing Y out leaves posteriors unchanged. (2) (i) Rejection sampling: Y can be dropped (conditionally independent given the observed MB). (ii) Likelihood weighting: only if Y is first marginalized into its children's CPTs (otherwise evidence weights would miss Y's influence); then both run correctly on the reduced net.
