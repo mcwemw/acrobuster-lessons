@@ -1,6 +1,14 @@
 // 由 build_notes.py 從 notes_md/*.md 生成,勿手改。
 const NOTES = [
   {
+    "date": "2027-01-02",
+    "title": "FaithfulRAG — 事實層衝突建模取代暴力壓制，達成忠實 RAG 生成",
+    "title_en": "FaithfulRAG — Fact-Level Conflict Modeling for Context-Faithful RAG",
+    "source": "Zhang et al. 2025 · preprint · non-CC",
+    "img": "2027-01-02_faithfulrag-fact-level-conflict.png",
+    "tag": "RAG"
+  },
+  {
     "date": "2027-01-01",
     "title": "LLM「不信任」脈絡時忠實度幾乎不變——反事實輸入只降 −0.05",
     "title_en": "Do LLMs Make More Mistakes If They Do Not Believe the Input Data?",

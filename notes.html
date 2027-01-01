@@ -56,6 +56,60 @@
   <div class="filterbar" id="filterbar"></div>
   <div class="jumpbar"><button id="jumpbottom" type="button">⤓ 跳到最下面<span class="en">Jump to bottom</span></button></div>
   <div id="notes">
+    <article id="note-faithfulrag-fact-level-conflict" class="note" data-tag="RAG" data-search="2027-01-02 faithfulrag — 事實層衝突建模取代暴力壓制，達成忠實 rag 生成 faithfulrag — fact-level conflict modeling for context-faithful rag zhang et al. 2025 · preprint · non-cc rag 核心問題 · question 知識衝突時 rag 究竟在「壓制知識」還是「理解衝突」？這兩種機制有本質差異嗎？ 🔴 背景與痛點 · red zhang, xiang, xiao, wang, li, wang, su (2025-06-10)，preprint 痛點①：rag 模型忽略脈絡或將參數知識與脈絡混融 → 不忠實輸出 痛點②：知識衝突時，現有方法「暴力壓制參數知識」→ 破壞模型內部知識結構 壓制路線的代價：增加誤讀脈絡的風險 代碼：github.com/deeplearnxmu/faithful-rag 授權：preprint，未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow knowledge conflict：檢索脈絡與模型參數知識相衝突 現有方案缺陷：強制脈絡遵從 = 壓制參數知識 → 破壞內部知識結構 faithfulrag：事實層級顯式建模差異（fact-level discrepancy modeling） self-thinking process：llm 先推理衝突事實，再生成答案 → 知識衝突 rag / faithfulness rag 方法 🔵 原文依據 · blue (quotes) &quot;llms often struggle with unfaithfulness issues, generating outputs that either ignore the retrieved context or inconsistently blend it with the llm's parametric knowledge&quot; &quot;this issue is particularly severe in cases of knowledge conflict, where the retrieved context conflicts with the model's parametric knowledge&quot; &quot;existing faithful rag approaches... achieve faithfulness by forcibly suppressing the model's parametric knowledge, which undermines the model's internal knowledge structure and increases the risk of misinterpreting&quot; &quot;faithfulrag... resolves knowledge conflicts by explicitly modeling discrepancies between the model's parametric knowledge and retrieved context&quot; &quot;designs a self-thinking process, allowing llms to reason about and integrate conflicting facts before generating responses&quot; 🟠 我的想法 · takeaway 核心洞察：壓制知識 ≠ 解決衝突；顯式建模衝突才是根本路線 → 與 trace/recon/care 形成方法論對照：faithfulrag = 顯式衝突感知路線 → emma 研究：faithfulness 評測要能辨別「壓制輸出」vs「真正衝突感知」兩類 → 潛在評測缺口：表面一致性判官無法分辨這兩種底層機制">
+      <div class="id">2027-01-02</div>
+      <h2 style="margin:4px 0 2px">FaithfulRAG — 事實層衝突建模取代暴力壓制，達成忠實 RAG 生成<span class="en">FaithfulRAG — Fact-Level Conflict Modeling for Context-Faithful RAG</span></h2>
+      <div class="src">出處 Source：Zhang et al. 2025 · preprint · non-CC</div>
+    <section class="card">
+      <h2>核心問題 <span class="en">· Question</span></h2>
+      <p>知識衝突時 RAG 究竟在「壓制知識」還是「理解衝突」？這兩種機制有本質差異嗎？</p>
+    </section>
+
+    <section class="card">
+      <h2>🔴 背景與痛點 <span class="en">· Red</span></h2>
+      <ul>
+        <li>Zhang, Xiang, Xiao, Wang, Li, Wang, Su (2025-06-10)，preprint</li>
+        <li>痛點①：RAG 模型忽略脈絡或將參數知識與脈絡混融 → 不忠實輸出</li>
+        <li>痛點②：知識衝突時，現有方法「暴力壓制參數知識」→ 破壞模型內部知識結構</li>
+        <li>壓制路線的代價：增加誤讀脈絡的風險</li>
+        <li>代碼：github.com/DeepLearnXMU/Faithful-RAG</li>
+        <li>授權：preprint，未列 CC；導讀僅引 abstract 字句</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🟡 概念 <span class="en">· Yellow</span></h2>
+      <ul>
+        <li>knowledge conflict：檢索脈絡與模型參數知識相衝突</li>
+        <li>現有方案缺陷：強制脈絡遵從 = 壓制參數知識 → 破壞內部知識結構</li>
+        <li>FaithfulRAG：事實層級顯式建模差異（fact-level discrepancy modeling）</li>
+        <li>self-thinking process：LLM 先推理衝突事實，再生成答案</li>
+        <li>→ 知識衝突 RAG / faithfulness RAG 方法</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🔵 原文依據 <span class="en">· Blue (quotes)</span></h2>
+      <blockquote>"LLMs often struggle with unfaithfulness issues, generating outputs that either ignore the retrieved context or inconsistently blend it with the LLM's parametric knowledge"</blockquote>
+      <blockquote>"this issue is particularly severe in cases of knowledge conflict, where the retrieved context conflicts with the model's parametric knowledge"</blockquote>
+      <blockquote>"existing faithful RAG approaches... achieve faithfulness by forcibly suppressing the model's parametric knowledge, which undermines the model's internal knowledge structure and increases the risk of misinterpreting"</blockquote>
+      <blockquote>"FaithfulRAG... resolves knowledge conflicts by explicitly modeling discrepancies between the model's parametric knowledge and retrieved context"</blockquote>
+      <blockquote>"designs a self-thinking process, allowing LLMs to reason about and integrate conflicting facts before generating responses"</blockquote>
+    </section>
+
+    <section class="card">
+      <h2>🟠 我的想法 <span class="en">· Takeaway</span></h2>
+      <ul>
+        <li>核心洞察：壓制知識 ≠ 解決衝突；顯式建模衝突才是根本路線</li>
+        <li>→ 與 TRACE/ReCon/CARE 形成方法論對照：FaithfulRAG = 顯式衝突感知路線</li>
+        <li>→ Emma 研究：faithfulness 評測要能辨別「壓制輸出」vs「真正衝突感知」兩類</li>
+        <li>→ 潛在評測缺口：表面一致性判官無法分辨這兩種底層機制</li>
+      </ul>
+    </section>
+      <figure style="margin:14px 0"><img src="notes/2027-01-02_faithfulrag-fact-level-conflict_mindmap.png" alt="筆記心智圖 FaithfulRAG — 事實層衝突建模取代暴力壓制，達成忠實 RAG 生成" style="width:100%;border:1px solid var(--line);border-radius:10px"><figcaption style="font-size:.85em;color:var(--mute);margin-top:4px">筆記心智圖 · Note mind map</figcaption></figure>
+    <details><summary>原卡圖 Card image</summary><p><img src="notes/2027-01-02_faithfulrag-fact-level-conflict.png" alt="FaithfulRAG — 事實層衝突建模取代暴力壓制，達成忠實 RAG 生成" style="width:100%;border:1px solid var(--line);border-radius:10px"></p></details>
+      <span class="note-tag" data-tag="RAG">RAG</span>
+    </article>
     <article id="note-llm-belief-faithfulness-conflict" class="note" data-tag="RAG" data-search="2027-01-01 llm「不信任」脈絡時忠實度幾乎不變——反事實輸入只降 −0.05 do llms make more mistakes if they do not believe the input data? kochelka et al. 2026 · preprint · non-cc rag 核心問題 · question 當 llm 收到「不可信」的脈絡（反事實或虛構輸入），它的忠實度會大幅下降嗎？——反直覺發現：幾乎不會。 🔴 背景與痛點 · red kochelka, papáček, dvořák, dušek (2026-09-08)，preprint，zotero rag evaluation (wpg88x3j) 痛點①：llm 在 rag/data-to-text 易幻覺或曲解事實 痛點②：假設「脈絡不可信 → 忠實度顯著下降」——但真是如此嗎？ 實驗設計：fa（事實）/ cfa（反事實）/ fi（虛構）rdf triples，涵蓋英/捷/斯洛伐克/上索布語四語生成任務 低資源語言 + 在地知識（捷/斯洛伐克）刻意放大潛在脈絡-記憶衝突 授權：preprint，metadata 未列 cc；導讀僅引 abstract 字句 🟡 概念 · yellow context-memory conflict：脈絡可信度 × 模型參數知識的衝突強度，三層梯度：fa → cfa → fi kimi k3 作 llm 判官，與人工標注一致（校準良好） 低資源語言設計：模型參數知識不完整 → 更依賴脈絡 → 衝突應被放大 反直覺結論：反事實輸入忠實度僅 −0.05/5，衝突遠比假設中的弱 判官偏差陷阱：次優 llm 判官會系統性高估衝突強度 🔵 原文依據 · blue (quotes) &quot;how faithfulness of llms to provided context depends on how plausible they perceive the context to be (context-memory conflict)&quot; &quot;we make use of the increased difficulty of non-english and low-resource language text generation and input data based on local knowledge&quot; &quot;we observe only a weak context-memory conflict on the human-annotated sample&quot; &quot;counterfactual inputs receive only slightly lower faithfulness scores than factual ones (-0.05 on a 1-5 scale)&quot; &quot;a suboptimal choice of llm judge would lead to overestimating the strength of the context-memory conflict&quot; 🟠 我的想法 · takeaway 反直覺：模型「不信任」脈絡 ≠ 拒絕使用脈絡；忠實度驚人穩健 與 mine/trace/recon 互補：conflict 不靠拒用脈絡表現，而在微小漂移 低資源語言設計是好的 faithfulness 壓力測試法（適合繁中/台語場景） 判官偏差直連 emma 研究：選錯 judge 會讓 faithfulness 論文結論失真">
       <div class="id">2027-01-01</div>
       <h2 style="margin:4px 0 2px">LLM「不信任」脈絡時忠實度幾乎不變——反事實輸入只降 −0.05<span class="en">Do LLMs Make More Mistakes If They Do Not Believe the Input Data?</span></h2>
