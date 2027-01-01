@@ -528,6 +528,39 @@ The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven pane
 
 **練習 10.8（Sussman 異常）— 寫出積木世界 Sussman 異常的問題定義並求解；「非交錯（noninterleaved）」規劃器能解嗎？為什麼？** 〔✅ 官方作者解 authorsanswer〕
 
+<figure class="lesson-hero" style="margin:12px 0">
+<div id="pg113sus-box" style="background:#101a38;border:2px solid #F2C14E;border-radius:14px;padding:16px 18px">
+<div style="color:#F2C14E;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">🔮 先猜一猜（看答案前，憑直覺）</div>
+<div id="pg113sus-q" style="color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6"></div>
+<div id="pg113sus-opts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+<div id="pg113sus-exp" style="margin-top:10px;font-family:Helvetica,Arial,sans-serif;font-size:12.5px;line-height:1.6;color:#C8D0E8"></div>
+</div>
+<figcaption>↑ 先押直覺，再看正解——Sussman 異常的「分開做會卡死」很反直覺，先猜會讓它印象更深。<span class="en">Guess first, then see the answer — "doing subgoals separately deadlocks" is counterintuitive, so committing to a hunch makes it stick.</span></figcaption>
+</figure>
+
+<script>
+(function(){
+  var Q="目標有兩半 <code>On(A,B)</code> 和 <code>On(B,C)</code>。如果「先整段做完一半、再做另一半」（不准穿插），解得開嗎？";
+  var OPT=["可以，做完一個再做另一個就好","只有先做 On(B,C) 那個順序可以","兩種順序都會卡死，非交錯解不開","看初始擺法，有時可以"];
+  var ANS=2;
+  var EXP="【先記住你的直覺】正解 <strong style='color:#34C759'>C：兩種順序都卡死</strong>。先做 On(A,B) → A 壓住 B，回頭清不出 B 給 C；先做 On(B,C) → C 夾在 B 下又黏 A，回頭清不出 A。這就是 <strong>Sussman 異常</strong>，非交錯規劃器的墳墓。<strong>往下看正解怎麼『交錯』三步解開。</strong>";
+  var qEl=document.getElementById("pg113sus-q"), oEl=document.getElementById("pg113sus-opts"), eEl=document.getElementById("pg113sus-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="padding:8px 12px;border:2px solid #2A3357;border-radius:18px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:12.5px";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML=EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
+
 > **問題**：初始 `On(C,A) ∧ On(A,Table) ∧ On(B,Table) ∧ Clear(C) ∧ Clear(B)`；目標 `On(A,B) ∧ On(B,C)`。<br>
 > **正確（交錯）解**（3 步）：<br>
 > &nbsp;&nbsp;1. `MoveToTable(C,A)` — 把 C 從 A 移到桌上 → `Clear(A)`。<br>
@@ -593,6 +626,25 @@ The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven pane
 - **先圓 `On(B,C)`**：把 B 疊上 C。糟了——現在要 `On(A,B)` 得清出 A，可 A 上壓著 C、C 上又壓著 B → C 動不了 → A 清不出（**死局**）。
 
 **頓悟**：兩個願望**共用 B 這塊身體**，不是各做各的。正解是**交錯**：① 先把 `C` 從 `A` 搬到桌上（清出 A，這步邏輯上屬於 `On(A,B)`，卻得**最先**做）→ ② `On(B,C)` → ③ `On(A,B)`。**教學實感**：壞的分解（硬把子目標切開順做）讓你**不完備**——明明有解卻找不到；好的規劃器必須**允許子目標的步驟穿插**。這正是 HTN 任務精煉、和現代 agent「把大任務拆小任務」時,**非得小心子任務相依**的同一課——拆錯順序,agent 也會像非交錯規劃器一樣,在有解的問題上卡死。
+
+<figure class="lesson-hero" style="margin:12px 0">
+<div style="background:#13240f;border:2px solid #34C759;border-radius:14px;padding:16px 18px">
+<div style="color:#80E0A0;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">🐚 教回小龍蝦（用自己的話講一遍，學得最牢）</div>
+<div style="color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.65">小龍蝦還是不懂：「為什麼不能把兩個願望分開、一個一個做完？」<strong>用一兩句話教牠</strong>——寫在框框，寫完按「看 5A10 怎麼說」對照。</div>
+<textarea id="tb113-in" rows="3" placeholder="（用你自己的話解釋：為什麼子目標不能分開順做…）" style="width:100%;box-sizing:border-box;margin-top:10px;background:#0b1626;border:1px solid #2A3357;border-radius:8px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:13px;padding:8px;line-height:1.5"></textarea>
+<button id="tb113-btn" type="button" style="margin-top:8px;padding:8px 14px;border:none;border-radius:8px;background:#34C759;color:#0F1535;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px">看 5A10 怎麼說</button>
+<div id="tb113-model" style="margin-top:10px;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.65;color:#C8D0E8;display:none"></div>
+</div>
+<figcaption>↑ <strong>教回（teach-back）</strong>：能把「子目標相依」講給別人聽，才算真懂。寫出來會逼你抓出沒想通的地方。<span class="en">Teaching "subgoal dependence" back to someone is the real test — writing it out surfaces the gaps. Learning-by-teaching.</span></figcaption>
+</figure>
+
+<script>
+(function(){
+  var M="<strong style='color:#80E0A0'>5A10 的版本：</strong>「因為兩個子目標<strong>共用同一塊積木</strong>——B 既要當 A 的底座、又要當 C 的帽子。分開做，先完成的那一半會把另一半需要的位置<strong>占住或壓死</strong>，逼你拆掉重來。所以步驟必須<strong>交錯</strong>：清 A → On(B,C) → On(A,B)。一句話：子目標不獨立時，『先做完一個再做下一個』會卡死。」<br><span style='color:#8892b0'>對照你寫的：有講到「子目標共用／互相擋／要交錯」就抓到重點了。</span>";
+  var btn=document.getElementById("tb113-btn"), mdl=document.getElementById("tb113-model");
+  btn.onclick=function(){ mdl.innerHTML=M; mdl.style.display="block"; btn.style.display="none"; };
+})();
+</script>
 
 **練習 10.11（graphplan-proof）— 證明規劃圖的兩個性質：(1) 沒出現在圖最終（穩定）層的文字，不可能被達成；(2) 序列圖（serial graph）裡一個文字的 level cost，不大於達成它的最佳計畫的實際成本。** 〔社群解 community；本卡解為作者推導〕
 

@@ -461,6 +461,37 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
           </table>
       <p><strong>紅利</strong>:①鬆弛後<strong>沒有任何東西會變回假</strong> → 再也不用煩惱「出門會把在家刪掉」這種順序互卡,隨便排都能把目標事實一個個<strong>湊滿</strong>;②於是「<strong>還差幾個目標事實沒成真</strong>」直接就是一個<strong>能用又不高估</strong>的估計（因為真實世界只會更麻煩、不會更省步)——這就是 h₂ 免費啟發式。🔴 <strong>命門同樣在正文字</strong>:若小龍蝦的目標是「<strong>別讓鍋子還開著火</strong>」(＝要 `¬開火` 這種負目標),那「關火」這個<strong>刪除動作</strong>反而是達標必需,這時劃掉刪欄,分身小龍蝦的爐子永遠關不掉,鬆弛就不成立了。所以現代規劃器<strong>偏好把世界編成正文字</strong>,好讓這招一直管用。</p>
       <p><strong>練習 10.8（Sussman 異常）— 寫出積木世界 Sussman 異常的問題定義並求解；「非交錯（noninterleaved）」規劃器能解嗎？為什麼？</strong> 〔✅ 官方作者解 authorsanswer〕</p>
+<figure class="lesson-hero" style="margin:12px 0">
+<div id="pg113sus-box" style="background:#101a38;border:2px solid #F2C14E;border-radius:14px;padding:16px 18px">
+<div style="color:#F2C14E;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">🔮 先猜一猜（看答案前，憑直覺）</div>
+<div id="pg113sus-q" style="color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6"></div>
+<div id="pg113sus-opts" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
+<div id="pg113sus-exp" style="margin-top:10px;font-family:Helvetica,Arial,sans-serif;font-size:12.5px;line-height:1.6;color:#C8D0E8"></div>
+</div>
+<figcaption>↑ 先押直覺，再看正解——Sussman 異常的「分開做會卡死」很反直覺，先猜會讓它印象更深。<span class="en">Guess first, then see the answer — "doing subgoals separately deadlocks" is counterintuitive, so committing to a hunch makes it stick.</span></figcaption>
+</figure>
+<script>
+(function(){
+  var Q="目標有兩半 <code>On(A,B)</code> 和 <code>On(B,C)</code>。如果「先整段做完一半、再做另一半」（不准穿插），解得開嗎？";
+  var OPT=["可以，做完一個再做另一個就好","只有先做 On(B,C) 那個順序可以","兩種順序都會卡死，非交錯解不開","看初始擺法，有時可以"];
+  var ANS=2;
+  var EXP="【先記住你的直覺】正解 <strong style='color:#34C759'>C：兩種順序都卡死</strong>。先做 On(A,B) → A 壓住 B，回頭清不出 B 給 C；先做 On(B,C) → C 夾在 B 下又黏 A，回頭清不出 A。這就是 <strong>Sussman 異常</strong>，非交錯規劃器的墳墓。<strong>往下看正解怎麼『交錯』三步解開。</strong>";
+  var qEl=document.getElementById("pg113sus-q"), oEl=document.getElementById("pg113sus-opts"), eEl=document.getElementById("pg113sus-exp");
+  qEl.innerHTML=Q; var done=false;
+  OPT.forEach(function(txt,idx){
+    var b=document.createElement("button");
+    b.type="button"; b.innerHTML=String.fromCharCode(65+idx)+". "+txt;
+    b.style.cssText="padding:8px 12px;border:2px solid #2A3357;border-radius:18px;background:#141A33;color:#F5F7FC;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:12.5px";
+    b.onclick=function(){
+      if(done)return; done=true; var ok=(idx===ANS);
+      b.style.background=ok?"#34C759":"#E74238"; b.style.color=ok?"#0F1535":"#FFFFFF";
+      if(!ok){oEl.children[ANS].style.background="#34C759"; oEl.children[ANS].style.color="#0F1535";}
+      eEl.innerHTML=EXP;
+    };
+    oEl.appendChild(b);
+  });
+})();
+</script>
       <blockquote><strong>問題</strong>：初始 `On(C,A) ∧ On(A,Table) ∧ On(B,Table) ∧ Clear(C) ∧ Clear(B)`；目標 `On(A,B) ∧ On(B,C)`。<br><br><strong>正確（交錯）解</strong>（3 步）：<br><br>&nbsp;&nbsp;1. `MoveToTable(C,A)` — 把 C 從 A 移到桌上 → `Clear(A)`。<br><br>&nbsp;&nbsp;2. `Move(B,Table,C)` — 把 B 疊到 C 上 → `On(B,C)`。<br><br>&nbsp;&nbsp;3. `Move(A,Table,B)` — 把 A 疊到 B 上 → `On(A,B)`。達標。<br><br><strong>非交錯規劃器能解嗎？不能。</strong> 非交錯＝給兩個子目標 G₁、G₂，只能「先做完 G₁ 的整段計畫、再接 G₂」（或反過來），不准穿插。<br><br>• <strong>先全做 On(A,B)</strong>：清 A（移 C）、把 A 疊到 B → `On(A,B)`。現在要做 `On(B,C)`：需 B 乾淨，但 A 正壓在 B 上 → 必須先把 A 移開（<strong>推翻了 G₁</strong>）。串接失敗。<br><br>• <strong>先全做 On(B,C)</strong>：把 B 疊到 C → `On(B,C)`。現在要做 `On(A,B)`：需 A 乾淨，但 C 壓在 A 上（初始 `On(C,A)`），而 C 又被 B 壓著（`On(B,C)`）→ 無法移 C → 無法清 A → 除非推翻 `On(B,C)`。串接失敗。<br><br>兩種次序都失敗 → 這就是「異常」。<strong>根因：兩個子目標不獨立</strong>——「清 A」這步邏輯上屬於 On(A,B) 子目標，卻<strong>必須在 On(B,C) 完成之前</strong>做；唯有<strong>交錯</strong>兩個子目標的步驟才解得開。<br><br>教學點：Sussman 異常是「規劃 ≠ 分別解子目標再串接」的經典反例，也是 1970 年代非交錯規劃器的墳墓。它正面呼應我在「為什麼重要」講的：<strong>壞的分解會讓你不完備</strong>；好的規劃器必須容許子目標交錯——這也是 HTN 精煉與現代 agent 任務分解都得小心處理子任務相依的原因。</blockquote>
       <p><strong>🗣️ 白話說</strong>：目標有兩半——`On(A,B)`（A 疊 B）和 `On(B,C)`（B 疊 C）。直覺以為「一個一個做完再接起來」就好,但這兩半<strong>搶同一塊積木的身體</strong>:B 既要當 A 的底座、又要當 C 的帽子。<strong>任何一種「先整段做完一個、再做另一個」的排法都會卡死</strong>——先做好 `On(A,B)`,A 就壓在 B 頭上,回頭要 `On(B,C)` 得先把 A 搬走(推翻剛做的);先做好 `On(B,C)`,C 被 B 壓住、C 又壓在 A 上,回頭要 `On(A,B)` 根本挪不動 C 來清 A。<strong>唯一出路是把兩半的步驟「交錯」</strong>:清 A → 先上 `On(B,C)` → 再上 `On(A,B)`。這就是 <strong>Sussman 異常</strong>,跟前面萌蝦「<strong>出門會刪掉在家,所以得先拿鑰匙再出門</strong>」是同一個病:<strong>子目標不獨立,誰先誰後有講究</strong>。</p>
           <table>
@@ -516,6 +547,23 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
         <li><strong>先圓 `On(B,C)`</strong>：把 B 疊上 C。糟了——現在要 `On(A,B)` 得清出 A，可 A 上壓著 C、C 上又壓著 B → C 動不了 → A 清不出（<strong>死局</strong>）。</li>
       </ul>
       <p><strong>頓悟</strong>：兩個願望<strong>共用 B 這塊身體</strong>，不是各做各的。正解是<strong>交錯</strong>：① 先把 `C` 從 `A` 搬到桌上（清出 A，這步邏輯上屬於 `On(A,B)`，卻得<strong>最先</strong>做）→ ② `On(B,C)` → ③ `On(A,B)`。<strong>教學實感</strong>：壞的分解（硬把子目標切開順做）讓你<strong>不完備</strong>——明明有解卻找不到；好的規劃器必須<strong>允許子目標的步驟穿插</strong>。這正是 HTN 任務精煉、和現代 agent「把大任務拆小任務」時,<strong>非得小心子任務相依</strong>的同一課——拆錯順序,agent 也會像非交錯規劃器一樣,在有解的問題上卡死。</p>
+<figure class="lesson-hero" style="margin:12px 0">
+<div style="background:#13240f;border:2px solid #34C759;border-radius:14px;padding:16px 18px">
+<div style="color:#80E0A0;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;margin-bottom:6px">🐚 教回小龍蝦（用自己的話講一遍，學得最牢）</div>
+<div style="color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.65">小龍蝦還是不懂：「為什麼不能把兩個願望分開、一個一個做完？」<strong>用一兩句話教牠</strong>——寫在框框，寫完按「看 5A10 怎麼說」對照。</div>
+<textarea id="tb113-in" rows="3" placeholder="（用你自己的話解釋：為什麼子目標不能分開順做…）" style="width:100%;box-sizing:border-box;margin-top:10px;background:#0b1626;border:1px solid #2A3357;border-radius:8px;color:#F5F7FC;font-family:Helvetica,Arial,sans-serif;font-size:13px;padding:8px;line-height:1.5"></textarea>
+<button id="tb113-btn" type="button" style="margin-top:8px;padding:8px 14px;border:none;border-radius:8px;background:#34C759;color:#0F1535;font-weight:700;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:13px">看 5A10 怎麼說</button>
+<div id="tb113-model" style="margin-top:10px;font-family:Helvetica,Arial,sans-serif;font-size:13px;line-height:1.65;color:#C8D0E8;display:none"></div>
+</div>
+<figcaption>↑ <strong>教回（teach-back）</strong>：能把「子目標相依」講給別人聽，才算真懂。寫出來會逼你抓出沒想通的地方。<span class="en">Teaching "subgoal dependence" back to someone is the real test — writing it out surfaces the gaps. Learning-by-teaching.</span></figcaption>
+</figure>
+<script>
+(function(){
+  var M="<strong style='color:#80E0A0'>5A10 的版本：</strong>「因為兩個子目標<strong>共用同一塊積木</strong>——B 既要當 A 的底座、又要當 C 的帽子。分開做，先完成的那一半會把另一半需要的位置<strong>占住或壓死</strong>，逼你拆掉重來。所以步驟必須<strong>交錯</strong>：清 A → On(B,C) → On(A,B)。一句話：子目標不獨立時，『先做完一個再做下一個』會卡死。」<br><span style='color:#8892b0'>對照你寫的：有講到「子目標共用／互相擋／要交錯」就抓到重點了。</span>";
+  var btn=document.getElementById("tb113-btn"), mdl=document.getElementById("tb113-model");
+  btn.onclick=function(){ mdl.innerHTML=M; mdl.style.display="block"; btn.style.display="none"; };
+})();
+</script>
       <p><strong>練習 10.11（graphplan-proof）— 證明規劃圖的兩個性質：(1) 沒出現在圖最終（穩定）層的文字，不可能被達成；(2) 序列圖（serial graph）裡一個文字的 level cost，不大於達成它的最佳計畫的實際成本。</strong> 〔社群解 community；本卡解為作者推導〕</p>
       <blockquote><strong>(1) 不在最終層 ⇒ 不可達</strong>：規劃圖是<strong>樂觀的鬆弛</strong>——它記錄「到第 k 層為止<em>可能</em>被達成」的所有文字（忽略了部分刪除與跨步互斥交互），所以第 k 層文字集合是「長度 k 真計畫可達成文字」的<strong>超集</strong>。圖 level off 後，文字集不再增長＝可達文字的上限。某文字若連這個最終層都沒出現 → 任何長度的真計畫都達不成它。∎<br><br><strong>(2) level cost ≤ 真實最佳成本</strong>：level cost ＝文字首次出現的層數。因為圖是樂觀近似，一個文字在圖裡「冒出來」的時間<strong>不會晚於</strong>它在真實世界被達成的時間（真計畫的每一步都對應圖裡一層的推進，但圖還額外允許被鬆弛掉的平行性）→ 故 level cost ≤ 真實達成所需步數。序列圖每層只准一個動作、層數＝動作數，所以 level cost 是<strong>可採納的下界</strong>。∎<br><br>教學點：規劃圖是「鬆弛換啟發式」的另一個化身——把問題攤成分層結構後，<strong>level cost 這個下界自動浮現</strong>，不必手刻。這正是 §10.3 GRAPHPLAN 與 max-level／set-level 啟發式的根；也呼應前面 h₂（忽略刪除清單）：兩者都用「樂觀鬆弛的解永遠不比原問題難」換到可採納性。</blockquote>
       <p><strong>🗣️ 白話說</strong>：規劃圖把問題<strong>一層一層攤開</strong>:第 0 層＝初始有的文字,第 1 層＝「做一步之內<strong>樂觀估計</strong>可能冒出來的所有文字」,第 2 層＝兩步內…依此類推（它<strong>故意忽略</strong>某些互斥與刪除,所以是<strong>寬鬆的高估</strong>——只會把「可能達成」算多、不會算少）。一個文字<strong>第一次冒出來的層數</strong>就叫它的 <strong>level cost</strong>。兩個性質白話講:<strong>(1) 連最後那個「不再長大」的穩定層都沒出現的文字 → 真的做不到</strong>（因為圖是「可能達成」的<strong>上限</strong>,上限都沒有了,真計畫更不可能）;<strong>(2) 一個文字的 level cost ≤ 真實要幾步</strong>（因為圖樂觀,文字在圖裡<strong>只會更早冒出</strong>,不會更晚;序列圖一層一動作,層數就是步數）→ 所以 level cost 是個<strong>不會高估的下界 → 可採納</strong>。跟 10.3 的 h₂ 是<strong>同一招</strong>:都靠「樂觀鬆弛的解永遠不比真實難」白拿可採納性。</p>
