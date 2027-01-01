@@ -289,6 +289,67 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p>題目取自開源題庫 <strong>aimacode/aima-exercises（MIT）</strong> Ch10 Classical Planning（＝3rd-ed Ch10 / 4th-ed Ch11）。<strong>出處分級（2026-12-28 核對）</strong>：10.0／10.1／10.8 三題題庫<strong>有官方作者解 authorsanswer</strong>，本卡解已逐一比對、<strong>與官方一致</strong>；10.3／10.11 題庫<strong>僅有社群解（community）、無官方解</strong>，本卡解為作者依 AIMA §10–11 概念推導（已標明，不冒稱官方）。</p>
       <p><strong>練習 10.0 — 描述「問題求解（problem solving）」與「規劃（planning）」的異同。</strong> 〔✅ 官方作者解 authorsanswer〕</p>
       <blockquote><strong>相同</strong>：兩者都在搜尋一串從初始狀態到目標的動作序列，都受狀態空間大小與分支因子所苦，都能套用啟發式搜尋。<br><br><strong>不同（關鍵在表示）</strong>：<br><br>• <strong>狀態</strong>：問題求解用<strong>原子/黑盒</strong>狀態；規劃用<strong>因子化</strong>狀態（流變量集合）。<br><br>• <strong>動作與目標</strong>：問題求解的後繼函數與 goal-test 是<strong>黑盒</strong>；規劃的動作是<strong>可讀 schema</strong>（前提/增/刪），目標是<strong>明確描述</strong>。<br><br>• <strong>啟發式從哪來</strong>：問題求解的啟發式<strong>每個問題要人手刻</strong>；規劃能<strong>自動由鬆弛</strong>導出領域無關啟發式（忽略前提/忽略刪除）。<br><br>• <strong>搜尋方向與分解</strong>：規劃因目標明確，可做<strong>後向回歸</strong>只追相關動作，也能偵測<strong>子問題互動</strong>。<br><br>教學點：規劃＝問題求解＋<strong>把狀態與動作因子化</strong>。這一步不改變「找動作序列」的本質，但把「結構」交到求解器手上，於是啟發式、反向搜尋、子問題分析全部解鎖——這就是規劃值得獨立成章的理由。</blockquote>
+      <p><strong>🗣️ 白話說</strong>：兩種做法都是「找一串動作從現在走到目標」。差別只有一個字——<strong>看不看得進去</strong>。問題求解把世界當成<strong>一個黑盒</strong>（你只知道「現在長這樣」「試了這動作會變那樣」「到了沒」，但不知道裡面有哪些零件）；規劃則把世界<strong>拆成一格一格的事實</strong>（在家、有鑰匙、門鎖著…），還把每個動作寫成「要先有什麼（前提）、會讓什麼變真（增）、會讓什麼變假（刪）」。一旦看得進去，三個紅利自動到手：<strong>免費的啟發式</strong>（把動作放寬就能估還差幾步）、<strong>從目標倒著找</strong>（只追跟目標相關的動作）、<strong>看出子目標會不會互卡</strong>。</p>
+          <table>
+          <thead>
+          <tr><th>面向</th><th>問題求解 problem solving</th><th>規劃 planning</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="面向">狀態怎麼存</td><td data-label="問題求解 problem solving">原子／黑盒（一整坨，看不進去）</td><td data-label="規劃 planning"><strong>因子化</strong>：一組流變量（在家、有鑰匙…）</td></tr>
+          <tr><td data-label="面向">動作與目標</td><td data-label="問題求解 problem solving">後繼函數＋goal-test 都是黑盒</td><td data-label="規劃 planning">動作是<strong>可讀 schema</strong>（前提/增/刪）、目標明寫</td></tr>
+          <tr><td data-label="面向">啟發式哪來</td><td data-label="問題求解 problem solving"><strong>每題人手刻</strong></td><td data-label="規劃 planning"><strong>自動</strong>由鬆弛導出（忽略前提／忽略刪除）</td></tr>
+          <tr><td data-label="面向">搜尋方向</td><td data-label="問題求解 problem solving">多半正向亂試</td><td data-label="規劃 planning">目標明確 → 可<strong>後向回歸</strong>只追相關動作</td></tr>
+          <tr><td data-label="面向">子目標互動</td><td data-label="問題求解 problem solving">看不出來</td><td data-label="規劃 planning">能<strong>偵測</strong>（避免 Sussman 那種互卡）</td></tr>
+          </tbody>
+          </table>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="左:問題求解=黑盒,狀態/後繼/goal-test 都看不進去,啟發式要人手刻。右:規劃=因子化,狀態是流變量 chip,動作是 schema(前提/增/刪),鬆弛自動給啟發式、目標可反向回歸。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">同樣是「找動作序列」，差在看不看得進去</text>
+<!-- left: black box -->
+<rect x="28" y="48" width="300" height="220" rx="10" fill="#1A1A1A" stroke="#5B6480" stroke-width="2"/>
+<text x="178" y="72" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">問題求解＝黑盒</text>
+<rect x="60" y="92" width="236" height="120" rx="8" fill="#000000" stroke="#444" stroke-width="1.5"/>
+<text x="178" y="140" text-anchor="middle" fill="#666" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">state · successor · goal-test</text>
+<text x="178" y="164" text-anchor="middle" fill="#555" font-family="Helvetica,Arial,sans-serif" font-size="12">（看不進去）</text>
+<text x="178" y="238" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">啟發式：每題自己手刻</text>
+<text x="178" y="256" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">搜尋：多半正向亂試</text>
+<!-- right: factored -->
+<rect x="392" y="48" width="300" height="220" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="542" y="72" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">規劃＝因子化</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700">
+<rect x="408" y="86" width="74" height="22" rx="11" fill="#141A33" stroke="#5BC0EB"/><text x="445" y="101" text-anchor="middle" fill="#8FD3F4">在家</text>
+<rect x="488" y="86" width="84" height="22" rx="11" fill="#141A33" stroke="#5BC0EB"/><text x="530" y="101" text-anchor="middle" fill="#8FD3F4">有鑰匙</text>
+<rect x="578" y="86" width="98" height="22" rx="11" fill="#141A33" stroke="#5BC0EB"/><text x="627" y="101" text-anchor="middle" fill="#8FD3F4">門鎖著</text>
+</g>
+<rect x="408" y="118" width="268" height="62" rx="8" fill="#141A33" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="418" y="136" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">動作 schema：開門</text>
+<text x="418" y="153" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">前提 有鑰匙 ∧ 門鎖著</text>
+<text x="418" y="170" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">＋門開　−門鎖著</text>
+<text x="542" y="204" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">鬆弛→免費啟發式 · 目標→反向回歸</text>
+<text x="542" y="222" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">看得出子目標互動</text>
+<image href="../assets/acro-5a10.png" x="630" y="232" width="46" height="30"/>
+</svg>
+<figcaption>↑ 左邊<strong>問題求解</strong>把狀態、後繼、goal-test 都鎖在黑盒裡，啟發式只能一題一題手刻；右邊<strong>規劃</strong>把狀態拆成流變量 chip、把動作寫成可讀 schema（前提/增/刪），於是啟發式能自動由鬆弛得到、目標能反向回歸、子目標互動看得見。<span class="en">Left: problem-solving locks state/successor/goal-test in a black box, heuristics hand-tuned per problem. Right: planning factors the state into fluent chips and writes actions as readable schemas (precond/add/del), so heuristics come free from relaxation, the goal enables backward regression, and subgoal interactions become visible.</span></figcaption>
+</figure>
+      <p><strong>🦞 萌蝦家族真實演練——厲害小龍蝦要出門開攤</strong>（作者原創生活化示例，非官方題目內容）：</p>
+      <p>同一件事「從在家 → 把攤位開張」，兩種看法——</p>
+      <ul>
+        <li><strong>黑盒看法（問題求解）</strong>：狀態＝「現在小龍蝦的一張快照」（看不進去裡面有什麼），動作＝「試試看會變怎樣」，目標＝「看起來像不像攤位開了」。想估「還差幾步」？只能自己憑感覺刻一個啟發式。</li>
+        <li><strong>因子化看法（規劃）</strong>：把狀態拆成事實 `{在家, 門鎖著, ¬有鑰匙, 帶了鍋, ¬攤位開了}`，動作寫成 schema：</li>
+      </ul>
+          <table>
+          <thead>
+          <tr><th>動作</th><th>前提（precond）</th><th>增（add）</th><th>刪（del）</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="動作">拿鑰匙</td><td data-label="前提（precond）">在家</td><td data-label="增（add）">有鑰匙</td><td data-label="刪（del）">—</td></tr>
+          <tr><td data-label="動作">開門</td><td data-label="前提（precond）">有鑰匙 ∧ 門鎖著</td><td data-label="增（add）">門開</td><td data-label="刪（del）">門鎖著</td></tr>
+          <tr><td data-label="動作">出門到攤位</td><td data-label="前提（precond）">門開 ∧ 在家</td><td data-label="增（add）">在攤位</td><td data-label="刪（del）">在家</td></tr>
+          <tr><td data-label="動作">開張</td><td data-label="前提（precond）">在攤位 ∧ 帶了鍋</td><td data-label="增（add）">攤位開了</td><td data-label="刪（del）">—</td></tr>
+          </tbody>
+          </table>
+      <p><strong>因子化一換上，三個紅利立刻解鎖：①免費啟發式</strong>——把「刪」清單忽略（鬆弛），直接數「目標還差幾個事實沒成真」就是一個能用的估計，不用手刻；<strong>②反向回歸</strong>——目標是 `攤位開了`，倒著追：開張 ← 要在攤位 ← 出門 ← 門開 ← 拿鑰匙，<strong>只追這條相關鏈</strong>，不管「帶不帶傘」這種無關動作；<strong>③看出子目標互動</strong>——「出門到攤位」會把 `在家` 刪掉，而「拿鑰匙」要前提 `在家`，所以<strong>得先拿鑰匙再出門</strong>，順序排錯就互卡（正是 Sussman 異常的日常版）。這就是教學點的實感：<strong>因子化不改變「找一串動作」的本質，卻把結構交給求解器，啟發式／反向搜尋／子目標分析全部免費到手。</strong></p>
       <p><strong>練習 10.1（airport）— 在狀態 `At(P₁,JFK) ∧ At(P₂,SFO) ∧ Plane(P₁) ∧ Plane(P₂) ∧ Airport(JFK) ∧ Airport(SFO)` 下，動作 `Fly(p,from,to)` 的所有「可套用的具體實例」有哪些？</strong> 〔✅ 官方作者解 authorsanswer〕</p>
       <blockquote>`Fly(p,from,to)` 的前提是 `At(p,from) ∧ Plane(p) ∧ Airport(from) ∧ Airport(to)`。把變數對當前狀態合一：`p∈{P₁,P₂}`，且 `from` 必須是 p 當前所在機場，`to` 是任一機場。<br><br>• `p=P₁`（在 JFK）→ from=JFK，to∈{JFK,SFO}：<strong>Fly(P₁,JFK,JFK)</strong>、<strong>Fly(P₁,JFK,SFO)</strong>。<br><br>• `p=P₂`（在 SFO）→ from=SFO，to∈{JFK,SFO}：<strong>Fly(P₂,SFO,JFK)</strong>、<strong>Fly(P₂,SFO,SFO)</strong>。<br><br>共 <strong>4 個語法上可套用</strong>的實例。但其中 <strong>Fly(P₁,JFK,JFK)</strong> 與 <strong>Fly(P₂,SFO,SFO)</strong>（from=to）是<strong>退化的</strong>：效果 `¬At(p,from) ∧ At(p,to)` 在 from=to 時自相矛盾（同時刪又加 `At(p,JFK)`），毫無意義。<br><br>結論：若 schema 不含 `from≠to`，形式上有 4 個；<strong>有意義的只有 2 個</strong>：`Fly(P₁,JFK,SFO)`、`Fly(P₂,SFO,JFK)`。<br><br>教學點：這題示範 PDDL「可套用動作」就是<strong>前提對當前狀態合一的所有具體代入</strong>——這正是 §11.1 互動裡「APPLICABLE ACTIONS」清單在做的事；也提醒實務上 schema 常要補 `from≠to` 這類不等式約束來排掉退化動作。</blockquote>
       <p><strong>練習 10.3（negative-effects）— 證明：只要前提與目標只含正文字（positive literals），把每個動作 schema 的「負效果（刪除清單）」丟掉，就得到一個鬆弛問題。</strong>（這正是 h₂「忽略刪除清單」啟發式的依據。） 〔社群解 community；本卡解為作者推導〕</p>

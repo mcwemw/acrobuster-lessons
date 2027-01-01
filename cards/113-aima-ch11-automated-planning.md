@@ -349,6 +349,63 @@ The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven pane
 > • **搜尋方向與分解**：規劃因目標明確，可做**後向回歸**只追相關動作，也能偵測**子問題互動**。<br>
 > 教學點：規劃＝問題求解＋**把狀態與動作因子化**。這一步不改變「找動作序列」的本質，但把「結構」交到求解器手上，於是啟發式、反向搜尋、子問題分析全部解鎖——這就是規劃值得獨立成章的理由。
 
+**🗣️ 白話說**：兩種做法都是「找一串動作從現在走到目標」。差別只有一個字——**看不看得進去**。問題求解把世界當成**一個黑盒**（你只知道「現在長這樣」「試了這動作會變那樣」「到了沒」，但不知道裡面有哪些零件）；規劃則把世界**拆成一格一格的事實**（在家、有鑰匙、門鎖著…），還把每個動作寫成「要先有什麼（前提）、會讓什麼變真（增）、會讓什麼變假（刪）」。一旦看得進去，三個紅利自動到手：**免費的啟發式**（把動作放寬就能估還差幾步）、**從目標倒著找**（只追跟目標相關的動作）、**看出子目標會不會互卡**。
+
+| 面向 | 問題求解 problem solving | 規劃 planning |
+|---|---|---|
+| 狀態怎麼存 | 原子／黑盒（一整坨，看不進去） | **因子化**：一組流變量（在家、有鑰匙…） |
+| 動作與目標 | 後繼函數＋goal-test 都是黑盒 | 動作是**可讀 schema**（前提/增/刪）、目標明寫 |
+| 啟發式哪來 | **每題人手刻** | **自動**由鬆弛導出（忽略前提／忽略刪除） |
+| 搜尋方向 | 多半正向亂試 | 目標明確 → 可**後向回歸**只追相關動作 |
+| 子目標互動 | 看不出來 | 能**偵測**（避免 Sussman 那種互卡） |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="左:問題求解=黑盒,狀態/後繼/goal-test 都看不進去,啟發式要人手刻。右:規劃=因子化,狀態是流變量 chip,動作是 schema(前提/增/刪),鬆弛自動給啟發式、目標可反向回歸。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">同樣是「找動作序列」，差在看不看得進去</text>
+<!-- left: black box -->
+<rect x="28" y="48" width="300" height="220" rx="10" fill="#1A1A1A" stroke="#5B6480" stroke-width="2"/>
+<text x="178" y="72" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">問題求解＝黑盒</text>
+<rect x="60" y="92" width="236" height="120" rx="8" fill="#000000" stroke="#444" stroke-width="1.5"/>
+<text x="178" y="140" text-anchor="middle" fill="#666" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="700">state · successor · goal-test</text>
+<text x="178" y="164" text-anchor="middle" fill="#555" font-family="Helvetica,Arial,sans-serif" font-size="12">（看不進去）</text>
+<text x="178" y="238" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">啟發式：每題自己手刻</text>
+<text x="178" y="256" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">搜尋：多半正向亂試</text>
+<!-- right: factored -->
+<rect x="392" y="48" width="300" height="220" rx="10" fill="#16351F" stroke="#34C759" stroke-width="2"/>
+<text x="542" y="72" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="13" font-weight="700">規劃＝因子化</text>
+<g font-family="Helvetica,Arial,sans-serif" font-size="10" font-weight="700">
+<rect x="408" y="86" width="74" height="22" rx="11" fill="#141A33" stroke="#5BC0EB"/><text x="445" y="101" text-anchor="middle" fill="#8FD3F4">在家</text>
+<rect x="488" y="86" width="84" height="22" rx="11" fill="#141A33" stroke="#5BC0EB"/><text x="530" y="101" text-anchor="middle" fill="#8FD3F4">有鑰匙</text>
+<rect x="578" y="86" width="98" height="22" rx="11" fill="#141A33" stroke="#5BC0EB"/><text x="627" y="101" text-anchor="middle" fill="#8FD3F4">門鎖著</text>
+</g>
+<rect x="408" y="118" width="268" height="62" rx="8" fill="#141A33" stroke="#F2C14E" stroke-width="1.5"/>
+<text x="418" y="136" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">動作 schema：開門</text>
+<text x="418" y="153" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">前提 有鑰匙 ∧ 門鎖著</text>
+<text x="418" y="170" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="10">＋門開　−門鎖著</text>
+<text x="542" y="204" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">鬆弛→免費啟發式 · 目標→反向回歸</text>
+<text x="542" y="222" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">看得出子目標互動</text>
+<image href="../assets/acro-5a10.png" x="630" y="232" width="46" height="30"/>
+</svg>
+<figcaption>↑ 左邊<strong>問題求解</strong>把狀態、後繼、goal-test 都鎖在黑盒裡，啟發式只能一題一題手刻；右邊<strong>規劃</strong>把狀態拆成流變量 chip、把動作寫成可讀 schema（前提/增/刪），於是啟發式能自動由鬆弛得到、目標能反向回歸、子目標互動看得見。<span class="en">Left: problem-solving locks state/successor/goal-test in a black box, heuristics hand-tuned per problem. Right: planning factors the state into fluent chips and writes actions as readable schemas (precond/add/del), so heuristics come free from relaxation, the goal enables backward regression, and subgoal interactions become visible.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練——厲害小龍蝦要出門開攤**（作者原創生活化示例，非官方題目內容）：
+
+同一件事「從在家 → 把攤位開張」，兩種看法——
+
+- **黑盒看法（問題求解）**：狀態＝「現在小龍蝦的一張快照」（看不進去裡面有什麼），動作＝「試試看會變怎樣」，目標＝「看起來像不像攤位開了」。想估「還差幾步」？只能自己憑感覺刻一個啟發式。
+- **因子化看法（規劃）**：把狀態拆成事實 `{在家, 門鎖著, ¬有鑰匙, 帶了鍋, ¬攤位開了}`，動作寫成 schema：
+
+| 動作 | 前提（precond） | 增（add） | 刪（del） |
+|---|---|---|---|
+| 拿鑰匙 | 在家 | 有鑰匙 | — |
+| 開門 | 有鑰匙 ∧ 門鎖著 | 門開 | 門鎖著 |
+| 出門到攤位 | 門開 ∧ 在家 | 在攤位 | 在家 |
+| 開張 | 在攤位 ∧ 帶了鍋 | 攤位開了 | — |
+
+**因子化一換上，三個紅利立刻解鎖：①免費啟發式**——把「刪」清單忽略（鬆弛），直接數「目標還差幾個事實沒成真」就是一個能用的估計，不用手刻；**②反向回歸**——目標是 `攤位開了`，倒著追：開張 ← 要在攤位 ← 出門 ← 門開 ← 拿鑰匙，**只追這條相關鏈**，不管「帶不帶傘」這種無關動作；**③看出子目標互動**——「出門到攤位」會把 `在家` 刪掉，而「拿鑰匙」要前提 `在家`，所以**得先拿鑰匙再出門**，順序排錯就互卡（正是 Sussman 異常的日常版）。這就是教學點的實感：**因子化不改變「找一串動作」的本質，卻把結構交給求解器，啟發式／反向搜尋／子目標分析全部免費到手。**
+
 **練習 10.1（airport）— 在狀態 `At(P₁,JFK) ∧ At(P₂,SFO) ∧ Plane(P₁) ∧ Plane(P₂) ∧ Airport(JFK) ∧ Airport(SFO)` 下，動作 `Fly(p,from,to)` 的所有「可套用的具體實例」有哪些？** 〔✅ 官方作者解 authorsanswer〕
 
 > `Fly(p,from,to)` 的前提是 `At(p,from) ∧ Plane(p) ∧ Airport(from) ∧ Airport(to)`。把變數對當前狀態合一：`p∈{P₁,P₂}`，且 `from` 必須是 p 當前所在機場，`to` 是任一機場。<br>
