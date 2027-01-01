@@ -505,6 +505,16 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 `P(E 贏) = Σ_{k=3}^{7} C(7,k)(1/2)⁷ = (35+35+21+7+1)/128 = 99/128`。
 → 鍋子按 **E : O ＝ 99 : 29** 分。**通式**：E 差 r、O 差 s 時，`P(E 贏)=Σ_{k=r}^{r+s−1} C(r+s−1, k)(1/2)^{r+s−1}`。
 
+**🗣️ 白話題目**：兩個人賭錢，先到 7 分的贏走整鍋。打到 **E 領先 4:2** 時被迫中止——鍋子怎麼分才公平？**錯誤直覺**是「照 4:2 比例分」。**正確做法**（Pascal 的洞見）是:**看『如果繼續打完，各自最終會贏的機率』**,照那個機率分。關鍵轉念:領先 4:2 不代表贏面就是 4:2——E 只差 3 分、O 還差 5 分,E 的贏面其實遠大於 4/6。把「還要再打幾回合、各種勝負組合」數清楚,E 的真實贏面是 **99/128 ≈ 77%**,所以該拿 **77%** 不是 67%。
+
+| 步驟 | 內容 |
+|---|---|
+| 還差幾分 | E 差 `r=3`、O 差 `s=5` |
+| 最多再打幾回合必分勝負 | `r+s−1 = 7` 回合 → `2⁷=128` 種等機率結果 |
+| E 獲勝條件 | 這 7 回合 E **至少拿 3 分**（先攻頂） |
+| 數組合 | `C(7,3)+C(7,4)+…+C(7,7) = 35+35+21+7+1 = 99` |
+| 公平分 | E : O ＝ **99 : 29** |
+
 <figure class="lesson-hero" style="margin:12px 0">
 <svg viewBox="0 0 720 230" width="100%" role="img" aria-label="分賭本計算示意:最多再打 7 回合必分勝負,每種結果機率相同共 128 種。E 只要 7 回合中拿到 3 分以上就先攻頂獲勝。拿正好 3 分的組合數 C(7,3)=35、4 分 35、5 分 21、6 分 7、7 分 1,合計 99 種。E 獲勝 99 種、O 獲勝 29 種,故按 99 比 29 分。">
 <rect x="0" y="0" width="720" height="230" rx="16" fill="#0F1535"/>
@@ -529,6 +539,8 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 <figcaption>↑ 不是按「目前 4:2」分，而是按<strong>「若繼續打，各自最終獲勝的機率」</strong>分。最多再 7 回合、共 128 種等機率結果；E 只要拿 ≥3 分就贏，組合數 35+35+21+7+1＝<strong style="color:#34C759">99</strong>，O 得 <strong style="color:#E74238">29</strong>。這就是 Pascal 與 Fermat 1654 年開創機率論的那道題。<span class="en">Split not by the current 4:2 but by each player's probability of *eventually* winning. Within 7 more rounds (128 equally-likely outcomes), E wins by scoring ≥3: 35+35+21+7+1 = 99, leaving O with 29 — the very problem that launched probability theory (Pascal & Fermat, 1654). Author's figure.</span></figcaption>
 </figure>
 
+**🦞 萌蝦家族真實演練**（作者原創生活化示例）：5A10 和 Manten 各押 100 元（鍋裡 200 元）玩「先贏 7 局」。打到 **5A10 領先 4:2** 時 IKARI 喊停要吃飯,鍋子怎麼分?Manten 喊「照 4:2,我拿 2/6」——5A10 搖頭:**「要算『如果打完我贏面多少』。」** 牠還差 3 局、Manten 差 5 局,最多再 7 局定生死;牠只要 7 局裡贏 3 局就攻頂。數一數組合:99/128。所以 **200 元該分 5A10 ≈ 154.7、Manten ≈ 45.3**(99:29),不是 133:67。**實感**:這題在 1654 年由賭徒寫信問 Pascal、Pascal 再跟 Fermat 通信,**機率論整門學問就這樣誕生**。它的精神也正是本章主軸——**用「未來所有可能結果的機率」來做當下的理性決定**(期望值/MEU 的雛形),而不是被眼前比分的表象騙了。
+
 **練習 12.13（3rd ed 13.13）— 傳 n 位元訊息，每位元獨立以 ε 機率被翻錯；加 1 個同位元後，若「整條訊息（含同位元）至多 1 位元錯」即可糾正。要讓正確收到的機率 ≥ 1−δ，n 的最大可行值？代入 ε=0.001、δ=0.01。** 〔社群解 community；本卡解為作者推導〕
 
 🦞 **解**：總共 `m=n+1` 位元。可糾正 ⟺ 錯 0 或 1 位：
@@ -536,6 +548,44 @@ The jsurrea Quantifying Uncertainty module (MIT) covers §12.1–12.7 with six p
 小 ε 近似：`P(對) ≈ 1 − C(m,2)ε² = 1 − m(m−1)/2·ε²`。要 ≥ 1−δ：
 `m(m−1)/2 · ε² ≤ δ ⟹ m(m−1) ≤ 2δ/ε² = 2(0.01)/(0.001)² = 20000`。
 `m=141 → 141·140 = 19740 ≤ 20000 ✓`；`m=142 → 142·141 = 20022 > 20000 ✗`。故 `m_max=141`，**n_max = m−1 = 140**。（驗算：m=141 時 P≈1−0.00987=0.9901 ≥ 0.99 ✓。）
+
+**🗣️ 白話題目**：傳一串 `n` 位元,每個位元有 `ε=0.1%` 機率被雜訊翻錯。加**一個同位元(parity bit)**後,這種碼只能救「整條(含同位元)最多錯 1 個」的情況(錯 0 個＝本來就對,錯 1 個＝抓得出來改回去;錯 2 個以上就救不了)。要讓「成功收對」的機率 ≥ `1−δ = 99%`,這串訊息最長能多長?**直覺**:位元越多,「同時錯 ≥2 個」的機率越高、越容易超過容錯力;所以 n 有個上限。算出來 **n 最多 140 位元**。
+
+| 步驟 | 式子 | 說明 |
+|---|---|---|
+| 總位元 | `m = n+1` | 加 1 個同位元 |
+| 收對條件 | 錯 **0 或 1** 位 | 這碼的容錯力 |
+| 收對機率 | `P=(1−ε)^{m−1}(1+(m−1)ε)` | ＝錯0 ＋ 恰錯1 |
+| 小 ε 近似 | `P ≈ 1 − C(m,2)ε²` | 主導失敗項＝「剛好錯 2 個」 |
+| 解門檻 | `m(m−1) ≤ 2δ/ε² = 20000` | 要 P ≥ 1−δ |
+| 取整 | `m=141` ✓、`142` ✗ | → **n_max = 140** |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 250" width="100%" role="img" aria-label="同位元糾錯容量示意:加一個同位元只能救最多錯一位。成功機率隨訊息長度 m 變大而下降,因為同時錯兩位以上的機率上升。曲線從接近 1 緩降,在 m=141 跌破 0.99 門檻前的最後安全點是 m=141(P約0.9901),m=142 就低於 0.99,故 n 最多 140。">
+<rect x="0" y="0" width="720" height="250" rx="16" fill="#0F1535"/>
+<text x="360" y="26" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">訊息越長 → 「同時錯 ≥2 位」越可能 → 收對率掉破門檻</text>
+<!-- axes -->
+<line x1="70" y1="200" x2="680" y2="200" stroke="#5B6480" stroke-width="1.5"/>
+<line x1="70" y1="60" x2="70" y2="200" stroke="#5B6480" stroke-width="1.5"/>
+<text x="54" y="70" text-anchor="end" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="10">1.0</text>
+<!-- threshold line -->
+<line x1="70" y1="120" x2="680" y2="120" stroke="#F2C14E" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="680" y="116" text-anchor="end" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">門檻 1−δ = 0.99</text>
+<!-- descending success curve -->
+<path d="M70,70 Q300,78 470,105 T660,178" fill="none" stroke="#34C759" stroke-width="2.5"/>
+<text x="150" y="70" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="11" font-weight="700">收對機率 P(m)</text>
+<!-- safe point m=141 -->
+<circle cx="452" cy="112" r="5" fill="#34C759"/>
+<text x="452" y="100" text-anchor="middle" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">m=141：P≈0.9901 ✓</text>
+<circle cx="486" cy="124" r="5" fill="#E74238"/>
+<text x="520" y="142" text-anchor="middle" fill="#F4A6A0" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700">m=142：跌破 ✗</text>
+<text x="360" y="228" text-anchor="middle" fill="#C8D0E8" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700">失敗主導項＝「剛好錯 2 位」≈ C(m,2)ε²　→　m(m−1) ≤ 2δ/ε² = 20000　→　n_max = 140</text>
+<image href="../assets/acro-5a10.png" x="628" y="204" width="46" height="30"/>
+</svg>
+<figcaption>↑ 加一個同位元只能救「最多錯 1 位」。訊息越長，<strong>「同時錯 ≥2 位」</strong>越可能 → 收對率 `P(m)` 單調下滑。最大失敗來源是<strong>剛好錯 2 位</strong>（≈`C(m,2)ε²`），令 `P ≥ 0.99` 得 `m(m−1) ≤ 20000`，最後安全點 `m=141`（P≈0.9901），所以 **n 最多 140**。<span class="en">A single parity bit only fixes "at most 1 flipped bit". The longer the message, the more likely <strong>≥2 bits flip at once</strong> → success rate `P(m)` falls monotonically. The dominant failure is <strong>exactly 2 flips</strong> (≈`C(m,2)ε²`); requiring `P ≥ 0.99` gives `m(m−1) ≤ 20000`, last safe point `m=141` (P≈0.9901), so n_max = 140. Author's original figure of R&N §12.x.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練**（作者原創生活化示例）：5A10 要把一串指令用不穩的無線電傳給 IKARI,每個位元有 0.1% 會被雜訊翻掉。牠加一個**同位元**（全部 XOR 起來湊成偶數個 1）當「檢查碼」——收端一算,**錯 1 位抓得出來**（同位不對）、甚至定位改回;但**錯 2 位就瞞天過海**（同位又變回對的,5A10 以為沒事)。Manten 問:「那我一次最多能傳多長,還保證 99% 收對?」5A10 算:訊息越長、「剛好兩位一起中雷」的機率越高,把門檻一套 → **最多 140 位元**（加同位元共 141）。**實感**:這就是「**越多資料、越容易至少壞兩個**」的機率直覺——單一同位元便宜但容錯力只有 1,要更長更穩就得上更強的碼（Hamming、CRC、里德所羅門），用更多冗餘換更高的容錯階數。這條「**冗餘 ↔ 可靠度**」正是無失真編碼與可信傳輸的地基。
 
 ::: en
 **12.1** `P(a|b∧a)=P(a∧b∧a)/P(b∧a)=P(a∧b)/P(a∧b)=1` (since a∧b∧a≡a∧b, assuming P(b∧a)>0). **12.2** The domain values `{x_1..x_n}` are mutually exclusive and exhaustive; exhaustive ⇒ `P(x_1∨…∨x_n)=P(true)=1`; mutually exclusive ⇒ by additivity `P(x_1∨…∨x_n)=∑P(x_i)`; hence `∑P(x_i)=1`. **12.10 (Pascal's problem of points)** Split by each player's probability of eventually winning. E needs r=3, O needs s=5; a winner is decided within r+s−1=7 extra fair rounds, and E wins iff E scores ≥3 of them: `P(E)=Σ_{k=3}^{7} C(7,k)(1/2)⁷=99/128`, so split **E:O = 99:29**. General: `P(E)=Σ_{k=r}^{r+s−1} C(r+s−1,k)(1/2)^{r+s−1}`. **12.13** With m=n+1 bits, correctable ⇔ 0 or 1 errors: `P=(1−ε)^{m−1}(1+(m−1)ε) ≈ 1 − (m choose 2)ε²`; require `m(m−1) ≤ 2δ/ε² = 20000` ⇒ m_max=141 ⇒ **n_max=140** (P≈0.9901 ≥ 0.99).
