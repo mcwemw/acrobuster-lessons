@@ -411,6 +411,55 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
       <p><strong>實感</strong>：「現在能做哪些事」不是憑空想像，而是<strong>機械地把 schema 空格對當前事實合一</strong>——`At(c,from)` 這條前提自動幫你排掉「讓不在饒河的攤車從饒河出發」這種不可能；剩下的 `from=to`（饒河→饒河）雖然前提成真，但<strong>效果把 `At(C₁,饒河)` 同時刪又加</strong>、等於沒動，所以實務 schema 要補一條 `from≠to` 把它剔除。這正是 §11.1 互動裡「APPLICABLE ACTIONS」每一步在幕後做的事：<strong>枚舉所有前提成真的具體代入，就是規劃器的「分支」</strong>。</p>
       <p><strong>練習 10.3（negative-effects）— 證明：只要前提與目標只含正文字（positive literals），把每個動作 schema 的「負效果（刪除清單）」丟掉，就得到一個鬆弛問題。</strong>（這正是 h₂「忽略刪除清單」啟發式的依據。） 〔社群解 community；本卡解為作者推導〕</p>
       <blockquote>設鬆弛問題 R＝把原問題每個動作的刪除清單清空（動作只增不刪）。要證：<strong>原問題的任何解也是 R 的解</strong>（故 R 的最佳成本 ≤ 原問題，啟發式可採納）。<br><br><strong>① 單調性</strong>：在 R 裡，流變量一旦為真就永遠為真（沒有東西會刪它）→ 真流變量集合只增不減。<br><br><strong>② 超集不變量（歸納）</strong>：沿同一動作序列，令 `sᵢ`＝原問題第 i 步狀態、`s'ᵢ`＝R 第 i 步狀態。基底 `s'₀ = s₀`。歸納步：若 `s'ᵢ ⊇ sᵢ`，則下一個動作 a 在原問題可套用（前提是正文字、在 sᵢ 為真）→ 在 s'ᵢ 也為真（超集）→ <strong>a 在 R 也可套用</strong>；套用後 `s'ᵢ₊₁ = s'ᵢ ∪ add(a) ⊇ (sᵢ \ del(a)) ∪ add(a) = sᵢ₊₁`。故 `s'ᵢ₊₁ ⊇ sᵢ₊₁`。<br><br><strong>③ 目標保存</strong>：目標是正文字，在原問題終狀態 `s_n` 為真 → 因 `s'_n ⊇ s_n` → 在 R 終狀態也為真。<br><br>所以原解在 R 裡<strong>仍達標</strong>，且 R 不會更難 → <strong>h₂ = R 的最佳解成本 ≤ h</strong>*，<strong>可採納</strong>。<br><br>教學點：這題是全章「鬆弛換免費啟發式」的<strong>形式骨架</strong>。關鍵前提是「前提/目標只含正文字」——否則刪除某流變量可能是<strong>達成某個負目標</strong>所必需，丟掉刪除清單就不再是鬆弛。這也說明為什麼現代規劃器偏好正文字編碼。</blockquote>
+      <p><strong>🗣️ 白話說</strong>：每個動作 schema 有兩欄效果——「會讓什麼變真（增）」和「會讓什麼變假（刪）」。把<strong>刪那一欄整個劃掉</strong>，動作就變成<strong>只增不減</strong>：做過的事留下的真，永遠不會再變回假。這個「好人國」版本叫<strong>鬆弛問題 R</strong>。為什麼用它估距離永遠不高估（＝可採納）？三句話:①<strong>只增不減</strong> → 真事實只會越積越多（單調）。②所以你在真實世界走的<strong>每一步</strong>,在 R 裡前提<strong>只會更容易成真</strong>、照樣走得通,而且 R 的狀態<strong>永遠把真實狀態整個包住</strong>（超集）。③目標都是「要某事成真」(正文字),真實世界終點做到了,被包住的 R 終點當然也做到了。結論:<strong>真實的解在 R 裡照樣有效,R 不會更難 → 用 R 的最短步數當估計 ≤ 真實步數 → 可採納</strong>。這就是 h₂「忽略刪除清單」啟發式<strong>免費</strong>的來源。🔴 命門:目標<strong>只能是正文字</strong>——若目標是「讓某事變假」,刪除反而是達標<strong>必需</strong>,劃掉刪欄就不是鬆弛了。</p>
+          <table>
+          <thead>
+          <tr><th></th><th>原問題（真實世界）</th><th>鬆弛 R（忽略刪除）</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="">動作效果</td><td data-label="原問題（真實世界）">增 ＋ <strong>刪</strong></td><td data-label="鬆弛 R（忽略刪除）">只留 <strong>增</strong>（刪欄清空）</td></tr>
+          <tr><td data-label="">真事實集合</td><td data-label="原問題（真實世界）">會增也會減（wiggle）</td><td data-label="鬆弛 R（忽略刪除）"><strong>只增不減</strong>（單調階梯）</td></tr>
+          <tr><td data-label="">狀態包含關係</td><td data-label="原問題（真實世界）">`sᵢ`</td><td data-label="鬆弛 R（忽略刪除）">`s'ᵢ ⊇ sᵢ`（<strong>永遠包住真實</strong>）</td></tr>
+          <tr><td data-label="">到目標步數</td><td data-label="原問題（真實世界）">h*（真實）</td><td data-label="鬆弛 R（忽略刪除）">≤ h*（<strong>不高估 → 可採納</strong>）</td></tr>
+          <tr><td data-label="">代價</td><td data-label="原問題（真實世界）">照實算</td><td data-label="鬆弛 R（忽略刪除）">免費得到一個領域無關啟發式</td></tr>
+          </tbody>
+          </table>
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="真實世界真事實集合會增也會減(上下起伏),鬆弛R只增不減(單調上升階梯),而且R的集合永遠把真實集合整個包住(超集),所以R到目標的步數不會多於真實,當啟發式不高估、可採納。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">劃掉「刪」欄 → 真事實只增不減 → 永遠包住真實 → 估距不高估</text>
+<!-- axes -->
+<line x1="60" y1="250" x2="680" y2="250" stroke="#5B6480" stroke-width="1.5"/>
+<line x1="60" y1="60" x2="60" y2="250" stroke="#5B6480" stroke-width="1.5"/>
+<text x="42" y="150" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11" transform="rotate(-90 42 150)">已成真的事實數</text>
+<text x="370" y="272" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">動作步 →</text>
+<!-- relaxed monotone staircase (green, on top / outer) -->
+<polyline points="60,230 170,230 170,190 300,190 300,150 430,150 430,110 560,110 560,80 680,80" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="600" y="72" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">鬆弛 R：只增不減</text>
+<!-- real world wiggle (amber, inner / below) -->
+<polyline points="60,230 170,210 170,210 300,225 300,185 430,200 430,165 560,175 560,135 680,140" fill="none" stroke="#F2C14E" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="560" y="165" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">真實：會增也會減</text>
+<!-- superset shading hint -->
+<text x="360" y="244" text-anchor="middle" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="10.5">綠線永遠在琥珀線上方 ＝ R 的真事實集合永遠 ⊇ 真實（超集不變量）</text>
+<image href="../assets/acro-5a10.png" x="630" y="248" width="44" height="30"/>
+</svg>
+<figcaption>↑ 琥珀虛線是<strong>真實世界</strong>的真事實數：會增也會減（動作有刪除效果）。綠線是<strong>鬆弛 R</strong>：劃掉刪除後只增不減，成單調階梯，且**永遠在真實之上**——這就是證明裡的「超集不變量」`s'ᵢ ⊇ sᵢ`。被包住 ⇒ R 到目標不會比真實更費步 ⇒ 拿 R 的步數當啟發式**不高估、可採納**。<span class="en">Amber dashed = the real world's true-fact count, which rises and falls (actions delete). Green = the relaxed R: drop deletes and it only ever grows, a monotone staircase that always sits above the real one — the proof's superset invariant `s'ᵢ ⊇ sᵢ`. Being a superset ⇒ R reaches the goal in no more steps ⇒ R's step count is an admissible (never-overestimating) heuristic.</span></figcaption>
+</figure>
+      <p><strong>🦞 萌蝦家族真實演練——鬆弛世界裡的「分身小龍蝦」</strong>（作者原創生活化示例，非官方題目內容）：</p>
+      <p>沿用 10.0 出門開攤的世界。真實動作 `出門到攤位` 的效果是 `＋在攤位 −在家`——<strong>出了門就不在家了</strong>。於是真實世界有順序包袱：`拿鑰匙` 前提要 `在家`，而 `出門` 會刪掉 `在家`，所以<strong>非得先拿鑰匙再出門</strong>，排錯就卡住。</p>
+      <p>現在做<strong>鬆弛</strong>：把每個動作的「刪」欄劃掉。`出門到攤位` 只剩 `＋在攤位`——<strong>不再刪 `在家`</strong>。結果鬆弛世界冒出一隻<strong>「分身小龍蝦」：同時在家又在攤位</strong>。物理上荒謬，但這正是鬆弛的用意——</p>
+          <table>
+          <thead>
+          <tr><th>動作</th><th>真實效果</th><th>鬆弛 R 效果（刪欄清空）</th></tr>
+          </thead>
+          <tbody>
+          <tr><td data-label="動作">拿鑰匙</td><td data-label="真實效果">＋有鑰匙</td><td data-label="鬆弛 R 效果（刪欄清空）">＋有鑰匙</td></tr>
+          <tr><td data-label="動作">開門</td><td data-label="真實效果">＋門開　−門鎖著</td><td data-label="鬆弛 R 效果（刪欄清空）">＋門開</td></tr>
+          <tr><td data-label="動作">出門到攤位</td><td data-label="真實效果">＋在攤位　<strong>−在家</strong></td><td data-label="鬆弛 R 效果（刪欄清空）">＋在攤位（<strong>在家留著</strong>）</td></tr>
+          <tr><td data-label="動作">開張</td><td data-label="真實效果">＋攤位開了</td><td data-label="鬆弛 R 效果（刪欄清空）">＋攤位開了</td></tr>
+          </tbody>
+          </table>
+      <p><strong>紅利</strong>:①鬆弛後<strong>沒有任何東西會變回假</strong> → 再也不用煩惱「出門會把在家刪掉」這種順序互卡,隨便排都能把目標事實一個個<strong>湊滿</strong>;②於是「<strong>還差幾個目標事實沒成真</strong>」直接就是一個<strong>能用又不高估</strong>的估計（因為真實世界只會更麻煩、不會更省步)——這就是 h₂ 免費啟發式。🔴 <strong>命門同樣在正文字</strong>:若小龍蝦的目標是「<strong>別讓鍋子還開著火</strong>」(＝要 `¬開火` 這種負目標),那「關火」這個<strong>刪除動作</strong>反而是達標必需,這時劃掉刪欄,分身小龍蝦的爐子永遠關不掉,鬆弛就不成立了。所以現代規劃器<strong>偏好把世界編成正文字</strong>,好讓這招一直管用。</p>
       <p><strong>練習 10.8（Sussman 異常）— 寫出積木世界 Sussman 異常的問題定義並求解；「非交錯（noninterleaved）」規劃器能解嗎？為什麼？</strong> 〔✅ 官方作者解 authorsanswer〕</p>
       <blockquote><strong>問題</strong>：初始 `On(C,A) ∧ On(A,Table) ∧ On(B,Table) ∧ Clear(C) ∧ Clear(B)`；目標 `On(A,B) ∧ On(B,C)`。<br><br><strong>正確（交錯）解</strong>（3 步）：<br><br>&nbsp;&nbsp;1. `MoveToTable(C,A)` — 把 C 從 A 移到桌上 → `Clear(A)`。<br><br>&nbsp;&nbsp;2. `Move(B,Table,C)` — 把 B 疊到 C 上 → `On(B,C)`。<br><br>&nbsp;&nbsp;3. `Move(A,Table,B)` — 把 A 疊到 B 上 → `On(A,B)`。達標。<br><br><strong>非交錯規劃器能解嗎？不能。</strong> 非交錯＝給兩個子目標 G₁、G₂，只能「先做完 G₁ 的整段計畫、再接 G₂」（或反過來），不准穿插。<br><br>• <strong>先全做 On(A,B)</strong>：清 A（移 C）、把 A 疊到 B → `On(A,B)`。現在要做 `On(B,C)`：需 B 乾淨，但 A 正壓在 B 上 → 必須先把 A 移開（<strong>推翻了 G₁</strong>）。串接失敗。<br><br>• <strong>先全做 On(B,C)</strong>：把 B 疊到 C → `On(B,C)`。現在要做 `On(A,B)`：需 A 乾淨，但 C 壓在 A 上（初始 `On(C,A)`），而 C 又被 B 壓著（`On(B,C)`）→ 無法移 C → 無法清 A → 除非推翻 `On(B,C)`。串接失敗。<br><br>兩種次序都失敗 → 這就是「異常」。<strong>根因：兩個子目標不獨立</strong>——「清 A」這步邏輯上屬於 On(A,B) 子目標，卻<strong>必須在 On(B,C) 完成之前</strong>做；唯有<strong>交錯</strong>兩個子目標的步驟才解得開。<br><br>教學點：Sussman 異常是「規劃 ≠ 分別解子目標再串接」的經典反例，也是 1970 年代非交錯規劃器的墳墓。它正面呼應我在「為什麼重要」講的：<strong>壞的分解會讓你不完備</strong>；好的規劃器必須容許子目標交錯——這也是 HTN 精煉與現代 agent 任務分解都得小心處理子任務相依的原因。</blockquote>
       <p><strong>練習 10.11（graphplan-proof）— 證明規劃圖的兩個性質：(1) 沒出現在圖最終（穩定）層的文字，不可能被達成；(2) 序列圖（serial graph）裡一個文字的 level cost，不大於達成它的最佳計畫的實際成本。</strong> 〔社群解 community；本卡解為作者推導〕</p>

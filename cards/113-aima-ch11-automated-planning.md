@@ -479,6 +479,53 @@ The jsurrea Automated Planning module (MIT) covers §11.1–11.7 with seven pane
 > 所以原解在 R 裡**仍達標**，且 R 不會更難 → **h₂ = R 的最佳解成本 ≤ h***，**可採納**。<br>
 > 教學點：這題是全章「鬆弛換免費啟發式」的**形式骨架**。關鍵前提是「前提/目標只含正文字」——否則刪除某流變量可能是**達成某個負目標**所必需，丟掉刪除清單就不再是鬆弛。這也說明為什麼現代規劃器偏好正文字編碼。
 
+**🗣️ 白話說**：每個動作 schema 有兩欄效果——「會讓什麼變真（增）」和「會讓什麼變假（刪）」。把**刪那一欄整個劃掉**，動作就變成**只增不減**：做過的事留下的真，永遠不會再變回假。這個「好人國」版本叫**鬆弛問題 R**。為什麼用它估距離永遠不高估（＝可採納）？三句話:①**只增不減** → 真事實只會越積越多（單調）。②所以你在真實世界走的**每一步**,在 R 裡前提**只會更容易成真**、照樣走得通,而且 R 的狀態**永遠把真實狀態整個包住**（超集）。③目標都是「要某事成真」(正文字),真實世界終點做到了,被包住的 R 終點當然也做到了。結論:**真實的解在 R 裡照樣有效,R 不會更難 → 用 R 的最短步數當估計 ≤ 真實步數 → 可採納**。這就是 h₂「忽略刪除清單」啟發式**免費**的來源。🔴 命門:目標**只能是正文字**——若目標是「讓某事變假」,刪除反而是達標**必需**,劃掉刪欄就不是鬆弛了。
+
+| | 原問題（真實世界） | 鬆弛 R（忽略刪除） |
+|---|---|---|
+| 動作效果 | 增 ＋ **刪** | 只留 **增**（刪欄清空） |
+| 真事實集合 | 會增也會減（wiggle） | **只增不減**（單調階梯） |
+| 狀態包含關係 | `sᵢ` | `s'ᵢ ⊇ sᵢ`（**永遠包住真實**） |
+| 到目標步數 | h*（真實） | ≤ h*（**不高估 → 可採納**） |
+| 代價 | 照實算 | 免費得到一個領域無關啟發式 |
+
+<figure class="lesson-hero" style="margin:10px 0">
+<svg viewBox="0 0 720 300" width="100%" role="img" aria-label="真實世界真事實集合會增也會減(上下起伏),鬆弛R只增不減(單調上升階梯),而且R的集合永遠把真實集合整個包住(超集),所以R到目標的步數不會多於真實,當啟發式不高估、可採納。">
+<rect x="0" y="0" width="720" height="300" rx="16" fill="#0F1535"/>
+<text x="360" y="28" text-anchor="middle" fill="#F5F7FC" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="700">劃掉「刪」欄 → 真事實只增不減 → 永遠包住真實 → 估距不高估</text>
+<!-- axes -->
+<line x1="60" y1="250" x2="680" y2="250" stroke="#5B6480" stroke-width="1.5"/>
+<line x1="60" y1="60" x2="60" y2="250" stroke="#5B6480" stroke-width="1.5"/>
+<text x="42" y="150" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11" transform="rotate(-90 42 150)">已成真的事實數</text>
+<text x="370" y="272" text-anchor="middle" fill="#8892b0" font-family="Helvetica,Arial,sans-serif" font-size="11">動作步 →</text>
+<!-- relaxed monotone staircase (green, on top / outer) -->
+<polyline points="60,230 170,230 170,190 300,190 300,150 430,150 430,110 560,110 560,80 680,80" fill="none" stroke="#34C759" stroke-width="3"/>
+<text x="600" y="72" fill="#80E0A0" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">鬆弛 R：只增不減</text>
+<!-- real world wiggle (amber, inner / below) -->
+<polyline points="60,230 170,210 170,210 300,225 300,185 430,200 430,165 560,175 560,135 680,140" fill="none" stroke="#F2C14E" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="560" y="165" fill="#FFD166" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="700">真實：會增也會減</text>
+<!-- superset shading hint -->
+<text x="360" y="244" text-anchor="middle" fill="#8FD3F4" font-family="Helvetica,Arial,sans-serif" font-size="10.5">綠線永遠在琥珀線上方 ＝ R 的真事實集合永遠 ⊇ 真實（超集不變量）</text>
+<image href="../assets/acro-5a10.png" x="630" y="248" width="44" height="30"/>
+</svg>
+<figcaption>↑ 琥珀虛線是<strong>真實世界</strong>的真事實數：會增也會減（動作有刪除效果）。綠線是<strong>鬆弛 R</strong>：劃掉刪除後只增不減，成單調階梯，且**永遠在真實之上**——這就是證明裡的「超集不變量」`s'ᵢ ⊇ sᵢ`。被包住 ⇒ R 到目標不會比真實更費步 ⇒ 拿 R 的步數當啟發式**不高估、可採納**。<span class="en">Amber dashed = the real world's true-fact count, which rises and falls (actions delete). Green = the relaxed R: drop deletes and it only ever grows, a monotone staircase that always sits above the real one — the proof's superset invariant `s'ᵢ ⊇ sᵢ`. Being a superset ⇒ R reaches the goal in no more steps ⇒ R's step count is an admissible (never-overestimating) heuristic.</span></figcaption>
+</figure>
+
+**🦞 萌蝦家族真實演練——鬆弛世界裡的「分身小龍蝦」**（作者原創生活化示例，非官方題目內容）：
+
+沿用 10.0 出門開攤的世界。真實動作 `出門到攤位` 的效果是 `＋在攤位 −在家`——**出了門就不在家了**。於是真實世界有順序包袱：`拿鑰匙` 前提要 `在家`，而 `出門` 會刪掉 `在家`，所以**非得先拿鑰匙再出門**，排錯就卡住。
+
+現在做**鬆弛**：把每個動作的「刪」欄劃掉。`出門到攤位` 只剩 `＋在攤位`——**不再刪 `在家`**。結果鬆弛世界冒出一隻**「分身小龍蝦」：同時在家又在攤位**。物理上荒謬，但這正是鬆弛的用意——
+
+| 動作 | 真實效果 | 鬆弛 R 效果（刪欄清空） |
+|---|---|---|
+| 拿鑰匙 | ＋有鑰匙 | ＋有鑰匙 |
+| 開門 | ＋門開　−門鎖著 | ＋門開 |
+| 出門到攤位 | ＋在攤位　**−在家** | ＋在攤位（**在家留著**） |
+| 開張 | ＋攤位開了 | ＋攤位開了 |
+
+**紅利**:①鬆弛後**沒有任何東西會變回假** → 再也不用煩惱「出門會把在家刪掉」這種順序互卡,隨便排都能把目標事實一個個**湊滿**;②於是「**還差幾個目標事實沒成真**」直接就是一個**能用又不高估**的估計（因為真實世界只會更麻煩、不會更省步)——這就是 h₂ 免費啟發式。🔴 **命門同樣在正文字**:若小龍蝦的目標是「**別讓鍋子還開著火**」(＝要 `¬開火` 這種負目標),那「關火」這個**刪除動作**反而是達標必需,這時劃掉刪欄,分身小龍蝦的爐子永遠關不掉,鬆弛就不成立了。所以現代規劃器**偏好把世界編成正文字**,好讓這招一直管用。
+
 **練習 10.8（Sussman 異常）— 寫出積木世界 Sussman 異常的問題定義並求解；「非交錯（noninterleaved）」規劃器能解嗎？為什麼？** 〔✅ 官方作者解 authorsanswer〕
 
 > **問題**：初始 `On(C,A) ∧ On(A,Table) ∧ On(B,Table) ∧ Clear(C) ∧ Clear(B)`；目標 `On(A,B) ∧ On(B,C)`。<br>
